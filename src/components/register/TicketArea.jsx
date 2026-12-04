@@ -21,7 +21,7 @@ function ClipWaitBanner({ cancelAt, t }) {
   const overdue = cancelAt - now <= 5 * 60000; // inside the grace window: the customer's deadline passed
   const mmss = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   return (
-    <div style={{ marginBottom: '12px', padding: '8px 12px', borderRadius: '8px', background: overdue ? '#c0392b' : '#f39c12', color: 'white', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+    <div className={`ui-banner ${overdue ? 'tone-crimson' : 'tone-amber'}`} style={{ marginBottom: '12px' }}>
       <Icon icon={overdue ? 'lucide:alarm-clock-off' : 'lucide:hourglass'} />
       {(overdue ? t('oo.clipOverdue') : t('oo.clipWaiting')).replace('{{t}}', mmss)}
     </div>
@@ -116,11 +116,11 @@ function TicketArea({
       <aside className={`ticket-area ${isMobileCartOpen ? 'open' : ''} ${orderFlowMode ? 'order-flow-cart' : ''}`}>
 
         {/* 3. Mobile Close Button / Header */}
-        <div className="mobile-ticket-header desktop-hidden" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px', borderBottom: '1px solid var(--border)' }}>
+        <div className="mobile-ticket-header desktop-hidden ui-sep-b" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px' }}>
           <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{activeTicket?.name || t('ticket.currentOrder')}</h2>
           <button
             onClick={() => setIsMobileCartOpen(false)}
-            style={{ background: 'transparent', border: 'none', fontSize: '1.5rem', color: 'var(--text-muted)' }}
+            className="ui-icon-btn"
           >
             ✕
           </button>
@@ -139,7 +139,7 @@ function TicketArea({
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', padding: '20px', textAlign: 'center' }}>
             <h3 style={{ marginBottom: '10px' }}>{t('ticket.noOrders')}</h3>
             <p style={{ marginBottom: '20px' }}>{t('ticket.noOrdersDesc')}</p>
-            <button onClick={handleNewTicket} style={{ padding: '12px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
+            <button onClick={handleNewTicket} className="ui-btn ui-btn--solid" style={{ padding: '12px 24px', fontSize: '1rem' }}>
               {t('ticket.btnStart')}
             </button>
           </div>
@@ -194,14 +194,14 @@ function TicketArea({
                           onClick={() => { if (!isPaidLine) setQtyEditItem(item); }}
                           disabled={isPaidLine}
                           title="Editar cantidad"
-                          style={{ background: 'var(--bg-surface)', border: '2px solid var(--brand-color)', borderRadius: '6px', padding: '2px 8px', fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--text-main)', minWidth: '36px', textAlign: 'center', flexShrink: 0, cursor: isPaidLine ? 'not-allowed' : 'pointer' }}
+                          className="ui-btn ui-btn--outline tone-brand" style={{ padding: '2px 8px', fontSize: '0.85rem', color: 'var(--text-main)', minWidth: '36px', flexShrink: 0, opacity: 1 }}
                         >
                           {item.qty || 1} x
                         </button>
                         <div>
                           <span>{item.emoji || '•'} {item.name}</span>
                           {isPaidLine && (
-                            <span style={{ marginLeft: '8px', fontSize: '0.75rem', fontWeight: 'bold', color: '#27ae60', border: '1px solid #27ae60', borderRadius: '4px', padding: '1px 6px', whiteSpace: 'nowrap' }}>✓ {t('check.prodPaid')}</span>
+                            <span className="ui-pill ui-pill--outline ui-pill--tag tone-success" style={{ marginLeft: '8px' }}>✓ {t('check.prodPaid')}</span>
                           )}
                           {item.loyaltyOriginalPrice ? (
                             <span style={{ marginLeft: '10px' }}>
@@ -257,20 +257,20 @@ function TicketArea({
               )}
               {clipDeadlines?.[activeTicket.id] && <ClipWaitBanner cancelAt={clipDeadlines[activeTicket.id]} t={t} />}
               {isPaidOnline(activeTicket) && (
-                <div style={{ marginBottom: '12px', padding: '8px 12px', borderRadius: '8px', background: '#27ae60', color: 'white', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                <div className="ui-banner tone-success" style={{ marginBottom: '12px' }}>
                   <Icon icon="lucide:badge-check" /> {t('oo.paidBadge')}
                 </div>
               )}
               <div className="checkout-actions">
-                <button className="options-btn" onClick={() => setIsActionSheetOpen(true)} disabled={activeTicket.items.length === 0} style={{ flex: '0 0 auto', width: '60px', padding: '16px 0', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.2rem', opacity: activeTicket.items.length === 0 ? 0.5 : 1, cursor: activeTicket.items.length === 0 ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <button className="options-btn ui-btn" onClick={() => setIsActionSheetOpen(true)} disabled={activeTicket.items.length === 0} style={{ flex: '0 0 auto', width: '60px', padding: '16px 0', fontSize: '1.2rem' }}>
                   <Icon icon="lucide:more-vertical" />
                 </button>
                 {posSettings?.kdsEnabled && posSettings?.kdsMode === 'manual' && (
                   <button 
-                    className="kds-btn" 
+                    className={`kds-btn ui-btn${activeTicket.kds_sent ? '' : ' ui-btn--solid tone-warning'}`} 
                     onClick={() => handleSendToKds(activeTicket)} 
                     disabled={activeTicket.items.length === 0 || activeTicket.kds_sent} 
-                    style={{ flex: '0 0 auto', padding: '16px', background: activeTicket.kds_sent ? 'var(--bg-main)' : '#e67e22', color: activeTicket.kds_sent ? 'var(--text-muted)' : 'white', border: activeTicket.kds_sent ? '1px solid var(--border)' : 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.2rem', opacity: (activeTicket.items.length === 0 || activeTicket.kds_sent) ? 0.5 : 1, cursor: (activeTicket.items.length === 0 || activeTicket.kds_sent) ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    style={{ flex: '0 0 auto', padding: '16px', fontSize: '1.2rem' }}
                     title={activeTicket.kds_sent ? "Ya enviado a cocina" : "Enviar a Cocina"}
                   >
                     <Icon icon="lucide:flame" />
@@ -297,7 +297,7 @@ function TicketArea({
           <div className={`bottom-sheet ${isActionSheetOpen ? 'open' : ''}`}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                 <h3 style={{ margin: 0, color: 'var(--text-main)' }}>{t('ticket.options')}</h3>
-                <button onClick={() => setIsActionSheetOpen(false)} style={{ background: 'transparent', border: 'none', fontSize: '1.5rem', color: 'var(--text-muted)', cursor: 'pointer' }}>×</button>
+                <button onClick={() => setIsActionSheetOpen(false)} className="ui-icon-btn">×</button>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', gap: '12px' }}>
@@ -318,7 +318,7 @@ function TicketArea({
                     }}
                     style={{ flex: 1, minHeight: 56, fontSize: '1.1rem' }}
                   />
-                  <button onClick={() => { setIsActionSheetOpen(false); handleRenameTicket(); }} style={{ flex: 1, padding: '16px', background: 'var(--bg-main)', color: '#2980b9', border: '1px solid #2980b9', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.1rem' }}>
+                  <button onClick={() => { setIsActionSheetOpen(false); handleRenameTicket(); }} className="ui-btn ui-btn--lg ui-btn--outline tone-info" style={{ flex: 1 }}>
                     {t('ticket.btnRename')}
                   </button>
                 </div>
@@ -332,27 +332,27 @@ function TicketArea({
                     });
                   }}
                   aria-label={lockHint ? t('settings.lockBadgeAria') : undefined}
-                  style={{ flex: 1, padding: '16px', background: 'var(--bg-main)', color: '#8e44ad', border: '1px solid #8e44ad', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+                  className="ui-btn ui-btn--lg ui-btn--outline tone-purple" style={{ flex: 1, gap: 8 }}
                 >
                   {lockHint && <Icon icon="lucide:lock" style={{ fontSize: '0.95rem' }} />}
                   {t('ticket.btnDiscount')}
                 </button>
                 <div style={{ display: 'flex', gap: '12px' }}>
-                  <button style={{ flex: 1, padding: '16px', background: '#3498db', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }} onClick={() => { setIsActionSheetOpen(false); printRawReceipt(activeTicket, cartTotal); }}>
+                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-sky" style={{ flex: 1 }} onClick={() => { setIsActionSheetOpen(false); printRawReceipt(activeTicket, cartTotal); }}>
                     {t('ticket.btnPrint')}
                   </button>
-                  <button style={{ flex: 1, padding: '16px', background: '#e67e22', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }} onClick={() => { setIsActionSheetOpen(false); handleSaveAsPNG(activeTicket); }}>
+                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-warning" style={{ flex: 1, gap: 8 }} onClick={() => { setIsActionSheetOpen(false); handleSaveAsPNG(activeTicket); }}>
                     <Icon icon="lucide:share-2" />
                     {t('ticket.btnShare')}
                   </button>
-                  <button style={{ flex: 1, padding: '16px', background: '#25D366', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }} onClick={() => { setIsActionSheetOpen(false); setLoyaltyModal({ isOpen: true, step: 'phone', phone: '', data: null }); }}>
+                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-whatsapp" style={{ flex: 1 }} onClick={() => { setIsActionSheetOpen(false); setLoyaltyModal({ isOpen: true, step: 'phone', phone: '', data: null }); }}>
                     {t('ticket.btnWA')}
                   </button>
                 </div>
-                <button style={{ width: '100%', padding: '16px', background: 'var(--bg-main)', color: '#34495e', border: '1px solid #34495e', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }} onClick={() => { setIsActionSheetOpen(false); handleShareCFDI(activeTicket); }}>
+                <button className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-slate" style={{ gap: '8px' }} onClick={() => { setIsActionSheetOpen(false); handleShareCFDI(activeTicket); }}>
                   <Icon icon="lucide:file-text" /> Factura / CFDI
                 </button>
-                <button style={{ width: '100%', padding: '16px', background: 'var(--bg-main)', color: '#e67e22', border: '1px solid #e67e22', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }} onClick={() => { setIsActionSheetOpen(false); handleClipLink(activeTicket); }}>
+                <button className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-warning" style={{ gap: '8px' }} onClick={() => { setIsActionSheetOpen(false); handleClipLink(activeTicket); }}>
                   <Icon icon="lucide:link" /> Link de pago Clip
                 </button>
               </div>

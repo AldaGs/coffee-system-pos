@@ -35,41 +35,36 @@ function CustomerCaptureControls({ onCapture }) {
 
   if (!qrSupported && !nfcSupported) return null;
 
-  const chipStyle = {
-    flex: 1, padding: '12px', borderRadius: '8px', cursor: 'pointer',
-    border: '1px solid var(--border)', background: 'var(--bg-card, var(--bg-main))',
-    color: 'var(--text-main)', fontWeight: 'bold', fontSize: '0.95rem',
-    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
-  };
+  const chip = { className: 'ui-btn', style: { flex: 1, padding: '12px', fontSize: '0.95rem', gap: '8px' } };
 
   return (
     <div style={{ marginBottom: '16px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '4px 0 12px' }}>
-        <div style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+        <div className="ui-sep-t" style={{ flex: 1 }} />
         <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('cap.or') || 'or'}</span>
-        <div style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+        <div className="ui-sep-t" style={{ flex: 1 }} />
       </div>
 
       {scanning ? (
         <div style={{ marginBottom: '10px' }}>
-          <div style={{ position: 'relative', width: '100%', aspectRatio: '1 / 1', borderRadius: '12px', overflow: 'hidden', background: '#000' }}>
+          <div className="ui-r-md" style={{ position: 'relative', width: '100%', aspectRatio: '1 / 1', overflow: 'hidden', background: '#000' }}>
             <video ref={videoRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }} muted playsInline />
-            <div style={{ position: 'absolute', inset: '18%', border: '3px solid rgba(255,255,255,0.9)', borderRadius: '12px', boxShadow: '0 0 0 100vmax rgba(0,0,0,0.25)' }} />
+            <div className="ui-r-md" style={{ position: 'absolute', inset: '18%', border: '1.5px solid rgba(255,255,255,0.9)', boxShadow: '0 0 0 100vmax rgba(0,0,0,0.25)' }} />
           </div>
-          <button onClick={qrStop} style={{ ...chipStyle, width: '100%', marginTop: '10px' }}>
+          <button onClick={qrStop} className="ui-btn ui-btn--block" style={{ ...chip.style, marginTop: '10px' }}>
             <Icon icon="lucide:x" /> {t('cap.cancelScan') || 'Cancel'}
           </button>
         </div>
       ) : (
         <div style={{ display: 'flex', gap: '10px' }}>
           {qrSupported && (
-            <button onClick={qrStart} style={chipStyle}>
+            <button onClick={qrStart} {...chip}>
               <Icon icon="lucide:scan-line" style={{ fontSize: '1.2rem', color: 'var(--brand-color)' }} />
               {t('cap.scanQr') || 'Scan QR'}
             </button>
           )}
           {nfcSupported && (
-            <button onClick={reading ? nfcStop : nfcStart} style={chipStyle}>
+            <button onClick={reading ? nfcStop : nfcStart} {...chip}>
               <Icon icon={reading ? 'lucide:loader' : 'lucide:nfc'} style={{ fontSize: '1.2rem', color: 'var(--brand-color)' }} />
               {reading ? (t('cap.tapNow') || 'Tap a card…') : (t('cap.tapNfc') || 'Tap NFC')}
             </button>

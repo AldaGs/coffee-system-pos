@@ -72,7 +72,7 @@ html, body {
   padding: 12px 24px;
   border: 1.5px solid var(--border);
   background: var(--bg-surface);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-weight: bold;
   cursor: pointer;
   transition: all 0.1s ease;
@@ -115,7 +115,7 @@ html, body {
   .menu-item-btn {
     /* Makes the button physically taller and thicker */
     padding: 24px !important; 
-    border-radius: 20px !important;
+    border-radius: var(--r-xl) !important;
   }
 
   .menu-item-btn .item-emoji {
@@ -138,7 +138,7 @@ html, body {
 .item-btn {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
@@ -257,7 +257,7 @@ html, body {
   background: var(--bg-main);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: pointer;
   white-space: nowrap;
   font-weight: bold;
@@ -275,7 +275,7 @@ html, body {
   background: transparent;
   color: var(--brand-color);
   border: var(--stroke-strong) dashed var(--brand-color);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   cursor: pointer;
   font-weight: bold;
   flex-shrink: 0;
@@ -338,7 +338,7 @@ html, body {
   background-color: var(--brand-color);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-size: 1.25rem;
   font-weight: 600;
   cursor: pointer;
@@ -368,7 +368,7 @@ html, body {
 .modal-content {
   background: var(--bg-surface);
   width: 500px;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   padding: 24px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
@@ -383,7 +383,7 @@ html, body {
 .btn-confirm {
   flex: 1;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-weight: 600;
   cursor: pointer;
   border: none;
@@ -409,7 +409,7 @@ html, body {
   background-color: var(--bg-surface);
   color: var(--text-main);
   border: var(--stroke-strong) solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   padding: 10px 15px;
   cursor: pointer;
   /* Add a smooth transition for the color flip */
@@ -437,7 +437,7 @@ html, body {
   background: transparent;
   border: 1px solid transparent;
   border-bottom: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
   cursor: pointer;
   font-weight: 600;
   color: var(--text-muted);
@@ -503,7 +503,7 @@ html, body {
   background-color: var(--bg-main);
   color: #e74c3c;
   border: 1px solid #e74c3c;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
@@ -519,7 +519,7 @@ html, body {
   background-color: var(--brand-color);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -683,7 +683,7 @@ body.dark-mode {
   color: 'var(--text-main)';
   border: '2px solid';
   border-color: #e74c3c;
-  border-radius: 9999px;
+  border-radius: var(--r-pill);
   font-size: 1rem;
   font-weight: 'Bold';
   display: 'flex';
@@ -935,7 +935,7 @@ body.dark-mode {
   overflow-y: auto;
   /* CRITICAL: Enables internal scrolling for many buttons! */
   background: var(--bg-surface);
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
   padding: 24px;
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
   /* Fixed iOS bottom overlap */
@@ -965,7 +965,7 @@ body.dark-mode {
     background: var(--bg-surface);
     border: 1px solid var(--border);
     padding: 16px;
-    border-radius: 8px;
+    border-radius: var(--r-sm);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     z-index: 1000;
   }
@@ -1138,7 +1138,7 @@ body.dark-mode {
     display: block;
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--r-md);
     margin-bottom: 16px;
     padding: 12px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.02);
@@ -1222,7 +1222,7 @@ body.dark-mode {
     background: var(--brand-color, #1a1a1a);
     color: white;
     border: none;
-    border-radius: 50px;
+    border-radius: var(--r-pill);
     padding: 16px 32px;
     align-items: center;
     justify-content: center;
@@ -1261,7 +1261,7 @@ body.dark-mode {
     width: 100%;
     height: 85vh; /* Takes up 85% of the screen when open */
     border-left: none;
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
     box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
     z-index: 100;
 
@@ -1287,7 +1287,7 @@ body.dark-mode {
     color: white;
     font-size: 0.8rem;
     padding: 2px 8px;
-    border-radius: 20px;
+    border-radius: var(--r-xl);
   }
 
   .force-white {
@@ -1405,7 +1405,7 @@ body.dark-mode {
   background: var(--brand-color);
   color: #fff;
   border: none;
-  border-radius: 9999px;
+  border-radius: var(--r-pill);
   font-weight: bold;
   cursor: pointer;
   white-space: nowrap;
@@ -1429,7 +1429,7 @@ body.dark-mode {
   padding: 14px 16px;
   background: var(--bg-surface);
   border: var(--stroke-strong) solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   cursor: pointer;
   text-align: left;
   font-size: 1rem;
@@ -1463,7 +1463,7 @@ body.dark-mode {
   justify-content: center;
   background: var(--brand-color);
   color: #fff;
-  border-radius: 9999px;
+  border-radius: var(--r-pill);
   font-size: 0.85rem;
   font-weight: bold;
 }
@@ -1501,7 +1501,7 @@ body.dark-mode {
   gap: 8px;
   margin-bottom: 12px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--brand-light);
   color: var(--brand-color);
   border: 1px solid var(--border);
@@ -1521,7 +1521,7 @@ body.dark-mode {
   border: 1px solid var(--border);
   background: var(--bg-surface);
   color: var(--text-main);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   cursor: pointer;
   font-size: 1.3rem;
   flex-shrink: 0;
@@ -1601,7 +1601,7 @@ body.dark-mode {
   background: var(--brand-light);
   color: var(--brand-color);
   border: 1px dashed var(--brand-color);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   font-weight: bold;
   font-size: 1rem;
   cursor: pointer;

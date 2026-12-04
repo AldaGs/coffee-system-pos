@@ -233,50 +233,49 @@ export default function OnlineOrdersInbox({
     const st = o.active_ticket_id != null ? fulStatus[String(o.active_ticket_id)] : null;
     if (!st || !['delivery', 'shipping'].includes(o.order_type)) return null;
     return (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid var(--border)', borderRadius: 999, padding: '4px 10px', fontWeight: 700, color: 'var(--text-muted)' }}>
+      <span className="ui-pill ui-pill--outline" style={{ gap: 6, fontSize: 'inherit', background: 'transparent' }}>
         <Icon icon="lucide:truck" /> {t('oo.delivery_stage')}: {stageLabels[st] || st}
       </span>
     );
   };
-  const btn = (bg) => ({ background: bg, color: 'white', border: 'none', borderRadius: 8, padding: '8px 12px', fontWeight: 700, cursor: 'pointer' });
 
   // Status/step buttons, shared by the inbox list and the open ticket's footer.
   const actions = (o) => (<>
                   {o.order_type === 'shipping' && o.status !== 'quote_pending' && <span style={{ fontWeight: 700 }}>{t('oo.shippingQuoted')}: {formatForDisplay(o.shipping_quote_cents || 0)}</span>}
                   {o.order_type === 'shipping' && canQuote && (
-                    <div style={{ width: '100%', display: 'grid', gap: 6, border: '1px solid var(--border)', borderRadius: 8, padding: 8 }}>
+                    <div className="ui-tile ui-tile--sm" style={{ width: '100%', display: 'grid', gap: 6 }}>
                       <strong>{o.status === 'quote_pending' ? t('oo.quotePending') : t('oo.reviseShipping')}</strong>
                       <small>{t('oo.quoteContact')}</small>
                       <label>{t('oo.shippingPrice')} <input type="number" min="0" step="0.5" value={quoteInput(o)}
                         onChange={(e) => setQuoteDrafts((p) => ({ ...p, [o.id]: e.target.value }))}
                         style={{ width: 90, marginLeft: 6, padding: 6 }} /></label>
                       <label><input type="checkbox" checked={!!quoteAgreed[o.id]} onChange={(e) => setQuoteAgreed((p) => ({ ...p, [o.id]: e.target.checked }))} /> {t('oo.quoteAgreed')}</label>
-                      <button type="button" disabled={busy === o.id || !quoteAgreed[o.id]} onClick={() => saveQuote(o)} style={btn('#2763a6')}>{t('oo.saveQuote')}</button>
+                      <button type="button" disabled={busy === o.id || !quoteAgreed[o.id]} onClick={() => saveQuote(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#2763a6' }}>{t('oo.saveQuote')}</button>
                     </div>
                   )}
                   {o.order_type === 'shipping' && !canQuote && <small>{t('oo.quoteAdminOnly')}</small>}
                   {o.status === 'requested' && (<>
-                    <button type="button" disabled={busy === o.id} onClick={() => accept(o)} style={btn('#27ae60')}>{t('oo.accept')}</button>
+                    <button type="button" disabled={busy === o.id} onClick={() => accept(o)} className="ui-btn ui-btn--solid tone-success">{t('oo.accept')}</button>
                   </>)}
-                  {['quote_pending', 'requested'].includes(o.status) && <button type="button" disabled={busy === o.id} onClick={() => reject(o)} style={btn('#e74c3c')}>{t('oo.reject')}</button>}
+                  {['quote_pending', 'requested'].includes(o.status) && <button type="button" disabled={busy === o.id} onClick={() => reject(o)} className="ui-btn ui-btn--solid tone-danger">{t('oo.reject')}</button>}
                   {o.status === 'accepted' && (<>
-                    {kdsEnabled && <button type="button" disabled={busy === o.id} onClick={() => toKitchen(o)} style={btn('#8e44ad')}>{t('oo.sendKitchen')}</button>}
-                    <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'preparing'))} style={btn('#2980b9')}>{t('oo.markPreparing')}</button>
+                    {kdsEnabled && <button type="button" disabled={busy === o.id} onClick={() => toKitchen(o)} className="ui-btn ui-btn--solid tone-purple">{t('oo.sendKitchen')}</button>}
+                    <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'preparing'))} className="ui-btn ui-btn--solid tone-info">{t('oo.markPreparing')}</button>
                   </>)}
                   {(o.status === 'accepted' || o.status === 'preparing') && (
-                    <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'ready'))} style={btn('#16a085')}>{t('oo.markReady')}</button>
+                    <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'ready'))} className="ui-btn ui-btn--solid" style={{ '--tone': '#16a085' }}>{t('oo.markReady')}</button>
                   )}
                   {['accepted', 'preparing', 'ready'].includes(o.status) && (contactDrafts[o.id] ? (
-                    <div style={{ width: '100%', display: 'grid', gap: 6, border: '1px solid var(--border)', borderRadius: 8, padding: 8 }}>
+                    <div className="ui-tile ui-tile--sm" style={{ width: '100%', display: 'grid', gap: 6 }}>
                       <label>{t('oo.phone')} <input type="tel" value={contactDrafts[o.id].phone} onChange={(e) => setContact(o, 'phone', e.target.value)} style={{ width: '100%', padding: 6 }} /></label>
                       {o.order_type !== 'pickup' && <label>{t('oo.address')} <textarea rows={2} value={contactDrafts[o.id].address} onChange={(e) => setContact(o, 'address', e.target.value)} style={{ width: '100%', padding: 6 }} /></label>}
                       <div style={{ display: 'flex', gap: 6 }}>
-                        <button type="button" disabled={busy === o.id} onClick={() => saveContact(o)} style={btn('#2763a6')}>{t('oo.saveContact')}</button>
-                        <button type="button" onClick={() => setContactDrafts(({ [o.id]: _, ...rest }) => rest)} style={btn('#7f8c8d')}>{t('reg.btnCancel')}</button>
+                        <button type="button" disabled={busy === o.id} onClick={() => saveContact(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#2763a6' }}>{t('oo.saveContact')}</button>
+                        <button type="button" onClick={() => setContactDrafts(({ [o.id]: _, ...rest }) => rest)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('reg.btnCancel')}</button>
                       </div>
                     </div>
-                  ) : <button type="button" disabled={busy === o.id} onClick={() => editContact(o)} style={btn('#7f8c8d')}>{t('oo.editContact')}</button>)}
-                  <a href={`https://wa.me/${waPhone(o.phone)}?text=${encodeURIComponent(`${t('oo.trackMsg')} ${trackUrl(o.token)}`)}`} target="_blank" rel="noopener noreferrer" style={{ ...btn('#25D366'), textDecoration: 'none' }}>{t('oo.sendTrackLink')}</a>
+                  ) : <button type="button" disabled={busy === o.id} onClick={() => editContact(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('oo.editContact')}</button>)}
+                  <a href={`https://wa.me/${waPhone(o.phone)}?text=${encodeURIComponent(`${t('oo.trackMsg')} ${trackUrl(o.token)}`)}`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn--solid tone-whatsapp" style={{ textDecoration: 'none' }}>{t('oo.sendTrackLink')}</a>
   </>);
 
   const [copiedPhone, setCopiedPhone] = useState(null);
@@ -298,49 +297,48 @@ export default function OnlineOrdersInbox({
   return (
     <>
       {current && slot && createPortal(
-        <div style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 10, marginBottom: 12 }}>
+        <div className="ui-tile" style={{ padding: 10, marginBottom: 12 }}>
           <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('oo.inboxTitle')} · {t(`oo.st_${current.status}`)}</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {stageChip(current)}
-            {current.notes && <button type="button" onClick={() => setNotesOpen(true)} style={{ ...btn('#8e44ad'), display: 'inline-flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:sticky-note" /> {t('oo.viewNotes')}</button>}
+            {current.notes && <button type="button" onClick={() => setNotesOpen(true)} className="ui-btn ui-btn--solid tone-purple"><Icon icon="lucide:sticky-note" /> {t('oo.viewNotes')}</button>}
             {actions(current)}
           </div>
           {notesOpen && current.notes && createPortal(
             <div role="dialog" aria-modal="true" aria-label={t('oo.notes')} onClick={() => setNotesOpen(false)}
-              style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-              <div onClick={(e) => e.stopPropagation()} style={{ background: 'var(--bg-card, white)', color: 'var(--text-main)', borderRadius: 16, padding: 20, maxWidth: 480, width: '100%', maxHeight: '80dvh', overflowY: 'auto' }}>
+              className="ui-overlay" style={{ zIndex: 1100 }}>
+              <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ padding: 20, width: 'min(480px, 100%)', maxHeight: '80dvh' }}>
                 <h3 style={{ marginTop: 0 }}><Icon icon="lucide:sticky-note" style={{ verticalAlign: '-2px' }} /> {t('oo.notes')} · {current.customer_name}</h3>
                 <p style={{ whiteSpace: 'pre-wrap', fontSize: '1.05rem', lineHeight: 1.5 }}>{current.notes}</p>
-                <button type="button" onClick={() => setNotesOpen(false)} style={{ ...btn('#7f8c8d'), width: '100%' }}>{t('oo.closeNotes')}</button>
+                <button type="button" onClick={() => setNotesOpen(false)} className="ui-btn ui-btn--solid ui-btn--block" style={{ '--tone': '#7f8c8d' }}>{t('oo.closeNotes')}</button>
               </div>
             </div>, document.body)}
           {/* Contact the customer: copy the number or open a WhatsApp chat. */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10, paddingTop: 10, borderTop: '1px dashed var(--border)' }}>
+          <div className="ui-sep-t ui-sep--dashed" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10, paddingTop: 10 }}>
             <span style={{ fontWeight: 700, marginRight: 'auto' }}>{current.customer_name} · {showPhone(current.phone)}</span>
-            <button type="button" onClick={() => copyPhone(current.phone)} style={btn('#7f8c8d')}>
+            <button type="button" onClick={() => copyPhone(current.phone)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>
               <Icon icon={copiedPhone === current.phone ? 'lucide:check' : 'lucide:copy'} /> {copiedPhone === current.phone ? t('oo.copied') : t('oo.copyPhone')}
             </button>
-            <a href={`https://wa.me/${waPhone(current.phone)}`} target="_blank" rel="noopener noreferrer" style={{ ...btn('#25D366'), textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <a href={`https://wa.me/${waPhone(current.phone)}`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn--solid tone-whatsapp" style={{ textDecoration: 'none' }}>
               <Icon icon="logos:whatsapp-icon" /> WhatsApp
             </a>
           </div>
         </div>, slot)}
-      <button type="button" className="oo-fab" onClick={() => setOpen(true)} aria-label={t('oo.inboxTitle')}
-        style={{ position: 'fixed', left: 16, zIndex: 900, width: 52, height: 52, borderRadius: 999, border: 'none', cursor: 'pointer',
-          background: pending ? '#e74c3c' : 'var(--brand-color)', color: 'white', fontSize: '1.4rem', boxShadow: '0 4px 14px rgba(0,0,0,0.3)' }}>
+      <button type="button" onClick={() => setOpen(true)} aria-label={t('oo.inboxTitle')}
+        className={`oo-fab ui-btn ui-btn--solid ui-btn--pill ${pending ? 'tone-danger' : 'tone-brand'}`}>
         <Icon icon="lucide:shopping-bag" />
         {orders.length > 0 && (
-          <span style={{ position: 'absolute', top: -4, right: -4, background: '#111', color: 'white', borderRadius: 999, minWidth: 20, height: 20, fontSize: '0.75rem', fontWeight: 800, lineHeight: '20px' }}>{pending || orders.length}</span>
+          <span className="ui-pill ui-pill--solid oo-fab-count">{pending || orders.length}</span>
         )}
       </button>
 
       {open && (
-        <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 16, width: '100%', maxWidth: 560, maxHeight: '85dvh', overflowY: 'auto', padding: 20 }}>
+        <div onClick={() => setOpen(false)} className="ui-overlay" style={{ zIndex: 2000 }}>
+          <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ width: 'min(560px, 100%)', maxHeight: '85dvh', padding: 20 }}>
             <h3 style={{ marginTop: 0 }}>{t('oo.inboxTitle')}</h3>
             {orders.length === 0 && <p style={{ color: 'var(--text-muted)' }}>{t('oo.noOrders')}</p>}
             {orders.map((o) => (
-              <div key={o.id} style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 14, marginBottom: 12 }}>
+              <div key={o.id} className="ui-tile" style={{ padding: 14, marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                   <strong>{o.customer_name} · {showPhone(o.phone)}</strong>
                   <span style={{ fontWeight: 700 }}>{t(`oo.st_${o.status}`)}</span>
@@ -363,12 +361,12 @@ export default function OnlineOrdersInbox({
                   {stageChip(o)}
                   {actions(o)}
                   {o.active_ticket_id != null && (
-                    <button type="button" onClick={() => { setActiveTicketId(o.active_ticket_id); setOpen(false); }} style={btn('#7f8c8d')}>{t('oo.openTicket')}</button>
+                    <button type="button" onClick={() => { setActiveTicketId(o.active_ticket_id); setOpen(false); }} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('oo.openTicket')}</button>
                   )}
                 </div>
               </div>
             ))}
-            <button type="button" onClick={() => setOpen(false)} style={{ ...btn('#7f8c8d'), width: '100%' }}>{t('common.close')}</button>
+            <button type="button" onClick={() => setOpen(false)} className="ui-btn ui-btn--solid ui-btn--block" style={{ '--tone': '#7f8c8d' }}>{t('common.close')}</button>
           </div>
         </div>
       )}

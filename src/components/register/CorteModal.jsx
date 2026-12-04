@@ -11,10 +11,10 @@ function CorteModal({ isCorteModalOpen, setIsCorteModalOpen, shiftCashSales, shi
       <div className="modal-content fade-in" style={{ maxWidth: '450px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h2 style={{ margin: 0, color: 'var(--text-main)' }}>{t('corte.modalTitle')}</h2>
-          <button onClick={() => setIsCorteModalOpen(false)} aria-label={t('common.close')} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-main)' }}>✕</button>
+          <button onClick={() => setIsCorteModalOpen(false)} aria-label={t('common.close')} className="ui-icon-btn" style={{ color: 'var(--text-main)' }}>✕</button>
         </div>
 
-        <div style={{ background: 'var(--bg-main)', padding: '16px', borderRadius: '8px', marginBottom: '20px', border: '1px solid var(--border)' }}>
+        <div className="ui-inset ui-inset--bordered" style={{ padding: '16px', marginBottom: '20px' }}>
           <h4 style={{ margin: '0 0 10px 0', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('corte.breakdown')}</h4>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', color: 'var(--text-main)' }}>
             <span>{t('corte.cashSales')}</span> <span>{formatForDisplay(shiftCashSales)}</span>
@@ -33,7 +33,7 @@ function CorteModal({ isCorteModalOpen, setIsCorteModalOpen, shiftCashSales, shi
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', color: '#e74c3c' }}>
             <span>{t('corte.cashExpenses')}</span> <span style={{color: '#e74c3c'}}>-{formatForDisplay(shiftTotalExpenses)}</span>
           </div>
-          <div style={{ borderTop: '2px dashed var(--border)', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--text-main)' }}>
+          <div className="ui-sep-t ui-sep--dashed" style={{ borderTopWidth: 'var(--stroke-strong)', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--text-main)' }}>
             <span>{t('corte.expectedInDrawer')}</span><span style={{ color: '#27ae60' }}>{formatForDisplay(expectedCash)}</span>
           </div>
         </div>
@@ -46,11 +46,11 @@ function CorteModal({ isCorteModalOpen, setIsCorteModalOpen, shiftCashSales, shi
             placeholder={t('corte.actualPlaceholder')} 
             value={countedCash} 
             onChange={(e) => setCountedCash(e.target.value)} 
-            style={{ width: '100%', padding: '15px', fontSize: '1.5rem', textAlign: 'center', borderRadius: '8px', border: '2px solid var(--brand-color)', background: 'var(--bg-surface)', color: 'var(--text-main)' }} 
+            className="ui-input ui-input--lg ui-input--brand" style={{ padding: '15px', textAlign: 'center', background: 'var(--bg-surface)' }} 
           />
         </div>
 
-        <button onClick={handleProcessCorte} style={{ width: '100%', padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', marginTop: '20px' }}>
+        <button onClick={handleProcessCorte} className="ui-btn ui-btn--lg ui-btn--block ui-btn--solid" style={{ marginTop: '20px' }}>
           {t('corte.btnCloseShift')}
         </button>
       </div>

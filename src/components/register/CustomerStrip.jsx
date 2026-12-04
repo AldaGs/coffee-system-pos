@@ -75,13 +75,8 @@ function CustomerStrip() {
     return (
       <button
         onClick={openModal}
-        style={{
-          margin: '0 0 12px 0', width: '100%', padding: '12px 16px',
-          background: 'var(--bg-main)', color: 'var(--text-main)',
-          border: '2px dashed var(--brand-color)', borderRadius: '10px',
-          cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-          fontWeight: 'bold', fontSize: '1rem'
-        }}
+        className="ui-btn ui-btn--block ui-btn--dashed ui-r-md"
+        style={{ margin: '0 0 12px 0', padding: '12px 16px', background: 'var(--bg-main)', color: 'var(--text-main)', gap: '8px', fontSize: '1rem' }}
       >
         <Icon icon="lucide:user-plus" style={{ color: 'var(--brand-color)', fontSize: '1.2rem' }} />
         {t('cust.addCustomer') || '+ Customer'}
@@ -103,11 +98,8 @@ function CustomerStrip() {
     <div style={{ margin: '0 0 12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
       <div
         onClick={openModal}
-        style={{
-          padding: '12px 14px', background: 'var(--bg-main)',
-          border: '1px solid var(--border)', borderRadius: '10px',
-          cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px'
-        }}
+        className="ui-tile"
+        style={{ padding: '12px 14px', background: 'var(--bg-main)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px' }}
       >
         <Icon icon="lucide:star" style={{ color: '#f1c40f', fontSize: '1.3rem', flexShrink: 0 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -129,10 +121,7 @@ function CustomerStrip() {
         <button
           onClick={onDetach}
           aria-label={t('cust.detachAria') || 'Remove customer'}
-          style={{
-            background: 'transparent', border: 'none', cursor: 'pointer',
-            color: 'var(--text-muted)', padding: '4px', display: 'flex'
-          }}
+          className="ui-icon-btn" style={{ padding: '4px' }}
         >
           <Icon icon="lucide:x" style={{ fontSize: '1.1rem' }} />
         </button>
@@ -141,23 +130,15 @@ function CustomerStrip() {
       {canRedeem && (
         <button
           onClick={onRedeem}
-          style={{
-            padding: '10px 14px', background: '#ff1493', color: 'white',
-            border: 'none', borderRadius: '10px', cursor: 'pointer',
-            fontWeight: 'bold', fontSize: '0.95rem',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
-          }}
+          className="ui-btn ui-btn--solid tone-pink ui-r-md"
+          style={{ padding: '10px 14px', fontSize: '0.95rem', gap: '8px' }}
         >
           <Icon icon="lucide:gift" />
           {t('cust.redeemHere') || 'Apply free reward'}
         </button>
       )}
       {pending > 0 && (
-        <div style={{
-          padding: '8px 12px', background: 'rgba(46, 204, 113, 0.1)', color: '#27ae60',
-          borderRadius: '8px', fontSize: '0.85rem', fontWeight: 'bold',
-          display: 'flex', alignItems: 'center', gap: '6px'
-        }}>
+        <div className="ui-note tone-success" style={{ padding: '8px 12px', fontSize: '0.85rem', gap: '6px', borderColor: 'transparent' }}>
           <Icon icon="lucide:check-circle" />
           {t('cust.pendingApplied') || 'Reward applied — will burn on payment'}
         </div>

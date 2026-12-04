@@ -47,7 +47,7 @@ function ModifierModal({
                       placeholder={t('modModal.typeHere')} 
                       value={existingMod ? existingMod.textValue : ''} 
                       onChange={(e) => handleTextModifierChange(modKey, option, e.target.value)} 
-                      style={{ width: '100%', padding: '12px', borderRadius: '8px', border: `2px solid ${isSelected ? 'var(--brand-color)' : 'var(--border)'}`, background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', outline: 'none' }} 
+                      className={`ui-input ui-r-sm${isSelected ? ' ui-input--brand' : ''}`}
                     />
                   </div>
                 );

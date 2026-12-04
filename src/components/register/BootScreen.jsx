@@ -8,9 +8,9 @@ function BootScreen({ logo, posSettings, loadingText }) {
 
       {/* 1. Show the Custom Logo if it exists, otherwise show the Coffee Icon */}
       {logo ? (
-        <img src={logo} alt="App Logo" style={{ width: '120px', height: '120px', objectFit: 'contain', marginBottom: '24px', borderRadius: '24px'}} />
+        <img src={logo} alt="App Logo" className="ui-r-xl" style={{ width: '120px', height: '120px', objectFit: 'contain', marginBottom: '24px' }} />
       ) : (
-        <div style={{ width: '100px', height: '100px', background: 'var(--brand-color, #3498db)', color: 'white', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '4rem', marginBottom: '24px', boxShadow: '0 8px 25px rgba(52, 152, 219, 0.3)' }}>
+        <div className="ui-r-xl" style={{ width: '100px', height: '100px', background: 'var(--brand-color, #3498db)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '4rem', marginBottom: '24px', boxShadow: '0 8px 25px rgba(52, 152, 219, 0.3)' }}>
           <Icon icon="lucide:coffee" />
         </div>
       )}

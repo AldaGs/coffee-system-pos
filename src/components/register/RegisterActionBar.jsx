@@ -53,7 +53,7 @@ function RegisterActionBar({
         onClick={() => setIsHelpModalOpen(true)}
         aria-label={t('help.title')}
         title={t('help.title')}
-        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', borderRadius: '9999px', background: 'var(--bg-surface)', border: '1px solid var(--border)', color: 'var(--text-main)', cursor: 'pointer', flexShrink: 0 }}
+        className="ui-btn ui-btn--pill" style={{ width: '38px', height: '38px', padding: 0, background: 'var(--bg-surface)', flexShrink: 0 }}
       >
         <Icon icon="lucide:life-buoy" style={{ fontSize: '1.2rem' }} />
       </button>
@@ -77,7 +77,7 @@ function RegisterActionBar({
       )}
 
       <div className={`action-buttons-container ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
-        <span style={{ background: 'var(--bg-surface)', padding: '8px 12px', borderRadius: '9999px', fontSize: '0.9rem', fontWeight: 'bold', color: 'var(--brand-color)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span className="ui-pill ui-pill--outline tone-brand" style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)', padding: '8px 12px', fontSize: '0.9rem', gap: '6px' }}>
           <Icon icon="lucide:user" style={{ fontSize: '1.1rem' }} /> {activeCashier?.name}
         </span>
 
@@ -92,7 +92,7 @@ function RegisterActionBar({
               });
             }}
             aria-label={expenseLocked ? t('settings.lockBadgeAria') : undefined}
-            style={{ padding: '8px 16px', background: 'var(--action-danger)', color: 'white', border: 'none', borderRadius: '9999px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}
+            className="ui-btn ui-btn--solid ui-btn--pill tone-danger" style={{ padding: '8px 16px', fontSize: '1rem', gap: '8px' }}
           >
             {expenseLocked && <Icon icon="lucide:lock" style={{ fontSize: '0.95rem' }} />}
             {t('menuArea.gasto')}
@@ -112,7 +112,7 @@ function RegisterActionBar({
               });
             }
             requirePin(t('menuArea.authCorte'), () => setIsCorteModalOpen(true));
-          }} style={{ padding: '8px 16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '9999px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          }} className="ui-btn ui-btn--solid ui-btn--pill" style={{ padding: '8px 16px', fontSize: '1rem', gap: '8px' }}>
             {t('menuArea.corte')}
           </button>
         )}

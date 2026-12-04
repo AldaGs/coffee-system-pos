@@ -27,19 +27,8 @@ function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
           onChange={(e) => setQty(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') handleConfirm(); if (e.key === 'Escape') onClose(); }}
           autoFocus
-          style={{
-            width: '100%',
-            padding: '14px',
-            fontSize: '1.8rem',
-            textAlign: 'center',
-            borderRadius: '8px',
-            border: '2px solid var(--brand-color)',
-            background: 'var(--bg-main)',
-            color: 'var(--text-main)',
-            outline: 'none',
-            marginBottom: '20px',
-            boxSizing: 'border-box'
-          }}
+          className="ui-input ui-input--lg ui-input--brand"
+          style={{ padding: '14px', fontSize: '1.8rem', textAlign: 'center', marginBottom: '20px' }}
         />
         <div className="modal-actions">
           <button className="btn-cancel" onClick={onClose}>Cancelar</button>

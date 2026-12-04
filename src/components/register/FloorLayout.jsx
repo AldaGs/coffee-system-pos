@@ -110,15 +110,13 @@ export default function FloorLayout({
   return (
     <main className="floor-layout" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       {/* Header: zone tabs + legend + system toolbar */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', flexWrap: 'wrap', borderBottom: '1px solid var(--border)' }}>
+      <div className="ui-sep-b" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', flexWrap: 'wrap' }}>
         {floors.length > 1 && (
           <div style={{ display: 'flex', gap: 6 }}>
             {floors.map((f, i) => (
               <button key={f.id} onClick={() => setZoneIdx(i)}
-                style={{ padding: '6px 14px', borderRadius: 999, fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer',
-                  border: i === zoneIdx ? 'none' : '1px solid var(--border)',
-                  background: i === zoneIdx ? 'var(--brand-color, #3498db)' : 'var(--bg-card)',
-                  color: i === zoneIdx ? '#fff' : 'var(--text-main)' }}>
+                className={`ui-btn ui-btn--pill${i === zoneIdx ? ' ui-btn--solid' : ''}`}
+                style={{ padding: '6px 14px', fontSize: '0.85rem', ...(i !== zoneIdx && { background: 'var(--bg-card)' }) }}>
                 {f.name}
               </button>
             ))}
@@ -137,7 +135,7 @@ export default function FloorLayout({
           The board is sized in JS (board.w/h) to preserve the floor's aspect. */}
       <div ref={boardAreaRef} style={{ flex: 1, minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, overflow: 'hidden' }}>
         <div style={{ position: 'relative', width: board.w, height: board.h,
-          background: 'var(--bg-card)', borderRadius: 14, boxShadow: 'inset 0 0 0 1px var(--border)' }}>
+          background: 'var(--bg-card)', boxShadow: 'inset 0 0 0 1px var(--border)' }} className="ui-r-lg">
           {tables.map(tb => {
             const list = ticketsByTable.get(tb.id) || [];
             const status = statusForTickets(list);
@@ -153,8 +151,8 @@ export default function FloorLayout({
                   width: `${(tb.w / size.w) * 100}%`, height: `${(tb.h / size.h) * 100}%`,
                   transform: tb.rotation ? `rotate(${tb.rotation}deg)` : undefined,
                   background: st.bg, color: st.text,
-                  border: `3px solid ${st.border}`,
-                  borderRadius: isRound ? '50%' : (tb.shape === 'rect' ? 12 : 10),
+                  border: `1.5px solid ${st.border}`,
+                  borderRadius: isRound ? '50%' : 'var(--r-md)',
                   boxShadow: status === 'available' ? 'none' : '0 2px 8px rgba(0,0,0,0.18)',
                   cursor: 'pointer', display: 'flex', flexDirection: 'column',
                   alignItems: 'center', justifyContent: 'center', gap: 3, padding: 4,
@@ -184,7 +182,7 @@ export default function FloorLayout({
 function Legend({ label, color, hollow }) {
   return (
     <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>
-      <span style={{ width: 14, height: 14, borderRadius: 4, background: hollow ? 'transparent' : color, border: `2px solid ${color}` }} />
+      <span className="ui-r-xs" style={{ width: 14, height: 14, background: hollow ? 'transparent' : color, border: `var(--stroke-strong) solid ${color}` }} />
       {label}
     </span>
   );

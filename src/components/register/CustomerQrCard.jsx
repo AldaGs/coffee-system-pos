@@ -38,16 +38,12 @@ function CustomerQrCard({ phone, compact = false }) {
       <img
         src={dataUrl}
         alt={t('card.alt') || 'Loyalty QR card'}
-        style={{ width: compact ? 160 : 240, height: compact ? 160 : 240, borderRadius: '12px', background: '#fff', padding: '8px' }}
+        className="ui-r-md" style={{ width: compact ? 160 : 240, height: compact ? 160 : 240, background: '#fff', padding: '8px' }}
       />
       {!compact && (
         <button
           onClick={download}
-          style={{
-            display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px',
-            borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)',
-            color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.95rem'
-          }}
+          className="ui-btn" style={{ gap: '8px', padding: '10px 16px', fontSize: '0.95rem' }}
         >
           <Icon icon="lucide:download" /> {t('card.save') || 'Save card'}
         </button>

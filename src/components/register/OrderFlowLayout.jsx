@@ -117,9 +117,7 @@ function OrderFlowLayout({
   const floorBtn = tableScope ? (
     <button type="button" onClick={onBackToFloor}
       aria-label={t('reg.backToFloor')} title={t('reg.backToFloor')}
-      style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '8px 14px', borderRadius: 9999,
-        border: 'none', background: 'var(--brand-color, #3498db)', color: '#fff', fontWeight: 700,
-        fontSize: '0.85rem', cursor: 'pointer', flexShrink: 0 }}>
+      className="ui-btn ui-btn--solid ui-btn--pill" style={{ gap: 4, padding: '8px 14px', fontSize: '0.85rem', flexShrink: 0 }}>
       <Icon icon="lucide:layout-grid" /> {t('reg.backToFloor')}
     </button>
   ) : null;
@@ -133,9 +131,7 @@ function OrderFlowLayout({
             {tableScope && (
               <button type="button" onClick={onBackToFloor}
                 aria-label={t('reg.backToFloor')} title={t('reg.backToFloor')}
-                style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 12px', borderRadius: 9999,
-                  border: 'none', background: 'var(--brand-color, #3498db)', color: '#fff', fontWeight: 700,
-                  fontSize: '0.85rem', cursor: 'pointer', flexShrink: 0 }}>
+                className="ui-btn ui-btn--solid ui-btn--pill" style={{ gap: 4, padding: '6px 12px', fontSize: '0.85rem', flexShrink: 0 }}>
                 <Icon icon="lucide:arrow-left" /> {t('reg.backToFloor')}
               </button>
             )}

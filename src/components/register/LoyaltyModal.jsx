@@ -54,7 +54,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
           </h2>
           <button
             onClick={close}
-            style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            className="ui-icon-btn"
           >
             <Icon icon="lucide:x" />
           </button>
@@ -78,7 +78,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
               onChange={(e) => setLoyaltyModal({ ...loyaltyModal, phone: e.target.value })}
               onKeyDown={handleKeyDown}
               className={phoneError ? 'input-error-shake' : ''}
-              style={{ width: '100%', padding: '15px', fontSize: '1.5rem', letterSpacing: '2px', textAlign: 'center', marginBottom: '20px', borderRadius: '8px', border: '2px solid var(--brand-color)', background: 'var(--bg-main)', color: 'var(--text-main)', boxSizing: 'border-box', outline: 'none' }}
+              className="ui-input ui-input--lg ui-input--brand" style={{ padding: '15px', letterSpacing: '2px', textAlign: 'center', marginBottom: '20px' }}
             />
 
             {captureNeeded && <CustomerCaptureControls onCapture={onCapture} />}
@@ -87,12 +87,12 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
               {primaryLabel && (
                 <button
                   onClick={() => (effectiveLoyaltyActive ? handleCheckLoyalty() : onCapture(loyaltyModal.phone))}
-                  style={{ width: '100%', padding: '15px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}
+                  className="ui-btn ui-btn--lg ui-btn--block ui-btn--solid" style={{ padding: '15px' }}
                 >
                   {primaryLabel}
                 </button>
               )}
-              <button onClick={handleGuestReceipt} style={{ width: '100%', padding: '15px', background: primaryLabel ? 'transparent' : '#25D366', color: primaryLabel ? 'var(--text-muted)' : 'white', border: primaryLabel ? '1px solid var(--border)' : 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>
+              <button onClick={handleGuestReceipt} className={`ui-btn ui-btn--lg ui-btn--block ${primaryLabel ? 'ui-btn--outline' : 'ui-btn--solid tone-whatsapp'}`} style={{ padding: '15px', ...(primaryLabel && { color: 'var(--text-muted)' }) }}>
                 {primaryLabel ? t('loy.btnSendOnly') : t('loy.btnSendNormal')}
               </button>
             </div>
@@ -101,7 +101,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
 
         {loyaltyModal.step === 'attached' && loyaltyModal.data && (
           <div>
-            <div style={{ padding: '12px', marginBottom: '16px', background: 'rgba(46, 204, 113, 0.1)', color: '#27ae60', border: '1px solid rgba(46, 204, 113, 0.3)', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+            <div className="ui-note tone-success" style={{ marginBottom: '16px', justifyContent: 'center' }}>
               <Icon icon="lucide:check-circle" />
               {t('cap.saved') || 'Customer saved — member pricing applied.'}
             </div>
@@ -111,11 +111,11 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
               </p>
               <CustomerQrCard phone={loyaltyModal.data.phone} />
             </div>
-            <button onClick={() => sendFinalMessage(loyaltyModal.data.phone, null)} style={{ width: '100%', padding: '15px', background: '#25D366', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginBottom: '10px' }}>
+            <button onClick={() => sendFinalMessage(loyaltyModal.data.phone, null)} className="ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-whatsapp" style={{ padding: '15px', gap: '10px', marginBottom: '10px' }}>
               <Icon icon="mdi:whatsapp" style={{ fontSize: '1.4rem' }} />
               {t('loy.btnSendWA')}
             </button>
-            <button onClick={close} style={{ width: '100%', padding: '13px', background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem' }}>
+            <button onClick={close} className="ui-btn ui-btn--block ui-btn--outline" style={{ padding: '13px', fontSize: '1rem', color: 'var(--text-muted)' }}>
               {t('cap.done') || 'Done'}
             </button>
           </div>
@@ -124,13 +124,13 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
         {loyaltyModal.step === 'result' && loyaltyModal.data && (
           <div>
             {loyaltyModal.data.isCompleted && (
-              <div style={{ padding: '12px', marginBottom: '16px', background: 'rgba(46, 204, 113, 0.1)', color: '#27ae60', border: '1px solid rgba(46, 204, 113, 0.3)', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
+              <div className="ui-note tone-success" style={{ marginBottom: '16px', justifyContent: 'center' }}>
                 <Icon icon="lucide:check-circle" />
                 {t('loy.programCompleted') || 'This customer has completed the program.'}
               </div>
             )}
             {loyaltyModal.data.isRewardReady ? (
-              <div style={{ background: 'rgba(255, 20, 147, 0.05)', border: '2px solid #ff1493', padding: '20px', borderRadius: '12px', marginBottom: '20px' }}>
+              <div className="ui-tile tone-pink" style={{ background: 'rgba(255, 20, 147, 0.05)', borderColor: 'var(--tone)', padding: '20px', marginBottom: '20px' }}>
                 <div style={{ marginBottom: '10px' }}>
                   <Icon icon="lucide:party-popper" style={{ fontSize: '3rem', color: '#ff1493' }} />
                 </div>
@@ -146,7 +146,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
                 )}
               </div>
             ) : (
-              <div style={{ background: 'var(--bg-main)', border: '2px solid var(--border)', padding: '20px', borderRadius: '12px', marginBottom: '20px' }}>
+              <div className="ui-tile" style={{ background: 'var(--bg-main)', padding: '20px', marginBottom: '20px' }}>
                 <h2 style={{ color: 'var(--brand-color)', margin: '0 0 10px 0' }}>{t('loy.visitLabel')}{loyaltyModal.data.visits}</h2>
                 {loyaltyModal.data.isProjection && (
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0 0 8px 0', fontStyle: 'italic' }}>
@@ -170,19 +170,19 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
             {loyaltyModal.data.canRedeem && (
               <button
                 onClick={handleRedeemReward}
-                style={{ width: '100%', padding: '15px', background: '#ff1493', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginBottom: '10px' }}
+                className="ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-pink" style={{ padding: '15px', gap: '10px', marginBottom: '10px' }}
               >
                 <Icon icon="lucide:gift" style={{ fontSize: '1.4rem' }} />
                 {t('loy.btnApplyReward') || 'Apply free reward'}
               </button>
             )}
             {loyaltyModal.data.justRedeemed && (
-              <div style={{ padding: '12px', marginBottom: '10px', background: 'rgba(46, 204, 113, 0.1)', color: '#27ae60', borderRadius: '8px', fontWeight: 'bold' }}>
+              <div className="ui-note tone-success" style={{ display: 'block', marginBottom: '10px', borderColor: 'transparent' }}>
                 <Icon icon="lucide:check-circle" style={{ marginRight: '6px' }} />
                 {t('loy.redeemedNotice') || 'Reward applied to this ticket.'}
               </div>
             )}
-            <button onClick={() => sendFinalMessage(loyaltyModal.phone.replace(/\D/g, ''), loyaltyModal.data)} style={{ width: '100%', padding: '15px', background: '#25D366', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+            <button onClick={() => sendFinalMessage(loyaltyModal.phone.replace(/\D/g, ''), loyaltyModal.data)} className="ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-whatsapp" style={{ padding: '15px', gap: '10px' }}>
               <Icon icon="mdi:whatsapp" style={{ fontSize: '1.4rem' }} />
               {t('loy.btnSendWA')}
             </button>

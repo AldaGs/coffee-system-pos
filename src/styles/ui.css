@@ -60,6 +60,9 @@
 }
 .ui-input:focus-visible { border-color: var(--brand-color); }
 .ui-input--sm { padding: 8px 10px; border-radius: var(--r-sm); font-size: 0.9rem; }
+.ui-input--lg { padding: 16px; border-radius: var(--r-sm); font-size: 1.5rem; }
+.ui-input--brand { border-color: var(--brand-color); }
+.ui-input.is-invalid { border-color: #e74c3c; }
 textarea.ui-input { resize: vertical; font-family: inherit; }
 
 .ui-label {
@@ -67,6 +70,21 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   font-weight: 700;
   color: var(--text-muted);
 }
+
+/* --- Tones: set --tone, then any ui- element tinted by it follows. --- */
+
+.tone-brand    { --tone: var(--brand-color); }
+.tone-success  { --tone: #27ae60; }   /* cash, confirm */
+.tone-info     { --tone: #2980b9; }   /* card */
+.tone-purple   { --tone: #8e44ad; }   /* transfer, discounts */
+.tone-danger   { --tone: #e74c3c; }
+.tone-warning  { --tone: #e67e22; }
+.tone-whatsapp { --tone: #25D366; }
+.tone-pink     { --tone: #ff1493; }   /* loyalty */
+.tone-sky      { --tone: #3498db; }   /* print */
+.tone-slate    { --tone: #34495e; }   /* CFDI */
+.tone-amber    { --tone: #f39c12; }
+.tone-crimson  { --tone: #c0392b; }
 
 /* --- Buttons --- */
 
@@ -85,12 +103,32 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   cursor: pointer;
 }
 .ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.ui-btn--lg { padding: 14px 18px; border-radius: var(--r-md); font-size: 1rem; }
-.ui-btn--primary { background: var(--brand-color); border-color: var(--brand-color); color: #fff; }
-.ui-btn--danger { background: transparent; border-color: var(--color-danger); color: var(--color-danger); }
-.ui-btn--success { background: color-mix(in srgb, var(--color-success) 10%, transparent); border-color: var(--color-success); color: var(--color-success); }
+.ui-btn--lg { padding: 16px; font-size: 1.1rem; }
+.ui-btn--xl { padding: 20px; font-size: 1.2rem; }
+.ui-btn--block { width: 100%; }
+.ui-btn--pill { border-radius: var(--r-pill); }
+/* Filled with the tone (brand by default). */
+.ui-btn--solid { background: var(--tone, var(--brand-color)); border-color: transparent; color: #fff; }
+/* Tone-colored outline and text. */
+.ui-btn--outline { background: transparent; border-color: var(--tone, var(--border)); color: var(--tone, var(--text-main)); }
+/* Selected toggle: tone outline over a light tone tint. */
+.ui-btn--soft { background: color-mix(in srgb, var(--tone, var(--brand-color)) 10%, var(--bg-main)); border-color: var(--tone, var(--brand-color)); color: var(--tone, var(--brand-color)); }
 .ui-btn--ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
-.ui-btn--dashed { background: transparent; border: var(--stroke-strong) dashed var(--brand-color); color: var(--brand-color); }
+.ui-btn--dashed { background: transparent; border: var(--stroke-strong) dashed var(--tone, var(--brand-color)); color: var(--tone, var(--brand-color)); }
+
+/* Bare icon / × button. */
+.ui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
 
 /* --- Pills / badges --- */
 
@@ -102,9 +140,58 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   border-radius: var(--r-pill);
   font-size: 0.8rem;
   font-weight: 700;
+  white-space: nowrap;
   background: color-mix(in srgb, var(--tone, var(--text-muted)) 14%, transparent);
   color: var(--tone, var(--text-muted));
 }
+.ui-pill--solid { background: var(--tone, var(--brand-color)); color: #fff; }
+.ui-pill--outline { background: transparent; border: var(--stroke) solid var(--tone, var(--border)); }
+/* Small square-cornered tag ("PAID", "NEW"). */
+.ui-pill--tag { border-radius: var(--r-xs); padding: 1px 6px; font-size: 0.75rem; }
+
+/* --- Blocks --- */
+
+/* Tinted inner block, no border. Add ui-inset--bordered for a framed tile. */
+.ui-inset { padding: 12px; border-radius: var(--r-sm); background: var(--bg-main); }
+.ui-inset--bordered { border: var(--stroke) solid var(--border); }
+
+/* Framed block on the current surface (list rows, order cards). */
+.ui-tile { padding: 12px; border-radius: var(--r-md); border: var(--stroke) solid var(--border); }
+.ui-tile--sm { padding: 8px; border-radius: var(--r-sm); }
+
+/* Tone-tinted message (success, warning…). */
+.ui-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--tone, var(--brand-color)) 10%, transparent);
+  color: var(--tone, var(--brand-color));
+  border: var(--stroke) solid color-mix(in srgb, var(--tone, var(--brand-color)) 30%, transparent);
+}
+/* Solid tone strip (status banners). */
+.ui-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-weight: 800;
+  background: var(--tone, var(--brand-color));
+  color: #fff;
+}
+
+/* Small uppercase caption above a figure. */
+.ui-eyebrow { font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); }
+
+/* Separators */
+.ui-sep-t { border-top: var(--stroke) solid var(--border); }
+.ui-sep-b { border-bottom: var(--stroke) solid var(--border); }
+.ui-sep-l { border-left: var(--stroke) solid var(--border); }
+.ui-sep--dashed { border-style: dashed; }
 
 /* --- Modals --- */
 
@@ -123,8 +210,16 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   max-height: calc(100dvh - 32px);
   overflow: auto;
   padding: 24px;
-  border-radius: var(--r-xl);
+  border-radius: var(--r-lg);
   background: var(--bg-surface);
   color: var(--text-main);
   box-shadow: var(--shadow-modal);
 }
+
+/* --- Radius utilities (last, so they override the component defaults above) --- */
+.ui-r-xs { border-radius: var(--r-xs); }
+.ui-r-sm { border-radius: var(--r-sm); }
+.ui-r-md { border-radius: var(--r-md); }
+.ui-r-lg { border-radius: var(--r-lg); }
+.ui-r-xl { border-radius: var(--r-xl); }
+.ui-r-pill { border-radius: var(--r-pill); }

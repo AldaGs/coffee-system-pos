@@ -44,7 +44,7 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
                   : (rule.type === 'percentage' ? `${rule.value}%` : null);
                 return (
                   <button key={rule.id} onClick={() => handleToggleManualRule(rule)}
-                    style={{ padding: '10px 14px', borderRadius: '999px', fontWeight: 'bold', fontSize: '0.9rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', border: `2px solid ${on ? '#8e44ad' : 'var(--border)'}`, background: on ? '#8e44ad' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}>
+                    className={`ui-btn ui-btn--pill tone-purple${on ? ' ui-btn--solid' : ''}`} style={{ padding: '10px 14px' }}>
                     {on && <span aria-hidden="true">✓</span>}
                     {rule.name}{amountLabel ? ` · ${amountLabel}` : ''}
                   </button>
@@ -64,15 +64,15 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
                 onChange={(e) => { setCodeInput(e.target.value); setCodeError(false); }}
                 onKeyDown={(e) => { if (e.key === 'Enter') applyCode(); }}
                 placeholder={t('discModal.couponPlaceholder')}
-                style={{ flex: 1, padding: '12px', borderRadius: '8px', border: `2px solid ${codeError ? '#e74c3c' : 'var(--border)'}`, background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 'bold', textTransform: 'uppercase' }}
+                className={`ui-input${codeError ? ' is-invalid' : ''}`} style={{ flex: 1, width: 'auto', fontWeight: 'bold', textTransform: 'uppercase' }}
               />
-              <button onClick={applyCode} style={{ padding: '12px 18px', background: '#8e44ad', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>{t('discModal.couponApply')}</button>
+              <button onClick={applyCode} className="ui-btn ui-btn--solid tone-purple" style={{ padding: '12px 18px', fontSize: '1rem' }}>{t('discModal.couponApply')}</button>
             </div>
             {codeError && <div style={{ color: '#e74c3c', fontSize: '0.8rem', marginTop: '6px', fontWeight: 'bold' }}>{t('discModal.couponInvalid')}</div>}
             {activatedIds.map(id => allRules.find(r => r.id === id && r.code)).filter(Boolean).map(r => (
-              <div key={r.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginTop: '8px', marginRight: '8px', padding: '6px 10px', borderRadius: '999px', background: '#8e44ad', color: 'white', fontSize: '0.85rem', fontWeight: 'bold' }}>
+              <div key={r.id} className="ui-pill ui-pill--solid tone-purple" style={{ gap: '6px', marginTop: '8px', marginRight: '8px', padding: '6px 10px', fontSize: '0.85rem' }}>
                 {r.name}
-                <button onClick={() => handleToggleManualRule(r)} aria-label={t('common.close')} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', fontSize: '1rem', lineHeight: 1 }}>✕</button>
+                <button onClick={() => handleToggleManualRule(r)} aria-label={t('common.close')} className="ui-icon-btn" style={{ color: 'white', fontSize: '1rem' }}>✕</button>
               </div>
             ))}
           </div>
@@ -81,13 +81,13 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
         <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
           <button 
             onClick={() => setDiscountForm({ ...discountForm, type: 'percentage' })} 
-            style={{ flex: 1, padding: '12px', borderRadius: '8px', fontWeight: 'bold', border: `2px solid ${discountForm.type === 'percentage' ? '#8e44ad' : 'var(--border)'}`, background: discountForm.type === 'percentage' ? '#f5eef8' : 'var(--bg-main)', color: discountForm.type === 'percentage' ? '#8e44ad' : 'var(--text-main)' }}
+            className={`ui-btn tone-purple${discountForm.type === 'percentage' ? ' ui-btn--soft' : ''}`} style={{ flex: 1, padding: '12px', fontSize: '1rem' }}
           >
             {t('discModal.perc')}
           </button>
           <button 
             onClick={() => setDiscountForm({ ...discountForm, type: 'flat' })} 
-            style={{ flex: 1, padding: '12px', borderRadius: '8px', fontWeight: 'bold', border: `2px solid ${discountForm.type === 'flat' ? '#8e44ad' : 'var(--border)'}`, background: discountForm.type === 'flat' ? '#f5eef8' : 'var(--bg-main)', color: discountForm.type === 'flat' ? '#8e44ad' : 'var(--text-main)' }}
+            className={`ui-btn tone-purple${discountForm.type === 'flat' ? ' ui-btn--soft' : ''}`} style={{ flex: 1, padding: '12px', fontSize: '1rem' }}
           >
             {t('discModal.flat')}
           </button>
@@ -113,17 +113,17 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
               }
               setDiscountForm({ ...discountForm, value: raw });
             }}
-            style={{ width: '100%', padding: '15px', fontSize: '1.5rem', textAlign: 'center', borderRadius: '8px', border: '2px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)' }}
+            className="ui-input ui-input--lg" style={{ padding: '15px', textAlign: 'center', background: 'var(--bg-surface)' }}
           />
         </div>
 
         <div style={{ display: 'flex', gap: '10px' }}>
           {activeTicket?.discount && (
-            <button onClick={handleRemoveDiscount} style={{ flex: 1, padding: '16px', background: 'transparent', color: '#e74c3c', border: '2px solid #e74c3c', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>
+            <button onClick={handleRemoveDiscount} className="ui-btn ui-btn--lg ui-btn--outline tone-danger" style={{ flex: 1 }}>
               {t('discModal.btnRemove')}
             </button>
           )}
-          <button onClick={handleApplyDiscount} style={{ flex: 2, padding: '16px', background: '#8e44ad', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>
+          <button onClick={handleApplyDiscount} className="ui-btn ui-btn--lg ui-btn--solid tone-purple" style={{ flex: 2 }}>
             {t('discModal.btnApply')}
           </button>
         </div>

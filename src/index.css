@@ -90,7 +90,16 @@ button:active {
 /* Online-orders inbox button: bottom-left corner. On phones it lines up with the
    floating cart pill and hides while the ticket sheet is open, so it never covers
    the ticket's footer buttons (Subtotal + Cobrar). */
-.oo-fab { bottom: 16px; }
+.oo-fab {
+  position: fixed; left: 16px; bottom: 16px; z-index: 900;
+  width: 52px; height: 52px; padding: 0;
+  font-size: 1.4rem; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+.oo-fab-count {
+  position: absolute; top: -4px; right: -4px;
+  --tone: #111; min-width: 20px; height: 20px; padding: 0 4px;
+  justify-content: center; font-size: 0.75rem; font-weight: 800; line-height: 20px;
+}
 @media (max-width: 768px) {
   .oo-fab { bottom: 24px; }
   body:has(.ticket-area.open) .oo-fab { display: none; }
@@ -100,7 +109,7 @@ button:active {
 input[type="checkbox"].switch {
   appearance: none; -webkit-appearance: none;
   flex-shrink: 0; position: relative; margin: 0;
-  width: 40px !important; height: 24px !important; border-radius: 999px;
+  width: 40px !important; height: 24px !important; border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--text-muted) 55%, transparent);
   cursor: pointer; transition: background 0.2s ease;
 }

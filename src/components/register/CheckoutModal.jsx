@@ -57,36 +57,36 @@ function CheckoutModal({
     const bills = [2000, 5000, 10000, 20000, 50000, 100000];
     const quick = [due, ...bills.filter(b => b > due).slice(0, 3)];
     return (
-      <div className="modal-overlay">
-        <div className="modal-content" style={{ textAlign: 'center', maxWidth: '480px', width: '90%', maxHeight: '90vh', overflowY: 'auto' }}>
+      <div className="ui-overlay">
+        <div className="ui-modal" style={{ textAlign: 'center', width: 'min(480px, 100%)' }}>
           <h2 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>{t('check.cashTitle')}</h2>
-          <div style={{ background: 'var(--bg-main)', padding: '12px', borderRadius: '8px', marginBottom: '16px' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', textTransform: 'uppercase' }}>{t('check.cashToCharge')}</span>
+          <div className="ui-inset" style={{ marginBottom: '16px' }}>
+            <span className="ui-eyebrow">{t('check.cashToCharge')}</span>
             <p style={{ fontSize: '1.8rem', fontWeight: 'bold', margin: '4px 0 0 0', color: 'var(--brand-color)' }}>{formatForDisplay(due)}</p>
           </div>
           <label style={{ display: 'block', marginBottom: '6px', color: 'var(--text-muted)', textAlign: 'left' }}>{t('check.cashReceived')}</label>
           <input autoFocus type="text" inputMode="decimal" placeholder="0.00" value={tendered}
             onChange={(e) => setTendered(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && hasInput && diff >= 0) confirmCash(); }}
-            style={{ width: '100%', padding: '16px', fontSize: '1.6rem', borderRadius: '8px', border: '2px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', boxSizing: 'border-box', marginBottom: '10px' }} />
+            className="ui-input ui-input--lg" style={{ fontSize: '1.6rem', marginBottom: '10px' }} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '8px', marginBottom: '16px' }}>
             {quick.map((c, i) => (
-              <button key={c} onClick={() => setTendered((c / 100).toFixed(2))} style={{ padding: '12px 6px', borderRadius: '8px', border: '2px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 'bold', cursor: 'pointer' }}>
+              <button key={c} onClick={() => setTendered((c / 100).toFixed(2))} className="ui-btn" style={{ padding: '12px 6px', fontSize: '1rem' }}>
                 {i === 0 ? t('check.cashExact') : formatForDisplay(c)}
               </button>
             ))}
           </div>
           {hasInput && (
-            <div style={{ padding: '16px', borderRadius: '8px', marginBottom: '16px', background: diff < 0 ? 'rgba(231,76,60,0.12)' : 'rgba(39,174,96,0.12)', border: `2px solid ${diff < 0 ? '#e74c3c' : '#27ae60'}` }}>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', textTransform: 'uppercase' }}>
+            <div className={`ui-note ${diff < 0 ? 'tone-danger' : 'tone-success'}`} style={{ display: 'block', padding: '16px', marginBottom: '16px', borderColor: 'var(--tone)' }}>
+              <span className="ui-eyebrow">
                 {diff < 0 ? t('check.cashMissing') : t('check.cashChange')}
               </span>
-              <p style={{ fontSize: '2.4rem', fontWeight: 'bold', margin: '4px 0 0 0', color: diff < 0 ? '#e74c3c' : '#27ae60' }}>{formatForDisplay(Math.abs(diff))}</p>
+              <p style={{ fontSize: '2.4rem', fontWeight: 'bold', margin: '4px 0 0 0' }}>{formatForDisplay(Math.abs(diff))}</p>
             </div>
           )}
           <div style={{ display: 'flex', gap: '12px' }}>
-            <button onClick={confirmCash} disabled={hasInput && diff < 0} style={{ flex: 2, padding: '16px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem', opacity: hasInput && diff < 0 ? 0.5 : 1 }}>{t('check.cashConfirm')}</button>
-            <button onClick={() => { setPendingCash(null); setTendered(''); }} style={{ flex: 1, padding: '16px', background: 'transparent', color: '#e74c3c', border: '2px solid #e74c3c', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('check.cashBack')}</button>
+            <button onClick={confirmCash} disabled={hasInput && diff < 0} className="ui-btn ui-btn--lg ui-btn--solid tone-success" style={{ flex: 2 }}>{t('check.cashConfirm')}</button>
+            <button onClick={() => { setPendingCash(null); setTendered(''); }} className="ui-btn ui-btn--lg ui-btn--outline tone-danger" style={{ flex: 1 }}>{t('check.cashBack')}</button>
           </div>
         </div>
       </div>
@@ -94,21 +94,21 @@ function CheckoutModal({
   }
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content" style={{ textAlign: 'center', maxWidth: '600px', width: '90%', maxHeight: '90vh', overflowY: 'auto' }}>
+    <div className="ui-overlay">
+      <div className="ui-modal" style={{ textAlign: 'center', width: 'min(600px, 100%)' }}>
         <h2 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>{t('check.title')}</h2>
         
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '20px', background: 'var(--bg-main)', padding: '15px', borderRadius: '8px' }}>
+        <div className="ui-inset" style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '20px', padding: '15px' }}>
           <div>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', textTransform: 'uppercase' }}>{t('check.totalDue')}</span>
+            <span className="ui-eyebrow">{t('check.totalDue')}</span>
             <p style={{ fontSize: '1.2rem', fontWeight: 'bold', margin: '5px 0 0 0', color: 'var(--brand-color)' }}><MoneyCounter cents={totalDue} /></p>
           </div>
-          <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '20px' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', textTransform: 'uppercase' }}>{t('check.paid')}</span>
+          <div className="ui-sep-l" style={{ paddingLeft: '20px' }}>
+            <span className="ui-eyebrow">{t('check.paid')}</span>
             <p style={{ fontSize: '1.2rem', fontWeight: 'bold', margin: '5px 0 0 0', color: '#27ae60' }}>{formatForDisplay(totalPaid)}</p>
           </div>
-          <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '20px' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', textTransform: 'uppercase' }}>{t('check.remaining')}</span>
+          <div className="ui-sep-l" style={{ paddingLeft: '20px' }}>
+            <span className="ui-eyebrow">{t('check.remaining')}</span>
             <p style={{ fontSize: '1.2rem', fontWeight: 'bold', margin: '5px 0 0 0', color: '#e74c3c' }}><MoneyCounter cents={remaining} /></p>
           </div>
         </div>
@@ -116,7 +116,7 @@ function CheckoutModal({
         {/* Tip Input Section */}
         <div style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
           <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1rem' }}>{t('check.tipLabel')}</label>
-          <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '8px', padding: '4px 12px' }}>
+          <div className="ui-inset ui-inset--bordered" style={{ display: 'flex', alignItems: 'center', padding: '4px 12px' }}>
             <input 
               type="number" 
               min="0" 
@@ -136,7 +136,7 @@ function CheckoutModal({
               style={{ border: 'none', background: 'transparent', color: 'var(--text-main)', fontSize: '1.2rem', fontWeight: 'bold', width: '50px', outline: 'none', textAlign: 'right' }} 
             />
             <span style={{ color: 'var(--text-muted)', fontSize: '1.2rem', marginLeft: '2px', marginRight: '8px' }}>%</span>
-            <span style={{ color: 'var(--text-muted)', fontSize: '1rem', borderLeft: '1px solid var(--border)', paddingLeft: '8px' }}>
+            <span className="ui-sep-l" style={{ color: 'var(--text-muted)', fontSize: '1rem', paddingLeft: '8px' }}>
               ( {formatForDisplay(tipAmount || 0)} )
             </span>
           </div>
@@ -147,7 +147,8 @@ function CheckoutModal({
             <button 
               key={mode} 
               onClick={() => setSplitMode(mode)} 
-              style={{ flex: '1 1 45%', padding: '12px 8px', background: splitMode === mode ? 'var(--brand-color)' : 'var(--bg-main)', color: splitMode === mode ? 'white' : 'var(--text-main)', borderRadius: '8px', border: splitMode === mode ? 'none' : '2px solid var(--border)', fontWeight: 'bold' }}
+              className={`ui-btn${splitMode === mode ? ' ui-btn--solid' : ''}`}
+              style={{ flex: '1 1 45%', padding: '12px 8px', fontSize: '1rem' }}
             >
               {mode === 'full' ? t('check.modeRemaining') : mode === 'even' ? t('check.modeEven') : mode === 'product' ? t('check.modeProduct') : t('check.modeCustom')}
             </button>
@@ -157,29 +158,29 @@ function CheckoutModal({
         <div style={{ textAlign: 'left', minHeight: '150px' }}>
           {splitMode === 'full' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <button onClick={() => payCash(remaining)} style={{ padding: '20px', fontSize: '1.2rem', background: '#27ae60', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>{t('check.cash')}</button>
-              <button onClick={() => handlePartialPayment(remaining, 'Card')} style={{ padding: '20px', fontSize: '1.2rem', background: '#2980b9', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>{t('check.card')}</button>
-              <button onClick={() => handlePartialPayment(remaining, 'Transfer')} style={{ padding: '20px', fontSize: '1.2rem', background: '#8e44ad', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>{t('check.transfer')}</button>
+              <button onClick={() => payCash(remaining)} className="ui-btn ui-btn--xl ui-btn--solid tone-success">{t('check.cash')}</button>
+              <button onClick={() => handlePartialPayment(remaining, 'Card')} className="ui-btn ui-btn--xl ui-btn--solid tone-info">{t('check.card')}</button>
+              <button onClick={() => handlePartialPayment(remaining, 'Transfer')} className="ui-btn ui-btn--xl ui-btn--solid tone-purple">{t('check.transfer')}</button>
             </div>
           )}
 
           {splitMode === 'even' && (
-            <div style={{ background: 'var(--bg-main)', padding: '20px', borderRadius: '8px', border: '1px solid var(--border)' }}>
+            <div className="ui-inset ui-inset--bordered" style={{ padding: '20px' }}>
               <p style={{ color: 'var(--text-muted)', marginBottom: '16px', textAlign: 'center' }}>{t('check.evenSubtitle')}</p>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '15px', marginBottom: '20px' }}>
                 <span style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1.2rem' }}>{t('check.people')}</span>
-                <button onClick={() => setNWays(Math.max(1, nWays - 1))} style={{ padding: '10px 20px', borderRadius: '8px', border: '2px solid var(--border)', background: 'transparent', color: 'var(--text-main)', fontSize: '1.2rem', cursor: 'pointer' }}>-</button>
+                <button onClick={() => setNWays(Math.max(1, nWays - 1))} className="ui-btn ui-btn--outline" style={{ padding: '10px 20px', fontSize: '1.2rem' }}>-</button>
                 <span style={{ fontSize: '2rem', fontWeight: 'bold', color: 'var(--text-main)' }}>{nWays}</span>
-                <button onClick={() => setNWays(Math.min(20, nWays + 1))} style={{ padding: '10px 20px', borderRadius: '8px', border: '2px solid var(--border)', background: 'transparent', color: 'var(--text-main)', fontSize: '1.2rem', cursor: 'pointer' }}>+</button>
+                <button onClick={() => setNWays(Math.min(20, nWays + 1))} className="ui-btn ui-btn--outline" style={{ padding: '10px 20px', fontSize: '1.2rem' }}>+</button>
               </div>
               <div style={{ textAlign: 'center', marginBottom: '20px' }}>
                 <span style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'var(--brand-color)' }}><MoneyCounter cents={Math.floor(remaining / nWays)} /></span>
                 <span style={{ color: 'var(--text-muted)', display: 'block', marginTop: '5px' }}>{t('check.perPerson')}</span>
               </div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <button onClick={() => payCash(Math.floor(remaining / nWays), null, () => setNWays(Math.max(1, nWays - 1)))} style={{ flex: '1 1 30%', minWidth: '0', padding: '16px 8px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.05rem', cursor: 'pointer' }}>{t('check.cash')}</button>
-                <button onClick={() => { handlePartialPayment(Math.floor(remaining / nWays), 'Card', null); setNWays(Math.max(1, nWays - 1)); }} style={{ flex: '1 1 30%', minWidth: '0', padding: '16px 8px', background: '#2980b9', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.05rem', cursor: 'pointer' }}>{t('check.card')}</button>
-                <button onClick={() => { handlePartialPayment(Math.floor(remaining / nWays), 'Transfer', null); setNWays(Math.max(1, nWays - 1)); }} style={{ flex: '1 1 30%', minWidth: '0', padding: '16px 8px', background: '#8e44ad', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.05rem', cursor: 'pointer' }}>{t('check.transfer')}</button>
+                <button onClick={() => payCash(Math.floor(remaining / nWays), null, () => setNWays(Math.max(1, nWays - 1)))} className="ui-btn ui-btn--solid tone-success" style={{ flex: '1 1 30%', minWidth: '0', padding: '16px 8px', fontSize: '1.05rem' }}>{t('check.cash')}</button>
+                <button onClick={() => { handlePartialPayment(Math.floor(remaining / nWays), 'Card', null); setNWays(Math.max(1, nWays - 1)); }} className="ui-btn ui-btn--solid tone-info" style={{ flex: '1 1 30%', minWidth: '0', padding: '16px 8px', fontSize: '1.05rem' }}>{t('check.card')}</button>
+                <button onClick={() => { handlePartialPayment(Math.floor(remaining / nWays), 'Transfer', null); setNWays(Math.max(1, nWays - 1)); }} className="ui-btn ui-btn--solid tone-purple" style={{ flex: '1 1 30%', minWidth: '0', padding: '16px 8px', fontSize: '1.05rem' }}>{t('check.transfer')}</button>
               </div>
             </div>
           )}
@@ -246,7 +247,7 @@ function CheckoutModal({
                     const finalItemTotal = itemNet + itemTip;
 
                     return (
-                      <div key={item.uniqueId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', padding: '12px', background: isPaid ? 'rgba(0,0,0,0.05)' : 'var(--bg-main)', opacity: isPaid ? 0.6 : 1, borderRadius: '8px', border: '1px solid var(--border)' }}>
+                      <div key={item.uniqueId} className="ui-inset ui-inset--bordered" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', ...(isPaid && { background: 'rgba(0,0,0,0.05)', opacity: 0.6 }) }}>
                         <div style={{ flex: '1 1 140px', minWidth: 0, overflowWrap: 'anywhere' }}>
                           <div style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1.1rem' }}>{item.name}</div>
                           {itemDiscount > 0 && (
@@ -261,9 +262,9 @@ function CheckoutModal({
                           <span>{t('check.prodPaid')}</span>
                         ) : (
                           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-end', flex: '1 1 auto' }}>
-                            <button onClick={() => payCash(finalItemTotal, [item.uniqueId])} style={{ padding: '8px 10px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>{t('check.cash')}</button>
-                            <button onClick={() => handlePartialPayment(finalItemTotal, 'Card', [item.uniqueId])} style={{ padding: '8px 10px', background: '#2980b9', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>{t('check.card')}</button>
-                            <button onClick={() => handlePartialPayment(finalItemTotal, 'Transfer', [item.uniqueId])} style={{ padding: '8px 10px', background: '#8e44ad', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>{t('check.transfer')}</button>
+                            <button onClick={() => payCash(finalItemTotal, [item.uniqueId])} className="ui-btn ui-btn--solid tone-success" style={{ padding: '8px 10px', whiteSpace: 'nowrap' }}>{t('check.cash')}</button>
+                            <button onClick={() => handlePartialPayment(finalItemTotal, 'Card', [item.uniqueId])} className="ui-btn ui-btn--solid tone-info" style={{ padding: '8px 10px', whiteSpace: 'nowrap' }}>{t('check.card')}</button>
+                            <button onClick={() => handlePartialPayment(finalItemTotal, 'Transfer', [item.uniqueId])} className="ui-btn ui-btn--solid tone-purple" style={{ padding: '8px 10px', whiteSpace: 'nowrap' }}>{t('check.transfer')}</button>
                           </div>
                         )}
                       </div>
@@ -279,19 +280,19 @@ function CheckoutModal({
               <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
                 <div style={{ flex: 2 }}>
                   <label style={{ display: 'block', marginBottom: '5px', color: 'var(--text-muted)' }}>{t('check.customSubtitle')}</label>
-                  <input type="text" placeholder="0.00" value={customVal} onChange={(e) => setCustomVal(e.target.value)} style={{ width: '100%', padding: '16px', fontSize: '1.5rem', borderRadius: '8px', border: '2px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', boxSizing: 'border-box' }} />
+                  <input type="text" placeholder="0.00" value={customVal} onChange={(e) => setCustomVal(e.target.value)} className="ui-input ui-input--lg" />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, justifyContent: 'flex-end' }}>
-                  <button onClick={() => { const amt = toCents(customVal); if (amt > 0 && amt <= remaining) payCash(amt, undefined, () => setCustomVal('')); else showAlert(t('common.error'), t('check.alertInvalid')); }} style={{ padding: '10px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold' }}>{t('check.cash')}</button>
-                  <button onClick={() => { const amt = toCents(customVal); if (amt > 0 && amt <= remaining) { handlePartialPayment(amt, 'Card'); setCustomVal(''); } else showAlert(t('common.error'), t('check.alertInvalid')); }} style={{ padding: '10px', background: '#2980b9', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold' }}>{t('check.card')}</button>
-                  <button onClick={() => { const amt = toCents(customVal); if (amt > 0 && amt <= remaining) { handlePartialPayment(amt, 'Transfer'); setCustomVal(''); } else showAlert(t('common.error'), t('check.alertInvalid')); }} style={{ padding: '10px', background: '#8e44ad', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold' }}>{t('check.transfer')}</button>
+                  <button onClick={() => { const amt = toCents(customVal); if (amt > 0 && amt <= remaining) payCash(amt, undefined, () => setCustomVal('')); else showAlert(t('common.error'), t('check.alertInvalid')); }} className="ui-btn ui-btn--solid tone-success" style={{ padding: '10px' }}>{t('check.cash')}</button>
+                  <button onClick={() => { const amt = toCents(customVal); if (amt > 0 && amt <= remaining) { handlePartialPayment(amt, 'Card'); setCustomVal(''); } else showAlert(t('common.error'), t('check.alertInvalid')); }} className="ui-btn ui-btn--solid tone-info" style={{ padding: '10px' }}>{t('check.card')}</button>
+                  <button onClick={() => { const amt = toCents(customVal); if (amt > 0 && amt <= remaining) { handlePartialPayment(amt, 'Transfer'); setCustomVal(''); } else showAlert(t('common.error'), t('check.alertInvalid')); }} className="ui-btn ui-btn--solid tone-purple" style={{ padding: '10px' }}>{t('check.transfer')}</button>
                 </div>
               </div>
               {splitPayments.length > 0 && (
-                <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px' }}>
+                <div className="ui-sep-t" style={{ paddingTop: '16px' }}>
                   <h4 style={{ margin: '0 0 10px 0', color: 'var(--text-main)' }}>{t('check.paymentLog')}</h4>
                   {splitPayments.map((p, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px dashed var(--border)', color: 'var(--text-muted)' }}>
+                    <div key={i} className="ui-sep-b ui-sep--dashed" style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', color: 'var(--text-muted)' }}>
                       <span>✅ {p.method}</span>
                       <span>{formatForDisplay(p.amount)}</span>
                     </div>
@@ -304,11 +305,11 @@ function CheckoutModal({
 
         {splitPayments.length > 0 ? (
           <div style={{ display: 'flex', gap: '12px', marginTop: '24px' }}>
-            <button onClick={handleSavePartialPayments} style={{ flex: 2, padding: '16px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('check.btnSave')}</button>
-            <button onClick={handleVoidPartialPayments} style={{ flex: 1, padding: '16px', background: 'transparent', color: '#e74c3c', border: '2px solid #e74c3c', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('check.btnVoid')}</button>
+            <button onClick={handleSavePartialPayments} className="ui-btn ui-btn--lg ui-btn--solid tone-success" style={{ flex: 2 }}>{t('check.btnSave')}</button>
+            <button onClick={handleVoidPartialPayments} className="ui-btn ui-btn--lg ui-btn--outline tone-danger" style={{ flex: 1 }}>{t('check.btnVoid')}</button>
           </div>
         ) : (
-          <button onClick={handleCancelCheckout} style={{ width: '100%', marginTop: '24px', padding: '16px', background: 'transparent', color: '#e74c3c', border: '2px solid #e74c3c', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.1rem' }}>{t('check.btnClose')}</button>
+          <button onClick={handleCancelCheckout} className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-danger" style={{ marginTop: '24px' }}>{t('check.btnClose')}</button>
         )}
       </div>
     </div>
