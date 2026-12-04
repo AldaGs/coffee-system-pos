@@ -12,7 +12,7 @@ export default function AuthorizeStep({ initialMode, isConnecting, onShowGuide }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-      <div style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '14px', padding: '14px 16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+      <div className="ui-border ui-r-lg" style={{ background: 'var(--bg-main)', padding: '14px 16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
         <Icon icon="lucide:shield-check" style={{ color: 'var(--color-success)', fontSize: '1.3rem', marginTop: '2px', flexShrink: 0 }} />
         <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
           {isConnecting
@@ -24,8 +24,8 @@ export default function AuthorizeStep({ initialMode, isConnecting, onShowGuide }
       <button
         type="button"
         onClick={startOAuth}
-        className="setup-cta-supabase"
-        style={{ padding: '18px', background: 'var(--brand-color)', color: '#fff', border: 'none', borderRadius: '14px', cursor: 'pointer', fontWeight: 700, fontSize: '1.05rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(242, 139, 5, 0.4)', transition: 'box-shadow 0.2s ease' }}
+        className="setup-cta-supabase ui-r-lg"
+        style={{ padding: '18px', background: 'var(--brand-color)', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '1.05rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(242, 139, 5, 0.4)', transition: 'box-shadow 0.2s ease' }}
       >
         <Icon icon="mdi:database-sync" width="22" />
         Conectar con Supabase

@@ -46,26 +46,41 @@ export default function ConnectionStatusPill({ onClick, hideWhenHealthy = true, 
         aria-live="polite"
         aria-label={label}
         title={label}
-        style={{
+        className="ui-r-pill" style={{
           position: 'relative',
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          width: '34px', height: '34px', padding: 0, borderRadius: '999px',
-          background: v.bg, color: v.fg, border: `1px solid ${v.border}`,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '34px',
+          height: '34px',
+          padding: 0,
+          background: v.bg,
+          color: v.fg,
+          border: `1px solid ${v.border}`,
           cursor: onClick ? 'pointer' : 'default',
-          ...style,
+          ...style
         }}
       >
         <Icon icon={v.icon} className={v.spin ? 'spin' : ''} style={{ fontSize: '1.1rem' }} />
         {pending > 0 && state !== 'online' && (
           <span
             aria-hidden="true"
-            style={{
-              position: 'absolute', top: '-4px', right: '-4px',
-              minWidth: '16px', height: '16px', padding: '0 4px',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              borderRadius: '999px', background: v.fg, color: '#fff',
-              fontSize: '0.62rem', fontWeight: 800, lineHeight: 1,
-              boxShadow: '0 0 0 2px var(--bg, #fff)',
+            className="ui-r-pill" style={{
+              position: 'absolute',
+              top: '-4px',
+              right: '-4px',
+              minWidth: '16px',
+              height: '16px',
+              padding: '0 4px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: v.fg,
+              color: '#fff',
+              fontSize: '0.62rem',
+              fontWeight: 800,
+              lineHeight: 1,
+              boxShadow: '0 0 0 2px var(--bg, #fff)'
             }}
           >
             {pending > 99 ? '99+' : pending}
@@ -82,13 +97,21 @@ export default function ConnectionStatusPill({ onClick, hideWhenHealthy = true, 
       aria-live="polite"
       aria-label={label}
       title={label}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: '7px',
-        padding: '6px 10px', borderRadius: '999px',
-        background: v.bg, color: v.fg, border: `1px solid ${v.border}`,
-        font: 'inherit', fontSize: '0.8rem', fontWeight: 700, lineHeight: 1,
-        cursor: onClick ? 'pointer' : 'default', maxWidth: '100%',
-        ...style,
+      className="ui-r-pill" style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '7px',
+        padding: '6px 10px',
+        background: v.bg,
+        color: v.fg,
+        border: `1px solid ${v.border}`,
+        font: 'inherit',
+        fontSize: '0.8rem',
+        fontWeight: 700,
+        lineHeight: 1,
+        cursor: onClick ? 'pointer' : 'default',
+        maxWidth: '100%',
+        ...style
       }}
     >
       <Icon icon={v.icon} className={v.spin ? 'spin' : ''} style={{ fontSize: '1rem', flexShrink: 0 }} />

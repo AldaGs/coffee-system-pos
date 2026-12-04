@@ -207,7 +207,7 @@ const tvHeaderTitleStyle = {
 };
 
 const tvDotsStyle = { display: 'flex', gap: 8 };
-const tvDotStyle = { width: 10, height: 10, borderRadius: 999, display: 'inline-block' };
+const tvDotStyle = { width: 10, height: 10, borderRadius: 'var(--r-pill)', display: 'inline-block' };
 
 const tvSlideStyle = {
   flex: 1,

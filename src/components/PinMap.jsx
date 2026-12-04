@@ -47,7 +47,7 @@ const normalize = (q) => q
   .replace(/\bOte\.?(?=\s|$)/gi, 'Oriente').replace(/\bAv\.?(?=\s|$)/gi, 'Avenida')
   .replace(/\b(\d+)([A-Za-z])\b/g, '$1 $2').replace(/\s+/g, ' ').trim();
 const PUEBLA = [-98.2063, 19.0414]; // [lng, lat]
-const btn = { padding: '8px 12px', borderRadius: 10, border: '1px solid #ddd', background: 'white', fontSize: '0.9rem', cursor: 'pointer' };
+const btn = { padding: '8px 12px', borderRadius: 'var(--r-md)', border: '1px solid #ddd', background: 'white', fontSize: '0.9rem', cursor: 'pointer' };
 
 export default function PinMap({ pin, address, onPin, s, areas = [], lang = 'es' }) {
   const el = useRef(null);
@@ -167,12 +167,12 @@ export default function PinMap({ pin, address, onPin, s, areas = [], lang = 'es'
         {pin && <button type="button" style={btn} onClick={() => { marker.current?.remove(); marker.current = null; cb.current(null, null); }}>{s.pinClear}</button>}
         <button type="button" style={btn} aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? s.pinReduce : s.pinExpand}</button>
       </div>
-      <div ref={el} style={{ height: expanded ? 'min(65dvh, 600px)' : 220, borderRadius: 10, border: '1px solid #ddd', zIndex: 0 }} />
+      <div ref={el} className="ui-r-md" style={{ height: expanded ? 'min(65dvh, 600px)' : 220, border: '1px solid #ddd', zIndex: 0 }} />
       {coverage.length > 0 && <div style={{ marginTop: 8, display: 'grid', gap: 6 }}>
         <small style={{ color: '#555' }}>{s.zoneCostInfo}</small>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {coverage.map((area, index) => <span key={area.id || index} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 7px', borderRadius: 6, border: '1px solid #ddd', fontSize: '0.8rem' }}>
-            <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 2, background: area.color }} />
+          {coverage.map((area, index) => <span key={area.id || index} className="ui-r-xs" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 7px', border: '1px solid #ddd', fontSize: '0.8rem' }}>
+            <span aria-hidden="true" className="ui-r-xxs" style={{ width: 10, height: 10, background: area.color }} />
             {area.name}: {formatForDisplay(area.feeCents, lang)}
           </span>)}
         </div>

@@ -62,7 +62,7 @@ export default function PublicEnroll() {
     fontFamily: 'system-ui, -apple-system, sans-serif'
   };
   const card = {
-    width: '100%', maxWidth: '380px', background: '#191c22', borderRadius: '18px',
+    width: '100%', maxWidth: '380px', background: '#191c22', borderRadius: 'var(--r-xl)',
     padding: '28px 24px', textAlign: 'center', boxShadow: '0 12px 40px rgba(0,0,0,0.4)'
   };
 
@@ -85,20 +85,34 @@ export default function PublicEnroll() {
               value={phone}
               onChange={(e) => setPhone(cleanPhone(e.target.value))}
               onKeyDown={(e) => e.key === 'Enter' && generate()}
-              style={{
-                width: '100%', padding: '15px', fontSize: '1.5rem', letterSpacing: '2px',
-                textAlign: 'center', borderRadius: '10px', border: `2px solid ${error ? '#e74c3c' : '#3b82f6'}`,
-                background: '#0f1115', color: '#fff', boxSizing: 'border-box', outline: 'none', marginBottom: '8px'
+              className="ui-r-md" style={{
+                width: '100%',
+                padding: '15px',
+                fontSize: '1.5rem',
+                letterSpacing: '2px',
+                textAlign: 'center',
+                border: `1px solid ${error ? '#e74c3c' : '#3b82f6'}`,
+                background: '#0f1115',
+                color: '#fff',
+                boxSizing: 'border-box',
+                outline: 'none',
+                marginBottom: '8px'
               }}
             />
             {error && <p style={{ color: '#e74c3c', fontSize: '0.85rem', margin: '0 0 8px' }}>{t('enroll.invalid')}</p>}
             <button
               onClick={generate}
               disabled={!valid}
-              style={{
-                width: '100%', marginTop: '10px', padding: '15px', borderRadius: '10px', border: 'none',
-                background: valid ? '#3b82f6' : '#2a2f3a', color: '#fff', fontWeight: 'bold',
-                fontSize: '1.05rem', cursor: valid ? 'pointer' : 'not-allowed'
+              className="ui-r-md" style={{
+                width: '100%',
+                marginTop: '10px',
+                padding: '15px',
+                border: 'none',
+                background: valid ? '#3b82f6' : '#2a2f3a',
+                color: '#fff',
+                fontWeight: 'bold',
+                fontSize: '1.05rem',
+                cursor: valid ? 'pointer' : 'not-allowed'
               }}
             >
               {t('enroll.btn')}
@@ -110,15 +124,21 @@ export default function PublicEnroll() {
               <img
                 src={dataUrl}
                 alt={t('card.alt')}
-                style={{ width: 240, height: 240, borderRadius: '14px', background: '#fff', padding: '10px' }}
+                className="ui-r-lg" style={{ width: 240, height: 240, background: '#fff', padding: '10px' }}
               />
             )}
             <p style={{ color: '#9aa0aa', fontSize: '0.85rem', margin: '14px 0 18px' }}>{t('enroll.showCashier')}</p>
             <button
               onClick={download}
-              style={{
-                width: '100%', padding: '14px', borderRadius: '10px', border: 'none',
-                background: '#3b82f6', color: '#fff', fontWeight: 'bold', fontSize: '1rem', cursor: 'pointer'
+              className="ui-r-md" style={{
+                width: '100%',
+                padding: '14px',
+                border: 'none',
+                background: '#3b82f6',
+                color: '#fff',
+                fontWeight: 'bold',
+                fontSize: '1rem',
+                cursor: 'pointer'
               }}
             >
               {t('card.save')}

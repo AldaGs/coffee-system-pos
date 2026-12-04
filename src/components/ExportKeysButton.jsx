@@ -29,7 +29,7 @@ export default function ExportKeysButton() {
   };
 
   return (
-    <div style={{ padding: '20px', border: '1px solid #eee', borderRadius: '12px', backgroundColor: '#f8f9fa', marginBottom: '20px' }}>
+    <div className="ui-r-md" style={{ padding: '20px', border: '1px solid #eee', backgroundColor: '#f8f9fa', marginBottom: '20px' }}>
       <h3 style={{ margin: '0 0 8px 0', color: '#2c3e50' }}>{t('settings.deviceProvisioning')}</h3>
       <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: '16px' }}>
         {t('settings.deviceProvisioningDesc')}
@@ -37,12 +37,11 @@ export default function ExportKeysButton() {
 
       <button
         onClick={handleExport}
-        style={{
+        className="ui-r-sm" style={{
           padding: '12px 24px',
           backgroundColor: '#3498db',
           color: 'white',
           border: 'none',
-          borderRadius: '8px',
           cursor: 'pointer',
           fontWeight: 'bold',
           display: 'flex',

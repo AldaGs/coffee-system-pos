@@ -65,18 +65,18 @@ function Dialog({ uiDialog, closeDialog }) {
                   }
                 }}
                 onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); handleConfirm(); } }}
-                style={{ width: '100%', padding: '14px', fontSize: '1.4rem', fontWeight: 'bold', textAlign: uiDialog.inputMode === 'decimal' ? 'center' : 'left', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', marginBottom: '24px', outline: 'none' }}
+                className="ui-r-sm ui-border" style={{ width: '100%', padding: '14px', fontSize: '1.4rem', fontWeight: 'bold', textAlign: uiDialog.inputMode === 'decimal' ? 'center' : 'left', background: 'var(--bg-main)', color: 'var(--text-main)', marginBottom: '24px', outline: 'none' }}
                 placeholder={uiDialog.inputMode === 'decimal' ? '0.00' : '...'}
               />
             )}
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
               {(uiDialog.type === 'confirm' || uiDialog.type === 'prompt') && (
-                <button onClick={closeDialog} style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', border: '2px solid var(--border)', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem' }}>
+                <button onClick={closeDialog} className="ui-r-sm" style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem' }}>
                   {uiDialog.cancelText || 'Cancel'}
                 </button>
               )}
-              <button onClick={handleConfirm} style={{ flex: 1, padding: '14px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem' }}>
+              <button onClick={handleConfirm} className="ui-r-sm" style={{ flex: 1, padding: '14px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem' }}>
                 {uiDialog.type === 'alert' ? 'OK' : uiDialog.confirmText || 'Confirm'}
               </button>
             </div>

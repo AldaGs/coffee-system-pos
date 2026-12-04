@@ -45,7 +45,7 @@ const styles = {
     display: 'flex', alignItems: 'center', gap: 6,
     color: C.muted, fontSize: '0.9rem', fontWeight: 600,
     textDecoration: 'none', cursor: 'pointer',
-    padding: '8px 14px', borderRadius: 8,
+    padding: '8px 14px', borderRadius: 'var(--r-sm)',
     border: `1px solid ${C.border}`,
     background: C.surface,
     transition: 'all 0.15s',
@@ -64,7 +64,7 @@ const styles = {
     background: 'rgba(242,139,5,0.1)',
     border: '1px solid rgba(242,139,5,0.2)',
     color: '#f28b05',
-    padding: '6px 14px', borderRadius: 20,
+    padding: '6px 14px', borderRadius: 'var(--r-xl)',
     fontSize: '0.75rem', fontWeight: 700,
     letterSpacing: '0.06em', textTransform: 'uppercase',
     marginBottom: 24,
@@ -103,13 +103,13 @@ const styles = {
   featureCard: {
     background: C.surface,
     border: `1px solid ${C.border}`,
-    borderRadius: 16,
+    borderRadius: 'var(--r-lg)',
     padding: '28px',
     marginBottom: 16,
     transition: 'box-shadow 0.2s',
   },
   featureIcon: (color) => ({
-    width: 48, height: 48, borderRadius: 12,
+    width: 48, height: 48, borderRadius: 'var(--r-md)',
     background: `${color}15`, color,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     fontSize: '1.4rem', marginBottom: 16,
@@ -125,7 +125,7 @@ const styles = {
   // ── Callout ──
   callout: (type) => ({
     display: 'flex', gap: 12,
-    padding: '14px 18px', borderRadius: 10,
+    padding: '14px 18px', borderRadius: 'var(--r-md)',
     marginBottom: 14,
     background: type === 'warn' ? C.warnLight : type === 'tip' ? C.blueLight : C.greenLight,
     border: `1px solid ${type === 'warn' ? '#fde68a' : type === 'tip' ? '#bfdbfe' : '#bbf7d0'}`,
@@ -143,7 +143,7 @@ const styles = {
     background: 'white',
     border: '1px solid #e2e8f0',
     boxShadow: '0 20px 50px rgba(0,0,0,0.05)',
-    borderRadius: 24, padding: '48px 32px',
+    borderRadius: 'var(--r-xl)', padding: '48px 32px',
     textAlign: 'center', color: '#0d3a66',
     marginTop: 56,
   },
@@ -159,7 +159,7 @@ const styles = {
   btnPrimary: {
     padding: '16px 36px',
     background: C.green, color: 'white',
-    border: 'none', borderRadius: 12,
+    border: 'none', borderRadius: 'var(--r-md)',
     fontWeight: 800, fontSize: '1rem',
     cursor: 'pointer',
     boxShadow: '0 8px 20px rgba(39,174,96,0.3)',
@@ -235,11 +235,11 @@ export default function SupabaseGuide({ onBack }) {
       <nav style={styles.nav}>
         <a href="/" style={styles.navLogo}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+            <div className="ui-r-pill" style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
               <img
                 src="/icon.svg"
                 alt="tinypos"
-                style={{ width: '50px', height: '50px', borderRadius: '10px', top: '-5px' }}
+                className="ui-r-md" style={{ width: '50px', height: '50px', top: '-5px' }}
               />
             </div>
             <span style={styles.navLogoText}>tinypos</span>
@@ -312,9 +312,10 @@ export default function SupabaseGuide({ onBack }) {
             automáticamente — listo en menos de un minuto.
           </p>
 
-          <div style={{
-            background: C.greenLight, border: `1px solid #bbf7d0`,
-            borderRadius: 12, padding: '22px 26px',
+          <div className="ui-r-md" style={{
+            background: C.greenLight,
+            border: `1px solid #bbf7d0`,
+            padding: '22px 26px'
           }}>
             <div style={{ fontWeight: 800, marginBottom: 12, color: C.green, display: 'flex', alignItems: 'center', gap: 8 }}>
               <Icon icon="lucide:sparkles" />
@@ -371,16 +372,25 @@ export default function SupabaseGuide({ onBack }) {
             no hay cargos sorpresa.
           </p>
 
-          <div style={{
-            background: C.surface, border: `1px solid ${C.border}`,
-            borderRadius: 16, padding: '28px',
-            display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap',
+          <div className="ui-r-lg" style={{
+            background: C.surface,
+            border: `1px solid ${C.border}`,
+            padding: '28px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 24,
+            flexWrap: 'wrap'
           }}>
-            <div style={{
-              width: 64, height: 64, borderRadius: 16,
-              background: `${C.green}15`, color: C.green,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '1.8rem', flexShrink: 0,
+            <div className="ui-r-lg" style={{
+              width: 64,
+              height: 64,
+              background: `${C.green}15`,
+              color: C.green,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '1.8rem',
+              flexShrink: 0
             }}>
               <Icon icon="lucide:gift" />
             </div>
@@ -431,11 +441,11 @@ export default function SupabaseGuide({ onBack }) {
         {/* CTA */}
         <div style={styles.ctaBox}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-            <div style={{ width: '68px', height: '68px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+            <div className="ui-r-pill" style={{ width: '68px', height: '68px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
               <img
                 src="/icon.svg"
                 alt="tinypos"
-                style={{ width: '74px', height: '74px', borderRadius: '10px' }}
+                className="ui-r-md" style={{ width: '74px', height: '74px' }}
               />
             </div>
           </div>

@@ -24,10 +24,10 @@ export default function UpgradeNagModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ background: 'var(--bg-surface)', borderRadius: '24px', padding: '32px', maxWidth: '460px', width: '100%', boxShadow: '0 30px 80px rgba(0,0,0,0.3)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '18px' }}
+        className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '32px', maxWidth: '460px', width: '100%', boxShadow: '0 30px 80px rgba(0,0,0,0.3)', display: 'flex', flexDirection: 'column', gap: '18px' }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '18px', background: 'rgba(52, 152, 219, 0.12)', color: '#3498db', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem', flexShrink: 0 }}>
+          <div className="ui-r-xl" style={{ width: '56px', height: '56px', background: 'rgba(52, 152, 219, 0.12)', color: '#3498db', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem', flexShrink: 0 }}>
             <Icon icon="lucide:cloud-upload" />
           </div>
           <div>
@@ -49,14 +49,14 @@ export default function UpgradeNagModal() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
           <button
             onClick={goToGuide}
-            style={{ padding: '16px', background: '#099b46', color: 'white', border: 'none', borderRadius: '14px', cursor: 'pointer', fontWeight: '900', fontSize: '1.05rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
+            className="ui-r-lg" style={{ padding: '16px', background: '#099b46', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.05rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
           >
             <Icon icon="lucide:book-open" />
             Ver cómo (tutorial)
           </button>
           <button
             onClick={close}
-            style={{ padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '12px', cursor: 'pointer', fontWeight: '700', fontSize: '0.95rem' }}
+            className="ui-border ui-r-md" style={{ padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: '700', fontSize: '0.95rem' }}
           >
             Ahora no
           </button>

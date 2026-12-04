@@ -10,7 +10,7 @@ export default function GateBanner({ s, gate, shop }) {
     if (n) text += ' · ' + s.opensAt.replace('{when}', `${n.dayOffset === 0 ? s.today : n.dayOffset === 1 ? s.tomorrow : s.dayNames[n.dow]} ${n.time}`);
   }
   return (
-    <div role="status" style={{ margin: '12px 16px 0', padding: '14px 16px', borderRadius: 12, background: '#fff4e5', border: '1px solid #f5d9a8', color: '#5a3b00' }}>
+    <div role="status" className="ui-r-md" style={{ margin: '12px 16px 0', padding: '14px 16px', background: '#fff4e5', border: '1px solid #f5d9a8', color: '#5a3b00' }}>
       <div style={{ fontWeight: 800 }}>{text}</div>
       {lines.length > 0 && (
         <details open style={{ marginTop: 6 }}>

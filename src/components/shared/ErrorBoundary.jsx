@@ -41,21 +41,22 @@ class ErrorBoundary extends React.Component {
           padding: '24px',
           boxSizing: 'border-box'
         }}>
-          <div className="fade-in" style={{ 
-            background: 'var(--bg-surface, #ffffff)', 
-            padding: '40px', 
-            borderRadius: '24px', 
-            maxWidth: '500px', 
-            width: '100%', 
-            boxShadow: '0 20px 60px rgba(0,0,0,0.1)', 
+          <div className="fade-in ui-r-xl" style={{
+            background: 'var(--bg-surface, #ffffff)',
+            padding: '40px',
+            maxWidth: '500px',
+            width: '100%',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.1)',
             border: '1px solid var(--border, #e2e8f0)',
             textAlign: 'center'
           }}>
-            <div style={{ 
-              width: '80px', height: '80px', 
-              background: 'rgba(231, 76, 60, 0.1)', 
-              borderRadius: '24px', 
-              display: 'flex', alignItems: 'center', justifyContent: 'center', 
+            <div className="ui-r-xl" style={{
+              width: '80px',
+              height: '80px',
+              background: 'rgba(231, 76, 60, 0.1)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               margin: '0 auto 24px auto',
               color: '#e74c3c'
             }}>
@@ -71,7 +72,7 @@ class ErrorBoundary extends React.Component {
             </p>
             
             {/* We show the exact error in a little code block so you can debug it later! */}
-            <div style={{ background: '#f1f5f9', padding: '16px', borderRadius: '12px', marginBottom: '32px', textAlign: 'left', overflowX: 'auto', border: '1px solid #e2e8f0' }}>
+            <div className="ui-r-md" style={{ background: '#f1f5f9', padding: '16px', marginBottom: '32px', textAlign: 'left', overflowX: 'auto', border: '1px solid #e2e8f0' }}>
               <code style={{ fontSize: '0.8rem', color: '#e74c3c', fontFamily: 'monospace' }}>
                 {this.state.error?.toString() || "Unknown Rendering Error"}
               </code>
@@ -79,13 +80,20 @@ class ErrorBoundary extends React.Component {
 
             <button 
               onClick={this.handleReload} 
-              style={{ 
-                width: '100%', padding: '16px', 
-                background: 'var(--brand-color, #e67e22)', color: 'white', 
-                border: 'none', borderRadius: '16px', cursor: 'pointer', 
-                fontWeight: '900', fontSize: '1.1rem', 
-                boxShadow: '0 10px 25px rgba(230, 126, 34, 0.3)', 
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
+              className="ui-r-lg" style={{
+                width: '100%',
+                padding: '16px',
+                background: 'var(--brand-color, #e67e22)',
+                color: 'white',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: '900',
+                fontSize: '1.1rem',
+                boxShadow: '0 10px 25px rgba(230, 126, 34, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '10px',
                 transition: 'transform 0.1s'
               }}
               onMouseDown={e => e.currentTarget.style.transform = 'scale(0.98)'}

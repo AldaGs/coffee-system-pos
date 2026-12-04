@@ -159,7 +159,7 @@ function Admin() {
       <HelpLinkContext.Provider value={openHelp}>
       <main className="admin-main">
         <div className="desktop-hidden" style={{ display: 'flex', alignItems: 'center', marginBottom: '24px', gap: '16px' }}>
-          <button className="mobile-hamburger" onClick={() => setIsMobileMenuOpen(true)} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', padding: '10px', borderRadius: '10px', display: 'flex' }}>
+          <button className="mobile-hamburger ui-border ui-r-md" onClick={() => setIsMobileMenuOpen(true)} style={{ background: 'var(--bg-surface)', padding: '10px', display: 'flex' }}>
             <Icon icon="lucide:menu" style={{ fontSize: '1.5rem', color: 'var(--text-main)' }} />
           </button>
           <h2 style={{ margin: 0, fontSize: '1.4rem', fontWeight: '800', color: 'var(--text-main)' }}>{t('admin.title')}</h2>
@@ -170,7 +170,7 @@ function Admin() {
         )}
 
         {isSaving && (
-          <div style={{ position: 'fixed', top: 20, right: 20, background: '#27ae60', color: 'white', padding: '12px 24px', borderRadius: '12px', fontWeight: 'bold', zIndex: 100, boxShadow: '0 10px 25px rgba(39, 174, 96, 0.4)', display: 'flex', alignItems: 'center', gap: '10px', animation: 'slideInRight 0.3s ease' }}>
+          <div className="ui-r-md" style={{ position: 'fixed', top: 20, right: 20, background: '#27ae60', color: 'white', padding: '12px 24px', fontWeight: 'bold', zIndex: 100, boxShadow: '0 10px 25px rgba(39, 174, 96, 0.4)', display: 'flex', alignItems: 'center', gap: '10px', animation: 'slideInRight 0.3s ease' }}>
             <Icon icon="lucide:check-circle" />
             <span>{t('admin.saving')}</span>
           </div>

@@ -18,17 +18,16 @@ export default function UpdateNotification() {
   if (!needRefresh) return null;
 
   return (
-    <div className="fade-in" style={{
+    <div className="fade-in ui-r-xl" style={{
       position: 'fixed',
       bottom: '30px',
       left: '50%',
       transform: 'translateX(-50%)',
       backgroundColor: 'var(--bg-surface)',
-      border: '2px solid var(--brand-color)',
+      border: '1px solid var(--brand-color)',
       boxShadow: '0 10px 40px rgba(0,0,0,0.2)',
       padding: '24px',
-      borderRadius: '20px',
-      zIndex: 99999, // Sits above absolutely everything
+      zIndex: 99999,
       display: 'flex',
       flexDirection: 'column',
       gap: '12px',
@@ -49,13 +48,13 @@ export default function UpdateNotification() {
       <div style={{ display: 'flex', gap: '12px', marginTop: '12px' }}>
         <button 
           onClick={() => setNeedRefresh(false)}
-          style={{ flex: 1, padding: '14px', background: 'transparent', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-main)', fontWeight: 'bold', cursor: 'pointer' }}
+          className="ui-border ui-r-md" style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', fontWeight: 'bold', cursor: 'pointer' }}
         >
           Ignorar
         </button>
         <button 
           onClick={() => updateServiceWorker(true)}
-          style={{ flex: 1, padding: '14px', background: 'var(--brand-color)', border: 'none', borderRadius: '12px', color: 'white', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.3)' }}
+          className="ui-r-md" style={{ flex: 1, padding: '14px', background: 'var(--brand-color)', border: 'none', color: 'white', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.3)' }}
         >
           Reiniciar Ahora
         </button>

@@ -77,12 +77,22 @@ function InfoTip({ text, section, label }) {
           ref={popRef}
           id={popId}
           role="dialog"
-          style={{
-            position: 'fixed', top: pos.top, left: pos.left, width: pos.width, zIndex: 1000,
-            background: 'var(--bg-surface)', color: 'var(--text-main)', border: '1px solid var(--border)',
-            borderRadius: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.15)', padding: '12px 14px',
-            fontSize: '0.88rem', fontWeight: 400, lineHeight: 1.5, textTransform: 'none', letterSpacing: 'normal',
-            textAlign: 'left',
+          className="ui-border ui-r-md" style={{
+            position: 'fixed',
+            top: pos.top,
+            left: pos.left,
+            width: pos.width,
+            zIndex: 1000,
+            background: 'var(--bg-surface)',
+            color: 'var(--text-main)',
+            boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
+            padding: '12px 14px',
+            fontSize: '0.88rem',
+            fontWeight: 400,
+            lineHeight: 1.5,
+            textTransform: 'none',
+            letterSpacing: 'normal',
+            textAlign: 'left'
           }}
         >
           <p style={{ margin: 0 }}>{text}</p>

@@ -142,9 +142,9 @@ export default function LocalAuthGate({ onAuthed }) {
 
   return (
     <div style={{ display: 'flex', height: '100dvh', backgroundColor: 'var(--bg-app)', justifyContent: 'center', alignItems: 'center', fontFamily: 'var(--font-main, system-ui)', padding: '20px' }}>
-      <div className="fade-in" style={{ background: 'var(--bg-surface)', padding: '40px', borderRadius: '24px', width: '100%', maxWidth: '420px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', border: '1px solid var(--border)' }}>
+      <div className="fade-in ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '40px', width: '100%', maxWidth: '420px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }}>
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div style={{ width: '80px', height: '80px', background: 'rgba(9, 155, 70, 0.1)', color: '#099b46', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', margin: '0 auto 15px' }}>
+          <div className="ui-r-xl" style={{ width: '80px', height: '80px', background: 'rgba(9, 155, 70, 0.1)', color: '#099b46', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', margin: '0 auto 15px' }}>
             <Icon icon={headerIcon} />
           </div>
           <h2 style={{ margin: '0 0 8px 0', color: 'var(--text-main)', fontSize: '1.6rem', fontWeight: '800' }}>
@@ -156,7 +156,7 @@ export default function LocalAuthGate({ onAuthed }) {
           {isCreate && (
             <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginTop: '14px' }}>
               {['account', 'pin'].map((s) => (
-                <span key={s} style={{ width: '28px', height: '4px', borderRadius: '2px', background: createStep === s || (s === 'account' && isPinStep) ? '#099b46' : 'var(--border)' }} />
+                <span key={s} className="ui-r-xxs" style={{ width: '28px', height: '4px', background: createStep === s || (s === 'account' && isPinStep) ? '#099b46' : 'var(--border)' }} />
               ))}
             </div>
           )}
@@ -168,7 +168,7 @@ export default function LocalAuthGate({ onAuthed }) {
             <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Correo</label>
             <div style={{ position: 'relative' }}>
               <Icon icon="lucide:mail" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-              <input type="email" placeholder="tu@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} required disabled={busy || (!isCreate && !!email)} style={{ width: '100%', padding: '12px 12px 12px 38px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
+              <input type="email" placeholder="tu@correo.com" value={email} onChange={(e) => setEmail(e.target.value)} required disabled={busy || (!isCreate && !!email)} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
             </div>
           </div>
           )}
@@ -178,7 +178,7 @@ export default function LocalAuthGate({ onAuthed }) {
             <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Contraseña</label>
             <div style={{ position: 'relative' }}>
               <Icon icon="lucide:key" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-              <input type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} disabled={busy} style={{ width: '100%', padding: '12px 44px 12px 38px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
+              <input type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} disabled={busy} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 44px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
               <button type="button" onClick={() => setShowPassword((v) => !v)} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px', display: 'flex' }} aria-label={showPassword ? 'Ocultar' : 'Mostrar'}>
                 <Icon icon={showPassword ? 'lucide:eye-off' : 'lucide:eye'} />
               </button>
@@ -191,7 +191,7 @@ export default function LocalAuthGate({ onAuthed }) {
               <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Confirmar contraseña</label>
               <div style={{ position: 'relative' }}>
                 <Icon icon="lucide:key" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={6} disabled={busy} style={{ width: '100%', padding: '12px 12px 12px 38px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
+                <input type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={6} disabled={busy} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
               </div>
             </div>
           )}
@@ -212,7 +212,7 @@ export default function LocalAuthGate({ onAuthed }) {
                     onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     required
                     disabled={busy}
-                    style={{ width: '100%', padding: '12px 12px 12px 38px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.3rem', letterSpacing: '0.5em', boxSizing: 'border-box' }}
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.3rem', letterSpacing: '0.5em', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
@@ -230,7 +230,7 @@ export default function LocalAuthGate({ onAuthed }) {
                     onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     required
                     disabled={busy}
-                    style={{ width: '100%', padding: '12px 12px 12px 38px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.3rem', letterSpacing: '0.5em', boxSizing: 'border-box' }}
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.3rem', letterSpacing: '0.5em', boxSizing: 'border-box' }}
                   />
                 </div>
                 <small style={{ color: 'var(--text-muted)' }}>Entre 4 y 6 dígitos.</small>
@@ -239,13 +239,13 @@ export default function LocalAuthGate({ onAuthed }) {
           )}
 
           {showAccountFields && isCreate && (
-            <div style={{ background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', color: '#b8860b', padding: '10px 14px', borderRadius: '12px', fontSize: '0.85rem', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <div className="ui-r-md" style={{ background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', color: '#b8860b', padding: '10px 14px', fontSize: '0.85rem', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
               <Icon icon="lucide:alert-triangle" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>Guarda bien tu contraseña y PIN: al ser solo locales, no se pueden recuperar si los olvidas o borras los datos del navegador.</span>
             </div>
           )}
 
-          <button type="submit" disabled={busy} style={{ padding: '16px', background: '#099b46', color: 'white', border: 'none', borderRadius: '12px', cursor: busy ? 'not-allowed' : 'pointer', fontWeight: 'bold', marginTop: '6px', fontSize: '1.05rem', opacity: busy ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+          <button type="submit" disabled={busy} className="ui-r-md" style={{ padding: '16px', background: '#099b46', color: 'white', border: 'none', cursor: busy ? 'not-allowed' : 'pointer', fontWeight: 'bold', marginTop: '6px', fontSize: '1.05rem', opacity: busy ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
             <Icon icon={submitIcon} style={{ animation: busy ? 'spin 1s linear infinite' : 'none' }} />
             <span>{busy ? 'Un momento…' : submitLabel}</span>
           </button>
@@ -257,7 +257,7 @@ export default function LocalAuthGate({ onAuthed }) {
           )}
 
           {error && (
-            <div style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', borderRadius: '12px', fontSize: '0.9rem', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <div className="ui-r-md" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', fontSize: '0.9rem', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
               <Icon icon="lucide:alert-circle" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>{error}</span>
             </div>

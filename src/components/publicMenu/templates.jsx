@@ -78,15 +78,15 @@ function ListTemplate({ shopName, menuName, categories, groupsById, theme, lang,
       <main style={{ padding: `${density.pad}px 16px 40px`, maxWidth: 720, margin: '0 auto' }}>
         {categories.map(c => (
           <section key={c.id} style={{ marginBottom: density.sectionGap }}>
-            <h2 style={{ margin: `0 0 ${density.gap}px`, fontSize: '1.4rem', color: accent, fontWeight: 800, borderBottom: `2px solid ${accent}`, paddingBottom: 6 }}>{c.name}</h2>
+            <h2 style={{ margin: `0 0 ${density.gap}px`, fontSize: '1.4rem', color: accent, fontWeight: 800, borderBottom: `1px solid ${accent}`, paddingBottom: 6 }}>{c.name}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {c.items.map(it => (
                 <li key={it.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: `${density.gap}px 4px`, borderBottom: '1px solid rgba(0,0,0,0.08)', alignItems: 'center' }}>
                   {showImages && (
                     it.image_url ? (
-                      <img src={it.image_url} alt="" loading="lazy" style={{ width: thumb, height: thumb, flexShrink: 0, borderRadius: 10, objectFit: 'cover', display: 'block' }} />
+                      <img src={it.image_url} alt="" loading="lazy" className="ui-r-md" style={{ width: thumb, height: thumb, flexShrink: 0, objectFit: 'cover', display: 'block' }} />
                     ) : (
-                      <div style={{ width: thumb, height: thumb, flexShrink: 0, borderRadius: 10, background: `${accent}1a`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: thumb * 0.5 }}>{it.emoji || '•'}</div>
+                      <div className="ui-r-md" style={{ width: thumb, height: thumb, flexShrink: 0, background: `${accent}1a`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: thumb * 0.5 }}>{it.emoji || '•'}</div>
                     )
                   )}
                   <div style={{ minWidth: 0, flex: 1 }}>
@@ -117,7 +117,7 @@ function CardsTemplate({ shopName, menuName, categories, groupsById, theme, lang
   return (
     <div style={{ minHeight: '100vh', background, fontFamily, color: text, paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <header style={{ padding: `${density.pad + 20}px 20px ${density.pad + 8}px`, textAlign: 'center' }}>
-        <div style={{ display: 'inline-block', padding: '4px 14px', borderRadius: 999, background: accent, color: 'white', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+        <div className="ui-r-pill" style={{ display: 'inline-block', padding: '4px 14px', background: accent, color: 'white', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
           {menuName || 'Menú'}
         </div>
         <h1 style={{ margin: '14px 0 0', fontSize: '2rem', fontWeight: 900, letterSpacing: '-0.02em' }}>{shopName}</h1>
@@ -128,7 +128,7 @@ function CardsTemplate({ shopName, menuName, categories, groupsById, theme, lang
             <h2 style={{ margin: `0 0 ${density.gap + 4}px`, fontSize: '1.5rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{c.name}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: density.gap + 4 }}>
               {c.items.map(it => (
-                <article key={it.id} style={{ background: 'white', borderRadius: 16, overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column' }}>
+                <article key={it.id} className="ui-r-lg" style={{ background: 'white', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column' }}>
                   {it.image_url ? (
                     <img src={it.image_url} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
                   ) : (

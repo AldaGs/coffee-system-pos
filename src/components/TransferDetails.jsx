@@ -15,7 +15,7 @@ export default function TransferDetails({ payments, lang = 'es' }) {
   const fields = ['bank', 'clabe', 'holder'].filter((k) => t[k]?.trim());
   if (!fields.length) {
     return payments?.transferInfo
-      ? <div style={{ marginTop: 8, padding: 10, borderRadius: 10, background: '#f5f5f5', whiteSpace: 'pre-wrap', fontSize: '0.9rem' }}>{payments.transferInfo}</div>
+      ? <div className="ui-r-md" style={{ marginTop: 8, padding: 10, background: '#f5f5f5', whiteSpace: 'pre-wrap', fontSize: '0.9rem' }}>{payments.transferInfo}</div>
       : null;
   }
   const copy = async (k) => {
@@ -26,13 +26,13 @@ export default function TransferDetails({ payments, lang = 'es' }) {
   return (
     <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
       {fields.map((k) => (
-        <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 10, background: '#f5f5f5' }}>
+        <div key={k} className="ui-r-md" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', background: '#f5f5f5' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: '0.75rem', color: '#777' }}>{s[k]}</div>
             <div style={{ fontWeight: 700, overflowWrap: 'anywhere', fontVariantNumeric: k === 'clabe' ? 'tabular-nums' : undefined }}>{t[k].trim()}</div>
           </div>
           <button type="button" onClick={() => copy(k)} aria-label={`${s.copy} ${s[k]}`}
-            style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 8, border: '1px solid #ddd', background: 'white', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem', color: copied === k ? '#27ae60' : '#333' }}>
+            className="ui-r-sm" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', border: '1px solid #ddd', background: 'white', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem', color: copied === k ? '#27ae60' : '#333' }}>
             <Icon icon={copied === k ? 'lucide:check' : 'lucide:copy'} />{copied === k ? s.copied : s.copy}
           </button>
         </div>

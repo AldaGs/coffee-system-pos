@@ -84,10 +84,17 @@ export function WhatsAppButton({ url, lang, itemId }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={e => { e.stopPropagation(); trackMenu('whatsapp_click', { itemId }); }}
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 8,
-        padding: '7px 12px', borderRadius: 999, background: '#25D366', color: 'white',
-        fontWeight: 800, fontSize: '0.8rem', textDecoration: 'none'
+      className="ui-r-pill" style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 6,
+        marginTop: 8,
+        padding: '7px 12px',
+        background: '#25D366',
+        color: 'white',
+        fontWeight: 800,
+        fontSize: '0.8rem',
+        textDecoration: 'none'
       }}
     >
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

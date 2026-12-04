@@ -44,15 +44,15 @@ export function ShopHeader({ shop, lang, setLang, cartCount, onCart, cartLabel }
         {shop?.home_url ? <a href={shop.home_url} style={{ color: 'inherit', textDecoration: 'none' }}>{shop?.name || 'Menu'}</a> : (shop?.name || 'Menu')}
       </h1>
       <button type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-        style={{ position: 'absolute', right: 12, top: 12, background: 'rgba(255,255,255,0.25)', border: 'none', color: 'white', borderRadius: 8, padding: '4px 10px', fontWeight: 700, cursor: 'pointer' }}>
+        className="ui-r-sm" style={{ position: 'absolute', right: 12, top: 12, background: 'rgba(255,255,255,0.25)', border: 'none', color: 'white', padding: '4px 10px', fontWeight: 700, cursor: 'pointer' }}>
         {lang === 'es' ? 'EN' : 'ES'}
       </button>
       {onCart && (
         <button type="button" onClick={onCart} aria-label={cartLabel}
-          style={{ position: 'absolute', left: 12, top: 10, background: 'rgba(255,255,255,0.25)', border: 'none', color: 'white', borderRadius: 10, width: 42, height: 42, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          className="ui-r-md" style={{ position: 'absolute', left: 12, top: 10, background: 'rgba(255,255,255,0.25)', border: 'none', color: 'white', width: 42, height: 42, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon icon="lucide:shopping-basket" style={{ fontSize: '1.4rem' }} />
           {cartCount > 0 && (
-            <span style={{ position: 'absolute', top: -4, right: -4, background: 'white', color: shop?.brand_color || '#f28b05', borderRadius: 999, minWidth: 20, height: 20, fontSize: '0.75rem', fontWeight: 800, lineHeight: '20px', textAlign: 'center', padding: '0 4px', boxSizing: 'border-box' }}>{cartCount}</span>
+            <span className="ui-r-pill" style={{ position: 'absolute', top: -4, right: -4, background: 'white', color: shop?.brand_color || '#f28b05', minWidth: 20, height: 20, fontSize: '0.75rem', fontWeight: 800, lineHeight: '20px', textAlign: 'center', padding: '0 4px', boxSizing: 'border-box' }}>{cartCount}</span>
           )}
         </button>
       )}

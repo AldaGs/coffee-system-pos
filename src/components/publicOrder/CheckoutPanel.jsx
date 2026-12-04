@@ -34,8 +34,7 @@ function CartStep({ co, cartApi, feeCents, s, brand, fmt }) {
       <div style={{ display: 'flex', gap: 8, margin: '12px 0 0' }}>
         {['pickup', 'delivery'].map((ty) => (
           <button key={ty} type="button" onClick={() => co.setOrderType(ty)}
-            style={{ flex: 1, padding: '10px 8px', borderRadius: 10, fontWeight: 700, cursor: 'pointer', border: `1px solid ${brand}`,
-              background: co.orderType === ty ? brand : 'white', color: co.orderType === ty ? 'white' : brand }}>
+            className="ui-r-md" style={{ flex: 1, padding: '10px 8px', fontWeight: 700, cursor: 'pointer', border: `1px solid ${brand}`, background: co.orderType === ty ? brand : 'white', color: co.orderType === ty ? 'white' : brand }}>
             {ty === 'pickup' ? s.typePickup : s.typeDelivery}
           </button>
         ))}
@@ -85,8 +84,7 @@ function PayStep({ co, shop, s, lang, brand, fmt }) {
       <div style={{ display: 'flex', gap: 8 }}>
         {offered.map((m) => (
           <button key={m} type="button" role="radio" aria-checked={pay === m} onClick={() => co.setPayment(m)}
-            style={{ flex: 1, padding: '10px 4px', borderRadius: 10, fontWeight: 700, cursor: 'pointer', border: `1px solid ${brand}`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
-              background: pay === m ? brand : 'white', color: pay === m ? 'white' : brand }}>
+            className="ui-r-md" style={{ flex: 1, padding: '10px 4px', fontWeight: 700, cursor: 'pointer', border: `1px solid ${brand}`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, background: pay === m ? brand : 'white', color: pay === m ? 'white' : brand }}>
             <Icon icon={PAY_ICON[m]} width="20" />{s[`pay_${m}`]}
           </button>
         ))}
@@ -101,7 +99,7 @@ function PayStep({ co, shop, s, lang, brand, fmt }) {
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
           {co.cashChips.map((c, i) => (
             <button key={c} type="button" onClick={() => co.setCash(String(c / 100))}
-              style={{ padding: '6px 12px', borderRadius: 999, border: `1px solid ${brand}`, background: cashCents === c ? brand : 'white', color: cashCents === c ? 'white' : brand, fontWeight: 700, cursor: 'pointer' }}>
+              className="ui-r-pill" style={{ padding: '6px 12px', border: `1px solid ${brand}`, background: cashCents === c ? brand : 'white', color: cashCents === c ? 'white' : brand, fontWeight: 700, cursor: 'pointer' }}>
               {i === 0 ? s.cashExact : fmt(c)}
             </button>
           ))}
@@ -127,15 +125,15 @@ function LocationBlockedHint({ co, s }) {
 export default function CheckoutPanel({ co, cartApi, feeCents, shop, client, legal, lang, s, brand, fmt }) {
   const { steps, stepIdx, step, stepBlock, go, sending, formErr, slotStatus, slotHint, slotNow, delivery, shipping } = co;
   const empty = cartApi.cart.length === 0;
-  const nextBtn = { flex: 1, background: brand, color: 'white', border: 'none', borderRadius: 12, padding: 14, fontWeight: 800, cursor: 'pointer' };
-  const backBtn = { flex: '0 0 auto', background: 'white', color: brand, border: `1px solid ${brand}`, borderRadius: 12, padding: '14px 18px', fontWeight: 800, cursor: 'pointer' };
+  const nextBtn = { flex: 1, background: brand, color: 'white', border: 'none', borderRadius: 'var(--r-md)', padding: 14, fontWeight: 800, cursor: 'pointer' };
+  const backBtn = { flex: '0 0 auto', background: 'white', color: brand, border: `1px solid ${brand}`, borderRadius: 'var(--r-md)', padding: '14px 18px', fontWeight: 800, cursor: 'pointer' };
   const hint = { ...errText, display: 'block', marginBottom: 8 };
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
         {steps.map((st, i) => (
           <button key={st} type="button" aria-label={s[`step_${st}`]} disabled={i > stepIdx} onClick={() => go(i)}
-            style={{ flex: 1, height: 6, borderRadius: 999, border: 'none', padding: 0, background: i <= stepIdx ? brand : '#e5e5e5', cursor: i < stepIdx ? 'pointer' : 'default' }} />
+            className="ui-r-pill" style={{ flex: 1, height: 6, border: 'none', padding: 0, background: i <= stepIdx ? brand : '#e5e5e5', cursor: i < stepIdx ? 'pointer' : 'default' }} />
         ))}
       </div>
       <small style={{ color: '#888' }}>{s.stepOf.replace('{n}', stepIdx + 1).replace('{m}', steps.length)}</small>

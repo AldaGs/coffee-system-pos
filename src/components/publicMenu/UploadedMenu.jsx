@@ -68,9 +68,13 @@ export function UploadedMenu({ menu, brand }) {
               key={i}
               onClick={() => setIdx(i)}
               aria-label={`Página ${i + 1}`}
-              style={{
-                width: 10, height: 10, borderRadius: 999, border: 'none', padding: 0,
-                background: i === idx ? brand : '#ccc', cursor: 'pointer'
+              className="ui-r-pill" style={{
+                width: 10,
+                height: 10,
+                border: 'none',
+                padding: 0,
+                background: i === idx ? brand : '#ccc',
+                cursor: 'pointer'
               }}
             />
           ))}
@@ -98,7 +102,7 @@ const carouselBtn = {
   top: '50%',
   transform: 'translateY(-50%)',
   width: 44, height: 44,
-  borderRadius: 999,
+  borderRadius: 'var(--r-pill)',
   border: 'none',
   background: 'rgba(255,255,255,0.85)',
   color: '#222',

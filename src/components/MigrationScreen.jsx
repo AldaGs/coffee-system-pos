@@ -47,8 +47,8 @@ export default function MigrationScreen({ onDone }) {
 
   return (
     <div style={{ display: 'flex', height: '100dvh', background: 'var(--bg-app, #fdfdfd)', justifyContent: 'center', alignItems: 'center', fontFamily: 'var(--font-main, system-ui)', padding: '20px' }}>
-      <div style={{ background: 'var(--bg-surface, #fff)', padding: '40px', borderRadius: '24px', width: '100%', maxWidth: '440px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', border: '1px solid var(--border, #eee)', textAlign: 'center' }}>
-        <div style={{ width: '72px', height: '72px', background: 'rgba(52, 152, 219, 0.12)', color: '#3498db', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.2rem', margin: '0 auto 20px' }}>
+      <div className="ui-r-xl" style={{ background: 'var(--bg-surface, #fff)', padding: '40px', width: '100%', maxWidth: '440px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', border: '1px solid var(--border, #eee)', textAlign: 'center' }}>
+        <div className="ui-r-xl" style={{ width: '72px', height: '72px', background: 'rgba(52, 152, 219, 0.12)', color: '#3498db', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.2rem', margin: '0 auto 20px' }}>
           <Icon icon="lucide:cloud-upload" />
         </div>
         <h2 style={{ margin: '0 0 10px', fontSize: '1.5rem', fontWeight: 900, color: 'var(--text-main, #0d3a66)' }}>
@@ -74,7 +74,7 @@ export default function MigrationScreen({ onDone }) {
             {/* Post-upgrade note: the admin PIN set locally was preserved (seeded
                 into the new project at connect time), and team management now
                 lives in the cloud Team tab. */}
-            <div style={{ background: 'rgba(52, 152, 219, 0.08)', border: '1px solid rgba(52, 152, 219, 0.25)', borderRadius: '14px', padding: '16px', textAlign: 'left', display: 'flex', gap: '12px' }}>
+            <div className="ui-r-lg" style={{ background: 'rgba(52, 152, 219, 0.08)', border: '1px solid rgba(52, 152, 219, 0.25)', padding: '16px', textAlign: 'left', display: 'flex', gap: '12px' }}>
               <Icon icon="lucide:info" style={{ color: '#3498db', fontSize: '1.4rem', flexShrink: 0, marginTop: '2px' }} />
               <div style={{ fontSize: '0.9rem', color: 'var(--text-main, #0d3a66)', lineHeight: 1.5 }}>
                 Tu <strong>PIN de administrador</strong> se conservó. Para agregar
@@ -84,7 +84,7 @@ export default function MigrationScreen({ onDone }) {
 
             <button
               onClick={() => onDone(result)}
-              style={{ width: '100%', marginTop: '18px', padding: '16px', background: '#099b46', color: 'white', border: 'none', borderRadius: '14px', cursor: 'pointer', fontWeight: 900, fontSize: '1.05rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
+              className="ui-r-lg" style={{ width: '100%', marginTop: '18px', padding: '16px', background: '#099b46', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 900, fontSize: '1.05rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}
             >
               <Icon icon="lucide:arrow-right" />
               Entendido, entrar a mi tienda
@@ -94,17 +94,17 @@ export default function MigrationScreen({ onDone }) {
 
         {!running && result && !result.ok && (
           <div style={{ marginTop: '16px', textAlign: 'left' }}>
-            <div style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '12px 14px', borderRadius: '12px', fontSize: '0.9rem' }}>
+            <div className="ui-r-md" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '12px 14px', fontSize: '0.9rem' }}>
               <strong>Algunos datos no se subieron:</strong>
               <ul style={{ margin: '8px 0 0', paddingLeft: '18px' }}>
                 {result.errors.map((e, i) => <li key={i}>{e}</li>)}
               </ul>
             </div>
             <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
-              <button onClick={run} style={{ flex: 1, padding: '14px', background: '#3498db', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 800 }}>
+              <button onClick={run} className="ui-r-md" style={{ flex: 1, padding: '14px', background: '#3498db', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800 }}>
                 Reintentar
               </button>
-              <button onClick={() => onDone(result)} style={{ flex: 1, padding: '14px', background: 'var(--bg-main, #f1f5f9)', color: 'var(--text-main, #0d3a66)', border: '1px solid var(--border, #e2e8f0)', borderRadius: '12px', cursor: 'pointer', fontWeight: 800 }}>
+              <button onClick={() => onDone(result)} className="ui-r-md" style={{ flex: 1, padding: '14px', background: 'var(--bg-main, #f1f5f9)', color: 'var(--text-main, #0d3a66)', border: '1px solid var(--border, #e2e8f0)', cursor: 'pointer', fontWeight: 800 }}>
                 Continuar de todos modos
               </button>
             </div>
@@ -112,7 +112,7 @@ export default function MigrationScreen({ onDone }) {
         )}
 
         {!running && result?.notes?.length > 0 && (
-          <div style={{ marginTop: '16px', background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', color: '#b8860b', padding: '12px 14px', borderRadius: '12px', fontSize: '0.85rem', textAlign: 'left' }}>
+          <div className="ui-r-md" style={{ marginTop: '16px', background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', color: '#b8860b', padding: '12px 14px', fontSize: '0.85rem', textAlign: 'left' }}>
             {result.notes.map((n, i) => <div key={i}>{n}</div>)}
           </div>
         )}

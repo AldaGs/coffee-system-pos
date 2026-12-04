@@ -62,11 +62,11 @@ function CreatedProject({ createdProject, ready }) {
   const [copied, flashCopied] = useFlash(1500);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-      <div style={{ background: 'rgba(241, 196, 15, 0.1)', border: '1px solid rgba(241, 196, 15, 0.35)', borderRadius: '12px', padding: '14px' }}>
+      <div className="ui-r-md" style={{ background: 'rgba(241, 196, 15, 0.1)', border: '1px solid rgba(241, 196, 15, 0.35)', padding: '14px' }}>
         <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#b8860b', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>Contraseña de la base de datos</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <code style={{ flex: 1, fontFamily: 'ui-monospace, monospace', fontSize: '0.95rem', color: 'var(--text-main)', wordBreak: 'break-all' }}>{createdProject.dbPass}</code>
-          <button type="button" onClick={() => { navigator.clipboard?.writeText(createdProject.dbPass); flashCopied(); }} style={{ border: '1px solid var(--border)', background: 'var(--bg-surface)', borderRadius: '8px', padding: '6px 10px', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
+          <button type="button" onClick={() => { navigator.clipboard?.writeText(createdProject.dbPass); flashCopied(); }} className="ui-border ui-r-sm" style={{ background: 'var(--bg-surface)', padding: '6px 10px', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
             <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} /> {copied ? 'Copiado' : 'Copiar'}
           </button>
         </div>

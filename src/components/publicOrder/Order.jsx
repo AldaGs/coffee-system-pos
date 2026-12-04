@@ -28,7 +28,7 @@ function ModifierSheet({ picking, groups, brand, fmt, s, onToggle, onConfirm, on
         </div>
       ))}
       <button type="button" onClick={onConfirm}
-        style={{ width: '100%', background: brand, color: 'white', border: 'none', borderRadius: 12, padding: 14, fontWeight: 800, cursor: 'pointer' }}>{s.addToCart}</button>
+        className="ui-r-md" style={{ width: '100%', background: brand, color: 'white', border: 'none', padding: 14, fontWeight: 800, cursor: 'pointer' }}>{s.addToCart}</button>
     </Sheet>
   );
 }
@@ -42,13 +42,13 @@ function ItemList({ items, wide, gate, brand, fmt, s, onAdd }) {
         const out = it.available === false || it.price_type !== 'fixed';
         return (
           <li key={it.id} style={{ display: 'flex', gap: 12, alignItems: 'center', opacity: out ? 0.5 : 1,
-            ...(wide ? { background: 'white', color: '#222', borderRadius: 14, padding: 14, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : { padding: '14px 0', borderBottom: '1px solid #eee' }) }}>
-            {it.image_url ? <img src={it.image_url} alt="" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 10 }} /> : <span style={{ fontSize: '1.6rem' }}>{it.emoji}</span>}
+            ...(wide ? { background: 'white', color: '#222', borderRadius: 'var(--r-lg)', padding: 14, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : { padding: '14px 0', borderBottom: '1px solid #eee' }) }}>
+            {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 64, height: 64, objectFit: 'cover' }} /> : <span style={{ fontSize: '1.6rem' }}>{it.emoji}</span>}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 700 }}>{it.name}</div>
               <div style={{ color: '#666' }}>{out && it.available === false ? s.soldOut : fmt(it.price_cents)}</div>
             </div>
-            {!out && !gate && <button type="button" onClick={() => onAdd(it)} style={{ background: brand, color: 'white', border: 'none', borderRadius: 10, padding: '10px 16px', fontWeight: 800, cursor: 'pointer' }}>{s.add}</button>}
+            {!out && !gate && <button type="button" onClick={() => onAdd(it)} className="ui-r-md" style={{ background: brand, color: 'white', border: 'none', padding: '10px 16px', fontWeight: 800, cursor: 'pointer' }}>{s.add}</button>}
           </li>
         );
       })}
@@ -136,7 +136,7 @@ export default function Order({ client, lang, setLang }) {
       <nav style={{ display: 'flex', overflowX: 'auto', gap: 12, padding: wide ? '12px 4px' : '12px 16px', background: wide ? colors.background : 'white', color: wide ? colors.text : '#222', borderBottom: '1px solid #eee', position: 'sticky', top: 0, zIndex: 5 }}>
         {categories.map((c) => (
           <button key={c.id} type="button" onClick={() => { setActiveCat(c.id); track('category_view', { categoryId: c.id }); }}
-            style={{ background: 'none', border: 'none', borderBottom: `2px solid ${c.id === active.id ? brand : 'transparent'}`, color: c.id === active.id ? brand : '#555', fontWeight: 700, padding: '8px 4px', whiteSpace: 'nowrap', cursor: 'pointer' }}>
+            style={{ background: 'none', border: 'none', borderBottom: `1px solid ${c.id === active.id ? brand : 'transparent'}`, color: c.id === active.id ? brand : '#555', fontWeight: 700, padding: '8px 4px', whiteSpace: 'nowrap', cursor: 'pointer' }}>
             {c.name}
           </button>
         ))}
@@ -152,15 +152,15 @@ export default function Order({ client, lang, setLang }) {
       {wide && !gate ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', gap: 24, maxWidth: 1200, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 24px', alignItems: 'start' }}>
           {menuCol}
-          <aside ref={asideRef} style={{ position: 'sticky', top: 16, marginTop: 16, maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto', background: 'white', color: '#222', borderRadius: 16, padding: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
+          <aside ref={asideRef} className="ui-r-lg" style={{ position: 'sticky', top: 16, marginTop: 16, maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto', background: 'white', color: '#222', padding: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
             {cartBody}
           </aside>
         </div>
       ) : menuCol}
 
       {!wide && !gate && count > 0 && !checkingOut && (
-        <button type="button" className="tp-up" onClick={() => setCheckingOut(true)}
-          style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 10, background: brand, color: 'white', border: 'none', borderRadius: 14, padding: 16, fontWeight: 800, fontSize: '1.05rem', cursor: 'pointer', boxShadow: '0 6px 20px rgba(0,0,0,0.25)' }}>
+        <button type="button" className="tp-up ui-r-lg" onClick={() => setCheckingOut(true)}
+          style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 10, background: brand, color: 'white', border: 'none', padding: 16, fontWeight: 800, fontSize: '1.05rem', cursor: 'pointer', boxShadow: '0 6px 20px rgba(0,0,0,0.25)' }}>
           {s.cart} ({count}) · {fmt(total)}
         </button>
       )}

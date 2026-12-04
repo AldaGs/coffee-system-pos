@@ -53,7 +53,7 @@ export default function SetupScreen({ initialMode, onBack, onComplete, onShowGui
                   {!isConnecting && (
                     <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '4px' }}>
                       {[1, 2].map((s) => (
-                        <span key={s} style={{ width: '32px', height: '5px', borderRadius: '3px', background: installStep >= s ? 'var(--brand-color)' : 'var(--border)' }} />
+                        <span key={s} className="ui-r-xxs" style={{ width: '32px', height: '5px', background: installStep >= s ? 'var(--brand-color)' : 'var(--border)' }} />
                       ))}
                     </div>
                   )}
@@ -98,13 +98,24 @@ function Toast({ alert }) {
   const isError = alert.type === 'error';
   return (
     <div
-      className="setup-toast"
+      className="setup-toast ui-r-md"
       style={{
-        position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)',
-        minWidth: '260px', maxWidth: '90%', padding: '12px 16px',
-        background: isError ? 'var(--color-danger)' : 'var(--color-success)', color: '#fff',
-        borderRadius: '12px', boxShadow: '0 12px 28px rgba(0,0,0,0.18)',
-        display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.9rem', fontWeight: 600, zIndex: 10,
+        position: 'absolute',
+        top: '-14px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        minWidth: '260px',
+        maxWidth: '90%',
+        padding: '12px 16px',
+        background: isError ? 'var(--color-danger)' : 'var(--color-success)',
+        color: '#fff',
+        boxShadow: '0 12px 28px rgba(0,0,0,0.18)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        fontSize: '0.9rem',
+        fontWeight: 600,
+        zIndex: 10
       }}
     >
       <Icon icon={isError ? 'lucide:alert-triangle' : 'lucide:check-circle-2'} width="18" />

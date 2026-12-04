@@ -69,15 +69,14 @@ export default function DisconnectButton() {
   return (
     <button
       onClick={handleDisconnect}
-      style={{ 
+      className="ui-r-sm" style={{
         width: '100%',
-        padding: '12px 24px', 
-        backgroundColor: '#e74c3c', 
-        color: 'white', 
-        border: 'none', 
-        borderRadius: '8px', 
-        cursor: 'pointer', 
-        fontWeight: 'bold' 
+        padding: '12px 24px',
+        backgroundColor: '#e74c3c',
+        color: 'white',
+        border: 'none',
+        cursor: 'pointer',
+        fontWeight: 'bold'
       }}
     >
       {t('settings.btnDisconnect')}

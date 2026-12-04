@@ -56,7 +56,7 @@ export const navStyle = {
 export const navButtonStyle = {
   background: 'transparent',
   border: 'none',
-  borderBottom: '2px solid transparent',
+  borderBottom: '1px solid transparent',
   padding: '8px 4px',
   fontSize: '0.95rem',
   fontWeight: 700,
@@ -90,7 +90,7 @@ export const imageStyle = {
   width: 72,
   maxHeight: 96,
   objectFit: 'cover',
-  borderRadius: 10,
+  borderRadius: 'var(--r-md)',
   flexShrink: 0,
   background: '#eee'
 };
@@ -104,7 +104,7 @@ export const soldOutBadgeStyle = {
   color: '#c0392b',
   background: 'rgba(192,57,43,0.1)',
   padding: '2px 7px',
-  borderRadius: 999,
+  borderRadius: 'var(--r-pill)',
   verticalAlign: 'middle',
   whiteSpace: 'nowrap'
 };

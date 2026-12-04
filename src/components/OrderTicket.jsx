@@ -21,7 +21,7 @@ function OrderTicket({ items = [], deliveryFeeCents = 0, totalCents, pendingShip
     : null;
   const row = { display: 'flex', justifyContent: 'space-between', gap: 8, padding: '4px 0' };
   return (
-    <div style={{ background: 'white', color: '#222', border: '1px solid #eee', borderRadius: 12, padding: 16, ...style }}>
+    <div className="ui-r-md" style={{ background: 'white', color: '#222', border: '1px solid #eee', padding: 16, ...style }}>
       {items.map((l, i) => (
         <div key={i} style={row}>
           <span>

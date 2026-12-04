@@ -128,7 +128,7 @@ export default function Track({ client, token, lang, setLang }) {
   };
   // Links to the tinylogistics tracking page and the CFDI portal, keyed by this shop's project ref.
   const ref = new URL(client.supabaseUrl).hostname.split('.')[0];
-  const linkBtn = { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 12, borderRadius: 12, border: `2px solid ${brand}`, color: brand, fontWeight: 700, textDecoration: 'none' };
+  const linkBtn = { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 12, borderRadius: 'var(--r-md)', border: `1px solid ${brand}`, color: brand, fontWeight: 700, textDecoration: 'none' };
   const label = (st) => isShipping && st === 'ready' ? s.shippingReady
     : isShipping && st === 'completed' ? s.shippingDone
       : (isDelivery && (st === 'ready' || st === 'completed') ? (st === 'ready' ? s.st_ready_delivery : s.st_delivered) : s[`st_${st}`]);
@@ -143,7 +143,7 @@ export default function Track({ client, token, lang, setLang }) {
         </h2>
         {order.order_num != null && <div style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: 8 }}>{s.orderNo} #{order.order_num}</div>}
         {rejected ? (
-          <div style={{ background: '#fdecea', color: '#c0392b', padding: 16, borderRadius: 12, fontWeight: 700, display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div className="ui-r-md" style={{ background: '#fdecea', color: '#c0392b', padding: 16, fontWeight: 700, display: 'flex', gap: 10, alignItems: 'center' }}>
             <Icon icon="lucide:circle-x" width="24" />
             <span>{s.st_rejected}{order.reject_reason ? ` — ${s.rejectedWhy}: ${order.reject_reason}` : ''}</span>
           </div>
@@ -156,7 +156,7 @@ export default function Track({ client, token, lang, setLang }) {
               const icon = (isDelivery && STEP_ICON_DELIVERY[st]) || STEP_ICON[st];
               return (
                 <li key={st} aria-current={current ? 'step' : undefined} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', opacity: i <= idx ? 1 : 0.35, fontWeight: current ? 800 : 500 }}>
-                  <span style={{ width: 36, height: 36, borderRadius: 999, background: done ? '#27ae60' : current ? brand : '#ddd', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <span className="ui-r-pill" style={{ width: 36, height: 36, background: done ? '#27ae60' : current ? brand : '#ddd', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Icon icon={icon} width="20" />
                   </span>
                   <span style={{ flex: 1 }}>{label(st)}</span>
@@ -175,7 +175,7 @@ export default function Track({ client, token, lang, setLang }) {
         {order.status === 'requested' && <p style={{ color: '#666' }}>{s.waiting}</p>}
         {order.status === 'quote_pending' && <p style={{ color: '#666' }}>{s.shippingPending}</p>}
         {order.payment_method && (
-          <div style={{ marginTop: 16, padding: 12, borderRadius: 12, background: '#f5f5f5', color: '#222' }}>
+          <div className="ui-r-md" style={{ marginTop: 16, padding: 12, background: '#f5f5f5', color: '#222' }}>
             <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><Icon icon={PAY_ICON[order.payment_method]} width="20" />{s.payLabel}: {s[`pay_${order.payment_method}`]}</div>
             {order.payment_method === 'cash' && order.cash_amount_cents != null && <div style={{ marginTop: 6, fontSize: '0.9rem' }}>{s.cashPaysWith}: {formatForDisplay(order.cash_amount_cents, lang)} · {s.cashChange}: {formatForDisplay(order.cash_amount_cents - order.total_cents, lang)}</div>}
             {order.payment_method === 'transfer' && order.status !== 'completed' && order.payment_status !== 'paid' && !(isShipping && order.shipping_quote_cents == null) && <TransferDetails payments={shop?.payments} lang={lang} />}
@@ -186,7 +186,7 @@ export default function Track({ client, token, lang, setLang }) {
                   : (
                     <div style={{ marginTop: 8 }}>
                       <button type="button" disabled={paying} onClick={payClip}
-                        style={{ width: '100%', padding: 14, borderRadius: 12, border: 'none', background: brand, color: 'white', fontWeight: 800, fontSize: '1.1rem', cursor: 'pointer' }}>
+                        className="ui-r-md" style={{ width: '100%', padding: 14, border: 'none', background: brand, color: 'white', fontWeight: 800, fontSize: '1.1rem', cursor: 'pointer' }}>
                         {paying ? '…' : `${s.payNow} · ${formatForDisplay(order.total_cents, lang)}`}
                       </button>
                       {order.pay_by && (() => {
@@ -222,8 +222,8 @@ export default function Track({ client, token, lang, setLang }) {
               <div style={{ display: 'flex', width: 'max-content' }}>
                 {[...loop, ...loop].map((it, i) => (
                   <button key={i} type="button" onClick={() => addFromShowcase(it.id)} aria-hidden={i >= loop.length || undefined} tabIndex={i >= loop.length ? -1 : 0}
-                    style={{ flex: '0 0 120px', marginRight: 10, border: '1px solid #ddd', borderRadius: 12, background: 'white', padding: 8, cursor: 'pointer', textAlign: 'center' }}>
-                    {it.image_url ? <img src={it.image_url} alt="" style={{ width: 80, height: 80, objectFit: 'cover', borderRadius: 10 }} /> : <div style={{ fontSize: '2rem', height: 80, lineHeight: '80px' }}>{it.emoji}</div>}
+                    className="ui-r-md" style={{ flex: '0 0 120px', marginRight: 10, border: '1px solid #ddd', background: 'white', padding: 8, cursor: 'pointer', textAlign: 'center' }}>
+                    {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 80, height: 80, objectFit: 'cover' }} /> : <div style={{ fontSize: '2rem', height: 80, lineHeight: '80px' }}>{it.emoji}</div>}
                     <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{it.name}</div>
                     <div style={{ color: '#666', fontSize: '0.85rem' }}>{formatForDisplay(it.price_cents, lang)}</div>
                   </button>

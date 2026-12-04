@@ -38,11 +38,11 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
       {/* NAVIGATION BAR */}
       <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '20px 5%', alignItems: 'center', backgroundColor: 'white', borderBottom: '1px solid #f0f0f0' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+          <div className="ui-r-pill" style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
             <img
               src="/icon.svg"
               alt="tinypos"
-              style={{ width: '50px', height: '50px', borderRadius: '10px', top: "-5px" }}
+              className="ui-r-md" style={{ width: '50px', height: '50px', top: "-5px" }}
             />
           </div>
           <h1 style={{ fontSize: '1.4rem', margin: 0, color: '#0d3a66', fontWeight: '900', letterSpacing: '-0.5px' }}>tinypos</h1>
@@ -52,7 +52,7 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
         <button
           onClick={toggleLang}
           aria-label={t('landing.switchLangAria')}
-          style={{ background: 'none', border: '1px solid #e2e8f0', borderRadius: '999px', padding: '6px 14px', color: '#546e7a', fontWeight: '700', fontSize: '0.95rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+          className="ui-r-pill" style={{ background: 'none', border: '1px solid #e2e8f0', padding: '6px 14px', color: '#546e7a', fontWeight: '700', fontSize: '0.95rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
         >
           <Icon icon="lucide:globe" />
           {lang === 'es' ? 'English' : 'Español'}
@@ -84,7 +84,7 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
             <button
               onClick={() => onSelectMode('local')}
-              style={{ padding: '20px 48px', backgroundColor: '#099b46', color: 'white', border: 'none', borderRadius: '14px', fontSize: '1.25rem', fontWeight: '900', cursor: 'pointer', boxShadow: '0 6px 18px rgba(5, 78, 35, 0.3)', transition: 'transform 0.2s ease', display: 'inline-flex', alignItems: 'center', gap: '12px' }}
+              className="ui-r-lg" style={{ padding: '20px 48px', backgroundColor: '#099b46', color: 'white', border: 'none', fontSize: '1.25rem', fontWeight: '900', cursor: 'pointer', boxShadow: '0 6px 18px rgba(5, 78, 35, 0.3)', transition: 'transform 0.2s ease', display: 'inline-flex', alignItems: 'center', gap: '12px' }}
               onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
               onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
             >
@@ -181,13 +181,12 @@ const linkButton = { background: 'none', border: 'none', padding: 0, color: '#0d
 
 function FeatureCard({ icon, title, desc, color, href, linkLabel }) {
   return (
-    <div style={{ flex: '1 1 300px', textAlign: 'center', padding: '32px', background: 'white', borderRadius: '24px', border: '1px solid #f0f0f0', transition: 'all 0.3s ease', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div style={{
+    <div className="ui-r-xl" style={{ flex: '1 1 300px', textAlign: 'center', padding: '32px', background: 'white', border: '1px solid #f0f0f0', transition: 'all 0.3s ease', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div className="ui-r-xl" style={{
         width: '64px',
         height: '64px',
         background: `${color}15`,
         color: color,
-        borderRadius: '18px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -201,7 +200,7 @@ function FeatureCard({ icon, title, desc, color, href, linkLabel }) {
       {href && (
         <a
           href={href}
-          style={{ marginTop: '20px', display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: color, color: 'white', borderRadius: '10px', textDecoration: 'none', fontWeight: '800', fontSize: '0.95rem' }}
+          className="ui-r-md" style={{ marginTop: '20px', display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: color, color: 'white', textDecoration: 'none', fontWeight: '800', fontSize: '0.95rem' }}
         >
           {linkLabel}
         </a>

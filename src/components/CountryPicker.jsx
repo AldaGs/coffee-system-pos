@@ -27,15 +27,15 @@ export default function CountryPicker({ value = 'MX', onChange, lang = 'es', lab
   return (
     <>
       <button type="button" aria-label={label} onClick={() => setOpen(true)}
-        style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, padding: '0 10px', borderRadius: 10, border: '1px solid #ddd', background: 'white', cursor: 'pointer', fontSize: '1rem' }}>
+        className="ui-r-md" style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, padding: '0 10px', border: '1px solid #ddd', background: 'white', cursor: 'pointer', fontSize: '1rem' }}>
         {flag(value)}<span>+{CALLING_CODES[value]}</span><Icon icon="lucide:chevron-down" />
       </button>
       {open && createPortal(
         <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div role="dialog" aria-label={label} onClick={(e) => e.stopPropagation()}
-            style={{ background: 'white', color: '#222', borderRadius: 16, width: '100%', maxWidth: 420, maxHeight: '80dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            className="ui-r-lg" style={{ background: 'white', color: '#222', width: '100%', maxWidth: 420, maxHeight: '80dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={lang === 'en' ? 'Search country or code' : 'Buscar país o código'}
-              style={{ margin: 12, padding: '12px 14px', borderRadius: 10, border: '1px solid #ddd', fontSize: '1rem' }} />
+              className="ui-r-md" style={{ margin: 12, padding: '12px 14px', border: '1px solid #ddd', fontSize: '1rem' }} />
             <div style={{ overflowY: 'auto' }}>
               {shown.map((c) => (
                 <button key={c.iso} type="button" onClick={() => pick(c.iso)}
