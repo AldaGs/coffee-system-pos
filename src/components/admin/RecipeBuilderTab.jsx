@@ -453,7 +453,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
       </div>
 
       {publishModal && (
-        <div className="modal-overlay" style={{ zIndex: 9999 }} onClick={() => setPublishModal(null)}>
+        <div className="modal-overlay" style={{ zIndex: 'var(--z-dialog)' }} onClick={() => setPublishModal(null)}>
           <div
             className="modal-content fade-in"
             style={{ maxWidth: '460px', background: 'var(--bg-surface)' }}

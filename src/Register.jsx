@@ -284,7 +284,7 @@ function Register() {
             it — see ConnectionStatusPill usage there. */}
         {/* Issue 8: Out of date banner */}
         {lastSyncedAt && (new Date() - new Date(lastSyncedAt) > 24 * 60 * 60 * 1000) && (
-          <div style={{ background: '#f39c12', color: 'white', padding: '8px', textAlign: 'center', fontWeight: 'bold', fontSize: '0.9rem', width: '100%', position: 'absolute', top: 0, left: 0, zIndex: 1000 }}>
+          <div style={{ background: '#f39c12', color: 'white', padding: '8px', textAlign: 'center', fontWeight: 'bold', fontSize: '0.9rem', width: '100%', position: 'absolute', top: 0, left: 0, zIndex: 'var(--z-overlay)' }}>
             ⚠️ {t('sync.outOfDate') || 'Menu potentially out of date. Syncing...'}
           </div>
         )}

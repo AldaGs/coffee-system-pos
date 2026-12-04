@@ -8,7 +8,7 @@ import { BarChart } from '../ui/arc';
 import InfoTip from '../shared/InfoTip';
 
 const DAY = 86400000;
-const card = { background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', minWidth: 0 };
+const card = { background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: 'var(--shadow-card)', border: '1px solid var(--border)', minWidth: 0 };
 const cardTitle = { marginTop: 0, marginBottom: '20px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem' };
 const muted = { color: 'var(--text-muted)', fontSize: '0.9rem' };
 const th = { textAlign: 'right', padding: '6px 8px', ...muted, fontWeight: 700 };
@@ -51,8 +51,8 @@ function PublicPageTraffic({ page }) {
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>
-          <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 2200, background: 'rgba(0,0,0,0.65)' }} />
-          <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 2201, background: 'var(--bg-main)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
+          <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-fullscreen-dialog)', background: 'rgba(0,0,0,0.65)' }} />
+          <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 'calc(var(--z-fullscreen-dialog) + 1)', background: 'var(--bg-main)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
             <div className="ui-sep-b" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 16 }}>
               <Dialog.Title style={{ margin: 0, fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Icon icon="lucide:mouse-pointer-click" style={{ color: 'var(--brand-color)' }} />{t(`traffic.title_${page}`)}

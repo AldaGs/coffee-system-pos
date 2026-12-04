@@ -39,7 +39,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
   const { t } = useTranslation();
   return (
     <>
-    <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
+    <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', overflow: 'hidden', boxShadow: 'var(--shadow-card)' }}>
       <div className="arc">
         <SortableDataTable
           rows={inventoryRows}

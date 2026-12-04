@@ -380,7 +380,7 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
       )}
 
       {pinModalOpen && (
-        <div className="modal-overlay" style={{ zIndex: 1100 }}>
+        <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay-raised)' }}>
           <SharedPinPad
             variant="modal"
             icon="lucide:lock"

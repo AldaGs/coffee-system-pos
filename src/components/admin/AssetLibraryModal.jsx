@@ -110,7 +110,7 @@ function AssetLibraryModal({
 
 const overlayStyle = {
   position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)',
-  display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16,
+  display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-overlay)', padding: 16,
 };
 const modalStyle = {
   background: 'var(--bg-surface)', borderRadius: 'var(--r-lg)', width: '100%', maxWidth: 720,

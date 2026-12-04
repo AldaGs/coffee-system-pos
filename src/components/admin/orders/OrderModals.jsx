@@ -5,7 +5,7 @@ import { itemsRefundCents, lineRefundableQty, lineUnitCents, restockCandidates }
 export function RefundModal({ refund, t }) {
   const { refundModal, closeRefund, refundMode, setRefundMode, refundAmount, setRefundAmount, refundItems, setRefundItems, tipRefundMode, setTipRefundMode, restockItems, setRestockItems, handleProcessRefund } = refund;
   return (
-    <div className="modal-overlay" style={{ zIndex: 1100 }}>
+    <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay-raised)' }}>
       <div className="modal-content fade-in" style={{ maxWidth: '450px', background: 'var(--bg-surface)' }}>
         <h2 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '12px' }}>
           <Icon icon="lucide:rotate-ccw" style={{ color: 'var(--brand-color)' }} />

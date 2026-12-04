@@ -361,7 +361,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--z-overlay);
   /* Ensures it sits on top of everything else */
 }
 
@@ -729,7 +729,7 @@ body.dark-mode {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   font-family: 'Courier New', Courier, monospace;
   animation: receipt-fly-up 2s cubic-bezier(0.2, 0.65, 0.45, 1) forwards;
-  z-index: 9999;
+  z-index: var(--z-dialog);
   /* Crucial: Prevents the receipt from blocking the cashier's clicks! */
   pointer-events: none;
   /* Gives it that torn paper look at the top and bottom */
@@ -912,7 +912,7 @@ body.dark-mode {
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
-  z-index: 1050;
+  z-index: var(--z-sheet);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -941,7 +941,7 @@ body.dark-mode {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
   /* Fixed iOS bottom overlap */
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
-  z-index: 1060;
+  z-index: var(--z-sheet-panel);
   transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
   display: flex;
   flex-direction: column;
@@ -968,7 +968,7 @@ body.dark-mode {
     padding: 16px;
     border-radius: var(--r-sm);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
+    z-index: var(--z-overlay);
   }
 
   .action-buttons-container.mobile-open {

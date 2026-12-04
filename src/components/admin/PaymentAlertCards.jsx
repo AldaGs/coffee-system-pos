@@ -154,7 +154,7 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
   return (
     <DialogPrimitive.Root open onOpenChange={(o) => { if (!o) onClose(); }}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="modal-overlay" style={{ zIndex: 9999 }}>
+        <DialogPrimitive.Overlay className="modal-overlay" style={{ zIndex: 'var(--z-dialog)' }}>
           <DialogPrimitive.Content className="modal-content fade-in" style={{ maxWidth: 440, width: '100%', background: 'var(--bg-surface)', display: 'grid', gap: 16 }}>
             <DialogPrimitive.Title style={{ margin: 0, color: 'var(--text-main)' }}>{t('alerts.prefs')}</DialogPrimitive.Title>
             <DialogPrimitive.Description style={{ margin: 0, color: 'var(--text-muted)' }}>{t('alerts.prefsHint')}</DialogPrimitive.Description>

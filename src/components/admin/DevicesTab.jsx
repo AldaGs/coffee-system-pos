@@ -407,7 +407,7 @@ function DevicesTab({ showAlert, showConfirm }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000,
+            zIndex: 'var(--z-overlay)',
             padding: '20px',
             animation: 'fadeIn 0.2s ease',
           }}

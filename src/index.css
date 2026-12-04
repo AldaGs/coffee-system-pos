@@ -91,9 +91,9 @@ button:active {
    floating cart pill and hides while the ticket sheet is open, so it never covers
    the ticket's footer buttons (Subtotal + Cobrar). */
 .oo-fab {
-  position: fixed; left: 16px; bottom: 16px; z-index: 900;
+  position: fixed; left: 16px; bottom: 16px; z-index: var(--z-fab);
   width: 52px; height: 52px; padding: 0;
-  font-size: 1.4rem; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  font-size: 1.4rem; box-shadow: var(--shadow-pop);
 }
 .oo-fab-count {
   position: absolute; top: -4px; right: -4px;

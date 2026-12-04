@@ -192,8 +192,8 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
           <Dialog.Root open={editorOpen} onOpenChange={setEditorOpen}>
             <Dialog.Trigger asChild><button type="button" style={{ ...input, cursor: 'pointer', fontWeight: 800, alignSelf: 'flex-start' }}>{t('ooArea.openEditor')}</button></Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 2200, background: 'rgba(0,0,0,0.65)' }} />
-              <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 2201, background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, padding: 16 }}>
+              <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-fullscreen-dialog)', background: 'rgba(0,0,0,0.65)' }} />
+              <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 'calc(var(--z-fullscreen-dialog) + 1)', background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, padding: 16 }}>
                 <div style={{ display: 'grid', gap: 8 }}>
                   <Dialog.Title style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.3 }}>{t('ooArea.title')}</Dialog.Title>
                   <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>

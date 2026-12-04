@@ -170,7 +170,7 @@ const cardStyle = {
   padding: 'var(--admin-padding, 24px)',
   borderRadius: 'var(--admin-card-radius, 16px)',
   border: '1px solid var(--border)',
-  boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+  boxShadow: 'var(--shadow-card)',
   marginTop: 24
 };
 const headerStyle = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' };
@@ -186,7 +186,7 @@ const timeStyle = { color: 'var(--text-muted)', fontSize: '0.85rem' };
 const triggerStyle = { color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'ui-monospace, monospace', marginTop: 4 };
 const btnStyle = { padding: '8px 12px', borderRadius: 'var(--r-md)', border: 'none', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.85rem' };
 const emptyStyle = { color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', padding: 16 };
-const previewOverlay = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16 };
+const previewOverlay = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-overlay)', padding: 16 };
 const previewBox = { background: 'var(--bg-surface)', borderRadius: 'var(--r-md)', padding: 20, maxWidth: 720, width: '100%', maxHeight: '80vh', display: 'flex', flexDirection: 'column' };
 const preStyle = { background: '#111', color: '#0f0', padding: 12, borderRadius: 'var(--r-sm)', overflow: 'auto', fontSize: '0.7rem', whiteSpace: 'pre-wrap', flex: 1 };
 const closeBtn = { background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '1.1rem' };

@@ -10,7 +10,7 @@ function HelpModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 1000 }} onClick={onClose}>
+    <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay)' }} onClick={onClose}>
       <div
         className="modal-content fade-in"
         style={{ maxWidth: '900px', width: '100%', maxHeight: '90vh', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}

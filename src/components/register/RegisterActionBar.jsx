@@ -69,7 +69,7 @@ function RegisterActionBar({
             left: 0,
             right: 0,
             bottom: 0,
-            zIndex: 999,
+            zIndex: 'var(--z-scrim)',
             background: 'transparent'
           }}
           onClick={() => setIsMobileMenuOpen(false)}

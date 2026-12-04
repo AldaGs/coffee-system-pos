@@ -1,8 +1,15 @@
 # UI shape system
 
-How TinyPOS draws corners and borders. Everything lives in
-[`src/styles/ui.css`](../src/styles/ui.css), which `main.jsx` loads before
-`index.css` so app-specific rules can still override it.
+How TinyPOS draws corners and borders. `main.jsx` loads
+[`src/styles/ui.css`](../src/styles/ui.css) before `index.css`, so app-specific
+rules can still override it. `ui.css` only imports three files, in cascade
+order:
+
+| File | Holds |
+| --- | --- |
+| [`tokens.css`](../src/styles/tokens.css) | Every shared value: radius, stroke, type, weight, spacing, shadow, z-index; `tone-*` classes |
+| [`components.css`](../src/styles/components.css) | `ui-` components (cards, inputs, buttons, pills, blocks, modals) and concentric corners |
+| [`primitives.css`](../src/styles/primitives.css) | Utilities, loaded last so they win: separators, `ui-r-*`, squircle rule |
 
 ## The look
 
@@ -24,6 +31,11 @@ How TinyPOS draws corners and borders. Everything lives in
 | `--stroke` | 1px | Hairline borders |
 | `--stroke-strong` | 1px | Former 2px borders |
 | `--stroke-accent` | 2px | Colored top bars on cards |
+| `--fs-xs` … `--fs-3xl` | .75, .85, 1, 1.2, 1.5, 2, 2.5rem | Type scale |
+| `--fw-regular` / `--fw-bold` / `--fw-heavy` | 400 / 700 / 800 | Weights (900 folds into 800) |
+| `--sp-1` … `--sp-8` | 4, 6, 8, 12, 16, 20, 24, 32px | Spacing scale |
+| `--shadow-card` / `--shadow-modal` / `--shadow-pop` | | Card, modal, floating button |
+| `--z-fab` … `--z-update` | 900 … 99999 | Stacking layers; see `tokens.css` for the order |
 
 Old inline values were snapped: 10 → 12, 14 → 16, 18/20 → 24, 32/34 → 32.
 
@@ -75,7 +87,8 @@ For a one-off colour, set `style={{ '--tone': '#16a085' }}`.
 
 ## Rules for new UI
 
-1. Use `ui-` classes and tokens. Don't write inline `borderRadius` or
+1. Use `ui-` classes and tokens, and a `--z-*` layer token instead of a raw
+   `z-index` number above 100. Don't write inline `borderRadius` or
    `border: '1px solid var(--border)'`.
 2. Keep borders at 1px. For emphasis, use `--stroke-accent` or colour, not
    width.

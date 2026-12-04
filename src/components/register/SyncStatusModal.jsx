@@ -7,7 +7,7 @@ function SyncStatusModal({ isSyncModalOpen, setIsSyncModalOpen, isCurrentlyOffli
   if (!isSyncModalOpen) return null;
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 1000 }}>
+    <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay)' }}>
       <div className="modal-content fade-in" style={{ maxWidth: '400px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h2 style={{ margin: 0, color: 'var(--text-main)' }}>{t('sync.title')}</h2>

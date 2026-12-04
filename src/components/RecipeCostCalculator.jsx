@@ -113,7 +113,7 @@ export default function RecipeCostCalculator() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
 
           {/* RECIPE INFO */}
-          <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon icon="lucide:tag" style={{ color: 'var(--brand-color)' }} />
               Nombre de la receta
@@ -127,7 +127,7 @@ export default function RecipeCostCalculator() {
           </div>
 
           {/* INGREDIENTS LIST */}
-          <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
+          <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)' }}>
             <div className="ui-sep-b" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
               <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Icon icon="lucide:list-ordered" style={{ color: 'var(--brand-color)' }} />
@@ -202,7 +202,7 @@ export default function RecipeCostCalculator() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
 
             {/* TARGET FOOD COST */}
-            <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', borderTop: '2px solid var(--brand-color)' }}>
+            <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)', borderTop: '2px solid var(--brand-color)' }}>
               <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
                 <Icon icon="lucide:target" style={{ color: 'var(--brand-color)' }} />
                 Food Cost Objetivo
@@ -238,7 +238,7 @@ export default function RecipeCostCalculator() {
             </div>
 
             {/* WHAT-IF ANALYSIS */}
-            <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
+            <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)' }}>
               <h3 style={{ marginTop: 0, marginBottom: '8px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
                 <Icon icon="lucide:calculator" style={{ color: 'var(--brand-color)' }} />
                 Análisis "¿Y si...?"

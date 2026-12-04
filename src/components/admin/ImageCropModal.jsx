@@ -133,7 +133,7 @@ const overlayStyle = {
   display: 'flex', alignItems: 'center', justifyContent: 'center',
   // Above the asset library modal (z 1000) so "upload new" cropping stacks
   // on top of it, then drops back to the library after confirming.
-  zIndex: 1100, padding: 16
+  zIndex: 'var(--z-overlay-raised)', padding: 16
 };
 
 const modalStyle = {

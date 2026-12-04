@@ -31,7 +31,7 @@ export default function CountryPicker({ value = 'MX', onChange, lang = 'es', lab
         {flag(value)}<span>+{CALLING_CODES[value]}</span><Icon icon="lucide:chevron-down" />
       </button>
       {open && createPortal(
-        <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+        <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 'var(--z-overlay)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div role="dialog" aria-label={label} onClick={(e) => e.stopPropagation()}
             className="ui-r-lg" style={{ background: 'white', color: '#222', width: '100%', maxWidth: 420, maxHeight: '80dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={lang === 'en' ? 'Search country or code' : 'Buscar país o código'}

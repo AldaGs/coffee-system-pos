@@ -20,7 +20,7 @@ export default function UpgradeNagModal() {
   return (
     <div
       onClick={close}
-      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 4000, padding: '20px', animation: 'fadeIn 0.2s ease' }}
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-nag)', padding: '20px', animation: 'fadeIn 0.2s ease' }}
     >
       <div
         onClick={(e) => e.stopPropagation()}

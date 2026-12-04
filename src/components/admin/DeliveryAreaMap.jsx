@@ -22,8 +22,8 @@ export default function DeliveryAreaMap({ area, onChange, lang = 'es' }) {
       {!expanded && <MapCanvas area={area} onChange={onChange} lang={lang} />}
     </div>
     <Dialog.Portal>
-      <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 3000, background: 'rgba(0,0,0,0.7)' }} />
-      <Dialog.Content style={{ position: 'fixed', inset: '2vh 2vw', zIndex: 3001, background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 16px 48px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', padding: 12, gap: 10, minWidth: 0 }}>
+      <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-editor)', background: 'rgba(0,0,0,0.7)' }} />
+      <Dialog.Content style={{ position: 'fixed', inset: '2vh 2vw', zIndex: 'calc(var(--z-editor) + 1)', background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 16px 48px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', padding: 12, gap: 10, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <Dialog.Title style={{ margin: 0, fontSize: '1.1rem', flex: 1 }}>{area.name || (en ? 'Delivery area' : 'Zona de entrega')}</Dialog.Title>
           {area.kind === 'radius' && <label>{en ? 'Radius (km)' : 'Radio (km)'} <input style={{ ...input, width: 80 }} type="number" min="0.01" step="0.1" value={area.radiusKm || ''} onChange={(e) => onChange({ ...area, radiusKm: Number(e.target.value) })} /></label>}

@@ -31,7 +31,7 @@ export function ContextMenu({ pos, hasSelection, selectionCount, canPaste, canGr
     <div
       onContextMenu={e => e.preventDefault()}
       style={{
-        position: 'fixed', left: x, top: y, zIndex: 3000, minWidth: 190,
+        position: 'fixed', left: x, top: y, zIndex: 'var(--z-editor)', minWidth: 190,
         background: '#161b22', border: '1px solid #30363d', borderRadius: 10,
         boxShadow: '0 12px 40px rgba(0,0,0,0.5)', padding: 6
       }}

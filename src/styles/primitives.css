@@ -1,0 +1,39 @@
+/* Utilities: load last so they win over components (radius utilities are
+   !important because they replaced inline styles). */
+
+/* Small uppercase caption above a figure. */
+.ui-eyebrow { font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); }
+
+/* Separators */
+.ui-sep-t { border-top: var(--stroke) solid var(--border); }
+.ui-sep-b { border-bottom: var(--stroke) solid var(--border); }
+.ui-sep-l { border-left: var(--stroke) solid var(--border); }
+.ui-sep-r { border-right: var(--stroke) solid var(--border); }
+.ui-border { border: var(--stroke) solid var(--border); }
+.ui-sep--dashed { border-style: dashed; }
+
+/* --- Squircles ---
+   Every rounded corner becomes a squircle where the browser supports
+   corner-shape (Chromium); elsewhere corners stay plain round. Pills and
+   circles stay round: a squircle "circle" reads as a rounded square. */
+@supports (corner-shape: squircle) {
+  *, *::before, *::after { corner-shape: squircle; }
+  .ui-r-pill, .ui-r-round, .ui-pill, .ui-btn--pill,
+  [style*="border-radius: 50%"], [style*="border-radius: 999px"], [style*="border-radius: 9999px"], [style*="var(--r-pill)"],
+  input[type="checkbox"].switch, input[type="checkbox"].switch::after,
+  .spinner, .lock-btn, .mobile-cart-fab, .order-flow-new-btn, .order-flow-ticket-count {
+    corner-shape: round;
+  }
+}
+
+/* --- Radius utilities (!important: they replace inline styles, so they must beat class rules too) --- */
+.ui-r-xxs { border-radius: var(--r-xxs) !important; }
+.ui-r-xs { border-radius: var(--r-xs) !important; }
+.ui-r-sm { border-radius: var(--r-sm) !important; }
+.ui-r-md { border-radius: var(--r-md) !important; }
+.ui-r-lg { border-radius: var(--r-lg) !important; }
+.ui-r-xl { border-radius: var(--r-xl) !important; }
+.ui-r-2xl { border-radius: var(--r-2xl) !important; }
+.ui-r-pill { border-radius: var(--r-pill) !important; }
+.ui-r-round { border-radius: 50% !important; }
+.ui-r-card { border-radius: var(--admin-card-radius, var(--r-xl)) !important; }

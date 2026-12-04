@@ -421,7 +421,7 @@ const cardStyle = {
   padding: 'var(--admin-padding, 24px)',
   borderRadius: 'var(--admin-card-radius, 16px)',
   border: '1px solid var(--border)',
-  boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+  boxShadow: 'var(--shadow-card)',
   marginTop: 24
 };
 

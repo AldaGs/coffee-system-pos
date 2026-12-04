@@ -27,7 +27,7 @@ export default function UpdateNotification() {
       border: '1px solid var(--brand-color)',
       boxShadow: '0 10px 40px rgba(0,0,0,0.2)',
       padding: '24px',
-      zIndex: 99999,
+      zIndex: 'var(--z-update)',
       display: 'flex',
       flexDirection: 'column',
       gap: '12px',

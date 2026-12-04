@@ -306,7 +306,7 @@ export default function OnlineOrdersInbox({
           </div>
           {notesOpen && current.notes && createPortal(
             <div role="dialog" aria-modal="true" aria-label={t('oo.notes')} onClick={() => setNotesOpen(false)}
-              className="ui-overlay" style={{ zIndex: 1100 }}>
+              className="ui-overlay" style={{ zIndex: 'var(--z-overlay-raised)' }}>
               <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ '--pad': '20px', width: 'min(480px, 100%)', maxHeight: '80dvh' }}>
                 <h3 style={{ marginTop: 0 }}><Icon icon="lucide:sticky-note" style={{ verticalAlign: '-2px' }} /> {t('oo.notes')} · {current.customer_name}</h3>
                 <p style={{ whiteSpace: 'pre-wrap', fontSize: '1.05rem', lineHeight: 1.5 }}>{current.notes}</p>
@@ -333,7 +333,7 @@ export default function OnlineOrdersInbox({
       </button>
 
       {open && (
-        <div onClick={() => setOpen(false)} className="ui-overlay" style={{ zIndex: 2000 }}>
+        <div onClick={() => setOpen(false)} className="ui-overlay" style={{ zIndex: 'var(--z-fullscreen)' }}>
           <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ width: 'min(560px, 100%)', maxHeight: '85dvh', '--pad': '20px' }}>
             <h3 style={{ marginTop: 0 }}>{t('oo.inboxTitle')}</h3>
             {orders.length === 0 && <p style={{ color: 'var(--text-muted)' }}>{t('oo.noOrders')}</p>}

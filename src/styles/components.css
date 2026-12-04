@@ -1,0 +1,183 @@
+/* Shared ui- components. Container radius = --r-min + --pad (concentric corners). */
+
+/* --- Containers --- */
+
+/* Top-level admin card (white surface, big padding). */
+.ui-card {
+  background: var(--bg-surface);
+  padding: var(--admin-padding, 32px);
+  border-radius: calc(var(--r-min) + var(--admin-padding, 32px));
+  border: var(--stroke) solid var(--border);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+/* Colored top bar: <div className="ui-card ui-card--accent" style={{ '--accent': '#3498db' }}> */
+.ui-card--accent { border-top: var(--stroke-accent) solid var(--accent, var(--brand-color)); }
+
+/* Grouped block inside a card (tinted background). */
+.ui-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  --pad: 18px;
+  padding: var(--pad);
+  border-radius: calc(var(--r-min) + var(--pad));
+  background: var(--bg-main);
+  border: var(--stroke) solid var(--border);
+}
+
+/* --- Form fields --- */
+
+.ui-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--in-r, var(--r-md));
+  border: var(--stroke) solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+}
+.ui-input:focus-visible { border-color: var(--brand-color); }
+.ui-input--sm { padding: 8px 10px; border-radius: var(--in-r, var(--r-sm)); font-size: 0.9rem; }
+.ui-input--lg { padding: 16px; border-radius: var(--in-r, var(--r-sm)); font-size: 1.5rem; }
+.ui-input--brand { border-color: var(--brand-color); }
+.ui-input.is-invalid { border-color: #e74c3c; }
+textarea.ui-input { resize: vertical; font-family: inherit; }
+
+.ui-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* --- Buttons --- */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--in-r, var(--r-sm));
+  border: var(--stroke) solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-btn--lg { padding: 16px; font-size: 1.1rem; }
+.ui-btn--xl { padding: 20px; font-size: 1.2rem; }
+.ui-btn--block { width: 100%; }
+.ui-btn--pill { border-radius: var(--r-pill); }
+/* Filled with the tone (brand by default). */
+.ui-btn--solid { background: var(--tone, var(--brand-color)); border-color: transparent; color: #fff; }
+/* Tone-colored outline and text. */
+.ui-btn--outline { background: transparent; border-color: var(--tone, var(--border)); color: var(--tone, var(--text-main)); }
+/* Selected toggle: tone outline over a light tone tint. */
+.ui-btn--soft { background: color-mix(in srgb, var(--tone, var(--brand-color)) 10%, var(--bg-main)); border-color: var(--tone, var(--brand-color)); color: var(--tone, var(--brand-color)); }
+.ui-btn--ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
+.ui-btn--dashed { background: transparent; border: var(--stroke-strong) dashed var(--tone, var(--brand-color)); color: var(--tone, var(--brand-color)); }
+
+/* Bare icon / × button. */
+.ui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* --- Pills / badges --- */
+
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--tone, var(--text-muted)) 14%, transparent);
+  color: var(--tone, var(--text-muted));
+}
+.ui-pill--solid { background: var(--tone, var(--brand-color)); color: #fff; }
+.ui-pill--outline { background: transparent; border: var(--stroke) solid var(--tone, var(--border)); }
+/* Small square-cornered tag ("PAID", "NEW"). */
+.ui-pill--tag { border-radius: var(--r-xs); padding: 1px 6px; font-size: 0.75rem; }
+
+/* --- Blocks --- */
+
+/* Tinted inner block, no border. Add ui-inset--bordered for a framed tile. */
+.ui-inset { --pad: 12px; padding: var(--pad); border-radius: calc(var(--r-min) + var(--pad)); background: var(--bg-main); }
+.ui-inset--bordered { border: var(--stroke) solid var(--border); }
+
+/* Framed block on the current surface (list rows, order cards). */
+.ui-tile { --pad: 12px; padding: var(--pad); border-radius: calc(var(--r-min) + var(--pad)); border: var(--stroke) solid var(--border); }
+.ui-tile--sm { --pad: 8px; }
+
+/* Tone-tinted message (success, warning…). */
+.ui-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  --pad: 12px;
+  padding: var(--pad);
+  border-radius: calc(var(--r-min) + var(--pad));
+  font-weight: 700;
+  background: color-mix(in srgb, var(--tone, var(--brand-color)) 10%, transparent);
+  color: var(--tone, var(--brand-color));
+  border: var(--stroke) solid color-mix(in srgb, var(--tone, var(--brand-color)) 30%, transparent);
+}
+/* Solid tone strip (status banners). */
+.ui-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--in-r, var(--r-sm));
+  font-weight: 800;
+  background: var(--tone, var(--brand-color));
+  color: #fff;
+}
+
+/* --- Modals --- */
+
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+}
+.ui-modal {
+  width: min(500px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  --pad: 24px;
+  padding: var(--pad);
+  border-radius: calc(var(--r-min) + var(--pad));
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-modal);
+}
+
+/* --- Concentric corners ---
+   Containers grow to fit what they hold: radius = --r-min + padding, so a
+   control sitting one padding in from the edge (radius --r-min) shares the
+   container's corner centre. Containers keep padding in --pad; override
+   '--pad' (not padding) inline to keep the math right. Controls inside any
+   container get --in-r = --r-min; ui-r-* utilities still win. */
+:is(.ui-card, .ui-modal, .ui-panel, .ui-inset, .ui-note, .ui-tile) > * { --in-r: var(--r-min); }

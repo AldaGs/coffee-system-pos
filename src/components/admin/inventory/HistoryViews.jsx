@@ -88,7 +88,7 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
 export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalItem }) {
   const { t } = useTranslation();
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
+    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
       <div className="ui-r-lg" style={{ background: 'var(--bg-surface)', padding: '24px', width: '100%', maxWidth: '800px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h3 style={{ margin: 0, color: '#8e44ad', display: 'flex', alignItems: 'center', gap: '8px' }}>

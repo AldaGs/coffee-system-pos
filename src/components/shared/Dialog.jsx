@@ -21,7 +21,7 @@ function Dialog({ uiDialog, closeDialog }) {
   return (
     <DialogPrimitive.Root open={uiDialog.isOpen} onOpenChange={(open) => { if (!open) closeDialog(); }}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="modal-overlay" style={{ zIndex: 9999 }}>
+        <DialogPrimitive.Overlay className="modal-overlay" style={{ zIndex: 'var(--z-dialog)' }}>
           <DialogPrimitive.Content
             className="modal-content fade-in"
             style={{ textAlign: 'center', maxWidth: '400px', background: 'var(--bg-surface)' }}

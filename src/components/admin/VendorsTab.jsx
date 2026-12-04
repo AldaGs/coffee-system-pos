@@ -560,7 +560,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
 
       {/* --- SHARE FORMAT CHOOSER --- */}
       {shareRow && (
-        <div onClick={() => setShareRow(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' }}>
+        <div onClick={() => setShareRow(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-overlay)', padding: '20px' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ ...card, marginBottom: 0, width: '100%', maxWidth: '420px', boxShadow: '0 12px 40px rgba(0,0,0,0.35)' }}>
             <h3 style={{ color: 'var(--text-main)', marginTop: 0 }}>{t('vendors.shareStatement')}</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: 0 }}>{shareRow.vendorName} · {range.from || ''} → {range.to || ''}</p>
@@ -614,7 +614,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
 
       {/* --- RECORD PAYMENT MODAL --- */}
       {payFor && (
-        <div onClick={() => setPayFor(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '20px' }}>
+        <div onClick={() => setPayFor(null)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-overlay)', padding: '20px' }}>
           <div onClick={(e) => e.stopPropagation()} style={{ ...card, marginBottom: 0, width: '100%', maxWidth: '420px', boxShadow: '0 12px 40px rgba(0,0,0,0.35)' }}>
             <h3 style={{ color: 'var(--text-main)', marginTop: 0 }}>{t('vendors.payTitle')}</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: 0 }}>

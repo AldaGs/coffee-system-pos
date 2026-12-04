@@ -82,7 +82,7 @@ function InfoTip({ text, section, label }) {
             top: pos.top,
             left: pos.left,
             width: pos.width,
-            zIndex: 1000,
+            zIndex: 'var(--z-overlay)',
             background: 'var(--bg-surface)',
             color: 'var(--text-main)',
             boxShadow: '0 10px 30px rgba(0,0,0,0.15)',

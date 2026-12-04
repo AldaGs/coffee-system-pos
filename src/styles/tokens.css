@@ -1,0 +1,84 @@
+/* Design tokens: every shared value lives here. Tone classes only set --tone. */
+
+:root {
+  /* Radius scale. Old inline values snap: 4/6 → xs, 8 → sm, 10/12 → md,
+     14/16 → lg, 18/20/24 → xl. */
+  --r-xxs: 4px;
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+  --r-pill: 9999px;
+
+  /* Strokes. Anything that used to be thicker than 1px is drawn at half width. */
+  --stroke: 1px;          /* hairline borders, unchanged */
+  --stroke-strong: 1px;   /* was 2px */
+  --stroke-accent: 2px;   /* was 4px (colored top bars on admin cards) */
+
+  /* Concentric corners: controls inside containers use --r-min and each
+     container's radius is --r-min + its padding (see "Concentric corners"). */
+  --r-min: var(--r-sm);
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.18);
+
+  /* Type scale. Inline font sizes snap to these in Phase 2 of the CSS migration. */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.85rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.5rem;
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-heavy: 800;   /* 900 folds into this */
+
+  /* Spacing scale (gaps, padding, margins). */
+  --sp-1: 4px;
+  --sp-2: 6px;
+  --sp-3: 8px;
+  --sp-4: 12px;
+  --sp-5: 16px;
+  --sp-6: 20px;
+  --sp-7: 24px;
+  --sp-8: 32px;
+
+  --shadow-pop: 0 4px 14px rgba(0, 0, 0, 0.3);   /* floating buttons */
+
+  /* Stacking layers, lowest to highest. Values match what the app used before
+     they became tokens; small local values (1–100) inside a component stay as numbers. */
+  --z-fab: 900;              /* floating buttons */
+  --z-scrim: 999;            /* invisible click-catcher under a menu */
+  --z-overlay: 1000;         /* modals, popovers */
+  --z-sheet: 1050;           /* register bottom sheet scrim */
+  --z-sheet-panel: 1060;     /* register bottom sheet */
+  --z-overlay-raised: 1100;  /* a modal opened over another */
+  --z-editor-ui: 1500;       /* floating controls inside full-screen editors */
+  --z-fullscreen: 2000;      /* full-screen panels (canvas editor, orders inbox) */
+  --z-fullscreen-dialog: 2200;
+  --z-editor: 3000;          /* full-screen editors and their pickers */
+  --z-nag: 4000;             /* upgrade nudge over the whole app */
+  --z-palette: 9000;         /* ⌘K command palette */
+  --z-dialog: 9999;          /* alerts/confirms; always on top of app UI */
+  --z-toast: 10000;
+  --z-update: 99999;         /* "new version" banner */
+}
+
+/* --- Tones: set --tone, then any ui- element tinted by it follows. --- */
+
+.tone-brand    { --tone: var(--brand-color); }
+.tone-success  { --tone: #27ae60; }   /* cash, confirm */
+.tone-info     { --tone: #2980b9; }   /* card */
+.tone-purple   { --tone: #8e44ad; }   /* transfer, discounts */
+.tone-danger   { --tone: #e74c3c; }
+.tone-warning  { --tone: #e67e22; }
+.tone-whatsapp { --tone: #25D366; }
+.tone-pink     { --tone: #ff1493; }   /* loyalty */
+.tone-sky      { --tone: #3498db; }   /* print */
+.tone-slate    { --tone: #34495e; }   /* CFDI */
+.tone-amber    { --tone: #f39c12; }
+.tone-crimson  { --tone: #c0392b; }

@@ -1,4 +1,4 @@
-export const overlay = { position: 'fixed', inset: 0, zIndex: 2000, background: '#0d1117', display: 'flex', flexDirection: 'column', color: 'white' };
+export const overlay = { position: 'fixed', inset: 0, zIndex: 'var(--z-fullscreen)', background: '#0d1117', display: 'flex', flexDirection: 'column', color: 'white' };
 export const topbar  = { display: 'flex', alignItems: 'center', gap: 8, rowGap: 6, padding: '10px 16px', background: '#161b22', borderBottom: '1px solid #30363d', flexWrap: 'wrap' };
 export const pageTabs = { display: 'flex', gap: 8, alignItems: 'center', padding: '6px 16px', background: '#0d1117', borderBottom: '1px solid #30363d', overflowX: 'auto' };
 export const mainRow  = { display: 'flex', flex: 1, minHeight: 0 };
@@ -13,7 +13,7 @@ export const stageArea = { flex: 1, display: 'flex', alignItems: 'safe center', 
 export const stageAreaNarrow = { ...stageArea, padding: 8, minHeight: 0 };
 export const propsPanel = { width: 300, padding: 16, background: '#161b22', borderLeft: '1px solid #30363d', overflowY: 'auto' };
 
-export const zoomWidget = { position: 'absolute', bottom: 16, left: 96, zIndex: 1500, display: 'flex', alignItems: 'center', gap: 2, background: 'rgba(22,27,34,0.92)', border: '1px solid #30363d', borderRadius: 10, padding: 4, boxShadow: '0 8px 24px rgba(0,0,0,0.4)' };
+export const zoomWidget = { position: 'absolute', bottom: 16, left: 96, zIndex: 'var(--z-editor-ui)', display: 'flex', alignItems: 'center', gap: 2, background: 'rgba(22,27,34,0.92)', border: '1px solid #30363d', borderRadius: 10, padding: 4, boxShadow: '0 8px 24px rgba(0,0,0,0.4)' };
 export const zoomBtn = { background: 'transparent', border: 'none', color: '#e6edf3', cursor: 'pointer', padding: '6px 8px', borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem' };
 // Bottom sheet on narrow: full width, capped height, its own scroll.
 export const propsPanelNarrow = { width: '100%', padding: 16, background: '#161b22', borderTop: '1px solid #30363d', overflowY: 'auto', maxHeight: '46vh', flexShrink: 0 };

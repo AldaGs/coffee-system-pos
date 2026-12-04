@@ -182,7 +182,7 @@ export default function FloorEditor({ floor, onClose, showAlert }) {
   });
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 3000, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-editor)', background: 'var(--bg-main)', display: 'flex', flexDirection: 'column' }}>
       {/* Toolbar */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', borderBottom: '1px solid var(--border)', background: 'var(--bg-card)' }}>
         <strong style={{ fontSize: '1rem', marginRight: '8px' }}>{floor.name || t('floors.plan')}</strong>

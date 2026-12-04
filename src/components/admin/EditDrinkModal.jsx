@@ -7,7 +7,7 @@ function EditDrinkModal({ editingDrink, setEditingDrink, menuData, toggleModifie
   if (!editingDrink) return null;
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 1000, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)' }}>
+    <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay)', background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)' }}>
       <div className="modal-content fade-in ui-r-2xl ui-border" style={{ maxWidth: '500px', background: 'var(--bg-surface)', padding: '32px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>

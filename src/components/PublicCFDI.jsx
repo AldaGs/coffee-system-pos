@@ -325,7 +325,7 @@ function PublicCFDI({ ticketId }) {
   if (error && !sale) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: '#f5f6fa', fontFamily: 'system-ui' }}>
-        <div className="ui-r-lg" style={{ background: 'white', padding: '40px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', textAlign: 'center' }}>
+        <div className="ui-r-lg" style={{ background: 'white', padding: '40px', boxShadow: 'var(--shadow-card)', textAlign: 'center' }}>
           <Icon
             icon={retryIn > 0 ? 'lucide:timer' : 'lucide:alert-circle'}
             style={{ fontSize: '3rem', color: retryIn > 0 ? '#f39c12' : '#e74c3c', marginBottom: '10px' }}
@@ -400,7 +400,7 @@ function PublicCFDI({ ticketId }) {
       `}</style>
       {/* Fills the viewport so the legal links always sit at the very bottom. */}
       <div style={{ minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
-      <div className="cfdi-page ui-r-lg" style={{ maxWidth: '600px', width: '100%', margin: '0 auto', background: 'white', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
+      <div className="cfdi-page ui-r-lg" style={{ maxWidth: '600px', width: '100%', margin: '0 auto', background: 'white', boxShadow: 'var(--shadow-card)', overflow: 'hidden' }}>
         
         <div style={{ background: 'linear-gradient(135deg, #3498db, #2980b9)', padding: '30px', color: 'white', textAlign: 'center' }}>
           <Icon icon="lucide:file-text" style={{ fontSize: '3rem', marginBottom: '10px' }} />

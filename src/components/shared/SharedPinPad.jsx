@@ -190,7 +190,7 @@ export default function SharedPinPad({
   if (variant === 'modal') {
     // safe center + overflow: on short viewports the pad scrolls instead of
     // getting its top and bottom clipped by the centering.
-    return <div className="modal-overlay" style={{ zIndex: 1000, alignItems: 'safe center', overflowY: 'auto', padding: 'clamp(12px, 2vh, 24px)' }}>{content}</div>;
+    return <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay)', alignItems: 'safe center', overflowY: 'auto', padding: 'clamp(12px, 2vh, 24px)' }}>{content}</div>;
   }
 
   return (

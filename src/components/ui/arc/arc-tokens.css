@@ -38,14 +38,14 @@
 }
 
 /* Toasts must float above the app's modals (which go up to z-index 9999). */
-section.arc { z-index: 10000; }
+section.arc { z-index: var(--z-toast); }
 /* Keep white text on the red fill in dark mode too (Arc uses the page background there). */
 button.arc[data-tone="danger"] { --hold-on-fill: #fff; }
 /* MoneyCounter inherits the surrounding text style instead of Arc's display size. */
 .arc-money > span { font: inherit; color: inherit; letter-spacing: inherit; line-height: inherit; }
 
 /* Admin ⌘K palette: a dimmed overlay with the palette near the top. */
-.arc-palette-overlay { position: fixed; inset: 0; z-index: 9000; display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; background: rgb(0 0 0 / .35); }
+.arc-palette-overlay { position: fixed; inset: 0; z-index: var(--z-palette); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; background: rgb(0 0 0 / .35); }
 .arc-palette-overlay > .arc { width: min(36rem, 100%); }
 body.dark-mode .arc { --series-1: #2f8be0; --series-2: #e66e00; --series-3: #a947cc; --series-4: #00a861; }
 

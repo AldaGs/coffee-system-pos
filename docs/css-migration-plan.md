@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04). Phase 0 done; Phase 1 next. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). Phases 0–1 done; Phase 2 next. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -143,6 +143,16 @@ Done when: a demo store loads in the preview, and the report and ratchet run in
     magic numbers 900, 1000, 1100, 2000, 9999 and 10000.
 
 Done when: no visual change, and the build and tests pass.
+
+**Done (2026-12-04).** `ui.css` now only imports `tokens.css`,
+`components.css` and `primitives.css`. A script confirmed the split kept every
+selector and declaration. Type, weight, spacing, `--shadow-pop` and 16 z-index
+layers were added; the layer values equal the old numbers, so stacking is
+unchanged. 60 z-index literals from 900 up (CSS and inline, including the
+canvas editor and Arc) now use `--z-*`, and the 11 copies of the admin card
+shadow use `--shadow-card`. The type and spacing tokens aren't used yet;
+Phase 2 adopts them. Checked on the demo store: register checkout modal and
+admin Analytics.
 
 ### Phase 2: Primitives by codemod
 

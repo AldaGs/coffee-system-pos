@@ -126,7 +126,7 @@ export default function ItemPicker({ menuData, onPick, onClose }) {
   );
 }
 
-const backdrop = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 3000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 };
+const backdrop = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 'var(--z-editor)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 };
 const dialog = { background: '#161b22', border: '1px solid #30363d', borderRadius: 12, padding: 18, width: 'min(600px, 100%)', maxHeight: '85vh', display: 'flex', flexDirection: 'column', color: 'white', gap: 12, boxShadow: '0 20px 60px rgba(0,0,0,0.5)' };
 const header = { display: 'flex', alignItems: 'center', justifyContent: 'space-between' };
 const iconCloseBtn = { background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', padding: 6, borderRadius: 6 };
