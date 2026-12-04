@@ -1,0 +1,102 @@
+/* GlobalPeriodsPanel: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  margin-top: var(--sp-4);
+  padding: 14px;
+  background: var(--bg-main);
+}
+
+.row {
+  padding: 2px 0;
+}
+
+.row2 {
+  margin-top: var(--sp-3);
+  padding-top: 10px;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.text {
+  margin: 10px 0 0 0;
+}
+
+.boxGlobalTitle {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  margin-bottom: var(--sp-7);
+}
+
+.globalTitle {
+  margin: 0 0 10px 0;
+}
+
+.globalDesc {
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.row3 {
+  padding: 10px 14px;
+  background: var(--bg-main);
+}
+
+.closePeriod {
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  padding: 10px var(--sp-6);
+}
+
+.text2 {
+  margin: 0 0 var(--sp-6) 0;
+}
+
+.box2 {
+  margin-bottom: var(--sp-6);
+}
+
+.boxSummary {
+  background: var(--bg-main);
+  padding: 10px 14px;
+}
+
+.Icon2 {
+  color: #27ae60;
+}
+
+.summary {
+  background: transparent;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.rowOn {
+  font-weight: bold;
+}
+
+.rowOff {
+  font-weight: normal;
+}
+
+.textOn {
+  color: var(--text-main);
+}
+
+.textOff {
+  color: var(--text-muted);
+}
+
+.rowClosePeriodOff {
+  margin-bottom: 0;
+}
+
+.closePeriodOn {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.closePeriodOff {
+  cursor: pointer;
+  opacity: 1;
+}

@@ -1,0 +1,111 @@
+/* DomainPanel: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxDomainTitle {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  margin-bottom: var(--sp-7);
+}
+
+.domainTitle {
+  margin: 0 0 10px 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.domainDesc {
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.rowDomainPlaceholder {
+  padding: 10px 14px;
+  background: var(--bg-main);
+}
+
+.unlink {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px var(--sp-6);
+}
+
+.Icon2 {
+  animation: spin 1s linear infinite;
+}
+
+.link {
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  padding: 10px var(--sp-6);
+}
+
+.text {
+  margin-top: var(--sp-4);
+}
+
+.row {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: var(--sp-5);
+}
+
+.boxDnsTitle {
+  margin-top: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--bg-main);
+}
+
+.dnsTitle {
+  margin: 0 0 var(--sp-3);
+}
+
+.dnsDesc {
+  margin: 0 0 var(--sp-4);
+}
+
+.boxDnsOptionA {
+  margin-bottom: var(--sp-5);
+}
+
+.dnsOptionA {
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.boxDnsType {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 6px 12px;
+  align-items: center;
+  background: var(--bg-surface);
+  padding: var(--sp-3);
+}
+
+.code {
+  background: var(--bg-main);
+  padding: 2px var(--sp-2);
+  font-family: monospace;
+}
+
+.rowDomainPlaceholderOn {
+  opacity: 0.7;
+}
+
+.rowDomainPlaceholderOff {
+  opacity: 1;
+}
+
+.unlinkOn {
+  opacity: 0.5;
+}
+
+.textOn {
+  color: #27ae60;
+}
+
+.textOff {
+  color: #e74c3c;
+}

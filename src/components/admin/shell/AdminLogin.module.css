@@ -1,0 +1,78 @@
+/* AdminLogin: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.centerLoginTitle {
+  height: 100dvh;
+  width: 100vw;
+  background-color: var(--bg-main);
+  font-family: system-ui;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.boxLoginTitle {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.center {
+  width: 80px;
+  height: 80px;
+  background: var(--brand-color);
+  margin: 0 auto var(--sp-7) auto;
+  box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+}
+
+.Icon {
+  font-size: 2.5rem;
+  color: white;
+}
+
+.loginTitle {
+  margin: 0;
+}
+
+.loginSubtitle {
+  margin-top: var(--sp-3);
+}
+
+.accessBtn {
+  padding: 18px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  margin-top: var(--sp-3);
+  box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+}
+
+.backToRegister {
+  background: none;
+  border: none;
+}
+
+/* Former shared style constants. */
+.field {
+  padding: var(--sp-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+}
+
+.label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.boxLoginTitle2 {
+  background: var(--bg-surface);
+  padding: 48px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}

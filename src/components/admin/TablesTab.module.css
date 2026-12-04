@@ -1,0 +1,66 @@
+/* TablesTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxTitle {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.boxTitle2 {
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  margin: 0 0 var(--sp-1);
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.subtitle {
+  margin: 0;
+}
+
+.rowNamePlaceholder {
+  padding: 10px var(--sp-4);
+  background: var(--bg-main);
+}
+
+.btnCreate {
+  padding: 10px var(--sp-5);
+  border: none;
+  background: var(--brand-color, #3498db);
+  color: #fff;
+}
+
+.boxEmpty {
+  text-align: center;
+  padding: 40px var(--sp-6);
+}
+
+.Icon2 {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+.empty {
+  margin: var(--sp-3) 0 0;
+}
+
+.rowTitleEdit {
+  padding: 14px var(--sp-5);
+  background: var(--bg-card);
+}
+
+.Icon3 {
+  color: var(--brand-color);
+  font-size: 1.3rem;
+}
+
+.btnCreateOn {
+  opacity: 1;
+}
+
+.btnCreateOff {
+  opacity: 0.5;
+}

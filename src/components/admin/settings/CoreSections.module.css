@@ -1,0 +1,134 @@
+/* CoreSections: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.businessTypeDesc {
+  margin-top: -2px;
+}
+
+.row {
+  background: var(--bg-main);
+  padding: var(--sp-3);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input2 {
+  width: 40px;
+  height: 40px;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+}
+
+.input3 {
+  font-family: monospace;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: var(--sp-1) 0;
+}
+
+.select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--sp-4);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.boxAppBranding {
+  padding-top: var(--sp-6);
+}
+
+.appBranding {
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.upload {
+  padding: 10px var(--sp-6);
+  background: var(--bg-main);
+}
+
+.input4 {
+  display: none;
+}
+
+.removeLogo {
+  background: rgba(231, 76, 60, 0.1);
+  border: none;
+  color: #e74c3c;
+  padding: 10px 15px;
+}
+
+.box {
+  padding: 15px;
+  background: var(--bg-main);
+  text-align: center;
+}
+
+.image {
+  max-height: 80px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.box2 {
+  padding: 30px;
+  background: var(--bg-main);
+  text-align: center;
+}
+
+.Icon2 {
+  font-size: 2rem;
+  margin-bottom: var(--sp-3);
+  opacity: 0.3;
+}
+
+.appLogoDesc {
+  line-height: 1.4;
+}
+
+.box3 {
+  position: relative;
+}
+
+.Icon3 {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.input5 {
+  width: 100%;
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) 38px;
+  background: var(--bg-main);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.accessGroupDesc {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.rowOn {
+  border: 1px solid var(--danger, #e53935);
+}
+
+.rowOff {
+  border: 1px solid var(--border);
+}

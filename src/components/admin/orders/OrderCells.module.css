@@ -1,0 +1,150 @@
+/* OrderCells: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  background: var(--bg-main);
+  padding: 2px var(--sp-3);
+}
+
+.voided {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  padding: var(--sp-2) var(--sp-4);
+  text-transform: uppercase;
+  border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+.partial {
+  background: rgba(243, 156, 18, 0.1);
+  color: #f39c12;
+  padding: var(--sp-2) var(--sp-4);
+  text-transform: uppercase;
+  border: 1px solid rgba(243, 156, 18, 0.2);
+}
+
+.completed {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27ae60;
+  padding: var(--sp-2) var(--sp-4);
+  text-transform: uppercase;
+  border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.row {
+  background: rgba(52, 152, 219, 0.1);
+  color: #2980b9;
+  padding: var(--sp-2) var(--sp-4);
+  text-transform: uppercase;
+  border: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.row2 {
+  background: rgba(155, 89, 182, 0.1);
+  color: #8e44ad;
+  padding: var(--sp-2) var(--sp-4);
+  text-transform: uppercase;
+  border: 1px solid rgba(155, 89, 182, 0.2);
+}
+
+.boxSubtotal {
+  text-align: inherit;
+}
+
+.row3 {
+  color: #27ae60;
+  justify-content: inherit;
+}
+
+.Icon {
+  font-size: 0.85rem;
+}
+
+.box {
+  letter-spacing: -1px;
+}
+
+.refundedLabel {
+  color: #e74c3c;
+  justify-content: inherit;
+}
+
+.rowBtnPrint {
+  justify-content: flex-end;
+}
+
+.btnBtnPrint {
+  padding: 10px;
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+  border: none;
+}
+
+.btnBtnShare {
+  padding: 10px;
+  background: rgba(230, 126, 34, 0.1);
+  color: #e67e22;
+  border: none;
+}
+
+.btnBtnWA {
+  padding: 10px;
+  background: rgba(37, 211, 102, 0.1);
+  color: #25D366;
+  border: none;
+}
+
+.btn {
+  padding: 10px;
+  background: var(--bg-main);
+  color: #34495e;
+}
+
+.row4 {
+  padding: var(--sp-4) var(--sp-6);
+  background: rgba(52, 152, 219, 0.05);
+  color: #2980b9;
+  border: 1px solid rgba(52, 152, 219, 0.2);
+  transition: 0.2s;
+}
+
+.btnReopen {
+  padding: var(--sp-4) var(--sp-6);
+  background: rgba(41, 128, 185, 0.05);
+  color: #2980b9;
+  border: 1px solid rgba(41, 128, 185, 0.2);
+  transition: 0.2s;
+  text-transform: uppercase;
+}
+
+.btnRefund {
+  padding: var(--sp-4) var(--sp-6);
+  transition: 0.2s;
+  text-transform: uppercase;
+}
+
+.boxOn {
+  text-decoration: line-through;
+}
+
+.boxOff {
+  text-decoration: none;
+}
+
+.btnRefundOn {
+  background: var(--bg-main);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btnRefundOff {
+  background: rgba(231, 76, 60, 0.05);
+  color: #e74c3c;
+  cursor: pointer;
+}
+
+.btnRefundOn2 {
+  border: 1px solid transparent;
+}
+
+.btnRefundOff2 {
+  border: 1px solid rgba(231, 76, 60, 0.2);
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import InfoTip from '../../shared/InfoTip';
 import { useTranslation } from '../../../hooks/useTranslation';
+import s from './PublicMenuContent.module.css';
 
 // Per-item public-menu metadata (roast date + WhatsApp link), edited here in
 // the Menús Públicos tab rather than the catalog/register item form — these
@@ -20,27 +21,27 @@ export function PublicMenuContent({ menuData, onSet }) {
   const hasItems = categoryOrder.some(c => (categories[c] || []).length > 0);
 
   return (
-    <div className="ui-border ui-r-card" style={{ background: 'var(--bg-surface)', marginTop: 24, overflow: 'hidden' }}>
-      <button onClick={() => setExpanded(e => !e)} className="ui-row ui-spread ui-gap-4 ui-text-main ui-clickable" style={{ width: '100%', padding: 20, background: 'transparent', border: 'none' }}>
+    <div className={`ui-border ui-r-card ${s.boxContentTitle}`}>
+      <button onClick={() => setExpanded(e => !e)} className={`ui-row ui-spread ui-gap-4 ui-text-main ui-clickable ${s.rowContentTitle}`}>
         <span className="ui-row ui-gap-4 ui-fs-md ui-fw-heavy">
-          <Icon icon="lucide:calendar-clock" style={{ color: 'var(--brand-color)' }} />
+          <Icon icon="lucide:calendar-clock" className={s.Icon} />
           {t('menusTab.contentTitle')}
         </span>
         <Icon icon={expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'} />
       </button>
       {expanded && (
-        <div className="ui-sep-t ui-stack ui-gap-6" style={{ padding: 20 }}>
-          <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
+        <div className={`ui-sep-t ui-stack ui-gap-6 ${s.stackContentDesc}`}>
+          <p className={`ui-text-muted ui-fs-sm ${s.contentDesc}`}>
             {t('menusTab.contentDesc')}{' '}
             <InfoTip text={t('menusTab.contentInfo')} section="menus" />
           </p>
-          {!hasItems && <p className="ui-text-muted" style={{ margin: 0 }}>{t('menusTab.noItems')}</p>}
+          {!hasItems && <p className={`ui-text-muted ${s.contentDesc}`}>{t('menusTab.noItems')}</p>}
           {categoryOrder.map(cat => {
             const items = categories[cat] || [];
             if (items.length === 0) return null;
             return (
               <div key={cat} className="ui-stack ui-gap-4">
-                <div className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>{cat}</div>
+                <div className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.box}`}>{cat}</div>
                 {items.map(item => <PublicItemRow key={item.id} item={item} onSet={onSet} />)}
               </div>
             );
@@ -65,17 +66,17 @@ function PublicItemRow({ item, onSet }) {
   };
 
   return (
-    <div className="ui-r-md ui-border ui-row ui-wrap ui-gap-4" style={{ padding: '10px 12px', background: 'var(--bg-main)' }}>
-      <div className="ui-row ui-gap-3" style={{ minWidth: 160, flex: '1 1 160px' }}>
+    <div className={`ui-r-md ui-border ui-row ui-wrap ui-gap-4 ${s.rowDateTitle}`}>
+      <div className={`ui-row ui-gap-3 ${s.row}`}>
         <span className="ui-fs-lg" aria-hidden>{item.emoji || '•'}</span>
-        <span className="ui-text-main ui-fw-bold" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
+        <span className={`ui-text-main ui-fw-bold ${s.text}`}>{item.name}</span>
       </div>
       <input
         type="date"
         value={item.roastDate || ''}
         onChange={(e) => onSet(item.id, { roastDate: e.target.value })}
         title={t('menusTab.dateTitle')}
-        className="ui-r-md ui-border ui-text-main ui-fw-bold" style={{ padding: '10px 12px', background: 'var(--bg-surface)', outline: 'none' }}
+        className={`ui-r-md ui-border ui-text-main ui-fw-bold ${s.inputDateTitle}`}
       />
       <input
         type="url"
@@ -85,7 +86,7 @@ function PublicItemRow({ item, onSet }) {
         onBlur={commitWa}
         placeholder="https://wa.me/52..."
         title={t('menusTab.waTitle')}
-        className="ui-r-md ui-border ui-text-main ui-fw-bold" style={{ flex: '2 1 220px', minWidth: 180, padding: '10px 12px', background: 'var(--bg-surface)', outline: 'none' }}
+        className={`ui-r-md ui-border ui-text-main ui-fw-bold ${s.inputWaTitle}`}
       />
     </div>
   );

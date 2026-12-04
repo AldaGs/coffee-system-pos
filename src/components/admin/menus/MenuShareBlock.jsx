@@ -5,7 +5,8 @@ import { storedProjectRef } from '../../../utils/projectRef';
 import QRCode from 'qrcode';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useFlash } from '../../../hooks/useFlash';
-import { btnSecondary } from './menuShared';
+import ms from './menuShared.module.css';
+import s from './MenuShareBlock.module.css';
 
 // Per-menu deep link: /menu?p=<ref>&m=<id>. Each non-live menu gets its own
 // block so a shop can print one QR per menu (Brunch QR always shows brunch
@@ -57,33 +58,33 @@ export function MenuShareBlock({ menu }) {
 
   if (!link) {
     return (
-      <div className="ui-sep-t ui-text-muted ui-fs-sm" style={{ padding: 18, background: 'var(--bg-main)' }}>
+      <div className={`ui-sep-t ui-text-muted ui-fs-sm ${s.noCredentials}`}>
         {t('menusTab.noCredentials')}
       </div>
     );
   }
 
   return (
-    <div className="ui-sep-t ui-row ui-wrap ui-gap-5" style={{ padding: 18, background: 'var(--bg-main)' }}>
-      <canvas ref={canvasRef} className="ui-r-sm" style={{ background: 'white', padding: 4 }} />
-      <div className="ui-stack ui-gap-3 ui-flex-1" style={{ minWidth: 220 }}>
-        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+    <div className={`ui-sep-t ui-row ui-wrap ui-gap-5 ${s.noCredentials}`}>
+      <canvas ref={canvasRef} className={`ui-r-sm ${s.canvas}`} />
+      <div className={`ui-stack ui-gap-3 ui-flex-1 ${s.stackDirectLink}`}>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.directLink}`}>
           {t('menusTab.directLink')}
         </p>
-        <p className="ui-text-muted ui-fs-xs" style={{ margin: 0 }}>
+        <p className={`ui-text-muted ui-fs-xs ${s.text}`}>
           {t('menusTab.directLinkDesc').split('{name}').map((part, i) => i === 0 ? part : <span key={i}><strong>{menu.name}</strong>{part}</span>)}
         </p>
-        <div className="ui-r-sm ui-border ui-row ui-gap-3" style={{ background: 'var(--bg-surface)', padding: '8px 10px' }}>
-          <code className="ui-flex-1 ui-text-main ui-fs-xs" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{link}</code>
-          <button onClick={copy} style={{ ...btnSecondary, padding: '6px 10px', fontSize: '0.78rem' }}>
+        <div className={`ui-r-sm ui-border ui-row ui-gap-3 ${s.row}`}>
+          <code className={`ui-flex-1 ui-text-main ui-fs-xs ${s.row2}`}>{link}</code>
+          <button onClick={copy} className={`${ms.btnSecondary} ${s.btn}`}>
             <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} /> {copied ? t('menusTab.copied') : t('menusTab.copy')}
           </button>
         </div>
         <div className="ui-flex ui-gap-3">
-          <button onClick={downloadQr} style={{ ...btnSecondary, alignSelf: 'flex-start' }}>
+          <button onClick={downloadQr} className={`${ms.btnSecondary} ${s.btn2}`}>
             <Icon icon="lucide:image" /> PNG
           </button>
-          <button onClick={downloadQrSvg} style={{ ...btnSecondary, alignSelf: 'flex-start' }}>
+          <button onClick={downloadQrSvg} className={`${ms.btnSecondary} ${s.btn2}`}>
             <Icon icon="lucide:move-diagonal" /> SVG
           </button>
         </div>

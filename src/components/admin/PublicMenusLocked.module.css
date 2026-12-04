@@ -1,0 +1,37 @@
+/* PublicMenusLocked: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.publicMenus {
+  margin: 0;
+}
+
+.boxTitle {
+  max-width: 560px;
+  border: 1px solid rgba(52, 152, 219, 0.25);
+  padding: 28px;
+  background-color: rgba(52, 152, 219, 0.06);
+}
+
+.title {
+  margin-top: 0;
+}
+
+.Icon {
+  color: #3498db;
+}
+
+.body {
+  line-height: 1.5;
+  margin-bottom: var(--sp-6);
+}
+
+.cta {
+  width: 100%;
+  padding: 14px;
+  background: #099b46;
+  color: white;
+  border: none;
+}
+
+.boxPublicMenus {
+  margin-bottom: var(--sp-8);
+}

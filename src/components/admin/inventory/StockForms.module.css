@@ -1,0 +1,92 @@
+/* StockForms: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxReceiveTitle {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.receiveTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-6);
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.itemName {
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.input {
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.btnSave {
+  padding: var(--sp-4) var(--sp-7);
+  background: #2ecc71;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);
+}
+
+.boxTrackBatches {
+  margin-top: 18px;
+  padding-top: var(--sp-5);
+}
+
+.Icon2 {
+  color: #16a085;
+}
+
+.rowMadeDate {
+  margin-top: 14px;
+}
+
+.boxMadeDate {
+  flex: 1 1 180px;
+}
+
+.boxRoastTitle {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  border: 1px solid #e67e22;
+  box-shadow: 0 10px 20px rgba(230, 126, 34, 0.05);
+}
+
+.roastTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-6);
+  color: #e67e22;
+}
+
+.boxRawMaterial {
+  min-width: 150px;
+}
+
+.btnProcess {
+  padding: var(--sp-4) var(--sp-7);
+  background: #e67e22;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.2);
+}
+
+.boxItemName {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr auto;
+  align-items: flex-end;
+}
+
+.boxRawMaterial2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: flex-end;
+}

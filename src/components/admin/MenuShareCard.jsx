@@ -16,6 +16,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { supabase } from '../../supabaseClient';
 import { readCustomDomain, persistCustomDomain, menuBaseUrl, orderBaseUrl, backfillCustomDomain } from '../../utils/customDomainSync';
 import { useFlash } from '../../hooks/useFlash';
+import s from './MenuShareCard.module.css';
 
 const QR_SIZE = 180;       // rendered size in the card
 const QR_DOWNLOAD_SIZE = 1024; // larger version for the downloaded PNG
@@ -224,22 +225,22 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
   };
 
   return (
-    <div style={cardStyle}>
-      <h3 style={{ ...titleStyle, cursor: 'pointer', marginBottom: open ? 8 : 16 }} onClick={toggleOpen} aria-expanded={open}>
+    <div className={s.card}>
+      <h3 className={`${s.title} ${s.title2}`} style={{ marginBottom: open ? 8 : 16 }} onClick={toggleOpen} aria-expanded={open}>
         <Icon icon="lucide:qr-code" style={{ color: brand }} />
         {isOrder ? t('oo.linkTitle') : t('share.title')}
-        <Icon icon={open ? 'lucide:chevron-up' : 'lucide:chevron-down'} style={{ marginLeft: 'auto', color: 'var(--text-muted)' }} />
+        <Icon icon={open ? 'lucide:chevron-up' : 'lucide:chevron-down'} className={s.Icon} />
       </h3>
-      {open && <p style={descStyle}>{isOrder ? t('oo.linkDesc') : t('share.desc')}</p>}
+      {open && <p className={s.desc}>{isOrder ? t('oo.linkDesc') : t('share.desc')}</p>}
 
       {uploading && (
-        <div style={uploadingBarStyle}>
-          <Icon icon="lucide:loader" style={{ animation: 'spin 1s linear infinite', fontSize: '1.1rem' }} />
+        <div className={s.uploadingBar}>
+          <Icon icon="lucide:loader" className={s.Icon2} />
           <span>Generando enlace corto…</span>
         </div>
       )}
 
-      <div style={rowStyle}>
+      <div className={s.row_}>
         {open && <canvas
           ref={canvasRef}
           width={QR_SIZE}
@@ -248,20 +249,20 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           aria-label={t('share.qrAlt')}
         />}
 
-        <div style={controlsStyle}>
-          {open && <label style={labelStyle}>{t('share.urlLabel')}</label>}
-          <div style={urlRowStyle}>
+        <div className={s.controls}>
+          {open && <label className={s.label}>{t('share.urlLabel')}</label>}
+          <div className={s.urlRow}>
             <input
               readOnly
               value={uploading ? 'Generando…' : (menuUrl || '')}
               onFocus={(e) => e.target.select()}
-              style={urlInputStyle}
+ className={s.urlInput}
             />
             <button
               type="button"
               onClick={handleCopy}
               disabled={uploading || !menuUrl}
-              style={{ ...buttonStyle, background: brand, opacity: uploading ? 0.5 : 1 }}
+              className={s.button} style={{ background: brand, opacity: uploading ? 0.5 : 1 }}
               title={t('share.copy')}
             >
               <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} />
@@ -270,12 +271,12 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           </div>
 
           {open && <>
-          <div className="ui-flex ui-gap-3" style={{ marginTop: 12 }}>
+          <div className={`ui-flex ui-gap-3 ${s.rowDownload}`}>
             <button
               type="button"
               onClick={handleDownload}
               disabled={uploading || !menuUrl}
-              style={{ ...buttonStyle, background: 'transparent', color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
+              className={`${s.button} ${s.download}`} style={{ color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
             >
               <Icon icon="lucide:image" />
               {t('share.download')} (PNG)
@@ -284,7 +285,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               type="button"
               onClick={handleDownloadSvg}
               disabled={uploading || !menuUrl}
-              style={{ ...buttonStyle, background: 'transparent', color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
+              className={`${s.button} ${s.download}`} style={{ color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
             >
               <Icon icon="lucide:move-diagonal" />
               SVG
@@ -292,44 +293,44 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           </div>
 
           {missingCreds && (
-            <p style={errorTextStyle}>
+            <p className={s.errorText}>
               Configura las credenciales de Supabase para generar el enlace público.
             </p>
           )}
           {clipboardFailed && (
-            <p style={errorTextStyle}>{t('share.copyFallback')}</p>
+            <p className={s.errorText}>{t('share.copyFallback')}</p>
           )}
           {error && (
-            <p style={errorTextStyle}>{error}</p>
+            <p className={s.errorText}>{error}</p>
           )}
 
           {/* Custom Domain Section */}
-          <div className="ui-sep-t" style={{ marginTop: 24, paddingTop: 24 }}>
-            <label style={{ ...labelStyle, display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div className={`ui-sep-t ${s.box}`}>
+            <label className={`${s.label} ${s.label2}`}>
               <Icon icon="lucide:globe" style={{ color: brand }} />
               Dominio Personalizado
             </label>
-            <p className="ui-text-muted ui-fs-sm" style={{ margin: '0 0 12px' }}>
+            <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
               Usa tu propio dominio (ej. {isOrder ? 'pedidos' : 'menu'}.micafe.com).
             </p>
-            <div style={urlRowStyle}>
+            <div className={s.urlRow}>
               <input
                 type="text"
                 placeholder={`${isOrder ? 'pedidos' : 'menu'}.micafe.com`}
                 value={customDomain}
                 onChange={e => setCustomDomain(e.target.value)}
                 readOnly={!!linkedDomain}
-                style={{ ...urlInputStyle, opacity: linkedDomain ? 0.7 : 1 }}
+                className={s.urlInput} style={{ opacity: linkedDomain ? 0.7 : 1 }}
               />
               {linkedDomain ? (
                 <button
                   type="button"
                   onClick={handleRemoveDomain}
                   disabled={isRemovingDomain}
-                  style={{ ...buttonStyle, background: '#e74c3c', opacity: isRemovingDomain ? 0.5 : 1 }}
+                  className={`${s.button} ${s.btn}`} style={{ opacity: isRemovingDomain ? 0.5 : 1 }}
                 >
                   {isRemovingDomain ? (
-                    <Icon icon="lucide:loader" style={{ animation: 'spin 1s linear infinite' }} />
+                    <Icon icon="lucide:loader" className={s.Icon3} />
                   ) : (
                     <Icon icon="lucide:trash" />
                   )}
@@ -340,10 +341,10 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
                   type="button"
                   onClick={handleAddDomain}
                   disabled={isAddingDomain || !customDomain}
-                  style={{ ...buttonStyle, background: brand, opacity: (isAddingDomain || !customDomain) ? 0.5 : 1 }}
+                  className={s.button} style={{ background: brand, opacity: (isAddingDomain || !customDomain) ? 0.5 : 1 }}
                 >
                   {isAddingDomain ? (
-                    <Icon icon="lucide:loader" style={{ animation: 'spin 1s linear infinite' }} />
+                    <Icon icon="lucide:loader" className={s.Icon3} />
                   ) : (
                     <Icon icon="lucide:plus" />
                   )}
@@ -352,7 +353,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               )}
             </div>
             {domainStatus && (
-              <p className="ui-fs-sm" style={{ marginTop: 8, color: domainStatus.success ? '#27ae60' : '#e74c3c' }}>
+              <p className={`ui-fs-sm ${s.text2} ${(domainStatus.success) ? s.textOn : s.textOff}`}>
                 {domainStatus.message}
               </p>
             )}
@@ -360,50 +361,50 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
             <button 
                type="button" 
                onClick={() => setIsHelpOpen(!isHelpOpen)}
-               className="ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-clickable" style={{ background: 'none', border: 'none', padding: 0, marginTop: 16 }}
+               className={`ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-clickable ${s.row}`}
             >
               <Icon icon={isHelpOpen ? "lucide:chevron-up" : "lucide:chevron-down"} />
               {isHelpOpen ? "Ocultar instrucciones DNS" : "Mostrar instrucciones DNS"}
             </button>
 
             {isHelpOpen && (
-              <div className="ui-r-md ui-border" style={{ marginTop: 12, padding: 16, background: 'var(--bg-main)' }}>
-              <p className="ui-text-main ui-fs-sm ui-fw-bold" style={{ margin: '0 0 8px' }}>Ayuda: Registros DNS</p>
-              <p className="ui-text-muted ui-fs-sm" style={{ margin: '0 0 12px' }}>
+              <div className={`ui-r-md ui-border ${s.box2}`}>
+              <p className={`ui-text-main ui-fs-sm ui-fw-bold ${s.text3}`}>Ayuda: Registros DNS</p>
+              <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
                 Configura tu DNS en tu proveedor (Hostinger, GoDaddy, etc.) según lo que quieras usar:
               </p>
 
-              <div style={{ marginBottom: 16 }}>
-                <strong className="ui-text-main ui-fs-sm" style={{ display: 'block', marginBottom: 6 }}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
-                <div className="ui-r-sm ui-border ui-fs-sm" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
+              <div className={s.box3}>
+                <strong className={`ui-text-main ui-fs-sm ${s.strong}`}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
+                <div className={`ui-r-sm ui-border ui-fs-sm ${s.box4}`}>
                   <strong className="ui-text-muted">Tipo</strong>
                   <strong className="ui-text-muted">Nombre</strong>
                   <strong className="ui-text-muted">Valor / Objetivo</strong>
                   
-                  <code style={codeStyle}>CNAME</code>
-                  <code style={codeStyle}>{isOrder ? 'pedidos' : 'menu'}</code>
-                  <code style={codeStyle}>cname.vercel-dns.com.</code>
+                  <code className={s.code}>CNAME</code>
+                  <code className={s.code}>{isOrder ? 'pedidos' : 'menu'}</code>
+                  <code className={s.code}>cname.vercel-dns.com.</code>
 
-                  <code style={codeStyle}>TXT</code>
-                  <code style={codeStyle}>_tinypos.{isOrder ? 'pedidos' : 'menu'}</code>
-                  <code style={codeStyle}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
+                  <code className={s.code}>TXT</code>
+                  <code className={s.code}>_tinypos.{isOrder ? 'pedidos' : 'menu'}</code>
+                  <code className={s.code}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
                 </div>
               </div>
 
               <div>
-                <strong className="ui-text-main ui-fs-sm" style={{ display: 'block', marginBottom: 6 }}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
-                <div className="ui-r-sm ui-border ui-fs-sm" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
+                <strong className={`ui-text-main ui-fs-sm ${s.strong}`}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
+                <div className={`ui-r-sm ui-border ui-fs-sm ${s.box4}`}>
                   <strong className="ui-text-muted">Tipo</strong>
                   <strong className="ui-text-muted">Nombre</strong>
                   <strong className="ui-text-muted">Valor / Objetivo</strong>
                   
-                  <code style={codeStyle}>A</code>
-                  <code style={codeStyle}>@</code>
-                  <code style={codeStyle}>76.76.21.21</code>
+                  <code className={s.code}>A</code>
+                  <code className={s.code}>@</code>
+                  <code className={s.code}>76.76.21.21</code>
 
-                  <code style={codeStyle}>TXT</code>
-                  <code style={codeStyle}>_tinypos</code>
-                  <code style={codeStyle}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
+                  <code className={s.code}>TXT</code>
+                  <code className={s.code}>_tinypos</code>
+                  <code className={s.code}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
                 </div>
               </div>
               </div>
@@ -416,52 +417,10 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
   );
 }
 
-const cardStyle = {
-  background: 'var(--bg-surface)',
-  padding: 'var(--admin-padding, 24px)',
-  borderRadius: 'var(--admin-card-radius, 16px)',
-  border: '1px solid var(--border)',
-  boxShadow: 'var(--shadow-card)',
-  marginTop: 24
-};
 
-const titleStyle = {
-  marginTop: 0,
-  marginBottom: 8,
-  color: 'var(--text-main)',
-  display: 'flex',
-  alignItems: 'center',
-  gap: 10,
-  fontSize: '1.2rem',
-  fontWeight: 800
-};
 
-const descStyle = {
-  margin: '0 0 24px',
-  color: 'var(--text-muted)',
-  fontSize: '0.95rem'
-};
 
-const uploadingBarStyle = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 10,
-  padding: '10px 16px',
-  marginBottom: 16,
-  borderRadius: 'var(--r-md)',
-  background: 'var(--bg-main)',
-  border: '1px solid var(--border)',
-  color: 'var(--text-muted)',
-  fontSize: '0.9rem',
-  fontWeight: 600
-};
 
-const rowStyle = {
-  display: 'flex',
-  gap: 24,
-  alignItems: 'flex-start',
-  flexWrap: 'wrap'
-};
 
 const qrStyle = {
   width: QR_SIZE,
@@ -473,69 +432,11 @@ const qrStyle = {
   flexShrink: 0
 };
 
-const controlsStyle = {
-  flex: 1,
-  minWidth: 240,
-  display: 'flex',
-  flexDirection: 'column'
-};
 
-const labelStyle = {
-  fontSize: '0.85rem',
-  fontWeight: 'bold',
-  color: 'var(--text-muted)',
-  marginBottom: 8
-};
 
-const urlRowStyle = {
-  display: 'flex',
-  gap: 8,
-  flexWrap: 'wrap'
-};
 
-const urlInputStyle = {
-  flex: 1,
-  minWidth: 0,
-  padding: '12px 14px',
-  borderRadius: 'var(--r-md)',
-  border: '1px solid var(--border)',
-  background: 'var(--bg-main)',
-  color: 'var(--text-main)',
-  outline: 'none',
-  fontFamily: 'ui-monospace, SFMono-Regular, monospace',
-  fontSize: '0.9rem',
-  fontWeight: 600
-};
 
-const buttonStyle = {
-  padding: '12px 16px',
-  border: 'none',
-  borderRadius: 'var(--r-md)',
-  color: 'white',
-  fontWeight: 800,
-  cursor: 'pointer',
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 8,
-  fontSize: '0.95rem'
-};
 
-const errorTextStyle = {
-  marginTop: 12,
-  marginBottom: 0,
-  fontSize: '0.85rem',
-  color: '#e74c3c',
-  fontWeight: 600
-};
 
-const codeStyle = {
-  background: 'var(--bg-surface)',
-  padding: '4px 8px',
-  borderRadius: 'var(--r-xs)',
-  border: '1px solid var(--border)',
-  color: 'var(--text-main)',
-  fontFamily: 'ui-monospace, SFMono-Regular, monospace',
-  userSelect: 'all'
-};
 
 export default MenuShareCard;

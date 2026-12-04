@@ -1,0 +1,115 @@
+/* EditDrinkModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.rowTitle {
+  margin-bottom: var(--sp-7);
+}
+
+.center {
+  height: 48px;
+  width: 48px;
+  background: var(--bg-main);
+}
+
+.Icon {
+  font-size: 1.5rem;
+  color: var(--brand-color);
+}
+
+.title {
+  margin: 0;
+}
+
+.center2 {
+  background: var(--bg-main);
+  width: 40px;
+  height: 40px;
+}
+
+.Icon2 {
+  font-size: 1.2rem;
+}
+
+.subtitle {
+  margin-bottom: var(--sp-8);
+  line-height: 1.5;
+}
+
+.stack {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: var(--sp-3);
+}
+
+.row {
+  padding: var(--sp-6);
+  transition: all 0.2s;
+}
+
+.center3 {
+  position: relative;
+}
+
+.input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--brand-color);
+}
+
+.text {
+  text-transform: capitalize;
+}
+
+.Icon3 {
+  margin-left: auto;
+  color: var(--brand-color);
+  font-size: 1.2rem;
+}
+
+.btnDone {
+  width: 100%;
+  padding: 18px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  margin-top: var(--sp-8);
+  box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+}
+
+.boxTitle {
+  z-index: var(--z-overlay);
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+}
+
+.boxTitle2 {
+  max-width: 500px;
+  background: var(--bg-surface);
+  padding: var(--sp-8);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.rowOn {
+  background: rgba(52, 152, 219, 0.05);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
+}
+
+.rowOff {
+  background: var(--bg-main);
+  box-shadow: none;
+}
+
+.textOn {
+  color: var(--text-main);
+}
+
+.textOff {
+  color: var(--text-muted);
+}
+
+.rowOn2 {
+  border: 1px solid var(--brand-color);
+}
+
+.rowOff2 {
+  border: 1px solid var(--border);
+}

@@ -12,6 +12,7 @@ import EmailPanel from './cfdi/EmailPanel';
 import DomainPanel from './cfdi/DomainPanel';
 import RequestCard from './cfdi/RequestCard';
 import { ReopenModal, FolioModal } from './cfdi/CfdiModals';
+import s from './CfdiTab.module.css';
 
 function CfdiTab({ showAlert, showConfirm }) {
   const { t, lang } = useTranslation();
@@ -29,31 +30,31 @@ function CfdiTab({ showAlert, showConfirm }) {
 
   return (
     <div className="admin-tab">
-      <div className="tab-header ui-row ui-spread ui-wrap ui-gap-4" style={{ marginBottom: '24px' }}>
+      <div className={`tab-header ui-row ui-spread ui-wrap ui-gap-4 ${s.rowCfdi}`}>
         <div>
-          <h2 className="ui-row ui-gap-4 ui-text-main ui-fs-2xl" style={{ margin: '0 0 5px 0' }}>
-            <Icon icon="lucide:file-text" style={{ color: 'var(--brand-color)' }} />
+          <h2 className={`ui-row ui-gap-4 ui-text-main ui-fs-2xl ${s.cfdi}`}>
+            <Icon icon="lucide:file-text" className={s.Icon} />
             {t('admin.cfdi')}
           <InfoTip text={t('pageInfo.cfdi')} section="cfdi" />
           </h2>
-          <p className="ui-text-muted" style={{ margin: 0 }}>{t('cfdiTab.subtitle')}</p>
+          <p className={`ui-text-muted ${s.subtitle}`}>{t('cfdiTab.subtitle')}</p>
         </div>
-        <div className="ui-flex ui-wrap ui-gap-4" style={{ flex: '0 1 auto', justifyContent: 'flex-end' }}>
-          <button onClick={() => setShowGlobalConfig(!showGlobalConfig)} className="ui-border ui-r-sm ui-center ui-gap-3 ui-text-main ui-clickable" style={{ background: 'transparent', padding: '10px 16px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
+        <div className={`ui-flex ui-wrap ui-gap-4 ${s.rowBtnGlobal}`}>
+          <button onClick={() => setShowGlobalConfig(!showGlobalConfig)} className={`ui-border ui-r-sm ui-center ui-gap-3 ui-text-main ui-clickable ${s.btnGlobal}`}>
             <Icon icon="lucide:calendar-check" />
             {t('cfdiTab.btnGlobal')}
           </button>
           {emailStatus && (
-            <button onClick={() => setShowEmailConfig(!showEmailConfig)} className="ui-border ui-r-sm ui-center ui-gap-3 ui-text-main ui-clickable" style={{ background: 'transparent', padding: '10px 16px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
+            <button onClick={() => setShowEmailConfig(!showEmailConfig)} className={`ui-border ui-r-sm ui-center ui-gap-3 ui-text-main ui-clickable ${s.btnGlobal}`}>
               <Icon icon="lucide:mail" />
               {t('cfdiTab.btnEmail')}
             </button>
           )}
-          <button onClick={() => setShowDomainConfig(!showDomainConfig)} className="ui-border ui-r-sm ui-center ui-gap-3 ui-text-main ui-clickable" style={{ background: 'transparent', padding: '10px 16px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
+          <button onClick={() => setShowDomainConfig(!showDomainConfig)} className={`ui-border ui-r-sm ui-center ui-gap-3 ui-text-main ui-clickable ${s.btnGlobal}`}>
             <Icon icon="lucide:globe" />
             {t('cfdiTab.btnDomain')}
           </button>
-          <button onClick={fetchRequests} disabled={loading} className="ui-border ui-r-sm ui-center ui-gap-3 ui-shrink-0 ui-text-main ui-clickable" style={{ background: 'var(--bg-surface)', padding: '10px 16px' }}>
+          <button onClick={fetchRequests} disabled={loading} className={`ui-border ui-r-sm ui-center ui-gap-3 ui-shrink-0 ui-text-main ui-clickable ${s.center}`}>
             <Icon icon="lucide:refresh-cw" className={loading ? 'spin' : ''} />
           </button>
         </div>
@@ -63,26 +64,26 @@ function CfdiTab({ showAlert, showConfirm }) {
       {showEmailConfig && emailStatus && <EmailPanel email={email} t={t} />}
       {showDomainConfig && <DomainPanel domain={domain} t={t} />}
 
-      <div className="ui-flex ui-gap-4" style={{ marginBottom: '20px' }}>
+      <div className={`ui-flex ui-gap-4 ${s.rowTabPending}`}>
         <button 
           onClick={() => setFilter('pending')}
-          className="ui-r-sm ui-fw-bold ui-clickable" style={{ padding: '10px 20px', background: filter === 'pending' ? 'var(--brand-color)' : 'var(--bg-surface)', color: filter === 'pending' ? 'white' : 'var(--text-muted)', border: filter === 'pending' ? 'none' : '1px solid var(--border)' }}
+          className={`ui-r-sm ui-fw-bold ui-clickable ${s.tabPending} ${(filter === 'pending') ? s.tabPendingOn : s.tabPendingOff}`}
         >
           {t('cfdiTab.tabPending')}
         </button>
         <button 
           onClick={() => setFilter('issued')}
-          className="ui-r-sm ui-fw-bold ui-clickable" style={{ padding: '10px 20px', background: filter === 'issued' ? 'var(--brand-color)' : 'var(--bg-surface)', color: filter === 'issued' ? 'white' : 'var(--text-muted)', border: filter === 'issued' ? 'none' : '1px solid var(--border)' }}
+          className={`ui-r-sm ui-fw-bold ui-clickable ${s.tabPending} ${(filter === 'issued') ? s.tabPendingOn : s.tabPendingOff}`}
         >
           {t('cfdiTab.tabIssued')}
         </button>
       </div>
 
       {loading && requests.length === 0 ? (
-        <div className="ui-text-muted" style={{ padding: '40px', textAlign: 'center' }}>{t('cfdiTab.loading')}</div>
+        <div className={`ui-text-muted ${s.loading}`}>{t('cfdiTab.loading')}</div>
       ) : filteredRequests.length === 0 ? (
-        <div className="ui-r-md ui-text-muted" style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-surface)' }}>
-          <Icon icon="lucide:inbox" style={{ fontSize: '3rem', marginBottom: '10px', opacity: 0.5 }} />
+        <div className={`ui-r-md ui-text-muted ${s.boxEmpty}`}>
+          <Icon icon="lucide:inbox" className={s.Icon2} />
           <p>{t('cfdiTab.empty')}</p>
         </div>
       ) : (

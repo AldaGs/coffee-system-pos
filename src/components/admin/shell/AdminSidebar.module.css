@@ -1,0 +1,110 @@
+/* AdminSidebar: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.rowClose {
+  padding: var(--sp-7);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.row {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.rowPaletteOpen {
+  margin: var(--sp-4) var(--sp-5) 0;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.08);
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.rowAdvancedBadge {
+  padding: var(--sp-4) var(--sp-7);
+  text-align: left;
+  border: none;
+  color: white;
+  transition: all 0.2s;
+}
+
+.Icon2 {
+  font-size: 1.2rem;
+}
+
+.advancedBadge {
+  padding: 2px var(--sp-3);
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.Icon3 {
+  font-size: 0.7rem;
+}
+
+.stackAdvancedMode {
+  padding: var(--sp-7);
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.rowAdvancedMode {
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+  border: 1px dashed rgba(255,255,255,0.2);
+}
+
+.Icon4 {
+  font-size: 1rem;
+}
+
+.centerSignOut {
+  width: 100%;
+  padding: var(--sp-4);
+  background: transparent;
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.centerBackToReg {
+  width: 100%;
+  padding: var(--sp-4);
+  background: #bd301e;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+}
+
+.rowClose2 {
+  background: transparent;
+  border: none;
+  color: white;
+}
+
+.stackAdvancedBadge {
+  padding: var(--sp-5) 0;
+  overflow-y: auto;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rowAdvancedBadgeOn {
+  background: rgba(255,255,255,0.15);
+  border-left: 2px solid var(--brand-color);
+}
+
+.rowAdvancedBadgeOff {
+  background: transparent;
+  border-left: 2px solid transparent;
+}
+
+.rowAdvancedBadgeOn2 {
+  opacity: 0.45;
+}
+
+.rowAdvancedBadgeOff2 {
+  opacity: 1;
+}

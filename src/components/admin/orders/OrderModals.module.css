@@ -1,0 +1,197 @@
+/* OrderModals: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.refundTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-7);
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.boxRefundType {
+  margin-bottom: var(--sp-7);
+}
+
+.refundType {
+  display: block;
+  margin-bottom: var(--sp-4);
+}
+
+.refundAll {
+  padding: var(--sp-5);
+}
+
+.boxRefundTotal {
+  margin-bottom: var(--sp-8);
+}
+
+.box {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.stack {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.row {
+  padding: 10px var(--sp-4);
+}
+
+.box2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn {
+  width: 32px;
+  height: 32px;
+  background: var(--bg-surface);
+}
+
+.text {
+  min-width: 20px;
+  text-align: center;
+}
+
+.box3 {
+  text-align: right;
+  margin-top: var(--sp-4);
+}
+
+.box4 {
+  position: relative;
+}
+
+.text2 {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.input {
+  width: 100%;
+  padding: var(--sp-5) var(--sp-5) var(--sp-5) var(--sp-8);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.restockLabel {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
+.stack2 {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.row2 {
+  width: 100%;
+  padding: 10px var(--sp-4);
+  text-align: left;
+}
+
+.Icon2 {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.restockHelp {
+  margin: var(--sp-3) 0 0 0;
+}
+
+.text3 {
+  margin-left: var(--sp-3);
+}
+
+.row3 {
+  min-width: 100px;
+  padding: var(--sp-4);
+}
+
+.title {
+  margin-bottom: 5px;
+}
+
+.text4 {
+  margin-bottom: var(--sp-6);
+}
+
+.input2 {
+  width: 100%;
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.boxRefundTitle {
+  z-index: var(--z-overlay-raised);
+}
+
+.boxRefundTitle2 {
+  max-width: 450px;
+  background: var(--bg-surface);
+}
+
+.btnConfirmRefund {
+  flex: 2;
+  background: var(--brand-color);
+  color: white;
+}
+
+.boxCancel {
+  max-width: 400px;
+}
+
+.refundAllOn {
+  background: rgba(52, 152, 219, 0.05);
+  color: var(--brand-color);
+}
+
+.refundAllOff {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.rowOn {
+  background: transparent;
+  opacity: 0.5;
+}
+
+.rowOff {
+  background: var(--bg-main);
+  opacity: 1;
+}
+
+.rowOn2 {
+  background: rgba(52, 152, 219, 0.05);
+}
+
+.rowOff2 {
+  background: transparent;
+}
+
+.rowOn3 {
+  background: #2980b9;
+  color: white;
+}
+
+.rowOff3 {
+  background: var(--bg-main);
+  color: var(--text-muted);
+}
+
+.refundAllOn2 {
+  border: 1px solid var(--brand-color);
+}
+
+.refundAllOff2 {
+  border: 1px solid var(--border);
+}

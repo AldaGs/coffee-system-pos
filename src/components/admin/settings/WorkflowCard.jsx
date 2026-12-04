@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useDialog } from '../../../hooks/useDialog';
 import { useTranslation } from '../../../hooks/useTranslation';
+import s from './WorkflowCard.module.css';
 
 export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdvancedOn, setGeneralSettings }) {
   const { t } = useTranslation();
@@ -8,8 +9,8 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
   return (
     <>
     <div className="ui-card ui-stack ui-gap-7">
-      <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0' }}>
-        <Icon icon="lucide:users" style={{ color: 'var(--brand-color)' }} />
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.workflow}`}>
+        <Icon icon="lucide:users" className={s.Icon} />
         {t('settings.workflow')}
       </h3>
 
@@ -18,7 +19,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
         <select
           value={generalSettings.ticketVisibility || 'open'}
           onChange={(e) => setGeneralSettings({ ...generalSettings, ticketVisibility: e.target.value })}
-          className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+          className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.selectVisibilityOpen}`}
         >
           <option value="open">{t('settings.visibilityOpen')}</option>
           <option value="isolated">{t('settings.visibilityIsolated')}</option>
@@ -28,49 +29,30 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
 
       <div className="ui-stack ui-gap-3">
         <label className="ui-row ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold">
-          <Icon icon="lucide:zap" style={{ color: 'var(--brand-color)' }} />
+          <Icon icon="lucide:zap" className={s.Icon} />
           {t('settings.advancedMode')}
         </label>
         <button
           type="button"
           onClick={handleAdvancedModeToggle}
-          className="ui-border ui-r-md ui-row ui-spread ui-text-main ui-fs-md ui-fw-bold ui-clickable" style={{
-            width: '100%',
-            padding: '14px 16px',
-            background: 'var(--bg-main)'
-          }}
+          className={`ui-border ui-r-md ui-row ui-spread ui-text-main ui-fs-md ui-fw-bold ui-clickable ${s.row}`}
         >
           <span>{isAdvancedOn ? 'ON' : 'OFF'}</span>
           <span
             aria-hidden
-            className="ui-r-md" style={{
-              width: '44px',
-              height: '24px',
-              background: isAdvancedOn ? 'var(--brand-color)' : 'var(--border)',
-              position: 'relative',
-              transition: 'background 0.2s'
-            }}
+            className={`ui-r-md ${s.text} ${(isAdvancedOn) ? s.textOn : s.textOff}`}
           >
             <span
-              className="ui-r-round" style={{
-                position: 'absolute',
-                top: '2px',
-                left: isAdvancedOn ? '22px' : '2px',
-                width: '20px',
-                height: '20px',
-                background: 'white',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
-                transition: 'left 0.2s'
-              }}
+              className={`ui-r-round ${s.text2} ${(isAdvancedOn) ? s.textOn2 : s.textOff2}`}
             />
           </span>
         </button>
         <small className="ui-text-muted">{t('settings.advancedModeDesc')}</small>
       </div>
 
-      <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
-          <Icon icon="lucide:monitor-play" style={{ color: 'var(--brand-color)' }} />
+      <div className={`ui-sep-t ${s.boxKdsTitle}`}>
+        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.kdsTitle}`}>
+          <Icon icon="lucide:monitor-play" className={s.Icon} />
           {t('settings.kdsTitle')}
         </h3>
         
@@ -81,7 +63,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
           <select
             value={generalSettings.kdsEnabled === true}
             onChange={(e) => setGeneralSettings({ ...generalSettings, kdsEnabled: e.target.value === 'true' })}
-            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.selectVisibilityOpen}`}
           >
             <option value={false}>{t('settings.kdsOff')}</option>
             <option value={true}>{t('settings.kdsOn')}</option>
@@ -90,11 +72,11 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
 
           {generalSettings.kdsEnabled && (
             <>
-              <label className="ui-text-main ui-fs-sm ui-fw-bold" style={{ marginTop: '12px' }}>{t('settings.kdsMode')}</label>
+              <label className={`ui-text-main ui-fs-sm ui-fw-bold ${s.kdsMode}`}>{t('settings.kdsMode')}</label>
               <select
                 value={generalSettings.kdsMode || 'immediate'}
                 onChange={(e) => setGeneralSettings({ ...generalSettings, kdsMode: e.target.value })}
-                className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+                className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.selectVisibilityOpen}`}
               >
                 <option value="immediate">{t('settings.kdsImmediate')}</option>
                 <option value="manual">{t('settings.kdsManual')}</option>
@@ -105,9 +87,9 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
         </div>
       </div>
 
-      <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
-          <Icon icon="lucide:hash" style={{ color: 'var(--brand-color)' }} />
+      <div className={`ui-sep-t ${s.boxKdsTitle}`}>
+        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.kdsTitle}`}>
+          <Icon icon="lucide:hash" className={s.Icon} />
           {t('settings.orderNums')}
         </h3>
         <div className="ui-stack ui-gap-4">
@@ -115,7 +97,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
           <select
             value={generalSettings.orderResetPolicy || 'daily'}
             onChange={(e) => setGeneralSettings({ ...generalSettings, orderResetPolicy: e.target.value })}
-            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.selectVisibilityOpen}`}
           >
             <option value="never">{t('settings.resetNever')}</option>
             <option value="daily">{t('settings.resetDaily')}</option>
@@ -137,15 +119,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
                 }
               );
             }}
-            className="ui-r-md ui-row ui-gap-3 ui-fs-sm ui-fw-bold ui-clickable" style={{
-              padding: '12px 20px',
-              background: 'transparent',
-              color: '#e74c3c',
-              border: '1px solid rgba(231, 76, 60, 0.3)',
-              width: 'fit-content',
-              marginTop: '8px',
-              transition: 'all 0.2s'
-            }}
+            className={`ui-r-md ui-row ui-gap-3 ui-fs-sm ui-fw-bold ui-clickable ${s.btnReset}`}
             onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(231, 76, 60, 0.05)'}
             onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
           >
@@ -155,9 +129,9 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
         </div>
       </div>
 
-      <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
-          <Icon icon="lucide:clipboard-check" style={{ color: 'var(--brand-color)' }} />
+      <div className={`ui-sep-t ${s.boxKdsTitle}`}>
+        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.kdsTitle}`}>
+          <Icon icon="lucide:clipboard-check" className={s.Icon} />
           {t('settings.shiftMgmt')}
         </h3>
         <div className="ui-stack ui-gap-3">
@@ -165,7 +139,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
           <select
             value={generalSettings.enableCorte !== false}
             onChange={(e) => setGeneralSettings({ ...generalSettings, enableCorte: e.target.value === 'true' })}
-            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.selectVisibilityOpen}`}
           >
             <option value={true}>{t('settings.corteYes')}</option>
             <option value={false}>{t('settings.corteNo')}</option>
@@ -174,9 +148,9 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
         </div>
       </div>
 
-      <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
-          <Icon icon="lucide:alert-circle" style={{ color: 'var(--brand-color)' }} />
+      <div className={`ui-sep-t ${s.boxKdsTitle}`}>
+        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.kdsTitle}`}>
+          <Icon icon="lucide:alert-circle" className={s.Icon} />
           {t('settings.lowStockThreshold')}
         </h3>
         <div className="ui-stack ui-gap-3">
@@ -186,15 +160,15 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
             min="0"
             value={generalSettings.lowStockThreshold !== undefined ? generalSettings.lowStockThreshold : 0}
             onChange={(e) => setGeneralSettings({ ...generalSettings, lowStockThreshold: parseInt(e.target.value) || 0 })}
-            className="ui-border ui-r-md ui-text-main ui-fs-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-border ui-r-md ui-text-main ui-fs-md ${s.selectVisibilityOpen}`}
           />
           <small className="ui-text-muted">{t('settings.lowStockThresholdDesc')}</small>
         </div>
       </div>
 
-      <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
-          <Icon icon="lucide:printer" style={{ color: 'var(--brand-color)' }} />
+      <div className={`ui-sep-t ${s.boxKdsTitle}`}>
+        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.kdsTitle}`}>
+          <Icon icon="lucide:printer" className={s.Icon} />
           {t('settings.hardware')}
         </h3>
         <div className="ui-stack ui-gap-3">
@@ -202,7 +176,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
           <select
             value={generalSettings.printerSize || '80mm'}
             onChange={(e) => setGeneralSettings({ ...generalSettings, printerSize: e.target.value })}
-            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.selectVisibilityOpen}`}
           >
             <option value="80mm">{t('settings.printer80')}</option>
             <option value="58mm">{t('settings.printer58')}</option>

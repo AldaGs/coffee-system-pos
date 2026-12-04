@@ -1,0 +1,97 @@
+/* CfdiModals: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.reopenRequest {
+  margin: 0 0 10px 0;
+}
+
+.reopenDesc {
+  margin-bottom: var(--sp-5);
+}
+
+.btn {
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.textareaNotePlaceholder {
+  width: 100%;
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  outline: none;
+  resize: vertical;
+  margin-bottom: var(--sp-6);
+  font-family: inherit;
+}
+
+.text {
+  margin-bottom: var(--sp-6);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
+.inputFolioPlaceholder {
+  width: 100%;
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.row {
+  padding: 10px 14px;
+  border: 1px dashed var(--border);
+  background: var(--bg-main);
+  min-width: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+  flex-shrink: 0;
+}
+
+.text2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input {
+  display: none;
+}
+
+.text3 {
+  margin: var(--sp-2) 0 0;
+}
+
+.boxReopenRequest {
+  max-width: 400px;
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btnOn {
+  background: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
+}
+
+.btnOff {
+  background: var(--bg-main);
+  color: var(--text-muted);
+}
+
+.rowOn {
+  background: #2980b9;
+  color: white;
+}
+
+.btnOn2 {
+  border: 1px solid #e74c3c;
+}
+
+.btnOff2 {
+  border: 1px solid var(--border);
+}

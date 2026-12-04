@@ -4,6 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { visibleDeliveryCoverage } from '../../utils/deliveryCoverage';
 import { formatForDisplay } from '../../utils/moneyUtils';
+import s from './DeliveryCoverageOverview.module.css';
 
 maplibregl.setWorkerUrl(workerUrl);
 const STYLE = 'https://tiles.openfreemap.org/styles/bright';
@@ -68,13 +69,13 @@ export default function DeliveryCoverageOverview({ areas, lang = 'es' }) {
     return () => { disposed = true; ready.current = false; observer.disconnect(); instance?.remove(); map.current = null; };
   }, []);
 
-  return <section className="ui-gap-3" style={{ display: 'grid' }} aria-label={en ? 'Delivery zones overview' : 'Vista general de zonas de entrega'}>
+  return <section className={`ui-gap-3 ${s.section}`} aria-label={en ? 'Delivery zones overview' : 'Vista general de zonas de entrega'}>
     <strong>{en ? 'Zones overview' : 'Vista general de zonas'}</strong>
     {error ? <small>{en ? 'The map could not load.' : 'No se pudo cargar el mapa.'}</small>
-      : <div ref={el} className="ui-border ui-r-md" style={{ height: 280, overflow: 'hidden' }} />}
+      : <div ref={el} className={`ui-border ui-r-md ${s.box}`} />}
     {coverage.length ? <div className="ui-flex ui-wrap ui-gap-3">
-      {coverage.map((area, index) => <span key={area.id || index} className="ui-border ui-r-xs ui-gap-2 ui-fs-sm" style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 7px' }}>
-        <span aria-hidden="true" className="ui-r-xxs" style={{ width: 11, height: 11, border: `1px ${area.enabled ? 'solid' : 'dashed'} ${area.color}`, background: area.enabled ? area.color : 'transparent' }} />
+      {coverage.map((area, index) => <span key={area.id || index} className={`ui-border ui-r-xs ui-gap-2 ui-fs-sm ${s.text}`}>
+        <span aria-hidden="true" className={`ui-r-xxs ${s.text2}`} style={{ border: `1px ${area.enabled ? 'solid' : 'dashed'} ${area.color}`, background: area.enabled ? area.color : 'transparent' }} />
         {area.name}: {formatForDisplay(area.feeCents, lang)}{area.enabled ? '' : ` · ${en ? 'Inactive' : 'Inactiva'}`}
       </span>)}
     </div> : <small className="ui-text-muted">{en ? 'Add and complete a zone to see it here.' : 'Agrega y completa una zona para verla aquí.'}</small>}

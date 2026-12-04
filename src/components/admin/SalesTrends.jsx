@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { ActivityHeatmap, BarChart, DonutChart } from '../ui/arc';
+import s from './SalesTrends.module.css';
 
 const HEATMAP_DAYS = 365;
 
@@ -15,8 +16,6 @@ const netCents = (sale) => {
 
 const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-const card = { background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: 'var(--shadow-card)', border: '1px solid var(--border)', minWidth: 0 };
-const cardTitle = { marginTop: 0, marginBottom: '20px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem' };
 
 /** Busiest hours, product mix and a daily-orders calendar for the Analytics tab. */
 function SalesTrends({ filteredSales = [], allSales = [] }) {
@@ -68,17 +67,17 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
     });
   }, [allSales]);
 
-  const empty = <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noSales')}</p>;
+  const empty = <p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noSales')}</p>;
 
   return (
     <>
-      <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ marginBottom: '20px' }}>
-        <Icon icon="lucide:trending-up" style={{ color: 'var(--brand-color)' }} />
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.trends}`}>
+        <Icon icon="lucide:trending-up" className={s.Icon} />
         {t('analytics.trends')}
       </h3>
-      <div className="arc admin-grid-responsive ui-gap-7" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', marginBottom: '24px' }}>
-        <div style={card}>
-          <h3 style={cardTitle}><Icon icon="lucide:clock" style={{ color: 'var(--brand-color)' }} />{t('analytics.busyHours')}</h3>
+      <div className={`arc admin-grid-responsive ui-gap-7 ${s.boxBusyHours}`}>
+        <div className={s.card}>
+          <h3 className={s.cardTitle}><Icon icon="lucide:clock" className={s.Icon} />{t('analytics.busyHours')}</h3>
           {byHour.length === 0 ? empty : (
             <BarChart
               data={byHour}
@@ -92,8 +91,8 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
             />
           )}
         </div>
-        <div style={card}>
-          <h3 style={cardTitle}><Icon icon="lucide:pie-chart" style={{ color: 'var(--brand-color)' }} />{t('analytics.productMix')}</h3>
+        <div className={s.card}>
+          <h3 className={s.cardTitle}><Icon icon="lucide:pie-chart" className={s.Icon} />{t('analytics.productMix')}</h3>
           {productMix.length === 0 ? empty : (
             <DonutChart
               data={productMix}
@@ -107,8 +106,8 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
           )}
         </div>
       </div>
-      <div className="arc" style={{ ...card, marginBottom: '40px' }}>
-        <h3 style={cardTitle}><Icon icon="lucide:calendar" style={{ color: 'var(--brand-color)' }} />{t('analytics.dailyOrders')}</h3>
+      <div className={`arc ${s.card} ${s.boxDailyOrders}`}>
+        <h3 className={s.cardTitle}><Icon icon="lucide:calendar" className={s.Icon} />{t('analytics.dailyOrders')}</h3>
         <ActivityHeatmap
           days={days}
           label={t('analytics.dailyOrders')}

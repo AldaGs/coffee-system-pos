@@ -1,0 +1,83 @@
+/* MenuCard: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxPriorityDown {
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.rowPriorityDown {
+  padding: var(--sp-5);
+}
+
+.row {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.Icon {
+  font-size: 1.4rem;
+  color: var(--brand-color);
+  flex-shrink: 0;
+}
+
+.input {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid transparent;
+  background: transparent;
+  outline: none;
+}
+
+.rowPriorityDown2 {
+  margin-left: auto;
+}
+
+.rowPriorityDown3 {
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--bg-main);
+}
+
+.text {
+  min-width: 18px;
+  text-align: center;
+}
+
+.boxConflictTitle {
+  margin-top: var(--sp-5);
+  padding: var(--sp-5);
+  border: 1px solid #e0a800;
+  background: rgba(224, 168, 0, 0.08);
+}
+
+.rowConflictTitle {
+  margin-bottom: var(--sp-3);
+}
+
+.Icon2 {
+  color: #e0a800;
+  font-size: 1.2rem;
+}
+
+.conflictDesc {
+  margin: 0 0 10px;
+}
+
+.stackWins {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.text2 {
+  color: #d9534f;
+}
+
+.boxPriorityDownOn {
+  opacity: 1;
+}
+
+.boxPriorityDownOff {
+  opacity: 0.55;
+}
+
+.text3 {
+  flex-shrink: 0;
+}

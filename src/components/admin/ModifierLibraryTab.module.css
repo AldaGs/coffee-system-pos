@@ -1,0 +1,253 @@
+/* ModifierLibraryTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.stackCreateGroup {
+  min-width: 0;
+}
+
+.createGroup {
+  margin-top: 0;
+  margin-bottom: var(--sp-7);
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.inputPlaceholderGroup {
+  flex-basis: 160px;
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.btnCreate {
+  flex: 1 0 auto;
+  padding: 14px var(--sp-7);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.selectSelectGroup {
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.rowIsTextField {
+  padding: var(--sp-5);
+  background: var(--bg-main);
+  transition: all 0.2s;
+}
+
+.boxPlaceholderPrice {
+  position: relative;
+}
+
+.text {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.inputPlaceholderPrice {
+  width: 100%;
+  padding: 14px 14px 14px var(--sp-8);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.stackInvActions {
+  padding: var(--sp-7);
+  background: var(--bg-main);
+}
+
+.selectNoDeduction {
+  padding: var(--sp-4);
+  background: var(--bg-surface);
+  outline: none;
+}
+
+.row {
+  margin-top: var(--sp-3);
+}
+
+.center {
+  padding: var(--sp-5);
+  color: white;
+  border: none;
+}
+
+.center2 {
+  padding: var(--sp-5);
+  background: var(--bg-surface);
+}
+
+.boxGlobalGroups {
+  height: fit-content;
+}
+
+.boxSave {
+  background: var(--bg-main);
+  overflow: hidden;
+}
+
+.rowSave {
+  background: rgba(0,0,0,0.02);
+  padding: var(--sp-5) var(--sp-6);
+}
+
+.rowSave2 {
+  margin-right: var(--sp-5);
+}
+
+.row2 {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.save {
+  background: #27ae60;
+  border: none;
+  color: white;
+  padding: 0 var(--sp-4);
+}
+
+.cancel {
+  background: var(--bg-surface);
+  padding: 0 var(--sp-4);
+}
+
+.text2 {
+  text-transform: capitalize;
+}
+
+.groupHiddenBadge {
+  margin-left: var(--sp-3);
+  text-transform: uppercase;
+}
+
+.groupCashierOnlyBadge {
+  margin-left: var(--sp-3);
+  color: #e67e22;
+  text-transform: uppercase;
+}
+
+.allowMultiple {
+  padding: var(--sp-1) 10px;
+  background: var(--bg-surface);
+}
+
+.center3 {
+  border: none;
+  height: 32px;
+  width: 32px;
+}
+
+.Icon2 {
+  font-size: 1.1rem;
+}
+
+.center4 {
+  background: rgba(52, 152, 219, 0.1);
+  border: none;
+  color: #3498db;
+  height: 32px;
+  width: 32px;
+}
+
+.center5 {
+  background: rgba(231, 76, 60, 0.05);
+  border: none;
+  color: #e74c3c;
+  height: 32px;
+  width: 32px;
+}
+
+.boxNoOptions {
+  padding: var(--sp-3);
+}
+
+.noOptions {
+  padding: var(--sp-7);
+  text-align: center;
+  font-style: italic;
+}
+
+.rowBadgeText {
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-surface);
+}
+
+.stackBadgeText {
+  min-width: 150px;
+}
+
+.badgeText {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+  padding: var(--sp-1) 10px;
+  text-transform: uppercase;
+  border: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.text3 {
+  color: #27ae60;
+}
+
+.Icon3 {
+  font-size: 0.9rem;
+}
+
+.boxTitle {
+  margin-bottom: 40px;
+}
+
+.boxCreateGroup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+  align-items: flex-start;
+}
+
+.input {
+  accent-color: var(--brand-color);
+}
+
+.centerOn {
+  background: #f39c12;
+  box-shadow: 0 8px 20px rgba(243, 156, 18, 0.2);
+}
+
+.centerOff {
+  background: #27ae60;
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.2);
+}
+
+.boxSaveOn {
+  opacity: 0.55;
+}
+
+.boxSaveOff {
+  opacity: 1;
+}
+
+.centerOn2 {
+  background: rgba(230, 126, 34, 0.15);
+  color: #e67e22;
+}
+
+.centerOff2 {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+}

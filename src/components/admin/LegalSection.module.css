@@ -1,0 +1,64 @@
+/* LegalSection: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxTitle {
+  margin-top: var(--sp-8);
+  display: grid;
+}
+
+.title {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.detailsUseTemplate {
+  padding: 10px 14px;
+}
+
+.small {
+  margin-left: auto;
+}
+
+.rowUseTemplate {
+  justify-content: flex-end;
+  margin: 10px 0 var(--sp-2);
+}
+
+.useTemplate {
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--bg-main);
+}
+
+.save {
+  padding: var(--sp-4) 22px;
+  border: none;
+  background: var(--brand-color);
+  color: white;
+  justify-self: start;
+}
+
+/* Former shared style constants. */
+.input {
+  padding: 10px var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.smallOn {
+  color: #27ae60;
+}
+
+.smallOff {
+  color: var(--text-muted);
+}
+
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+}

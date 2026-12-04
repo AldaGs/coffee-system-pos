@@ -1,0 +1,205 @@
+/* ReceiptSettingsTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.box {
+  padding: var(--sp-6);
+  border: 1px dashed var(--border);
+  text-align: center;
+  background: var(--bg-main);
+}
+
+.input {
+  display: none;
+}
+
+.stack {
+  align-items: center;
+}
+
+.Icon2 {
+  font-size: 2rem;
+  color: var(--brand-color);
+  opacity: 0.5;
+}
+
+.removeLogo {
+  align-self: flex-start;
+  background: rgba(231, 76, 60, 0.05);
+  border: none;
+  color: #e74c3c;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.input2 {
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.textarea {
+  padding: 14px;
+  font-family: inherit;
+  background: var(--bg-main);
+  outline: none;
+  resize: vertical;
+}
+
+.boxTaxSection {
+  padding-top: var(--sp-7);
+  margin-top: var(--sp-3);
+}
+
+.taxSection {
+  margin-top: 0;
+  margin-bottom: var(--sp-6);
+}
+
+.taxHelp {
+  font-style: italic;
+}
+
+.box2 {
+  position: relative;
+}
+
+.input3 {
+  width: 100%;
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.text {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.btnSave {
+  padding: var(--sp-5);
+  background: #27ae60;
+  color: white;
+  border: none;
+  margin-top: 10px;
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.2);
+}
+
+.stackPreviewTitle {
+  align-items: center;
+  height: fit-content;
+}
+
+.previewTitle {
+  margin-top: 0;
+  align-self: flex-start;
+  width: 100%;
+  padding-bottom: var(--sp-5);
+  margin-bottom: var(--sp-7);
+}
+
+.boxLogoAlt {
+  width: 300px;
+  background: white;
+  padding: var(--sp-6);
+  color: black;
+  font-family: Courier New, Courier, monospace;
+  line-height: 1.2;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.boxLogoAlt2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.imageLogoAlt {
+  max-width: 150px;
+  max-height: 80px;
+  margin-bottom: 10px;
+}
+
+.title2 {
+  margin: 0 0 5px 0;
+}
+
+.text2 {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.box3 {
+  border-top: 1px dashed black;
+  margin: 10px 0;
+}
+
+.box4 {
+  margin: 10px 0;
+}
+
+.box5 {
+  margin-bottom: var(--sp-3);
+}
+
+.row {
+  padding-left: 10px;
+}
+
+.row2 {
+  justify-content: center;
+  margin-top: 15px;
+  border-top: 1px solid black;
+  padding-top: 10px;
+}
+
+.box6 {
+  text-align: center;
+  font-size: 10px;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.box7 {
+  text-align: center;
+  margin-top: var(--sp-6);
+  font-style: italic;
+}
+
+.box8 {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.canvas {
+  max-width: 120px;
+  max-height: 120px;
+}
+
+.box9 {
+  text-align: center;
+  margin-top: var(--sp-3);
+  font-size: 10px;
+  color: #555;
+}
+
+.boxTitle {
+  margin-bottom: 40px;
+}
+
+.boxLogoLabel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  align-items: flex-start;
+}

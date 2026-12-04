@@ -7,6 +7,7 @@ import { useDialog } from '../../hooks/useDialog';
 import { formatForDisplay, toCents } from '../../utils/moneyUtils';
 import { recordTipPayout } from '../../services/tipsService';
 import InfoTip from '../shared/InfoTip';
+import s from './TipsTab.module.css';
 
 // Stable empty-array fallback so a still-loading useLiveQuery doesn't hand a
 // fresh [] to downstream useMemo deps on every render.
@@ -73,36 +74,36 @@ function TipsTab({ activeCashierName = null }) {
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header" style={{ marginBottom: '24px' }}>
-        <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('tips.title')}{' '}<InfoTip text={t('pageInfo.tips')} section="tips" /></h1>
-        <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('tips.subtitle')}</p>
+      <div className={`admin-section-header ${s.boxTitle}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('tips.title')}{' '}<InfoTip text={t('pageInfo.tips')} section="tips" /></h1>
+        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('tips.subtitle')}</p>
       </div>
 
-      <div className="ui-gap-6" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', marginBottom: '32px' }}>
-        <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px', borderTop: '2px solid #16a085' }}>
-          <div className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>{t('tips.balance')}</div>
-          <div className="ui-fs-2xl ui-fw-heavy" style={{ color: balance.balance < 0 ? '#e74c3c' : '#16a085', marginTop: 6 }}>{formatForDisplay(balance.balance)}</div>
+      <div className={`ui-gap-6 ${s.boxBalance}`}>
+        <div className={`ui-r-xl ui-border ${s.boxBalance2}`}>
+          <div className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.balance}`}>{t('tips.balance')}</div>
+          <div className={`ui-fs-2xl ui-fw-heavy ${s.box} ${(balance.balance < 0) ? s.boxOn : s.boxOff}`}>{formatForDisplay(balance.balance)}</div>
         </div>
-        <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px' }}>
-          <div className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>{t('tips.accrued')}</div>
-          <div className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ marginTop: 6 }}>{formatForDisplay(balance.accrued)}</div>
+        <div className={`ui-r-xl ui-border ${s.boxAccrued}`}>
+          <div className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.balance}`}>{t('tips.accrued')}</div>
+          <div className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.box}`}>{formatForDisplay(balance.accrued)}</div>
         </div>
-        <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px' }}>
-          <div className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>{t('tips.paidOut')}</div>
-          <div className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ marginTop: 6 }}>{formatForDisplay(balance.paid)}</div>
+        <div className={`ui-r-xl ui-border ${s.boxAccrued}`}>
+          <div className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.balance}`}>{t('tips.paidOut')}</div>
+          <div className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.box}`}>{formatForDisplay(balance.paid)}</div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px', marginBottom: '32px' }}>
-        <h3 className="ui-text-main" style={{ marginTop: 0 }}>{t('tips.recordPayout')}</h3>
-        <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+      <form onSubmit={handleSubmit} className={`ui-r-xl ui-border ${s.formRecordPayout}`}>
+        <h3 className={`ui-text-main ${s.recordPayout}`}>{t('tips.recordPayout')}</h3>
+        <div className={`ui-gap-4 ${s.boxAmount}`}>
           <label className="ui-stack ui-gap-2">
             <span className="ui-text-muted ui-fs-sm ui-fw-bold">{t('tips.amount')}</span>
-            <input type="number" step="0.01" min="0" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ padding: '12px', background: 'var(--bg-main)' }} />
+            <input type="number" step="0.01" min="0" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
           </label>
           <label className="ui-stack ui-gap-2">
             <span className="ui-text-muted ui-fs-sm ui-fw-bold">{t('tips.method')}</span>
-            <select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ padding: '12px', background: 'var(--bg-main)' }}>
+            <select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`}>
               <option value="cash">{t('tips.methodCash')}</option>
               <option value="payroll">{t('tips.methodPayroll')}</option>
               <option value="transfer">{t('tips.methodTransfer')}</option>
@@ -111,30 +112,30 @@ function TipsTab({ activeCashierName = null }) {
           </label>
           <label className="ui-stack ui-gap-2">
             <span className="ui-text-muted ui-fs-sm ui-fw-bold">{t('tips.recipient')}</span>
-            <input type="text" value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} placeholder={t('tips.recipientPlaceholder')} className="ui-r-md ui-border ui-text-main" style={{ padding: '12px', background: 'var(--bg-main)' }} />
+            <input type="text" value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} placeholder={t('tips.recipientPlaceholder')} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
           </label>
           <label className="ui-stack ui-gap-2">
             <span className="ui-text-muted ui-fs-sm ui-fw-bold">{t('tips.note')}</span>
-            <input type="text" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ padding: '12px', background: 'var(--bg-main)' }} />
+            <input type="text" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
           </label>
         </div>
-        <div className="ui-flex" style={{ marginTop: 16, justifyContent: 'flex-end' }}>
-          <button type="submit" disabled={saving} className="ui-r-md ui-fw-heavy" style={{ padding: '12px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: saving ? 'wait' : 'pointer' }}>
+        <div className={`ui-flex ${s.row}`}>
+          <button type="submit" disabled={saving} className={`ui-r-md ui-fw-heavy ${s.btn} ${(saving) ? s.btnOn : s.btnOff}`}>
             {saving ? t('common.saving') : t('tips.btnRecord')}
           </button>
         </div>
       </form>
 
-      <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px' }}>
-        <h3 className="ui-text-main" style={{ marginTop: 0 }}>{t('tips.ledger')}</h3>
+      <div className={`ui-r-xl ui-border ${s.boxAccrued}`}>
+        <h3 className={`ui-text-main ${s.recordPayout}`}>{t('tips.ledger')}</h3>
         {events.length === 0 ? (
-          <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('tips.noEvents')}</p>
+          <p className={`ui-text-muted ${s.noEvents}`}>{t('tips.noEvents')}</p>
         ) : (
           <div className="ui-stack ui-gap-3">
             {events.slice(0, 200).map((ev) => (
-              <div key={ev.id} className="ui-r-md ui-border ui-row ui-spread" style={{ padding: '12px 14px', background: 'var(--bg-main)' }}>
+              <div key={ev.id} className={`ui-r-md ui-border ui-row ui-spread ${s.row2}`}>
                 <div className="ui-row ui-gap-4">
-                  <span className="ui-r-round" style={{ width: 8, height: 8, background: eventColor(ev.event_type) }} />
+                  <span className={`ui-r-round ${s.text}`} style={{ background: eventColor(ev.event_type) }} />
                   <div>
                     <div className="ui-text-main ui-fw-heavy">{eventLabel(ev.event_type)}</div>
                     <div className="ui-text-muted ui-fs-xs">
@@ -142,7 +143,7 @@ function TipsTab({ activeCashierName = null }) {
                     </div>
                   </div>
                 </div>
-                <div className="ui-fw-heavy" style={{ color: Number(ev.delta_cents) >= 0 ? '#27ae60' : '#e67e22' }}>
+                <div className={`ui-fw-heavy ${(Number(ev.delta_cents) >= 0) ? s.boxOn2 : s.boxOff2}`}>
                   {Number(ev.delta_cents) >= 0 ? '+' : ''}{formatForDisplay(Number(ev.delta_cents))}
                 </div>
               </div>

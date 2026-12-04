@@ -2,25 +2,22 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { toCents, formatForDisplay } from '../../utils/moneyUtils';
 import InfoTip from '../shared/InfoTip';
+import s from './DiscountsTab.module.css';
 
 const DOW = [0, 1, 2, 3, 4, 5, 6];
 
 // Shared inline styles kept terse so the JSX below stays readable.
-const inputStyle = { padding: '14px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' };
-const labelStyle = { fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--text-muted)' };
-const sectionStyle = { display: 'flex', flexDirection: 'column', gap: '14px', padding: '18px', borderRadius: 'var(--r-lg)', background: 'var(--bg-main)', border: '1px solid var(--border)' };
-const sectionTitleStyle = { margin: 0, fontSize: '0.8rem', fontWeight: '900', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' };
 
 // Collapsible optional section; shows how many options inside are set so nothing hides silently.
 function Section({ icon, title, count, children }) {
   return (
-    <details style={{ ...sectionStyle, gap: 0 }}>
-      <summary style={{ ...sectionTitleStyle, cursor: 'pointer', listStyle: 'none' }}>
+    <details className={`${s.section} ${s.details}`}>
+      <summary className={`${s.sectionTitle} ${s.summary}`}>
         <Icon icon={icon} /> {title}
-        {count > 0 && <span className="ui-r-pill ui-fs-xs" style={{ background: 'var(--brand-color)', color: 'white', padding: '1px 8px' }}>{count}</span>}
-        <Icon icon="lucide:chevron-down" style={{ marginLeft: 'auto' }} />
+        {count > 0 && <span className={`ui-r-pill ui-fs-xs ${s.text}`}>{count}</span>}
+        <Icon icon="lucide:chevron-down" className={s.Icon} />
       </summary>
-      <div className="ui-stack ui-gap-5" style={{ marginTop: '14px' }}>{children}</div>
+      <div className={`ui-stack ui-gap-5 ${s.stack}`}>{children}</div>
     </details>
   );
 }
@@ -129,35 +126,35 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header" style={{ marginBottom: '40px' }}>
-        <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('disc.title')}{' '}<InfoTip text={t('pageInfo.discounts')} section="discounts" /></h1>
-        <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('disc.subtitle')}</p>
+      <div className={`admin-section-header ${s.boxTitle}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('disc.title')}{' '}<InfoTip text={t('pageInfo.discounts')} section="discounts" /></h1>
+        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('disc.subtitle')}</p>
       </div>
 
-      <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', alignItems: 'flex-start' }}>
+      <div className={`admin-grid-responsive ui-gap-8 ${s.boxCreateTitle}`}>
 
         {/* CREATE RULE SECTION */}
         <div className="ui-card">
-          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
-            <Icon icon="lucide:ticket-plus" style={{ color: 'var(--brand-color)' }} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.createTitle}`}>
+            <Icon icon="lucide:ticket-plus" className={s.Icon2} />
             {t('disc.createTitle')}
           </h3>
           <div className="ui-stack ui-gap-6">
 
             {/* Name */}
             <div className="ui-stack ui-gap-3">
-              <label style={labelStyle}>{t('disc.labelName')}</label>
+              <label className={s.label}>{t('disc.labelName')}</label>
               <input type="text" placeholder={t('disc.placeholderName')} value={newRule.name}
-                onChange={(e) => patch({ name: e.target.value })} style={inputStyle} />
+                onChange={(e) => patch({ name: e.target.value })} className={s.input} />
             </div>
 
             {/* Trigger: automatic vs cashier-applied */}
             <div className="ui-stack ui-gap-3">
-              <label style={labelStyle}>{t('disc.triggerLabel')}</label>
+              <label className={s.label}>{t('disc.triggerLabel')}</label>
               <div className="ui-flex ui-wrap ui-gap-4">
                 {[{ v: 'auto', label: t('disc.triggerAuto'), icon: 'lucide:zap' }, { v: 'manual', label: t('disc.triggerManual'), icon: 'lucide:hand' }].map(opt => (
                   <button key={opt.v} onClick={() => patch({ trigger: opt.v })}
-                    className="ui-r-md ui-center ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable" style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', border: `1px solid ${(newRule.trigger || 'auto') === opt.v ? 'var(--brand-color)' : 'var(--border)'}`, background: (newRule.trigger || 'auto') === opt.v ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: (newRule.trigger || 'auto') === opt.v ? 'var(--brand-color)' : 'var(--text-main)' }}>
+                    className={`ui-r-md ui-center ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable ${s.center} ${((newRule.trigger || 'auto') === opt.v) ? s.centerOn : s.centerOff} ${((newRule.trigger || 'auto') === opt.v) ? s.centerOn4 : s.centerOff4}`}>
                     <Icon icon={opt.icon} /> {opt.label}
                   </button>
                 ))}
@@ -167,18 +164,18 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
 
             {/* Coupon code (optional) */}
             <div className="ui-stack ui-gap-3">
-              <label style={{ ...labelStyle, display: 'flex', alignItems: 'center', gap: '6px' }}><Icon icon="lucide:tag" /> {t('disc.codeLabel')}</label>
-              <input type="text" placeholder={t('disc.codePlaceholder')} value={newRule.code} onChange={(e) => patch({ code: e.target.value })} style={{ ...inputStyle, textTransform: 'uppercase' }} />
+              <label className={`${s.label} ${s.codeLabel}`}><Icon icon="lucide:tag" /> {t('disc.codeLabel')}</label>
+              <input type="text" placeholder={t('disc.codePlaceholder')} value={newRule.code} onChange={(e) => patch({ code: e.target.value })} className={`${s.input} ${s.inputCodePlaceholder}`} />
               {newRule.code && newRule.code.trim() && <span className="ui-text-muted ui-fs-xs">{t('disc.codeHint')}</span>}
             </div>
 
             {/* Reward kind selector */}
             <div className="ui-stack ui-gap-3">
-              <label style={labelStyle}>{t('disc.rewardKind')}</label>
+              <label className={s.label}>{t('disc.rewardKind')}</label>
               <div className="ui-flex ui-wrap ui-gap-4">
                 {[{ k: 'standard', label: t('disc.kindStandard'), icon: 'lucide:percent' }, { k: 'buyXgetY', label: t('disc.kindBogo'), icon: 'lucide:gift' }, { k: 'comboPrice', label: t('disc.kindCombo'), icon: 'lucide:package' }].map(opt => (
                   <button key={opt.k} onClick={() => patch({ kind: opt.k })}
-                    className="ui-r-md ui-center ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable" style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', border: `1px solid ${newRule.kind === opt.k ? 'var(--brand-color)' : 'var(--border)'}`, background: newRule.kind === opt.k ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: newRule.kind === opt.k ? 'var(--brand-color)' : 'var(--text-main)' }}>
+                    className={`ui-r-md ui-center ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable ${s.center} ${(newRule.kind === opt.k) ? s.centerOn : s.centerOff} ${(newRule.kind === opt.k) ? s.centerOn4 : s.centerOff4}`}>
                     <Icon icon={opt.icon} /> {opt.label}
                   </button>
                 ))}
@@ -188,33 +185,33 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
             {/* Standard reward fields */}
             {!isBogo && !isCombo && (
               <div className="fade-in ui-stack ui-gap-6">
-                <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+                <div className={`ui-gap-4 ${s.boxLabelType}`}>
                   <div className="ui-stack ui-gap-3">
-                    <label style={labelStyle}>{t('disc.labelType')}</label>
-                    <select value={newRule.type} onChange={(e) => patch({ type: e.target.value })} style={{ ...inputStyle, cursor: 'pointer' }}>
+                    <label className={s.label}>{t('disc.labelType')}</label>
+                    <select value={newRule.type} onChange={(e) => patch({ type: e.target.value })} className={`${s.input} ${s.selectTypePerc}`}>
                       <option value="percentage">{t('disc.typePerc')}</option>
                       <option value="flat">{t('disc.typeFlat')}</option>
                     </select>
                   </div>
                   <div className="ui-stack ui-gap-3">
-                    <label style={labelStyle}>{t('disc.labelValue')}</label>
-                    <div style={{ position: 'relative' }}>
-                      <span className="ui-text-muted ui-fw-bold" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }}>
+                    <label className={s.label}>{t('disc.labelValue')}</label>
+                    <div className={s.boxPlaceholderValue}>
+                      <span className={`ui-text-muted ui-fw-bold ${s.text2}`}>
                         {newRule.type === 'percentage' ? '%' : '$'}
                       </span>
                       <input type="number" placeholder={t('disc.placeholderValue')} value={newRule.value}
                         onChange={(e) => patch({ value: e.target.value })}
-                        style={{ ...inputStyle, width: '100%', padding: '14px 14px 14px 32px', fontWeight: '900', fontSize: '0.85rem' }} />
+                        className={`${s.input} ${s.inputPlaceholderValue}`} />
                     </div>
                   </div>
                 </div>
 
                 <div className="ui-stack ui-gap-3">
                   <label className="ui-row ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold">
-                    <Icon icon="lucide:target" style={{ color: 'var(--brand-color)' }} />
+                    <Icon icon="lucide:target" className={s.Icon2} />
                     {t('disc.applyTo')}
                   </label>
-                  <select value={newRule.targetType} onChange={(e) => patch({ targetType: e.target.value, targetValue: '' })} style={{ ...inputStyle, cursor: 'pointer' }}>
+                  <select value={newRule.targetType} onChange={(e) => patch({ targetType: e.target.value, targetValue: '' })} className={`${s.input} ${s.selectTypePerc}`}>
                     <option value="cart">{t('disc.targetCart')}</option>
                     <option value="item">{t('disc.targetItem')}</option>
                   </select>
@@ -222,8 +219,8 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
 
                 {newRule.targetType === 'item' && (
                   <div className="fade-in ui-stack ui-gap-3">
-                    <label style={labelStyle}>{t('disc.selectItem')}</label>
-                    <select value={newRule.targetValue} onChange={(e) => patch({ targetValue: e.target.value })} style={{ ...inputStyle, cursor: 'pointer' }}>
+                    <label className={s.label}>{t('disc.selectItem')}</label>
+                    <select value={newRule.targetValue} onChange={(e) => patch({ targetValue: e.target.value })} className={`${s.input} ${s.selectTypePerc}`}>
                       <option value="">{t('disc.selectItemPlaceholder')}</option>
                       {allItems.map(item => <option key={item.id} value={item.name}>{item.name} ({item.cat})</option>)}
                     </select>
@@ -236,34 +233,34 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
             {isBogo && (
               <div className="fade-in ui-stack ui-gap-5">
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.bogoItem')}</label>
-                  <select value={newRule.bogoItem} onChange={(e) => patch({ bogoItem: e.target.value })} style={{ ...inputStyle, cursor: 'pointer' }}>
+                  <label className={s.label}>{t('disc.bogoItem')}</label>
+                  <select value={newRule.bogoItem} onChange={(e) => patch({ bogoItem: e.target.value })} className={`${s.input} ${s.selectTypePerc}`}>
                     <option value="">{t('disc.selectItemPlaceholder')}</option>
                     {allItems.map(item => <option key={item.id} value={item.name}>{item.name} ({item.cat})</option>)}
                   </select>
                 </div>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.bogoPresets')}</label>
+                  <label className={s.label}>{t('disc.bogoPresets')}</label>
                   <div className="ui-flex ui-wrap ui-gap-4">
                     {[{ b: 2, p: 1, l: '2x1' }, { b: 3, p: 2, l: '3x2' }].map(preset => (
                       <button key={preset.l} onClick={() => patch({ buyQty: preset.b, payQty: preset.p })}
-                        className="ui-r-md ui-text-main ui-fw-heavy ui-clickable" style={{ flex: '1 1 45%', minWidth: 0, padding: '10px', border: `1px solid ${newRule.buyQty == preset.b && newRule.payQty == preset.p ? 'var(--brand-color)' : 'var(--border)'}`, background: newRule.buyQty == preset.b && newRule.payQty == preset.p ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)' }}>
+                        className={`ui-r-md ui-text-main ui-fw-heavy ui-clickable ${s.btn} ${(newRule.buyQty == preset.b && newRule.payQty == preset.p) ? s.btnOn : s.btnOff} ${(newRule.buyQty == preset.b && newRule.payQty == preset.p) ? s.centerOn4 : s.centerOff4}`}>
                         {preset.l}
                       </button>
                     ))}
                   </div>
                 </div>
-                <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+                <div className={`ui-gap-4 ${s.boxLabelType}`}>
                   <div className="ui-stack ui-gap-3">
-                    <label style={labelStyle}>{t('disc.bogoBuy')}</label>
-                    <input type="number" min="1" value={newRule.buyQty} onChange={(e) => patch({ buyQty: e.target.value })} style={{ ...inputStyle, fontWeight: '900' }} />
+                    <label className={s.label}>{t('disc.bogoBuy')}</label>
+                    <input type="number" min="1" value={newRule.buyQty} onChange={(e) => patch({ buyQty: e.target.value })} className={`${s.input} ${s.input3}`} />
                   </div>
                   <div className="ui-stack ui-gap-3">
-                    <label style={labelStyle}>{t('disc.bogoPay')}</label>
-                    <input type="number" min="0" value={newRule.payQty} onChange={(e) => patch({ payQty: e.target.value })} style={{ ...inputStyle, fontWeight: '900' }} />
+                    <label className={s.label}>{t('disc.bogoPay')}</label>
+                    <input type="number" min="0" value={newRule.payQty} onChange={(e) => patch({ payQty: e.target.value })} className={`${s.input} ${s.input3}`} />
                   </div>
                 </div>
-                <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
+                <p className={`ui-text-muted ui-fs-sm ${s.title}`}>
                   {Math.max(0, (parseInt(newRule.buyQty, 10) || 0) - (parseInt(newRule.payQty, 10) || 0))} {t('disc.bogoHintFree')}
                 </p>
               </div>
@@ -273,62 +270,62 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
             {isCombo && (
               <div className="fade-in ui-stack ui-gap-5">
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.comboItems')}</label>
+                  <label className={s.label}>{t('disc.comboItems')}</label>
                   {(newRule.comboItems || []).map((c, idx) => (
                     <div key={idx} className="ui-row ui-gap-3">
-                      <select value={c.name} onChange={(e) => updateComboItem(idx, 'name', e.target.value)} style={{ ...inputStyle, flex: 1, padding: '10px', cursor: 'pointer' }}>
+                      <select value={c.name} onChange={(e) => updateComboItem(idx, 'name', e.target.value)} className={`${s.input} ${s.selectSelectItemPlaceholder}`}>
                         <option value="">{t('disc.selectItemPlaceholder')}</option>
                         {allItems.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}
                       </select>
-                      <input type="number" min="1" title={t('disc.minQtyShort')} value={c.qty} onChange={(e) => updateComboItem(idx, 'qty', e.target.value)} style={{ ...inputStyle, width: '64px', padding: '10px', textAlign: 'center' }} />
-                      <button onClick={() => removeComboItem(idx)} className="ui-r-md ui-shrink-0 ui-clickable" style={{ background: 'rgba(231, 76, 60, 0.08)', color: '#e74c3c', border: 'none', width: '38px', height: '38px' }}>
+                      <input type="number" min="1" title={t('disc.minQtyShort')} value={c.qty} onChange={(e) => updateComboItem(idx, 'qty', e.target.value)} className={`${s.input} ${s.inputMinQtyShort}`} />
+                      <button onClick={() => removeComboItem(idx)} className={`ui-r-md ui-shrink-0 ui-clickable ${s.btn2}`}>
                         <Icon icon="lucide:x" />
                       </button>
                     </div>
                   ))}
-                  <button onClick={addComboItem} className="ui-r-md ui-border ui-sep--dashed ui-center ui-gap-2 ui-text-brand ui-fw-bold ui-clickable" style={{ padding: '10px', background: 'transparent' }}>
+                  <button onClick={addComboItem} className={`ui-r-md ui-border ui-sep--dashed ui-center ui-gap-2 ui-text-brand ui-fw-bold ui-clickable ${s.addComboItem}`}>
                     <Icon icon="lucide:plus" /> {t('disc.addComboItem')}
                   </button>
                 </div>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.comboPrice')}</label>
-                  <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.comboPrice} onChange={(e) => patch({ comboPrice: e.target.value })} style={{ ...inputStyle, fontWeight: '900' }} />
+                  <label className={s.label}>{t('disc.comboPrice')}</label>
+                  <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.comboPrice} onChange={(e) => patch({ comboPrice: e.target.value })} className={`${s.input} ${s.input3}`} />
                 </div>
               </div>
             )}
 
             {/* CONDITIONS */}
-            <p style={{ margin: '4px 0 -8px', ...labelStyle }}>{t('disc.moreOptions')}</p>
+            <p className={`${s.label} ${s.moreOptions}`}>{t('disc.moreOptions')}</p>
             <Section icon="lucide:sliders-horizontal" title={t('disc.conditionsTitle')} count={countSet(newRule.requiredItems, newRule.minSubtotal, newRule.customer)}>
-              <p className="ui-text-muted ui-fs-xs" style={{ margin: 0 }}>{t('disc.conditionsHint')}</p>
+              <p className={`ui-text-muted ui-fs-xs ${s.title}`}>{t('disc.conditionsHint')}</p>
 
               <div className="ui-stack ui-gap-3">
-                <label style={labelStyle}>{t('disc.requiredItems')}</label>
+                <label className={s.label}>{t('disc.requiredItems')}</label>
                 {(newRule.requiredItems || []).map((req, idx) => (
                   <div key={idx} className="ui-row ui-gap-3">
-                    <select value={req.name} onChange={(e) => updateRequiredItem(idx, 'name', e.target.value)} style={{ ...inputStyle, flex: 1, padding: '10px', cursor: 'pointer' }}>
+                    <select value={req.name} onChange={(e) => updateRequiredItem(idx, 'name', e.target.value)} className={`${s.input} ${s.selectSelectItemPlaceholder}`}>
                       <option value="">{t('disc.selectItemPlaceholder')}</option>
                       {allItems.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}
                     </select>
-                    <input type="number" min="1" title={t('disc.minQtyShort')} value={req.minQty} onChange={(e) => updateRequiredItem(idx, 'minQty', e.target.value)} style={{ ...inputStyle, width: '64px', padding: '10px', textAlign: 'center' }} />
-                    <button onClick={() => removeRequiredItem(idx)} className="ui-r-md ui-shrink-0 ui-clickable" style={{ background: 'rgba(231, 76, 60, 0.08)', color: '#e74c3c', border: 'none', width: '38px', height: '38px' }}>
+                    <input type="number" min="1" title={t('disc.minQtyShort')} value={req.minQty} onChange={(e) => updateRequiredItem(idx, 'minQty', e.target.value)} className={`${s.input} ${s.inputMinQtyShort}`} />
+                    <button onClick={() => removeRequiredItem(idx)} className={`ui-r-md ui-shrink-0 ui-clickable ${s.btn2}`}>
                       <Icon icon="lucide:x" />
                     </button>
                   </div>
                 ))}
-                <button onClick={addRequiredItem} className="ui-r-md ui-border ui-sep--dashed ui-center ui-gap-2 ui-text-brand ui-fw-bold ui-clickable" style={{ padding: '10px', background: 'transparent' }}>
+                <button onClick={addRequiredItem} className={`ui-r-md ui-border ui-sep--dashed ui-center ui-gap-2 ui-text-brand ui-fw-bold ui-clickable ${s.addComboItem}`}>
                   <Icon icon="lucide:plus" /> {t('disc.addRequiredItem')}
                 </button>
               </div>
 
               <div className="ui-stack ui-gap-3">
-                <label style={labelStyle}>{t('disc.minSubtotal')}</label>
-                <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.minSubtotal} onChange={(e) => patch({ minSubtotal: e.target.value })} style={inputStyle} />
+                <label className={s.label}>{t('disc.minSubtotal')}</label>
+                <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.minSubtotal} onChange={(e) => patch({ minSubtotal: e.target.value })} className={s.input} />
               </div>
 
               <div className="ui-stack ui-gap-3">
-                <label style={{ ...labelStyle, display: 'flex', alignItems: 'center', gap: '6px' }}><Icon icon="lucide:heart-handshake" /> {t('disc.customerLabel')}</label>
-                <select value={newRule.customer || 'any'} onChange={(e) => patch({ customer: e.target.value })} style={{ ...inputStyle, cursor: 'pointer' }}>
+                <label className={`${s.label} ${s.codeLabel}`}><Icon icon="lucide:heart-handshake" /> {t('disc.customerLabel')}</label>
+                <select value={newRule.customer || 'any'} onChange={(e) => patch({ customer: e.target.value })} className={`${s.input} ${s.selectTypePerc}`}>
                   <option value="any">{t('disc.customerAny')}</option>
                   <option value="member">{t('disc.customerMember')}</option>
                   <option value="nonmember">{t('disc.customerNonmember')}</option>
@@ -339,13 +336,13 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
             {/* SCHEDULE */}
             <Section icon="lucide:calendar-clock" title={t('disc.scheduleTitle')} count={countSet(newRule.days, newRule.startDate, newRule.endDate, newRule.startTime, newRule.endTime)}>
               <div className="ui-stack ui-gap-3">
-                <label style={labelStyle}>{t('disc.days')}</label>
+                <label className={s.label}>{t('disc.days')}</label>
                 <div className="ui-flex ui-wrap ui-gap-2">
                   {DOW.map(d => {
                     const on = (newRule.days || []).includes(d);
                     return (
                       <button key={d} onClick={() => toggleDay(d)}
-                        className="ui-r-md ui-fs-sm ui-fw-bold ui-clickable" style={{ flex: '1 1 auto', minWidth: '42px', padding: '9px 4px', border: `1px solid ${on ? 'var(--brand-color)' : 'var(--border)'}`, background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-muted)' }}>
+                        className={`ui-r-md ui-fs-sm ui-fw-bold ui-clickable ${s.btn3} ${(on) ? s.btnOn2 : s.btnOff2} ${(on) ? s.centerOn4 : s.centerOff4}`}>
                         {t(`disc.dow${d}`)}
                       </button>
                     );
@@ -353,73 +350,73 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
                 </div>
                 {(newRule.days || []).length === 0 && <span className="ui-text-muted ui-fs-xs">{t('disc.anyDay')}</span>}
               </div>
-              <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+              <div className={`ui-gap-4 ${s.boxLabelType}`}>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.dateFrom')}</label>
-                  <input type="date" value={newRule.startDate} onChange={(e) => patch({ startDate: e.target.value })} style={inputStyle} />
+                  <label className={s.label}>{t('disc.dateFrom')}</label>
+                  <input type="date" value={newRule.startDate} onChange={(e) => patch({ startDate: e.target.value })} className={s.input} />
                 </div>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.dateTo')}</label>
-                  <input type="date" value={newRule.endDate} onChange={(e) => patch({ endDate: e.target.value })} style={inputStyle} />
+                  <label className={s.label}>{t('disc.dateTo')}</label>
+                  <input type="date" value={newRule.endDate} onChange={(e) => patch({ endDate: e.target.value })} className={s.input} />
                 </div>
               </div>
-              <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+              <div className={`ui-gap-4 ${s.boxLabelType}`}>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.timeFrom')}</label>
-                  <input type="time" value={newRule.startTime} onChange={(e) => patch({ startTime: e.target.value })} style={inputStyle} />
+                  <label className={s.label}>{t('disc.timeFrom')}</label>
+                  <input type="time" value={newRule.startTime} onChange={(e) => patch({ startTime: e.target.value })} className={s.input} />
                 </div>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.timeTo')}</label>
-                  <input type="time" value={newRule.endTime} onChange={(e) => patch({ endTime: e.target.value })} style={inputStyle} />
+                  <label className={s.label}>{t('disc.timeTo')}</label>
+                  <input type="time" value={newRule.endTime} onChange={(e) => patch({ endTime: e.target.value })} className={s.input} />
                 </div>
               </div>
             </Section>
 
             {/* LIMITS (usage caps & budget) */}
             <Section icon="lucide:gauge" title={t('disc.limitsTitle')} count={countSet(newRule.maxRedemptions, newRule.maxPerDay, newRule.maxBudget, newRule.maxDiscount)}>
-              <p className="ui-text-muted ui-fs-xs" style={{ margin: 0 }}>{t('disc.limitsHint')}</p>
-              <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+              <p className={`ui-text-muted ui-fs-xs ${s.title}`}>{t('disc.limitsHint')}</p>
+              <div className={`ui-gap-4 ${s.boxLabelType}`}>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.maxRedemptions')}</label>
-                  <input type="number" min="1" placeholder="∞" value={newRule.maxRedemptions} onChange={(e) => patch({ maxRedemptions: e.target.value })} style={inputStyle} />
+                  <label className={s.label}>{t('disc.maxRedemptions')}</label>
+                  <input type="number" min="1" placeholder="∞" value={newRule.maxRedemptions} onChange={(e) => patch({ maxRedemptions: e.target.value })} className={s.input} />
                 </div>
                 <div className="ui-stack ui-gap-3">
-                  <label style={labelStyle}>{t('disc.maxPerDay')}</label>
-                  <input type="number" min="1" placeholder="∞" value={newRule.maxPerDay} onChange={(e) => patch({ maxPerDay: e.target.value })} style={inputStyle} />
+                  <label className={s.label}>{t('disc.maxPerDay')}</label>
+                  <input type="number" min="1" placeholder="∞" value={newRule.maxPerDay} onChange={(e) => patch({ maxPerDay: e.target.value })} className={s.input} />
                 </div>
               </div>
               <div className="ui-stack ui-gap-3">
-                <label style={labelStyle}>{t('disc.maxBudget')}</label>
-                <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.maxBudget} onChange={(e) => patch({ maxBudget: e.target.value })} style={inputStyle} />
+                <label className={s.label}>{t('disc.maxBudget')}</label>
+                <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.maxBudget} onChange={(e) => patch({ maxBudget: e.target.value })} className={s.input} />
               </div>
               <div className="ui-stack ui-gap-3">
-                <label style={labelStyle}>{t('disc.maxDiscount')}</label>
-                <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.maxDiscount} onChange={(e) => patch({ maxDiscount: e.target.value })} style={inputStyle} />
+                <label className={s.label}>{t('disc.maxDiscount')}</label>
+                <input type="number" min="0" step="0.01" placeholder={t('disc.minSubtotalPlaceholder')} value={newRule.maxDiscount} onChange={(e) => patch({ maxDiscount: e.target.value })} className={s.input} />
               </div>
             </Section>
 
             {/* COMBINATION + RECURRENCE */}
             <Section icon="lucide:layers" title={t('disc.combinationTitle')} count={countSet(Number(newRule.priority), newRule.allowStack, newRule.requireApproval, newRule.usage === 'once')}>
               <div className="ui-stack ui-gap-3">
-                <label style={labelStyle}>{t('disc.priority')}</label>
-                <input type="number" value={newRule.priority} onChange={(e) => patch({ priority: e.target.value })} style={inputStyle} />
+                <label className={s.label}>{t('disc.priority')}</label>
+                <input type="number" value={newRule.priority} onChange={(e) => patch({ priority: e.target.value })} className={s.input} />
                 <span className="ui-text-muted ui-fs-xs">{t('disc.priorityHint')}</span>
               </div>
               <label className="ui-row ui-gap-4 ui-text-main ui-fs-sm ui-fw-bold ui-clickable">
-                <input type="checkbox" className="switch" checked={!!newRule.allowStack} onChange={(e) => patch({ allowStack: e.target.checked })} style={{ width: '18px', height: '18px', accentColor: 'var(--brand-color)' }} />
+                <input type="checkbox" className={`switch ${s.input2}`} checked={!!newRule.allowStack} onChange={(e) => patch({ allowStack: e.target.checked })} style={{ width: '18px', height: '18px' }} />
                 {t('disc.allowStack')}
               </label>
               <label className="ui-row ui-gap-4 ui-text-main ui-fs-sm ui-fw-bold ui-clickable">
-                <input type="checkbox" className="switch" checked={!!newRule.requireApproval} onChange={(e) => patch({ requireApproval: e.target.checked })} style={{ width: '18px', height: '18px', accentColor: 'var(--brand-color)' }} />
+                <input type="checkbox" className={`switch ${s.input2}`} checked={!!newRule.requireApproval} onChange={(e) => patch({ requireApproval: e.target.checked })} style={{ width: '18px', height: '18px' }} />
                 {t('disc.requireApproval')}
               </label>
               {newRule.requireApproval && <span className="ui-text-muted ui-fs-xs">{t('disc.requireApprovalHint')}</span>}
 
-              <h4 style={{ ...sectionTitleStyle, marginTop: '6px' }}><Icon icon="lucide:repeat" /> {t('disc.recurrenceTitle')}</h4>
+              <h4 className={`${s.sectionTitle} ${s.recurrenceTitle}`}><Icon icon="lucide:repeat" /> {t('disc.recurrenceTitle')}</h4>
               <div className="ui-flex ui-wrap ui-gap-4">
                 {[{ v: 'recurring', label: t('disc.recurring'), icon: 'lucide:infinity' }, { v: 'once', label: t('disc.once'), icon: 'lucide:ticket' }].map(opt => (
                   <button key={opt.v} onClick={() => patch({ usage: opt.v })}
-                    className="ui-r-md ui-center ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable" style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', border: `1px solid ${(newRule.usage || 'recurring') === opt.v ? 'var(--brand-color)' : 'var(--border)'}`, background: (newRule.usage || 'recurring') === opt.v ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: (newRule.usage || 'recurring') === opt.v ? 'var(--brand-color)' : 'var(--text-main)' }}>
+                    className={`ui-r-md ui-center ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable ${s.center} ${((newRule.usage || 'recurring') === opt.v) ? s.centerOn : s.centerOff} ${((newRule.usage || 'recurring') === opt.v) ? s.centerOn4 : s.centerOff4}`}>
                     <Icon icon={opt.icon} /> {opt.label}
                   </button>
                 ))}
@@ -428,7 +425,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
             </Section>
 
             <button onClick={handleSubmit}
-              className="ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable" style={{ padding: '16px', background: '#27ae60', color: 'white', border: 'none', marginTop: '4px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
+              className={`ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable ${s.btnAdd}`}>
               <Icon icon="lucide:plus-circle" />
               {t('disc.btnAdd')}
             </button>
@@ -436,15 +433,15 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
         </div>
 
         {/* ACTIVE RULES LIST */}
-        <div className="ui-card" style={{ height: 'fit-content' }}>
-          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
-            <Icon icon="lucide:tags" style={{ color: 'var(--brand-color)' }} />
+        <div className={`ui-card ${s.boxActiveTitle}`}>
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.createTitle}`}>
+            <Icon icon="lucide:tags" className={s.Icon2} />
             {t('disc.activeTitle')}
           </h3>
           {(!menuData.discountRules || menuData.discountRules.length === 0) ? (
-            <div className="ui-r-xl" style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)', border: '1px dashed var(--border)' }}>
-              <Icon icon="lucide:ticket" style={{ fontSize: '3rem', color: 'var(--text-muted)', opacity: 0.2, marginBottom: '16px' }} />
-              <p className="ui-text-muted ui-fw-bold" style={{ margin: 0 }}>{t('disc.noRules')}</p>
+            <div className={`ui-r-xl ${s.boxNoRules}`}>
+              <Icon icon="lucide:ticket" className={s.Icon3} />
+              <p className={`ui-text-muted ui-fw-bold ${s.title}`}>{t('disc.noRules')}</p>
             </div>
           ) : (
             <div className="ui-stack ui-gap-5">
@@ -521,23 +518,23 @@ function RuleCard({ rule, t, onToggle, onDelete }) {
   const badges = ruleBadges(rule, t);
 
   return (
-    <div className="mobile-flex-stack ui-r-xl ui-flex ui-spread ui-gap-4" style={{ alignItems: 'flex-start', padding: '20px', background: 'var(--bg-main)', border: rule.isActive ? '1px solid var(--brand-color)' : '1px solid var(--border)', opacity: rule.isActive && !consumed ? 1 : 0.6, transition: 'all 0.3s', boxShadow: rule.isActive ? '0 4px 12px rgba(52, 152, 219, 0.1)' : 'none' }}>
-      <div className="ui-flex ui-gap-5" style={{ alignItems: 'flex-start', minWidth: 0 }}>
-        <div className="ui-r-lg ui-center ui-shrink-0" style={{ height: '48px', width: '48px', background: rule.isActive ? 'rgba(52, 152, 219, 0.1)' : 'var(--bg-surface)', color: rule.isActive ? 'var(--brand-color)' : 'var(--text-muted)' }}>
-          <Icon icon={icon} style={{ fontSize: '1.4rem' }} />
+    <div className={`mobile-flex-stack ui-r-xl ui-flex ui-spread ui-gap-4 ${s.rowBtnDelete} ${(rule.isActive) ? s.rowBtnDeleteOn : s.rowBtnDeleteOff} ${(rule.isActive && !consumed) ? s.rowBtnDeleteOn2 : s.rowBtnDeleteOff2}`}>
+      <div className={`ui-flex ui-gap-5 ${s.row}`}>
+        <div className={`ui-r-lg ui-center ui-shrink-0 ${s.center2} ${(rule.isActive) ? s.centerOn2 : s.centerOff2}`}>
+          <Icon icon={icon} className={s.Icon4} />
         </div>
-        <div style={{ minWidth: 0 }}>
+        <div className={s.box}>
           <div className="ui-text-main ui-fs-lg ui-fw-heavy">{rule.name}</div>
           <div className="ui-row ui-wrap ui-gap-2 ui-text-muted ui-fs-sm">
             <span className="ui-text-brand ui-fw-bold">{rewardLabel}</span>
-            <span style={{ height: '3px', width: '3px', background: 'var(--border)' }} className="desktop-only ui-r-round" />
+            <span className={`desktop-only ui-r-round ${s.text4}`} />
             <span>{targetLabel}</span>
           </div>
           {badges.length > 0 && (
-            <div className="ui-flex ui-wrap ui-gap-2" style={{ marginTop: '10px' }}>
+            <div className={`ui-flex ui-wrap ui-gap-2 ${s.row2}`}>
               {badges.map((b, i) => (
-                <span key={i} className="ui-r-sm ui-border ui-gap-1 ui-text-muted ui-fs-xs ui-fw-bold" style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 8px', background: 'var(--bg-surface)' }}>
-                  <Icon icon={b.icon} style={{ fontSize: '0.85rem' }} /> {b.text}
+                <span key={i} className={`ui-r-sm ui-border ui-gap-1 ui-text-muted ui-fs-xs ui-fw-bold ${s.text3}`}>
+                  <Icon icon={b.icon} className={s.Icon5} /> {b.text}
                 </span>
               ))}
             </div>
@@ -545,13 +542,13 @@ function RuleCard({ rule, t, onToggle, onDelete }) {
         </div>
       </div>
       <div className="ui-flex ui-gap-3 ui-shrink-0">
-        <button onClick={onToggle} className="ui-r-md ui-center ui-clickable" style={{ height: '40px', width: '40px', background: rule.isActive ? 'rgba(241, 196, 15, 0.1)' : 'rgba(46, 204, 113, 0.1)', color: rule.isActive ? '#f1c40f' : '#27ae60', border: 'none' }}
+        <button onClick={onToggle} className={`ui-r-md ui-center ui-clickable ${s.center3} ${(rule.isActive) ? s.centerOn3 : s.centerOff3}`}
           title={rule.isActive ? t('disc.btnPause') : t('disc.btnActivate')}>
-          <Icon icon={rule.isActive ? 'lucide:pause' : 'lucide:play'} style={{ fontSize: '1.2rem' }} />
+          <Icon icon={rule.isActive ? 'lucide:pause' : 'lucide:play'} className={s.Icon6} />
         </button>
-        <button onClick={onDelete} className="ui-r-md ui-center ui-clickable" style={{ height: '40px', width: '40px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none' }}
+        <button onClick={onDelete} className={`ui-r-md ui-center ui-clickable ${s.centerBtnDelete}`}
           title={t('disc.btnDelete')}>
-          <Icon icon="lucide:trash-2" style={{ fontSize: '1.2rem' }} />
+          <Icon icon="lucide:trash-2" className={s.Icon6} />
         </button>
       </div>
     </div>

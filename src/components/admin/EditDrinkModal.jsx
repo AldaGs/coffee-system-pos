@@ -1,5 +1,6 @@
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
+import s from './EditDrinkModal.module.css';
 
 function EditDrinkModal({ editingDrink, setEditingDrink, menuData, toggleModifierForDrink }) {
   const { t } = useTranslation();
@@ -7,54 +8,48 @@ function EditDrinkModal({ editingDrink, setEditingDrink, menuData, toggleModifie
   if (!editingDrink) return null;
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 'var(--z-overlay)', background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)' }}>
-      <div className="modal-content fade-in ui-r-2xl ui-border" style={{ maxWidth: '500px', background: 'var(--bg-surface)', padding: '32px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-        <div className="ui-row ui-spread" style={{ marginBottom: '24px' }}>
+    <div className={`modal-overlay ${s.boxTitle}`}>
+      <div className={`modal-content fade-in ui-r-2xl ui-border ${s.boxTitle2}`}>
+        <div className={`ui-row ui-spread ${s.rowTitle}`}>
           <div className="ui-row ui-gap-4">
-            <div className="ui-r-lg ui-border ui-center" style={{ height: '48px', width: '48px', background: 'var(--bg-main)' }}>
-              <Icon icon="lucide:settings-2" style={{ fontSize: '1.5rem', color: 'var(--brand-color)' }} />
+            <div className={`ui-r-lg ui-border ui-center ${s.center}`}>
+              <Icon icon="lucide:settings-2" className={s.Icon} />
             </div>
-            <h2 className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ margin: 0 }}>{t('edit.title')}</h2>
+            <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.title}`}>{t('edit.title')}</h2>
           </div>
           <button 
             onClick={() => setEditingDrink(null)} 
-            className="ui-border ui-r-md ui-center ui-text-main ui-clickable" style={{ background: 'var(--bg-main)', width: '40px', height: '40px' }}
+            className={`ui-border ui-r-md ui-center ui-text-main ui-clickable ${s.center2}`}
           >
-            <Icon icon="lucide:x" style={{ fontSize: '1.2rem' }} />
+            <Icon icon="lucide:x" className={s.Icon2} />
           </button>
         </div>
 
-        <p className="ui-text-muted ui-fs-lg" style={{ marginBottom: '32px', lineHeight: '1.5' }}>
+        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>
           {t('edit.subtitle')} <span className="ui-text-brand ui-fw-heavy">{editingDrink.drink.name}</span>.
         </p>
 
-        <div className="ui-stack ui-gap-4" style={{ maxHeight: '400px', overflowY: 'auto', paddingRight: '8px' }}>
+        <div className={`ui-stack ui-gap-4 ${s.stack}`}>
           {Object.keys(menuData.modifierGroups).map(groupKey => {
             const isAssigned = editingDrink.drink.allowedModifiers.includes(groupKey);
             return (
               <label 
                 key={groupKey} 
-                className="ui-r-xl ui-row ui-gap-5 ui-clickable" style={{
-                  padding: '20px',
-                  border: `1px solid ${isAssigned ? 'var(--brand-color)' : 'var(--border)'}`,
-                  background: isAssigned ? 'rgba(52, 152, 219, 0.05)' : 'var(--bg-main)',
-                  transition: 'all 0.2s',
-                  boxShadow: isAssigned ? '0 4px 12px rgba(52, 152, 219, 0.1)' : 'none'
-                }}
+                className={`ui-r-xl ui-row ui-gap-5 ui-clickable ${s.row} ${(isAssigned) ? s.rowOn : s.rowOff} ${(isAssigned) ? s.rowOn2 : s.rowOff2}`}
               >
-                <div className="ui-center" style={{ position: 'relative' }}>
+                <div className={`ui-center ${s.center3}`}>
                   <input 
                     type="checkbox" 
                     checked={isAssigned} 
                     onChange={() => toggleModifierForDrink(groupKey)} 
-                    className="ui-clickable" style={{ width: '24px', height: '24px', accentColor: 'var(--brand-color)' }} 
+                    className={`ui-clickable ${s.input}`} 
                   />
                 </div>
-                <span className="ui-fs-lg ui-fw-heavy" style={{ textTransform: 'capitalize', color: isAssigned ? 'var(--text-main)' : 'var(--text-muted)' }}>
+                <span className={`ui-fs-lg ui-fw-heavy ${s.text} ${(isAssigned) ? s.textOn : s.textOff}`}>
                   {groupKey.replace('_', ' ')}
                 </span>
                 {isAssigned && (
-                  <Icon icon="lucide:check" style={{ marginLeft: 'auto', color: 'var(--brand-color)', fontSize: '1.2rem' }} />
+                  <Icon icon="lucide:check" className={s.Icon3} />
                 )}
               </label>
             );
@@ -63,7 +58,7 @@ function EditDrinkModal({ editingDrink, setEditingDrink, menuData, toggleModifie
 
         <button 
           onClick={() => setEditingDrink(null)} 
-          className="ui-r-xl ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable" style={{ width: '100%', padding: '18px', background: 'var(--brand-color)', color: 'white', border: 'none', marginTop: '32px', boxShadow: '0 10px 25px rgba(52, 152, 219, 0.3)' }}
+          className={`ui-r-xl ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable ${s.btnDone}`}
         >
           <Icon icon="lucide:save" />
           {t('edit.btnDone')}

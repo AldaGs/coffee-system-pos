@@ -1,0 +1,6 @@
+/* Field: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

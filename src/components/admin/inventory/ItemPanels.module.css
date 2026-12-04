@@ -1,0 +1,217 @@
+/* ItemPanels: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxEditTitle {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  border: 1px solid var(--brand-color);
+  box-shadow: 0 10px 30px rgba(52, 152, 219, 0.1);
+  scroll-margin-top: 16px;
+}
+
+.rowEditTitle {
+  margin-bottom: var(--sp-6);
+}
+
+.editTitle {
+  margin: 0;
+}
+
+.row {
+  background: transparent;
+  border: none;
+}
+
+.itemName {
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.input {
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.input2 {
+  width: 100%;
+  padding: var(--sp-4);
+  border: 1px solid var(--brand-color);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.btnUpdate {
+  padding: var(--sp-4) var(--sp-7);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+}
+
+.boxRestock {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  border: 1px solid #27ae60;
+  box-shadow: 0 10px 30px rgba(39, 174, 96, 0.1);
+  scroll-margin-top: 16px;
+}
+
+.restock {
+  margin: 0;
+  color: #27ae60;
+}
+
+.input3 {
+  width: 100%;
+  padding: var(--sp-5);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.box {
+  margin-top: 14px;
+}
+
+.rowRestock {
+  align-self: stretch;
+  align-items: flex-start;
+}
+
+.restock2 {
+  height: 55px;
+  padding: 0 30px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(39, 174, 96, 0.2);
+}
+
+.rowRestockNewBatch {
+  margin-top: 18px;
+  padding-top: var(--sp-5);
+}
+
+.restockNewBatch {
+  color: #16a085;
+  flex: 1 1 100%;
+}
+
+.boxMadeDate {
+  flex: 1 1 180px;
+}
+
+.boxAuditTitle {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  border: 1px solid #e74c3c;
+  box-shadow: 0 10px 30px rgba(231, 76, 60, 0.1);
+  scroll-margin-top: 16px;
+}
+
+.auditTitle {
+  margin: 0;
+  color: #e74c3c;
+}
+
+.boxExpectedStock {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: start;
+}
+
+.boxExpectedStock2 {
+  background: var(--bg-main);
+  padding: var(--sp-6);
+  text-align: center;
+}
+
+.expectedStock {
+  margin: 0 0 var(--sp-3) 0;
+  text-transform: uppercase;
+}
+
+.actualCount {
+  display: block;
+  margin-bottom: var(--sp-3);
+  color: #e74c3c;
+}
+
+.input4 {
+  width: 100%;
+  padding: var(--sp-5);
+  border: 1px solid #e74c3c;
+  background: var(--bg-main);
+  text-align: center;
+  outline: none;
+}
+
+.rowVariance {
+  padding: var(--sp-4);
+  text-align: center;
+}
+
+.variance {
+  margin: 0 0 var(--sp-1) 0;
+}
+
+.btn {
+  padding: var(--sp-5);
+  color: white;
+  border: none;
+}
+
+.boxItemName {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  align-items: flex-end;
+}
+
+.boxQtyBought {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: flex-start;
+}
+
+.rowVarianceOn {
+  background: rgba(231,76,60,0.05);
+}
+
+.rowVarianceOff {
+  background: rgba(46,204,113,0.05);
+}
+
+.varianceOn {
+  color: #e74c3c;
+}
+
+.varianceOff {
+  color: #2ecc71;
+}
+
+.btnOn {
+  background: #e74c3c;
+}
+
+.btnOff {
+  background: #2ecc71;
+}
+
+.rowVarianceOn2 {
+  border: 1px solid rgba(231,76,60,0.2);
+}
+
+.rowVarianceOff2 {
+  border: 1px solid rgba(46,204,113,0.2);
+}
+
+.btnOn2 {
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.2);
+}
+
+.btnOff2 {
+  box-shadow: 0 8px 20px rgba(46, 204, 113, 0.2);
+}

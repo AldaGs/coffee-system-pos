@@ -1,0 +1,78 @@
+/* WorkflowCard: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.workflow {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.selectVisibilityOpen {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.row {
+  width: 100%;
+  padding: 14px var(--sp-5);
+  background: var(--bg-main);
+}
+
+.text {
+  width: 44px;
+  height: 24px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.text2 {
+  position: absolute;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: left 0.2s;
+}
+
+.boxKdsTitle {
+  padding-top: var(--sp-6);
+}
+
+.kdsTitle {
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.kdsMode {
+  margin-top: var(--sp-4);
+}
+
+.btnReset {
+  padding: var(--sp-4) var(--sp-6);
+  background: transparent;
+  color: #e74c3c;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  width: fit-content;
+  margin-top: var(--sp-3);
+  transition: all 0.2s;
+}
+
+.textOn {
+  background: var(--brand-color);
+}
+
+.textOff {
+  background: var(--border);
+}
+
+.textOn2 {
+  left: 22px;
+}
+
+.textOff2 {
+  left: 2px;
+}

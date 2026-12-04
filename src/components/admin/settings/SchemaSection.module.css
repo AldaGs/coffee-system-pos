@@ -1,0 +1,60 @@
+/* SchemaSection: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxSchemaUpdateTitle {
+  padding-top: var(--sp-6);
+}
+
+.schemaUpdateTitle {
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.row {
+  align-items: flex-start;
+  padding: var(--sp-4) 14px;
+  background: var(--bg-main);
+}
+
+.center {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-surface);
+}
+
+.box {
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.row2 {
+  margin-top: var(--sp-3);
+  color: #c0392b;
+}
+
+.row3 {
+  padding: 10px 14px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+}
+
+.rowOn {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.rowOff {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.IconOn {
+  animation: spin 1s linear infinite;
+}
+
+.IconOff {
+  animation: none;
+}

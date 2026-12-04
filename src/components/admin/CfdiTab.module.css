@@ -1,0 +1,71 @@
+/* CfdiTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.cfdi {
+  margin: 0 0 5px 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.subtitle {
+  margin: 0;
+}
+
+.rowBtnGlobal {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+}
+
+.btnGlobal {
+  background: transparent;
+  padding: 10px var(--sp-5);
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.center {
+  background: var(--bg-surface);
+  padding: 10px var(--sp-5);
+}
+
+.rowTabPending {
+  margin-bottom: var(--sp-6);
+}
+
+.tabPending {
+  padding: 10px var(--sp-6);
+}
+
+.loading {
+  padding: 40px;
+  text-align: center;
+}
+
+.boxEmpty {
+  padding: 40px;
+  text-align: center;
+  background: var(--bg-surface);
+}
+
+.Icon2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.rowCfdi {
+  margin-bottom: var(--sp-7);
+}
+
+.tabPendingOn {
+  background: var(--brand-color);
+  color: white;
+  border: none;
+}
+
+.tabPendingOff {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}

@@ -1,0 +1,31 @@
+/* StaleBanner: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.row {
+  padding: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-6);
+  background: rgba(230,126,34,0.12);
+  border: 1px solid rgba(230,126,34,0.35);
+}
+
+.btn {
+  padding: var(--sp-3) 14px;
+  border: 1px solid rgba(230,126,34,0.5);
+  background: transparent;
+  color: #e67e22;
+}
+
+.btnOn {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.btnOff {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.Icon {
+  font-size: 1.4rem;
+  color: #e67e22;
+  flex-shrink: 0;
+}

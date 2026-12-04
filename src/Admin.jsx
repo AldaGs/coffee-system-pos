@@ -48,6 +48,7 @@ import { useMenuAssets } from './components/admin/shell/useMenuAssets';
 import { useSettingsActions } from './components/admin/shell/useSettingsActions';
 import { useAdminAnalytics } from './components/admin/shell/useAdminAnalytics';
 import { useRecipeActions } from './components/admin/shell/useRecipeActions';
+import s from './Admin.module.css';
 
 const urlParam = (name) => {
   try { return new URLSearchParams(window.location.search).get(name); } catch { return null; }
@@ -158,11 +159,11 @@ function Admin() {
 
       <HelpLinkContext.Provider value={openHelp}>
       <main className="admin-main">
-        <div className="desktop-hidden ui-row ui-gap-5" style={{ marginBottom: '24px' }}>
-          <button className="mobile-hamburger ui-border ui-r-md ui-flex" onClick={() => setIsMobileMenuOpen(true)} style={{ background: 'var(--bg-surface)', padding: '10px' }}>
-            <Icon icon="lucide:menu" style={{ fontSize: '1.5rem', color: 'var(--text-main)' }} />
+        <div className={`desktop-hidden ui-row ui-gap-5 ${s.rowTitle}`}>
+          <button className={`mobile-hamburger ui-border ui-r-md ui-flex ${s.row}`} onClick={() => setIsMobileMenuOpen(true)}>
+            <Icon icon="lucide:menu" className={s.Icon} />
           </button>
-          <h2 className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ margin: 0 }}>{t('admin.title')}</h2>
+          <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.title}`}>{t('admin.title')}</h2>
         </div>
 
         {(data.cloudSync === 'stale' || data.cloudSync === 'checking') && !isLocalMode() && (
@@ -170,7 +171,7 @@ function Admin() {
         )}
 
         {isSaving && (
-          <div className="ui-r-md ui-row ui-gap-4 ui-fw-bold" style={{ position: 'fixed', top: 20, right: 20, background: '#27ae60', color: 'white', padding: '12px 24px', zIndex: 100, boxShadow: '0 10px 25px rgba(39, 174, 96, 0.4)', animation: 'slideInRight 0.3s ease' }}>
+          <div className={`ui-r-md ui-row ui-gap-4 ui-fw-bold ${s.rowSaving}`}>
             <Icon icon="lucide:check-circle" />
             <span>{t('admin.saving')}</span>
           </div>

@@ -1,0 +1,62 @@
+/* InventoryTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.row {
+  padding: var(--sp-4) var(--sp-6);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.2);
+}
+
+.row2 {
+  padding: var(--sp-4) var(--sp-6);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+}
+
+.row3 {
+  padding: var(--sp-4) var(--sp-6);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(142, 68, 173, 0.2);
+}
+
+.row4 {
+  padding: var(--sp-4) var(--sp-6);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(22, 160, 133, 0.2);
+}
+
+.boxTitle {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-8);
+}
+
+.rowOn {
+  background: #95a5a6;
+}
+
+.rowOff {
+  background: #e67e22;
+}
+
+.rowOff2 {
+  background: var(--brand-color);
+}
+
+.rowOff3 {
+  background: #8e44ad;
+}
+
+.rowOff4 {
+  background: #16a085;
+}

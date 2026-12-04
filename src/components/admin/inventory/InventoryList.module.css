@@ -1,0 +1,136 @@
+/* InventoryList: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxReorderAlertTitle {
+  background: rgba(231, 76, 60, 0.06);
+  border: 1px solid rgba(231, 76, 60, 0.25);
+  padding: var(--sp-5) var(--sp-6);
+  margin-bottom: var(--sp-7);
+}
+
+.reorderAlertTitle {
+  margin-bottom: var(--sp-4);
+  color: #c0392b;
+}
+
+.Icon {
+  font-size: 1.3rem;
+}
+
+.btnRestock {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-3) 14px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.Icon2 {
+  color: #27ae60;
+}
+
+.text {
+  color: #c0392b;
+}
+
+.boxInventory {
+  background: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.text2 {
+  scroll-margin-top: 16px;
+  scroll-margin-bottom: 16px;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.text3 {
+  font-family: monospace;
+}
+
+.boxThActions {
+  position: relative;
+  display: inline-block;
+}
+
+.rowThActions {
+  padding: 10px;
+  background: var(--bg-main);
+}
+
+.Icon3 {
+  font-size: 1.2rem;
+}
+
+.box2 {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.Icon4 {
+  font-size: 1.15rem;
+  color: #8e44ad;
+}
+
+.Icon5 {
+  font-size: 1.15rem;
+  color: #27ae60;
+}
+
+.Icon6 {
+  font-size: 1.15rem;
+  color: #e67e22;
+}
+
+.Icon7 {
+  font-size: 1.15rem;
+  color: var(--brand-color);
+}
+
+.Icon8 {
+  font-size: 1.15rem;
+  color: #e74c3c;
+}
+
+/* Former shared style constants. */
+.menuItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--sp-4);
+  background: transparent;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.boxOn {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+.boxOff {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27ae60;
+}
+
+.boxBtnHistory {
+  position: fixed;
+  z-index: 41;
+  min-width: 180px;
+  background: var(--bg-surface);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  overflow: hidden;
+  padding: var(--sp-2);
+}

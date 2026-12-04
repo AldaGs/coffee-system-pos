@@ -1,0 +1,113 @@
+/* DeviceSections: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.deviceTitle {
+  margin: 0 0 var(--sp-2) 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.deviceDesc {
+  display: block;
+  line-height: 1.4;
+}
+
+.layoutModeDesc {
+  margin-top: -4px;
+}
+
+.stackLayoutMode {
+  margin-top: var(--sp-1);
+}
+
+.row {
+  align-items: flex-start;
+  padding: 14px;
+  background: var(--bg-main);
+  transition: border 0.15s ease;
+}
+
+.input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand-color);
+  margin-top: 2px;
+}
+
+.box {
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.layoutLocalNote {
+  margin-top: 2px;
+}
+
+.Icon2 {
+  font-size: 0.95rem;
+}
+
+.boxCloudBackupTitle {
+  border: 1px solid rgba(52, 152, 219, 0.25);
+  padding: var(--sp-7);
+  background-color: rgba(52, 152, 219, 0.06);
+}
+
+.cloudBackupTitle {
+  margin-top: 0;
+}
+
+.Icon3 {
+  color: #3498db;
+}
+
+.cloudBackupDesc {
+  margin-bottom: var(--sp-6);
+  line-height: 1.4;
+}
+
+.cloudBackupBtn {
+  width: 100%;
+  padding: 14px;
+  background: #099b46;
+  color: white;
+  border: none;
+}
+
+.cloudBackupHow {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.boxDangerZone {
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  padding: var(--sp-7);
+  background-color: rgba(231, 76, 60, 0.05);
+}
+
+.dangerZone {
+  margin-top: 0;
+  color: #d63031;
+}
+
+.disconnectDesc {
+  color: #d63031;
+  margin-bottom: var(--sp-6);
+  line-height: 1.4;
+}
+
+.rowOn {
+  border: 1px solid var(--brand-color);
+  box-shadow: 0 0 0 1px var(--brand-color);
+}
+
+.rowOff {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}

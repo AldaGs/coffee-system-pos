@@ -8,6 +8,7 @@ import { Icon } from '@iconify/react';
 import { listVersions, manualSnapshot, restoreVersion, getVersion } from '../../api/menuVersions';
 import { useDialog } from '../../hooks/useDialog';
 import { useTranslation } from '../../hooks/useTranslation';
+import s from './MenuHistoryPanel.module.css';
 
 function relTime(iso, t) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -89,48 +90,48 @@ function MenuHistoryPanel({ onAfterRestore }) {
   };
 
   return (
-    <div style={cardStyle}>
-      <div style={headerStyle}>
-        <h3 style={titleStyle}>
-          <Icon icon="lucide:history" style={{ color: 'var(--brand-color)' }} />
+    <div className={s.card}>
+      <div className={s.header}>
+        <h3 className={s.title}>
+          <Icon icon="lucide:history" className={s.Icon} />
           {t('menuHistory.title')}
         </h3>
         <button
           onClick={handleManual}
           disabled={busy}
-          style={{ ...btnStyle, background: 'var(--brand-color)', color: 'white' }}
+          className={`${s.btn} ${s.btnSnapshot}`}
           title={t('menuHistory.titleSnapshot')}
         >
           <Icon icon="lucide:bookmark-plus" />
           {t('menuHistory.btnSnapshot')}
         </button>
       </div>
-      <p style={descStyle}>
+      <p className={s.desc}>
         {t('menuHistory.desc')}
       </p>
 
       {versions.length === 0 ? (
-        <p style={emptyStyle}>{t('menuHistory.empty')}</p>
+        <p className={s.empty}>{t('menuHistory.empty')}</p>
       ) : (
-        <ul style={listStyle}>
+        <ul className={s.list}>
           {versions.map(v => {
             const meta = REASON_COPY[v.reason] || { color: '#888' };
             const label = meta.labelKey ? t(meta.labelKey) : v.reason;
             return (
-              <li key={v.id} style={rowStyle}>
+              <li key={v.id} className={s.row}>
                 <div className="ui-grow">
                   <div className="ui-row ui-wrap ui-gap-3">
-                    <span style={{ ...badgeStyle, background: meta.color }}>{label}</span>
-                    <span style={timeStyle}>{relTime(v.created_at, t)}</span>
+                    <span className={s.badge} style={{ background: meta.color }}>{label}</span>
+                    <span className={s.time}>{relTime(v.created_at, t)}</span>
                   </div>
                   {v.trigger_op && (
-                    <div style={triggerStyle}>{v.trigger_op}</div>
+                    <div className={s.trigger}>{v.trigger_op}</div>
                   )}
                 </div>
                 <div className="ui-flex ui-gap-3 ui-shrink-0">
                   <button
                     onClick={() => handlePreview(v)}
-                    className="ui-border" style={{ ...btnStyle, background: 'var(--bg-main)', color: 'var(--text-main)' }}
+                    className={`ui-border ${s.btn} ${s.btnTitlePreview}`}
                     title={t('menuHistory.titlePreview')}
                   >
                     <Icon icon="lucide:eye" />
@@ -138,7 +139,7 @@ function MenuHistoryPanel({ onAfterRestore }) {
                   <button
                     onClick={() => handleRestore(v)}
                     disabled={busy}
-                    style={{ ...btnStyle, background: 'transparent', color: 'var(--brand-color)', border: '1px solid var(--brand-color)' }}
+                    className={`${s.btn} ${s.btnRestore}`}
                   >
                     <Icon icon="lucide:rotate-ccw" />
                     {t('menuHistory.btnRestore')}
@@ -151,13 +152,13 @@ function MenuHistoryPanel({ onAfterRestore }) {
       )}
 
       {preview && (
-        <div style={previewOverlay} onClick={() => setPreview(null)}>
-          <div style={previewBox} onClick={e => e.stopPropagation()}>
-            <div className="ui-row ui-spread" style={{ marginBottom: 12 }}>
+        <div className={s.previewOverlay} onClick={() => setPreview(null)}>
+          <div className={s.previewBox} onClick={e => e.stopPropagation()}>
+            <div className={`ui-row ui-spread ${s.rowVersion}`}>
               <strong>{t('menuHistory.version')} #{preview.id} — {new Date(preview.created_at).toLocaleString()}</strong>
-              <button onClick={() => setPreview(null)} style={closeBtn}><Icon icon="lucide:x" /></button>
+              <button onClick={() => setPreview(null)} className={s.closeBtn}><Icon icon="lucide:x" /></button>
             </div>
-            <pre style={preStyle}>{JSON.stringify(preview.snapshot, null, 2)}</pre>
+            <pre className={s.pre}>{JSON.stringify(preview.snapshot, null, 2)}</pre>
           </div>
         </div>
       )}
@@ -165,30 +166,5 @@ function MenuHistoryPanel({ onAfterRestore }) {
   );
 }
 
-const cardStyle = {
-  background: 'var(--bg-surface)',
-  padding: 'var(--admin-padding, 24px)',
-  borderRadius: 'var(--admin-card-radius, 16px)',
-  border: '1px solid var(--border)',
-  boxShadow: 'var(--shadow-card)',
-  marginTop: 24
-};
-const headerStyle = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' };
-const titleStyle = { margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 10, fontSize: '1.2rem', fontWeight: 800 };
-const descStyle = { margin: '8px 0 16px', color: 'var(--text-muted)', fontSize: '0.9rem' };
-const listStyle = { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 480, overflowY: 'auto' };
-const rowStyle = {
-  display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
-  padding: 12, background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)'
-};
-const badgeStyle = { color: 'white', padding: '2px 10px', borderRadius: 'var(--r-pill)', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' };
-const timeStyle = { color: 'var(--text-muted)', fontSize: '0.85rem' };
-const triggerStyle = { color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'ui-monospace, monospace', marginTop: 4 };
-const btnStyle = { padding: '8px 12px', borderRadius: 'var(--r-md)', border: 'none', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.85rem' };
-const emptyStyle = { color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', padding: 16 };
-const previewOverlay = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-overlay)', padding: 16 };
-const previewBox = { background: 'var(--bg-surface)', borderRadius: 'var(--r-md)', padding: 20, maxWidth: 720, width: '100%', maxHeight: '80vh', display: 'flex', flexDirection: 'column' };
-const preStyle = { background: '#111', color: '#0f0', padding: 12, borderRadius: 'var(--r-sm)', overflow: 'auto', fontSize: '0.7rem', whiteSpace: 'pre-wrap', flex: 1 };
-const closeBtn = { background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '1.1rem' };
 
 export default MenuHistoryPanel;

@@ -1,0 +1,21 @@
+/* DeliveryCoverageOverview: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.section {
+  display: grid;
+}
+
+.box {
+  height: 280px;
+  overflow: hidden;
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) 7px;
+}
+
+.text2 {
+  width: 11px;
+  height: 11px;
+}

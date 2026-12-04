@@ -6,6 +6,7 @@ import { formatForDisplay } from '../../utils/moneyUtils';
 import { calculateItemizedTaxBreakdown } from '../../utils/posMath';
 import { numeroALetras } from '../../utils/numeroALetras';
 import InfoTip from '../shared/InfoTip';
+import s from './ReceiptSettingsTab.module.css';
 
 function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, handleSaveReceipt }) {
   const { t } = useTranslation();
@@ -40,29 +41,29 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header" style={{ marginBottom: '40px' }}>
-        <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('receipt.title')}{' '}<InfoTip text={t('pageInfo.receipt')} section="receipt" /></h1>
-        <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('receipt.subtitle')}</p>
+      <div className={`admin-section-header ${s.boxTitle}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('receipt.title')}{' '}<InfoTip text={t('pageInfo.receipt')} section="receipt" /></h1>
+        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('receipt.subtitle')}</p>
       </div>
 
-      <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', alignItems: 'flex-start' }}>
+      <div className={`admin-grid-responsive ui-gap-8 ${s.boxLogoLabel}`}>
 
         <div className="ui-card ui-stack ui-gap-7">
 
           <div className="ui-stack ui-gap-4">
             <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-              <Icon icon="lucide:image" style={{ color: 'var(--brand-color)' }} />
+              <Icon icon="lucide:image" className={s.Icon} />
               {t('receipt.logoLabel')}
             </label>
-            <div className="ui-r-lg" style={{ padding: '20px', border: '1px dashed var(--border)', textAlign: 'center', background: 'var(--bg-main)' }}>
-              <input type="file" accept="image/png" id="receipt-logo" onChange={handleLogoUpload} style={{ display: 'none' }} />
-              <label htmlFor="receipt-logo" className="ui-stack ui-gap-3 ui-clickable" style={{ alignItems: 'center' }}>
-                <Icon icon="lucide:upload-cloud" style={{ fontSize: '2rem', color: 'var(--brand-color)', opacity: 0.5 }} />
+            <div className={`ui-r-lg ${s.box}`}>
+              <input type="file" accept="image/png" id="receipt-logo" onChange={handleLogoUpload} className={s.input} />
+              <label htmlFor="receipt-logo" className={`ui-stack ui-gap-3 ui-clickable ${s.stack}`}>
+                <Icon icon="lucide:upload-cloud" className={s.Icon2} />
                 <span className="ui-text-muted ui-fw-bold">{t('receipt.logoHelp') || 'Upload transparent PNG'}</span>
               </label>
             </div>
             {receiptForm.logo && (
-              <button onClick={() => setReceiptForm({ ...receiptForm, logo: null })} className="ui-r-sm ui-row ui-gap-1 ui-fs-sm ui-fw-bold ui-clickable" style={{ alignSelf: 'flex-start', background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', padding: '6px 12px' }}>
+              <button onClick={() => setReceiptForm({ ...receiptForm, logo: null })} className={`ui-r-sm ui-row ui-gap-1 ui-fs-sm ui-fw-bold ui-clickable ${s.removeLogo}`}>
                 <Icon icon="lucide:trash-2" />
                 {t('receipt.removeLogo')}
               </button>
@@ -71,59 +72,59 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
 
           <div className="ui-stack ui-gap-3">
             <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-              <Icon icon="lucide:type" style={{ color: 'var(--brand-color)' }} />
+              <Icon icon="lucide:type" className={s.Icon} />
               {t('receipt.headerLabel')}
             </label>
-            <input type="text" value={receiptForm.header} onChange={(e) => setReceiptForm({ ...receiptForm, header: e.target.value })} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }} />
+            <input type="text" value={receiptForm.header} onChange={(e) => setReceiptForm({ ...receiptForm, header: e.target.value })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.input2}`} />
           </div>
 
           <div className="ui-stack ui-gap-3">
             <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-              <Icon icon="lucide:map-pin" style={{ color: 'var(--brand-color)' }} />
+              <Icon icon="lucide:map-pin" className={s.Icon} />
               {t('receipt.subheaderLabel')}
             </label>
-            <input type="text" value={receiptForm.subheader} onChange={(e) => setReceiptForm({ ...receiptForm, subheader: e.target.value })} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }} />
+            <input type="text" value={receiptForm.subheader} onChange={(e) => setReceiptForm({ ...receiptForm, subheader: e.target.value })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.input2}`} />
           </div>
 
           <div className="ui-stack ui-gap-3">
             <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-              <Icon icon="lucide:message-square-text" style={{ color: 'var(--brand-color)' }} />
+              <Icon icon="lucide:message-square-text" className={s.Icon} />
               {t('receipt.footerLabel')}
             </label>
-            <textarea rows="3" value={receiptForm.footer} onChange={(e) => setReceiptForm({ ...receiptForm, footer: e.target.value })} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ padding: '14px', fontFamily: 'inherit', background: 'var(--bg-main)', outline: 'none', resize: 'vertical' }} />
+            <textarea rows="3" value={receiptForm.footer} onChange={(e) => setReceiptForm({ ...receiptForm, footer: e.target.value })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.textarea}`} />
           </div>
 
-          <div className="ui-sep-t" style={{ paddingTop: '24px', marginTop: '8px' }}>
-            <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '20px' }}>
-              <Icon icon="lucide:percent" style={{ color: 'var(--brand-color)' }} />
+          <div className={`ui-sep-t ${s.boxTaxSection}`}>
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.taxSection}`}>
+              <Icon icon="lucide:percent" className={s.Icon} />
               {t('receipt.taxSection')}
             </h3>
 
             <div className="ui-stack ui-gap-5">
               <div className="ui-stack ui-gap-3">
                 <label className="ui-text-main ui-fw-bold">{t('receipt.enableTaxLabel')}</label>
-                <select value={receiptForm.enableTaxBreakdown || false} onChange={(e) => setReceiptForm({ ...receiptForm, enableTaxBreakdown: e.target.value === 'true' })} className="ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }}>
+                <select value={receiptForm.enableTaxBreakdown || false} onChange={(e) => setReceiptForm({ ...receiptForm, enableTaxBreakdown: e.target.value === 'true' })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable ${s.input2}`}>
                   <option value={false}>{t('receipt.taxNo')}</option>
                   <option value={true}>{t('receipt.taxYes')}</option>
                 </select>
-                <small className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('receipt.taxHelp')}{' '}<InfoTip text={t('receipt.taxInfo')} section="receipt" /></small>
+                <small className={`ui-text-muted ${s.taxHelp}`}>{t('receipt.taxHelp')}{' '}<InfoTip text={t('receipt.taxInfo')} section="receipt" /></small>
               </div>
 
               {receiptForm.enableTaxBreakdown && (
                 <div className="fade-in ui-stack ui-gap-3">
                   <label className="ui-text-main ui-fw-bold">{t('receipt.taxRateLabel')}</label>
-                  <div style={{ position: 'relative' }}>
-                    <input type="number" value={receiptForm.taxRate || 16} onChange={(e) => setReceiptForm({ ...receiptForm, taxRate: parseFloat(e.target.value) || 0 })} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', outline: 'none' }} />
-                    <span className="ui-text-muted ui-fw-bold" style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)' }}>%</span>
+                  <div className={s.box2}>
+                    <input type="number" value={receiptForm.taxRate || 16} onChange={(e) => setReceiptForm({ ...receiptForm, taxRate: parseFloat(e.target.value) || 0 })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.input3}`} />
+                    <span className={`ui-text-muted ui-fw-bold ${s.text}`}>%</span>
                   </div>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="ui-sep-t" style={{ paddingTop: '24px', marginTop: '8px' }}>
-            <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '20px' }}>
-              <Icon icon="lucide:file-text" style={{ color: 'var(--brand-color)' }} />
+          <div className={`ui-sep-t ${s.boxTaxSection}`}>
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.taxSection}`}>
+              <Icon icon="lucide:file-text" className={s.Icon} />
               {t('receipt.cfdiSection')}
             </h3>
 
@@ -131,59 +132,59 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               {/* Toggle: CFDI QR */}
               <div className="ui-stack ui-gap-3">
                 <label className="ui-text-main ui-fw-bold">{t('receipt.showCfdiQr')}</label>
-                <select value={receiptForm.showCfdiQr || false} onChange={(e) => setReceiptForm({ ...receiptForm, showCfdiQr: e.target.value === 'true' })} className="ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }}>
+                <select value={receiptForm.showCfdiQr || false} onChange={(e) => setReceiptForm({ ...receiptForm, showCfdiQr: e.target.value === 'true' })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable ${s.input2}`}>
                   <option value={false}>{t('receipt.cfdiQrNo')}</option>
                   <option value={true}>{t('receipt.cfdiQrYes')}</option>
                 </select>
-                <small className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('receipt.cfdiQrHelp')}</small>
+                <small className={`ui-text-muted ${s.taxHelp}`}>{t('receipt.cfdiQrHelp')}</small>
               </div>
 
               {/* Toggle: Fiscal Disclaimer */}
               <div className="ui-stack ui-gap-3">
                 <label className="ui-text-main ui-fw-bold">{t('receipt.showDisclaimer')}</label>
-                <select value={receiptForm.showFiscalDisclaimer || false} onChange={(e) => setReceiptForm({ ...receiptForm, showFiscalDisclaimer: e.target.value === 'true' })} className="ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }}>
+                <select value={receiptForm.showFiscalDisclaimer || false} onChange={(e) => setReceiptForm({ ...receiptForm, showFiscalDisclaimer: e.target.value === 'true' })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable ${s.input2}`}>
                   <option value={false}>{t('receipt.disclaimerNo')}</option>
                   <option value={true}>{t('receipt.disclaimerYes')}</option>
                 </select>
-                <small className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('receipt.disclaimerHelp')}</small>
+                <small className={`ui-text-muted ${s.taxHelp}`}>{t('receipt.disclaimerHelp')}</small>
               </div>
 
               {/* Editable disclaimer text — only shown when toggle is on */}
               {receiptForm.showFiscalDisclaimer && (
                 <div className="fade-in ui-stack ui-gap-3">
                   <label className="ui-text-main ui-fw-bold">{t('receipt.disclaimerLabel')}</label>
-                  <input type="text" value={receiptForm.fiscalDisclaimer || ''} onChange={(e) => setReceiptForm({ ...receiptForm, fiscalDisclaimer: e.target.value })} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }} />
+                  <input type="text" value={receiptForm.fiscalDisclaimer || ''} onChange={(e) => setReceiptForm({ ...receiptForm, fiscalDisclaimer: e.target.value })} className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.input2}`} />
                 </div>
               )}
             </div>
           </div>
 
-          <button onClick={handleSaveReceipt} className="ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable" style={{ padding: '16px', background: '#27ae60', color: 'white', border: 'none', marginTop: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
+          <button onClick={handleSaveReceipt} className={`ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable ${s.btnSave}`}>
             <Icon icon="lucide:save" />
             {t('receipt.btnSave')}
           </button>
         </div>
 
         {/* LIVE PREVIEW SECTION */}
-        <div className="ui-card ui-stack" style={{ alignItems: 'center', height: 'fit-content' }}>
-          <h3 className="ui-sep-b ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, alignSelf: 'flex-start', width: '100%', paddingBottom: '16px', marginBottom: '24px' }}>
-            <Icon icon="lucide:eye" style={{ color: 'var(--brand-color)' }} />
+        <div className={`ui-card ui-stack ${s.stackPreviewTitle}`}>
+          <h3 className={`ui-sep-b ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.previewTitle}`}>
+            <Icon icon="lucide:eye" className={s.Icon} />
             {t('receipt.previewTitle')}
           </h3>
-          <div className="ui-r-xxs ui-fs-sm" style={{ width: '300px', background: 'white', padding: '20px', color: 'black', fontFamily: 'Courier New, Courier, monospace', lineHeight: '1.2', border: '1px solid #ddd', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-            <div style={{ textAlign: 'center', marginBottom: '10px' }}>
+          <div className={`ui-r-xxs ui-fs-sm ${s.boxLogoAlt}`}>
+            <div className={s.boxLogoAlt2}>
               {receiptForm.logo && (
-                <img src={receiptForm.logo} alt={t('receipt.logoAlt')} style={{ maxWidth: '150px', maxHeight: '80px', marginBottom: '10px' }} />
+                <img src={receiptForm.logo} alt={t('receipt.logoAlt')} className={s.imageLogoAlt} />
               )}
-              <h2 className="ui-fs-lg" style={{ margin: '0 0 5px 0' }}>{receiptForm.header || ''}</h2>
+              <h2 className={`ui-fs-lg ${s.title2}`}>{receiptForm.header || ''}</h2>
               {receiptForm.subheader && (
-                <p className="ui-fs-xs" style={{ margin: '0', whiteSpace: 'pre-line' }}>{receiptForm.subheader}</p>
+                <p className={`ui-fs-xs ${s.text2}`}>{receiptForm.subheader}</p>
               )}
             </div>
 
-            <div style={{ borderTop: '1px dashed black', margin: '10px 0' }}></div>
+            <div className={s.box3}></div>
 
-            <div className="ui-fs-xs" style={{ margin: '10px 0' }}>
+            <div className={`ui-fs-xs ${s.box4}`}>
               <div className="ui-flex ui-spread">
                 <span>Ticket: #PREVIEW</span>
                 <span>{previewNow.toLocaleDateString()}</span>
@@ -191,20 +192,20 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               <div>{previewNow.toLocaleTimeString()}</div>
             </div>
 
-            <div style={{ borderTop: '1px dashed black', margin: '10px 0' }}></div>
+            <div className={s.box3}></div>
 
             <div>
               {previewItems.map((item, idx) => {
                 const qty = item.qty || 1;
                 const itemNameWithEmoji = `${item.emoji || '•'} ${item.name}`;
                 return (
-                  <div key={idx} style={{ marginBottom: '8px' }}>
+                  <div key={idx} className={s.box5}>
                     <div className="ui-flex ui-spread">
                       <span>{qty > 1 ? `${itemNameWithEmoji} x${qty}` : itemNameWithEmoji}</span>
                       <span>{formatForDisplay(item.basePrice * qty)}</span>
                     </div>
                     {(item.selectedModifiers || []).map((mod, midx) => (
-                      <div key={midx} className="ui-flex ui-spread ui-fs-xs" style={{ paddingLeft: '10px' }}>
+                      <div key={midx} className={`ui-flex ui-spread ui-fs-xs ${s.row}`}>
                         <span>+ {mod.name}</span>
                         <span>{mod.price > 0 ? `+${formatForDisplay(mod.price)}` : ''}</span>
                       </div>
@@ -214,7 +215,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               })}
             </div>
 
-            <div style={{ borderTop: '1px dashed black', margin: '10px 0' }}></div>
+            <div className={s.box3}></div>
 
             {previewTaxInfo && (
               <>
@@ -229,29 +230,29 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               </>
             )}
 
-            <div className="ui-flex ui-gap-4 ui-fs-xl ui-fw-bold" style={{ justifyContent: 'center', marginTop: '15px', borderTop: '1px solid black', paddingTop: '10px' }}>
+            <div className={`ui-flex ui-gap-4 ui-fs-xl ui-fw-bold ${s.row2}`}>
               <span>TOTAL</span>
               <span>{formatForDisplay(previewTotal)}</span>
             </div>
 
-            <div className="ui-fw-bold" style={{ textAlign: 'center', fontSize: '10px', marginTop: '5px', textTransform: 'uppercase' }}>
+            <div className={`ui-fw-bold ${s.box6}`}>
               {numeroALetras(previewTotal)}
             </div>
 
-            <div style={{ borderTop: '1px dashed black', margin: '10px 0' }}></div>
+            <div className={s.box3}></div>
 
-            <div className="ui-fs-xs" style={{ textAlign: 'center', marginTop: '20px', fontStyle: 'italic' }}>
+            <div className={`ui-fs-xs ${s.box7}`}>
               <p>{receiptForm.footer || '¡Gracias por su compra!'}</p>
             </div>
 
             {receiptForm.showCfdiQr && (
-              <div style={{ textAlign: 'center', marginTop: '10px' }}>
-                <canvas ref={previewQrRef} style={{ maxWidth: '120px', maxHeight: '120px' }} />
+              <div className={s.box8}>
+                <canvas ref={previewQrRef} className={s.canvas} />
               </div>
             )}
 
             {receiptForm.showFiscalDisclaimer && receiptForm.fiscalDisclaimer && (
-              <div className="ui-fw-bold" style={{ textAlign: 'center', marginTop: '8px', fontSize: '10px', color: '#555' }}>
+              <div className={`ui-fw-bold ${s.box9}`}>
                 {receiptForm.fiscalDisclaimer}
               </div>
             )}

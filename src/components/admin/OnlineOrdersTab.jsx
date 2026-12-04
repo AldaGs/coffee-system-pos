@@ -11,6 +11,7 @@ import PublicPageTraffic from './PublicPageTraffic';
 import { Card } from './PaymentAlertCards';
 import { DAY_ORDER, daysToBitmask, bitmaskToDays, loadMenus } from '../../api/menus';
 import InfoTip from '../shared/InfoTip';
+import s from './OnlineOrdersTab.module.css';
 
 const DeliveryAreaMap = lazy(() => import('./DeliveryAreaMap'));
 const DeliveryCoverageOverview = lazy(() => import('./DeliveryCoverageOverview'));
@@ -132,44 +133,42 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
     setEditingAreaId((current) => current === id ? null : current);
   };
 
-  const row = { display: 'flex', alignItems: 'center', gap: 12, padding: '6px 0' };
-  const input = { padding: '10px 12px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header ui-row ui-spread ui-wrap ui-gap-5" style={{ marginBottom: 32 }}>
+      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-5 ${s.rowTitle}`}>
         <div>
-          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('oo.title')}{' '}<InfoTip text={t('pageInfo.onlineOrders')} section="onlineOrders" /></h1>
-          <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0' }}>{t('oo.subtitle')}</p>
+          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('oo.title')}{' '}<InfoTip text={t('pageInfo.onlineOrders')} section="onlineOrders" /></h1>
+          <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('oo.subtitle')}</p>
         </div>
         <button type="button" onClick={save} disabled={!!busy}
-          className="ui-r-lg ui-row ui-gap-4 ui-shrink-0 ui-fs-md ui-fw-bold ui-clickable" style={{ padding: '14px 28px', background: 'var(--brand-color)', color: 'white', border: 'none', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
+          className={`ui-r-lg ui-row ui-gap-4 ui-shrink-0 ui-fs-md ui-fw-bold ui-clickable ${s.save}`}>
           <Icon icon="lucide:save" />{t('common.save')}
         </button>
       </div>
 
       {/* Masonry via CSS columns: cards stack per column, so a tall card (delivery hours)
           doesn't leave a row-height gap under its neighbours like a grid does. */}
-      <div style={{ columns: '350px', columnGap: 32 }}>
+      <div className={s.boxTitle}>
         <Card icon="lucide:power" title={t('oo.title')}>
-        <label style={{ ...row, cursor: 'pointer' }}>
+        <label className={`${s.row_} ${s.labelEnabled}`}>
           <input type="checkbox" className="switch" checked={!!form.enabled} onChange={e => setForm({ ...form, enabled: e.target.checked })} />
           <span><strong>{t('oo.enabled')}</strong><br /><small className="ui-text-muted">{t('oo.enabledDesc')}</small></span>
         </label>
-        <label style={{ ...row, cursor: 'pointer' }}>
+        <label className={`${s.row_} ${s.labelEnabled}`}>
           <input type="checkbox" className="switch" checked={!!form.paused} onChange={e => setForm({ ...form, paused: e.target.checked })} />
           <span><strong>{t('oo.paused')}</strong><br /><small className="ui-text-muted">{t('oo.pausedDesc')}</small></span>
         </label>
 
-        <label style={{ ...row, cursor: 'pointer' }}>
+        <label className={`${s.row_} ${s.labelEnabled}`}>
           <input type="checkbox" className="switch" checked={!!delivery.enabled} onChange={e => setDelivery({ enabled: e.target.checked })} />
           <span><strong>{t('oo.deliveryOn')}</strong><br /><small className="ui-text-muted">{t('oo.deliveryDesc')}</small></span>
         </label>
-        {delivery.enabled && !!delivery.feeCents && !areas.length && <small style={{ color: '#ad6500' }}>{t('ooArea.legacy')}</small>}
+        {delivery.enabled && !!delivery.feeCents && !areas.length && <small className={s.legacy}>{t('ooArea.legacy')}</small>}
 
-          <label className="ui-gap-2" style={{ display: 'grid' }}>
+          <label className={`ui-gap-2 ${s.labelMenu}`}>
             <strong>{t('oo.menu')}</strong>
-            <select style={input} value={form.menuId ?? ''} onChange={e => setForm({ ...form, menuId: e.target.value ? Number(e.target.value) : null })}>
+            <select className={s.input} value={form.menuId ?? ''} onChange={e => setForm({ ...form, menuId: e.target.value ? Number(e.target.value) : null })}>
               <option value="">{t('oo.menuActive')}</option>
               {menus.filter((m) => m.is_active && (m.kind === 'live' || m.kind === 'designed')).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
@@ -179,64 +178,64 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
 
         <Card icon="lucide:map" title={t('ooArea.title')} info={t('ooArea.descInfo')} section="onlineOrders">
           <small className="ui-text-muted">{t('ooArea.desc')}</small>
-          <label style={{ ...row, cursor: 'pointer' }}>
+          <label className={`${s.row_} ${s.labelEnabled}`}>
             <input type="checkbox" className="switch" disabled={!!busy} checked={!!delivery.shippingEnabled} onChange={(e) => setDelivery({ shippingEnabled: e.target.checked })} />
             <strong>{t('ooArea.shipping')}</strong>
           </label>
           <small className="ui-text-muted">{t('ooArea.shippingHelp')}</small>
-          {areas.map((area) => <div key={area.id} className="ui-sep-t ui-flex ui-spread ui-wrap ui-gap-3" style={{ paddingTop: '8px' }}>
+          {areas.map((area) => <div key={area.id} className={`ui-sep-t ui-flex ui-spread ui-wrap ui-gap-3 ${s.row}`}>
             <strong>{area.name || t('ooArea.new')}</strong>
             <span>{area.kind === 'radius' ? t('ooArea.radius') : t('ooArea.polygon')}</span>
             <span>{formatForDisplay(area.feeCents || 0, lang)}</span>
           </div>)}
           <Dialog.Root open={editorOpen} onOpenChange={setEditorOpen}>
-            <Dialog.Trigger asChild><button type="button" style={{ ...input, cursor: 'pointer', fontWeight: 800, alignSelf: 'flex-start' }}>{t('ooArea.openEditor')}</button></Dialog.Trigger>
+            <Dialog.Trigger asChild><button type="button" className={`${s.input} ${s.openEditor}`}>{t('ooArea.openEditor')}</button></Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-fullscreen-dialog)', background: 'rgba(0,0,0,0.65)' }} />
               <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 'calc(var(--z-fullscreen-dialog) + 1)', background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, padding: 16 }}>
-                <div className="ui-gap-3" style={{ display: 'grid' }}>
+                <div className={`ui-gap-3 ${s.labelMenu}`}>
                   <Dialog.Title style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.3 }}>{t('ooArea.title')}</Dialog.Title>
-                  <div className="ui-flex ui-wrap ui-gap-3" style={{ justifyContent: 'flex-end' }}>
-                    <button type="button" disabled={!!busy} style={{ ...input, cursor: 'pointer', fontWeight: 800 }} onClick={() => { const id = crypto.randomUUID(); setDelivery({ areas: [...areas, { id, name: '', enabled: true, kind: 'radius', center: null, radiusKm: 3, points: [], feeCents: 0, priority: 0 }] }); setEditingAreaId(id); }}>+ {t('ooArea.add')}</button>
-                    <Dialog.Close asChild><button type="button" style={{ ...input, cursor: 'pointer' }}>{t('ooArea.closeEditor')}</button></Dialog.Close>
+                  <div className={`ui-flex ui-wrap ui-gap-3 ${s.rowAdd}`}>
+                    <button type="button" disabled={!!busy} className={`${s.input} ${s.add}`} onClick={() => { const id = crypto.randomUUID(); setDelivery({ areas: [...areas, { id, name: '', enabled: true, kind: 'radius', center: null, radiusKm: 3, points: [], feeCents: 0, priority: 0 }] }); setEditingAreaId(id); }}>+ {t('ooArea.add')}</button>
+                    <Dialog.Close asChild><button type="button" className={`${s.input} ${s.labelEnabled}`}>{t('ooArea.closeEditor')}</button></Dialog.Close>
                   </div>
                 </div>
                 <Dialog.Description style={{ color: 'var(--text-muted)', margin: '8px 0 16px' }}>{t('ooArea.desc')} {t('ooArea.descInfo')} {t('ooArea.editorHelp')}</Dialog.Description>
-                <div className="ui-gap-4 ui-flex-1" style={{ overflowY: 'auto', minHeight: 0, display: 'grid', alignContent: 'start', paddingRight: 4 }}>
+                <div className={`ui-gap-4 ui-flex-1 ${s.rowSave}`}>
                   <Suspense fallback={<small>…</small>}><DeliveryCoverageOverview areas={areas} lang={lang} /></Suspense>
                   {areas.map((area) => {
                     const open = editingAreaId === area.id;
                     const baselineArea = (persisted.current.delivery?.areas || []).find((item) => item.id === area.id);
                     const dirty = !baselineArea || JSON.stringify(baselineArea) !== JSON.stringify(area);
                     const detailsId = `delivery-area-${area.id}`;
-                    return <div key={area.id} className="ui-border ui-r-md ui-gap-4" style={{ padding: 12, display: 'grid' }}>
-                      <div className="ui-flex ui-gap-3" style={{ alignItems: 'stretch', minWidth: 0 }}>
+                    return <div key={area.id} className={`ui-border ui-r-md ui-gap-4 ${s.boxSave}`}>
+                      <div className={`ui-flex ui-gap-3 ${s.rowSave2}`}>
                         <button type="button" aria-expanded={open} aria-controls={detailsId} disabled={!!busy}
                           onClick={() => setEditingAreaId((current) => current === area.id ? null : area.id)}
-                          style={{ ...input, cursor: 'pointer', flex: 1, minWidth: 0, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <Icon icon={open ? 'lucide:chevron-down' : 'lucide:chevron-right'} style={{ flexShrink: 0 }} />
-                          <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><strong>{area.name || t('ooArea.new')}</strong><br /><small>{area.kind === 'radius' ? t('ooArea.radius') : t('ooArea.polygon')} · {formatForDisplay(area.feeCents || 0, lang)} · {area.enabled ? t('ooArea.active') : t('ooArea.inactive')}{dirty ? ` · ${t('ooArea.unsaved')}` : ''}</small></span>
+                          className={`${s.input} ${s.btn3}`}>
+                          <Icon icon={open ? 'lucide:chevron-down' : 'lucide:chevron-right'} className={s.Icon} />
+                          <span className={s.text}><strong>{area.name || t('ooArea.new')}</strong><br /><small>{area.kind === 'radius' ? t('ooArea.radius') : t('ooArea.polygon')} · {formatForDisplay(area.feeCents || 0, lang)} · {area.enabled ? t('ooArea.active') : t('ooArea.inactive')}{dirty ? ` · ${t('ooArea.unsaved')}` : ''}</small></span>
                         </button>
                         <div className="ui-flex ui-gap-2 ui-shrink-0">
-                          <button type="button" aria-label={`${t('ooArea.save')}: ${area.name || t('ooArea.new')}`} title={t('ooArea.save')} disabled={!!busy} style={{ ...input, cursor: 'pointer', width: 42, minHeight: 42, display: 'grid', placeItems: 'center', padding: 0 }} onClick={() => saveArea(area)}><Icon icon="lucide:save" width="18" /></button>
-                          <button type="button" aria-label={`${t('ooArea.remove')}: ${area.name || t('ooArea.new')}`} title={t('ooArea.remove')} disabled={!!busy} style={{ ...input, cursor: 'pointer', width: 42, minHeight: 42, display: 'grid', placeItems: 'center', padding: 0, color: '#c0392b' }} onClick={() => deleteArea(area.id)}><Icon icon="lucide:trash-2" width="18" /></button>
+                          <button type="button" aria-label={`${t('ooArea.save')}: ${area.name || t('ooArea.new')}`} title={t('ooArea.save')} disabled={!!busy} className={`${s.input} ${s.btnSave}`} onClick={() => saveArea(area)}><Icon icon="lucide:save" width="18" /></button>
+                          <button type="button" aria-label={`${t('ooArea.remove')}: ${area.name || t('ooArea.new')}`} title={t('ooArea.remove')} disabled={!!busy} className={`${s.input} ${s.btnRemove}`} onClick={() => deleteArea(area.id)}><Icon icon="lucide:trash-2" width="18" /></button>
                         </div>
                       </div>
                       <div id={detailsId} hidden={!open}>
-                        {open && <fieldset disabled={!!busy} className="ui-gap-4" style={{ border: 0, padding: 0, margin: 0, minWidth: 0, display: 'grid' }}>
-                          <label style={{ ...row, cursor: 'pointer' }}><input type="checkbox" className="switch" aria-label={`${area.name || t('ooArea.name')}: ${lang === 'en' ? 'enabled' : 'activa'}`} checked={!!area.enabled} onChange={(e) => setArea(area.id, { enabled: e.target.checked })} />
-                            <input aria-label={t('ooArea.name')} style={{ ...input, flex: 1, minWidth: 100 }} placeholder={t('ooArea.name')} maxLength={80} value={area.name} onChange={(e) => setArea(area.id, { name: e.target.value })} /></label>
+                        {open && <fieldset disabled={!!busy} className={`ui-gap-4 ${s.fieldsetName}`}>
+                          <label className={`${s.row_} ${s.labelEnabled}`}><input type="checkbox" className="switch" aria-label={`${area.name || t('ooArea.name')}: ${lang === 'en' ? 'enabled' : 'activa'}`} checked={!!area.enabled} onChange={(e) => setArea(area.id, { enabled: e.target.checked })} />
+                            <input aria-label={t('ooArea.name')} className={`${s.input} ${s.inputName}`} placeholder={t('ooArea.name')} maxLength={80} value={area.name} onChange={(e) => setArea(area.id, { name: e.target.value })} /></label>
                           <div className="ui-flex ui-wrap ui-gap-3">
-                            <select aria-label={`${area.name || t('ooArea.name')}: ${t('ooArea.radius')} / ${t('ooArea.polygon')}`} style={input} value={area.kind} onChange={(e) => setArea(area.id, { kind: e.target.value })}>
+                            <select aria-label={`${area.name || t('ooArea.name')}: ${t('ooArea.radius')} / ${t('ooArea.polygon')}`} className={s.input} value={area.kind} onChange={(e) => setArea(area.id, { kind: e.target.value })}>
                               <option value="radius">{t('ooArea.radius')}</option><option value="polygon">{t('ooArea.polygon')}</option>
                             </select>
-                            <label>{t('ooArea.charge')} <input style={{ ...input, width: 90 }} type="number" min="0" step="0.5" value={fromCents(area.feeCents)} onChange={(e) => setArea(area.id, { feeCents: Math.max(0, toCents(e.target.value)) })} /></label>
-                            <label>{t('ooArea.priority')} <input style={{ ...input, width: 65 }} type="number" step="1" value={area.priority || 0} onChange={(e) => setArea(area.id, { priority: parseInt(e.target.value, 10) || 0 })} /></label>
-                            {area.kind === 'radius' && <label>{t('ooArea.km')} <input style={{ ...input, width: 75 }} type="number" min="0.01" step="0.1" value={area.radiusKm || ''} onChange={(e) => setArea(area.id, { radiusKm: Number(e.target.value) })} /></label>}
+                            <label>{t('ooArea.charge')} <input className={`${s.input} ${s.input2}`} type="number" min="0" step="0.5" value={fromCents(area.feeCents)} onChange={(e) => setArea(area.id, { feeCents: Math.max(0, toCents(e.target.value)) })} /></label>
+                            <label>{t('ooArea.priority')} <input className={`${s.input} ${s.input3}`} type="number" step="1" value={area.priority || 0} onChange={(e) => setArea(area.id, { priority: parseInt(e.target.value, 10) || 0 })} /></label>
+                            {area.kind === 'radius' && <label>{t('ooArea.km')} <input className={`${s.input} ${s.input4}`} type="number" min="0.01" step="0.1" value={area.radiusKm || ''} onChange={(e) => setArea(area.id, { radiusKm: Number(e.target.value) })} /></label>}
                           </div>
                           {!busy && <Suspense fallback={<small>…</small>}><DeliveryAreaMap area={area} lang={lang} onChange={(next) => { if (!busyRef.current) setArea(area.id, next); }} /></Suspense>}
                           {area.kind === 'polygon' && (area.points || []).length > 0 && <div className="ui-flex ui-wrap ui-gap-2">
-                            {area.points.map((_, i) => <button key={i} type="button" aria-label={`${t('ooArea.corner')} ${i + 1}`} style={{ ...input, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => setArea(area.id, { points: area.points.filter((__, n) => n !== i) })}><Icon icon="lucide:x" aria-hidden="true" style={{ color: '#c0392b' }} />{lang === 'en' ? 'Corner' : 'Esquina'} {i + 1}</button>)}
+                            {area.points.map((_, i) => <button key={i} type="button" aria-label={`${t('ooArea.corner')} ${i + 1}`} className={`${s.input} ${s.btn4}`} onClick={() => setArea(area.id, { points: area.points.filter((__, n) => n !== i) })}><Icon icon="lucide:x" aria-hidden="true" className={s.Icon2} />{lang === 'en' ? 'Corner' : 'Esquina'} {i + 1}</button>)}
                           </div>}
                         </fieldset>}
                       </div>
@@ -258,29 +257,29 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
           {!oh.always && oh.rules.map((rule, i) => {
             const rd = bitmaskToDays(rule.days);
             return (
-              <div key={i} className="ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4" style={{ padding: '8px 0' }}>
+              <div key={i} className={`ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4 ${s.rowRemoveHours}`}>
                 <div className="ui-flex ui-wrap ui-gap-2">
                   {DAY_ORDER.map(d => {
                     const on = rd.includes(d);
                     return (
                       <button key={d} type="button"
                         onClick={() => setRule(i, { days: daysToBitmask(on ? rd.filter(x => x !== d) : [...rd, d]) })}
-                        className="ui-r-pill ui-border ui-fw-heavy ui-clickable" style={{ padding: '8px 12px', background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
+                        className={`ui-r-pill ui-border ui-fw-heavy ui-clickable ${s.btn} ${(on) ? s.btnOn : s.btnOff}`}
                       >{t(DAY_KEY[d])}</button>
                     );
                   })}
                 </div>
-                <input type="time" value={rule.start} onChange={e => setRule(i, { start: e.target.value })} style={input} />
+                <input type="time" value={rule.start} onChange={e => setRule(i, { start: e.target.value })} className={s.input} />
                 <span>–</span>
-                <input type="time" value={rule.end} onChange={e => setRule(i, { end: e.target.value })} style={input} />
+                <input type="time" value={rule.end} onChange={e => setRule(i, { end: e.target.value })} className={s.input} />
                 <button type="button" onClick={() => setOh({ rules: oh.rules.filter((_, n) => n !== i) })}
-                  style={{ ...input, cursor: 'pointer' }}>{t('oo.removeHours')}</button>
+                  className={`${s.input} ${s.labelEnabled}`}>{t('oo.removeHours')}</button>
               </div>
             );
           })}
           {!oh.always && (
             <button type="button" onClick={() => setOh({ rules: [...oh.rules, { days: 0, start: '09:00', end: '21:00' }] })}
-              style={{ ...input, cursor: 'pointer', fontWeight: 800, alignSelf: 'flex-start' }}>+ {t('oo.addHours')}</button>
+              className={`${s.input} ${s.openEditor}`}>+ {t('oo.addHours')}</button>
           )}
         </Card>
 
@@ -292,17 +291,17 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
               return (
                 <button key={d} type="button"
                   onClick={() => setSched({ days: daysToBitmask(on ? days.filter(x => x !== d) : [...days, d]) })}
-                  className="ui-r-pill ui-border ui-fw-heavy ui-clickable" style={{ padding: '8px 14px', background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
+                  className={`ui-r-pill ui-border ui-fw-heavy ui-clickable ${s.btn2} ${(on) ? s.btnOn : s.btnOff}`}
                 >{t(DAY_KEY[d])}</button>
               );
             })}
           </div>
           <div className="ui-row ui-wrap ui-gap-4">
-            <input type="time" value={sched.start} onChange={e => setSched({ start: e.target.value })} style={input} />
+            <input type="time" value={sched.start} onChange={e => setSched({ start: e.target.value })} className={s.input} />
             <span>–</span>
-            <input type="time" value={sched.end} onChange={e => setSched({ end: e.target.value })} style={input} />
+            <input type="time" value={sched.end} onChange={e => setSched({ end: e.target.value })} className={s.input} />
           </div>
-          <div className="ui-sep-t ui-stack ui-gap-4" style={{ paddingTop: 16 }}>
+          <div className={`ui-sep-t ui-stack ui-gap-4 ${s.stackSlots}`}>
             <strong>{t('oo.slots')}</strong>
           <label className="ui-row ui-gap-4 ui-clickable">
             <input type="checkbox" className="switch" checked={!!sl.enabled} onChange={e => setSl({ enabled: e.target.checked })} />
@@ -312,10 +311,10 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
           {sl.enabled && <small className="ui-text-muted">{t('oo.slotsIndep')}</small>}
           {sl.enabled && (<>
           <div className="ui-row ui-wrap ui-gap-4">
-            <label>{t('oo.slotInterval')} <select style={input} value={sl.interval} onChange={e => setSl({ interval: +e.target.value })}>
+            <label>{t('oo.slotInterval')} <select className={s.input} value={sl.interval} onChange={e => setSl({ interval: +e.target.value })}>
               {[15, 30, 60].map(n => <option key={n} value={n}>{n} min</option>)}</select></label>
-            <label>{t('oo.slotDays')} <input type="number" min="0" max="14" style={{ ...input, width: 80 }} value={sl.daysAhead} onChange={num('daysAhead', 14)} /></label>
-            <label>{t('oo.slotLead')} <input type="number" min="0" max="1440" style={{ ...input, width: 90 }} value={sl.leadMinutes} onChange={num('leadMinutes', 1440)} /></label>
+            <label>{t('oo.slotDays')} <input type="number" min="0" max="14" className={`${s.input} ${s.input5}`} value={sl.daysAhead} onChange={num('daysAhead', 14)} /></label>
+            <label>{t('oo.slotLead')} <input type="number" min="0" max="1440" className={`${s.input} ${s.input2}`} value={sl.leadMinutes} onChange={num('leadMinutes', 1440)} /></label>
           </div>
           <label className="ui-row ui-gap-4 ui-clickable">
             <input type="checkbox" className="switch" checked={!!sl.oneDeliveryPerSlot} onChange={e => setSl({ oneDeliveryPerSlot: e.target.checked })} />
@@ -333,15 +332,15 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
                 return (
                   <button key={d} type="button"
                     onClick={() => setSl({ hours: { ...slHours, days: daysToBitmask(on ? slDays.filter(x => x !== d) : [...slDays, d]) } })}
-                    className="ui-r-pill ui-border ui-fw-heavy ui-clickable" style={{ padding: '8px 14px', background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
+                    className={`ui-r-pill ui-border ui-fw-heavy ui-clickable ${s.btn2} ${(on) ? s.btnOn : s.btnOff}`}
                   >{t(DAY_KEY[d])}</button>
                 );
               })}
             </div>
             <div className="ui-row ui-wrap ui-gap-4">
-              <input type="time" value={slHours.start} onChange={e => setSl({ hours: { ...slHours, start: e.target.value } })} style={input} />
+              <input type="time" value={slHours.start} onChange={e => setSl({ hours: { ...slHours, start: e.target.value } })} className={s.input} />
               <span>–</span>
-              <input type="time" value={slHours.end} onChange={e => setSl({ hours: { ...slHours, end: e.target.value } })} style={input} />
+              <input type="time" value={slHours.end} onChange={e => setSl({ hours: { ...slHours, end: e.target.value } })} className={s.input} />
             </div>
           </>)}
           </>)}
@@ -360,27 +359,27 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
           </div>
           {pay.methods.includes('clip') && <small className="ui-text-muted">{t('oo.clipSetupMoved')}</small>}
           {pay.methods.includes('clip') && (
-            <label className="ui-gap-1" style={{ display: 'grid' }}>
+            <label className={`ui-gap-1 ${s.labelMenu}`}>
               <small>{t('oo.clipPayMinutes')}</small>
-              <input style={input} type="number" min="5" max="120" value={pay.clipMinutes ?? 15}
+              <input className={s.input} type="number" min="5" max="120" value={pay.clipMinutes ?? 15}
                 onChange={e => setPay({ clipMinutes: e.target.value === "" ? null : Number(e.target.value) })} />
             </label>
           )}
           {pay.methods.includes('clip') && (
-            <label className="ui-flex ui-gap-3 ui-clickable" style={{ alignItems: 'flex-start' }}>
+            <label className={`ui-flex ui-gap-3 ui-clickable ${s.rowClipAutoAccept}`}>
               <input type="checkbox" className="switch" checked={!!pay.clipAutoAccept} onChange={e => setPay({ clipAutoAccept: e.target.checked })} />
               <span>{t('oo.clipAutoAccept')} <InfoTip text={t('oo.clipAutoAcceptInfo')} section="onlineOrders" /><br /><small className="ui-text-muted">{t('oo.clipAutoAcceptHint')}</small></span>
             </label>
           )}
           {pay.methods.includes('transfer') && (
-            <div className="ui-gap-3" style={{ display: 'grid' }}>
+            <div className={`ui-gap-3 ${s.labelMenu}`}>
               {/* Shown to the customer as three boxes with copy buttons. */}
               {['bank', 'clabe', 'holder'].map((k) => (
-                <input key={k} style={input} maxLength={k === 'clabe' ? 40 : 80} inputMode={k === 'clabe' ? 'numeric' : undefined}
+                <input key={k} className={s.input} maxLength={k === 'clabe' ? 40 : 80} inputMode={k === 'clabe' ? 'numeric' : undefined}
                   placeholder={t(`oo.transfer_${k}`)} value={pay.transfer?.[k] || ''}
                   onChange={e => setPay({ transfer: { ...pay.transfer, [k]: e.target.value } })} />
               ))}
-              {pay.transferInfo && !pay.transfer && <small className="ui-text-muted" style={{ whiteSpace: 'pre-wrap' }}>{t('oo.transferLegacy')}: {pay.transferInfo}</small>}
+              {pay.transferInfo && !pay.transfer && <small className={`ui-text-muted ${s.transferLegacy}`}>{t('oo.transferLegacy')}: {pay.transferInfo}</small>}
             </div>
           )}
         </Card>
@@ -399,21 +398,21 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
 
         <Card icon="lucide:sparkles" title={t('oo.showcase')}>
           <small className="ui-text-muted">{t('oo.showcaseDesc')}</small>
-          <select style={input} value={sc.mode} onChange={e => setSc({ mode: e.target.value })}>
+          <select className={s.input} value={sc.mode} onChange={e => setSc({ mode: e.target.value })}>
             {['off', 'all', 'categories', 'items'].map(m => <option key={m} value={m}>{t(`oo.showcase_${m}`)}</option>)}
           </select>
           {(sc.mode === 'categories' || sc.mode === 'items') && (
-            <div className="ui-border ui-r-md" style={{ maxHeight: 240, overflowY: 'auto', padding: 10 }}>
+            <div className={`ui-border ui-r-md ${s.box}`}>
               {sc.mode === 'categories'
                 ? catEntries.map(([name]) => (
-                  <label key={name} className="ui-flex ui-gap-3 ui-clickable" style={{ padding: '4px 0' }}>
+                  <label key={name} className={`ui-flex ui-gap-3 ui-clickable ${s.row2}`}>
                     <input type="checkbox" checked={sc.categories.includes(name)} onChange={() => toggle('categories', name)} />{name}
                   </label>))
                 : catEntries.map(([name, list]) => (
                   <div key={name}>
-                    <div className="ui-fw-heavy" style={{ margin: '6px 0 2px' }}>{name}</div>
+                    <div className={`ui-fw-heavy ${s.box2}`}>{name}</div>
                     {list.map((i) => (
-                      <label key={i.id} className="ui-flex ui-gap-3 ui-clickable" style={{ padding: '3px 0' }}>
+                      <label key={i.id} className={`ui-flex ui-gap-3 ui-clickable ${s.row3}`}>
                         <input type="checkbox" checked={sc.items.includes(i.id)} onChange={() => toggle('items', i.id)} />{i.name}
                       </label>))}
                   </div>))}

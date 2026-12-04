@@ -1,0 +1,63 @@
+/* DesignedEditor: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stackHideOos {
+  padding: 18px;
+  background: var(--bg-main);
+}
+
+.hideOosLiveHint {
+  margin-left: var(--sp-1);
+}
+
+.template {
+  margin: 0 0 var(--sp-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.row {
+  padding: 10px 14px;
+}
+
+.allCategories {
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.accentColor {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input {
+  width: 40px;
+  height: 32px;
+  background: transparent;
+}
+
+.rowCanvasTitle {
+  padding-top: 14px;
+}
+
+.rowCanvasTitle2 {
+  min-width: 220px;
+}
+
+.text {
+  margin: var(--sp-1) 0 0;
+}
+
+.rowOn {
+  background: var(--brand-color);
+  color: white;
+}
+
+.rowOff {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.useBrandDefault {
+  padding: var(--sp-2) var(--sp-4);
+  font-size: 0.8rem;
+}

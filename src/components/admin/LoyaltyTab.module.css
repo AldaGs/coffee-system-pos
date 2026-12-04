@@ -1,0 +1,326 @@
+/* LoyaltyTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.boxEnableTracking {
+  width: 100%;
+}
+
+.rowEnableTracking {
+  margin-bottom: var(--sp-8);
+  padding-bottom: var(--sp-7);
+}
+
+.box {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 28px;
+}
+
+.input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.text {
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background: white;
+  transition: 0.4s;
+}
+
+.rowEnableTracking2 {
+  min-width: 200px;
+}
+
+.stackEarnQuestion {
+  transition: opacity 0.3s;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.row {
+  align-items: flex-start;
+  padding: 14px;
+}
+
+.input2 {
+  margin-top: var(--sp-1);
+}
+
+.box2 {
+  margin-top: 2px;
+}
+
+.selectAnyVisit {
+  width: 100%;
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.text2 {
+  margin: 0;
+  font-style: italic;
+}
+
+.selectRuleAccelerated {
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--bg-surface);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.Icon2 {
+  color: #f1c40f;
+}
+
+.Icon3 {
+  color: #e74c3c;
+}
+
+.stackSpecificItems {
+  padding: var(--sp-5);
+  background: rgba(46, 204, 113, 0.05);
+  border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+.Icon4 {
+  color: #27ae60;
+}
+
+.save {
+  width: 100%;
+  padding: var(--sp-5);
+  background: #27ae60;
+  color: white;
+  border: none;
+  margin-top: var(--sp-5);
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.2);
+}
+
+.customerList {
+  margin: 0 0 var(--sp-7) 0;
+}
+
+.loading {
+  padding: 40px;
+  text-align: center;
+}
+
+.boxThPhone {
+  overflow-x: auto;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.theadThPhone {
+  position: sticky;
+  top: 0;
+  background: var(--bg-surface);
+  z-index: 1;
+}
+
+.thPhone {
+  padding: var(--sp-5);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.trThPhone {
+  transition: background 0.2s;
+}
+
+.tdThPhone {
+  padding: var(--sp-5);
+}
+
+.rowThStars {
+  padding: var(--sp-5);
+  color: #f1c40f;
+}
+
+.rewardReadyBadge {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27ae60;
+  padding: var(--sp-2) var(--sp-4);
+  width: fit-content;
+}
+
+.row2 {
+  margin-bottom: var(--sp-7);
+}
+
+.btn {
+  padding: var(--sp-3) 14px;
+}
+
+.box3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin-bottom: var(--sp-7);
+}
+
+.box4 {
+  padding: var(--sp-5);
+  background: var(--bg-main);
+}
+
+.kpiAwarded {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.row3 {
+  color: #ff1493;
+}
+
+.boxThPhone2 {
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.thWhen {
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.td {
+  padding: var(--sp-4);
+}
+
+.text3 {
+  color: #f1c40f;
+  margin-right: var(--sp-3);
+}
+
+.rowDangerZone {
+  background: rgba(231, 76, 60, 0.05);
+  padding: var(--admin-padding);
+  border: 1px dashed rgba(231, 76, 60, 0.3);
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+}
+
+.Icon5 {
+  font-size: 2rem;
+}
+
+.dangerZone {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resetDesc {
+  margin: 0;
+  line-height: 1.5;
+  min-width: 240px;
+}
+
+.resetButton {
+  padding: 14px var(--sp-7);
+  background: white;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+  transition: all 0.2s;
+}
+
+.boxTitle {
+  margin-bottom: 40px;
+}
+
+.boxEnableTracking2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  align-items: flex-start;
+}
+
+.stackEarningRule {
+  padding: var(--sp-5);
+  background: rgba(52, 152, 219, 0.05);
+  border: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.tableThPhone {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.labelOn {
+  background: var(--brand-color);
+}
+
+.labelOff {
+  background: #ccc;
+}
+
+.textOn {
+  transform: translateX(28px);
+}
+
+.textOff {
+  transform: translateX(0);
+}
+
+.stackEarnQuestionOn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stackEarnQuestionOff {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.rowOn {
+  border: 1px solid var(--brand-color);
+  background: rgba(242, 139, 5, 0.05);
+}
+
+.rowOff {
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+}
+
+.btnOn {
+  border: none;
+  background: var(--brand-color);
+  color: white;
+}
+
+.btnOff {
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+}

@@ -5,7 +5,9 @@ import { sampleDocument, templateDoc } from '../../../utils/canvasDocument';
 import CanvasEditor from '../../menuCanvas/CanvasEditor';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { ThemeEditor } from './ThemeEditor';
-import { buildTemplateCatalog, btnPrimary, btnSecondary, dangerBtn } from './menuShared';
+import { buildTemplateCatalog } from './menuShared';
+import ms from './menuShared.module.css';
+import s from './DesignedEditor.module.css';
 
 // Options for the implicit kind='live' catalog menu — the one shared as the
 // default public menu / QR. Writes onto the live menu row's data jsonb, read
@@ -22,7 +24,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
     } catch (err) { showAlert?.('Error', err.message); }
   }
   return (
-    <div className="ui-sep-t ui-stack ui-gap-5" style={{ padding: 18, background: 'var(--bg-main)' }}>
+    <div className={`ui-sep-t ui-stack ui-gap-5 ${s.stackHideOos}`}>
       <label className="ui-row ui-gap-4 ui-clickable">
         <input
           type="checkbox" className="switch"
@@ -31,7 +33,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
         />
         <span className="ui-text-main ui-fs-sm">
           {t('menusTab.hideOos')}
-          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
+          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
             {t('menusTab.hideOosLiveHint')}
           </span>
         </span>
@@ -45,7 +47,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
         />
         <span className="ui-text-main ui-fs-sm">
           Mostrar modificadores
-          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
+          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
             (opciones bajo cada producto)
           </span>
         </span>
@@ -80,20 +82,16 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
   }
 
   return (
-    <div className="ui-sep-t ui-stack ui-gap-5" style={{ padding: 18, background: 'var(--bg-main)' }}>
+    <div className={`ui-sep-t ui-stack ui-gap-5 ${s.stackHideOos}`}>
       <div>
-        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.template')}</p>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.template}`}>{t('menusTab.template')}</p>
         <div className="ui-flex ui-wrap ui-gap-3">
           {[
             { id: 'list',       label: t('menusTab.tplList'),       icon: 'lucide:align-justify' },
             { id: 'cards',      label: t('menusTab.tplCards'),      icon: 'lucide:layout-grid' },
             { id: 'chalkboard', label: t('menusTab.tplChalkboard'), icon: 'lucide:square-pen' }
           ].map(tpl => (
-            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className="ui-r-md ui-border ui-row ui-gap-2 ui-fw-heavy ui-clickable" style={{
-              padding: '10px 14px',
-              background: template === tpl.id ? 'var(--brand-color)' : 'var(--bg-surface)',
-              color: template === tpl.id ? 'white' : 'var(--text-main)'
-            }}>
+            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className={`ui-r-md ui-border ui-row ui-gap-2 ui-fw-heavy ui-clickable ${s.row} ${(template === tpl.id) ? s.rowOn : s.rowOff}`}>
               <Icon icon={tpl.icon} />{tpl.label}
             </button>
           ))}
@@ -101,31 +99,23 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
       </div>
 
       <div>
-        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.categories')}</p>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.template}`}>{t('menusTab.categories')}</p>
         <div className="ui-flex ui-wrap ui-gap-2">
-          <button onClick={toggleAll} className="ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable" style={{
-            padding: '6px 12px',
-            background: all ? 'var(--brand-color)' : 'var(--bg-surface)',
-            color: all ? 'white' : 'var(--text-main)'
-          }}>{t('menusTab.allCategories')}</button>
+          <button onClick={toggleAll} className={`ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable ${s.allCategories} ${(all) ? s.rowOn : s.rowOff}`}>{t('menusTab.allCategories')}</button>
           {categoryNames.map(name => {
             const on = !all && selected.includes(name);
             return (
-              <button key={name} onClick={() => toggleCategory(name)} className="ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable" style={{
-                padding: '6px 12px',
-                background: on ? 'var(--brand-color)' : 'var(--bg-surface)',
-                color: on ? 'white' : 'var(--text-main)'
-              }}>{name}</button>
+              <button key={name} onClick={() => toggleCategory(name)} className={`ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable ${s.allCategories} ${(on) ? s.rowOn : s.rowOff}`}>{name}</button>
             );
           })}
         </div>
       </div>
 
       <div className="ui-row ui-gap-4">
-        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.accentColor')}</p>
-        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className="ui-border ui-r-sm ui-clickable" style={{ width: 40, height: 32, background: 'transparent' }} />
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.accentColor}`}>{t('menusTab.accentColor')}</p>
+        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className={`ui-border ui-r-sm ui-clickable ${s.input}`} />
         {accent && (
-          <button onClick={() => applyAccent('')} style={{ ...btnSecondary, padding: '6px 12px', fontSize: '0.8rem' }}>
+          <button onClick={() => applyAccent('')} className={`${ms.btnSecondary} ${s.useBrandDefault}`}>
             {t('menusTab.useBrandDefault')}
           </button>
         )}
@@ -139,7 +129,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
         />
         <span className="ui-text-main ui-fs-sm">
           {t('menusTab.hideOos')}
-          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
+          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
             {t('menusTab.hideOosHint')}
           </span>
         </span>
@@ -153,7 +143,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
         />
         <span className="ui-text-main ui-fs-sm">
           Mostrar modificadores
-          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
+          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
             (opciones bajo cada producto)
           </span>
         </span>
@@ -168,7 +158,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
           />
           <span className="ui-text-main ui-fs-sm">
             {t('menusTab.showImages')}
-            <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
+            <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
               {t('menusTab.showImagesHint')}
             </span>
           </span>
@@ -236,10 +226,10 @@ function CanvasBetaToggle({ menu, data, onChange, showAlert, onOpenCanvas, templ
   const templateLabel = TEMPLATE_LABEL[template] || TEMPLATE_LABEL.list;
 
   return (
-    <div className="ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4" style={{ paddingTop: 14 }}>
-      <div className="ui-flex-1" style={{ minWidth: 220 }}>
-        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.canvasTitle')}</p>
-        <p className="ui-text-muted ui-fs-xs" style={{ margin: '4px 0 0' }}>
+    <div className={`ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4 ${s.rowCanvasTitle}`}>
+      <div className={`ui-flex-1 ${s.rowCanvasTitle2}`}>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.accentColor}`}>{t('menusTab.canvasTitle')}</p>
+        <p className={`ui-text-muted ui-fs-xs ${s.text}`}>
           {hasDoc
             ? t('menusTab.canvasActiveDesc')
             : t('menusTab.canvasSeedDesc').replace('{template}', templateLabel)}
@@ -247,19 +237,19 @@ function CanvasBetaToggle({ menu, data, onChange, showAlert, onOpenCanvas, templ
       </div>
       {hasDoc ? (
         <>
-          <button onClick={onOpenCanvas} style={btnPrimary}>
+          <button onClick={onOpenCanvas} className={ms.btnPrimary}>
             <Icon icon="lucide:pen-tool" /> {t('menusTab.openEditor')}
           </button>
-          <button onClick={clear} style={dangerBtn}>
+          <button onClick={clear} className={ms.dangerBtn}>
             <Icon icon="lucide:x" /> {t('menusTab.removeCanvas')}
           </button>
         </>
       ) : (
         <>
-          <button onClick={() => seed({ open: true })} style={btnPrimary}>
+          <button onClick={() => seed({ open: true })} className={ms.btnPrimary}>
             <Icon icon="lucide:layout-template" /> {t('menusTab.createCanvasFrom').replace('{template}', templateLabel)}
           </button>
-          <button onClick={() => seed({ kind: 'blank', open: true })} style={btnSecondary}>
+          <button onClick={() => seed({ kind: 'blank', open: true })} className={ms.btnSecondary}>
             <Icon icon="lucide:square" /> {t('menusTab.blankCanvas')}
           </button>
         </>

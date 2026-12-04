@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { helpContent, helpGroupLabels } from '../../utils/helpContent';
+import s from './HelpTab.module.css';
 
 // In-app help / user guide. Renders the bilingual articles from helpContent.js
 // for whichever language the shop has selected (settings.language). Used both as
@@ -19,17 +20,9 @@ function Badge({ kind, label }) {
   const s = BADGE_STYLES[kind] || BADGE_STYLES.advanced;
   return (
     <span
-      className="ui-r-pill ui-gap-1 ui-fs-xs ui-fw-bold" style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        textTransform: 'uppercase',
-        letterSpacing: '0.04em',
-        padding: '2px 8px',
-        background: s.bg,
-        color: s.color
-      }}
+      className={`ui-r-pill ui-gap-1 ui-fs-xs ui-fw-bold ${s.text}`} style={{ background: s.bg, color: s.color }}
     >
-      <Icon icon={s.icon} style={{ fontSize: '0.75rem' }} />
+      <Icon icon={s.icon} className={s.Icon} />
       {label}
     </span>
   );
@@ -39,48 +32,38 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
   return (
     <div
       id={`help-${section.id}`}
-      className="ui-border ui-r-md" style={{
-        scrollMarginTop: '16px',
-        background: 'var(--bg-surface)',
-        overflow: 'hidden'
-      }}
+      className={`ui-border ui-r-md ${s.box}`}
     >
       <button
         onClick={onToggle}
-        className="ui-row ui-gap-4 ui-text-main ui-clickable" style={{
-          width: '100%',
-          padding: '14px 16px',
-          background: 'transparent',
-          border: 'none',
-          textAlign: 'left'
-        }}
+        className={`ui-row ui-gap-4 ui-text-main ui-clickable ${s.row}`}
       >
-        <Icon icon={section.icon} style={{ fontSize: '1.25rem', color: 'var(--brand-color)', flexShrink: 0 }} />
+        <Icon icon={section.icon} className={s.Icon2} />
         <span className="ui-flex-1 ui-fs-md ui-fw-bold">{section.title}</span>
         {(section.badges || []).map((b) => (
           <Badge key={b} kind={b} label={badgeLabels[b]} />
         ))}
         <Icon
           icon="lucide:chevron-down"
-          style={{ fontSize: '1.1rem', color: 'var(--text-muted)', transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}
+          className={s.Icon3} style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }}
         />
       </button>
 
       {isOpen && (
-        <div className="ui-stack ui-gap-5" style={{ padding: '0 16px 18px' }}>
-          <p className="ui-text-main" style={{ margin: 0, lineHeight: 1.55 }}>{section.what}</p>
-          <p className="ui-text-muted ui-fs-sm" style={{ margin: 0, lineHeight: 1.55 }}>{section.how}</p>
+        <div className={`ui-stack ui-gap-5 ${s.stack}`}>
+          <p className={`ui-text-main ${s.text2}`}>{section.what}</p>
+          <p className={`ui-text-muted ui-fs-sm ${s.text2}`}>{section.how}</p>
 
           {section.fields && section.fields.length > 0 && (
             <div>
-              <div className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>
+              <div className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.box2}`}>
                 {fieldsLabel}
               </div>
-              <dl className="ui-stack ui-gap-4" style={{ margin: 0 }}>
+              <dl className={`ui-stack ui-gap-4 ${s.stack2}`}>
                 {section.fields.map((f, i) => (
-                  <div key={i} style={{ borderLeft: '1.5px solid var(--brand-color)', paddingLeft: '12px' }}>
+                  <div key={i} className={s.box3}>
                     <dt className="ui-text-main ui-fs-md ui-fw-bold">{f.name}</dt>
-                    <dd className="ui-text-muted ui-fs-sm" style={{ margin: '2px 0 0', lineHeight: 1.5 }}>{f.desc}</dd>
+                    <dd className={`ui-text-muted ui-fs-sm ${s.dd}`}>{f.desc}</dd>
                   </div>
                 ))}
               </dl>
@@ -88,14 +71,14 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
           )}
 
           <div>
-            <div className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>
+            <div className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.box2}`}>
               {doLabel}
             </div>
             <div className="ui-stack ui-gap-3">
               {section.do.map((step, i) => (
-                <div key={i} className="ui-flex ui-gap-4" style={{ alignItems: 'flex-start' }}>
-                  <Icon icon="lucide:check-circle-2" style={{ fontSize: '1rem', color: 'var(--brand-color)', marginTop: '3px', flexShrink: 0 }} />
-                  <div style={{ lineHeight: 1.5 }}>
+                <div key={i} className={`ui-flex ui-gap-4 ${s.row2}`}>
+                  <Icon icon="lucide:check-circle-2" className={s.Icon4} />
+                  <div className={s.box4}>
                     <span className="ui-text-main ui-fw-bold">{step.action}. </span>
                     <span className="ui-text-muted">{step.steps}</span>
                   </div>
@@ -148,39 +131,34 @@ function HelpTab({ initialSection = null }) {
   const toggle = (id) => setOpenId((cur) => (cur === id ? null : id));
 
   return (
-    <div style={{ maxWidth: '860px' }}>
-      <div className="ui-row ui-gap-4" style={{ marginBottom: '6px' }}>
-        <Icon icon="lucide:life-buoy" style={{ fontSize: '1.8rem', color: 'var(--brand-color)' }} />
-        <h2 className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ margin: 0 }}>{t('help.title')}</h2>
+    <div className={s.boxTitle}>
+      <div className={`ui-row ui-gap-4 ${s.rowTitle}`}>
+        <Icon icon="lucide:life-buoy" className={s.Icon5} />
+        <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.stack2}`}>{t('help.title')}</h2>
       </div>
-      <p className="ui-text-muted" style={{ marginTop: 0, marginBottom: '18px', lineHeight: 1.55 }}>{t('help.intro')}</p>
+      <p className={`ui-text-muted ${s.intro}`}>{t('help.intro')}</p>
 
-      <div style={{ position: 'relative', marginBottom: '20px' }}>
+      <div className={s.boxSearchPlaceholder}>
         <Icon
           icon="lucide:search"
-          style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '1.1rem', color: 'var(--text-muted)' }}
+ className={s.Icon6}
         />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('help.searchPlaceholder')}
-          className="ui-r-md ui-border ui-text-main ui-fs-md" style={{
-            width: '100%',
-            padding: '12px 14px 12px 42px',
-            background: 'var(--bg-surface)',
-            boxSizing: 'border-box'
-          }}
+          className={`ui-r-md ui-border ui-text-main ui-fs-md ${s.inputSearchPlaceholder}`}
         />
       </div>
 
       {groups.length === 0 && (
-        <p className="ui-text-muted" style={{ textAlign: 'center', padding: '32px 0' }}>{t('help.noResults')}</p>
+        <p className={`ui-text-muted ${s.noResults}`}>{t('help.noResults')}</p>
       )}
 
       {groups.map(({ group, items }) => (
-        <div key={group} style={{ marginBottom: '26px' }}>
-          <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 12px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <div key={group} className={s.boxDoLabel}>
+          <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.title}`}>
             {groupLabels[group]}
           </h3>
           <div className="ui-stack ui-gap-4">

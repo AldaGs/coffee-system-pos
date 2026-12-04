@@ -1,5 +1,6 @@
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { splitLabel as splitLabelFor, splitTerms } from '../../utils/vendorUtils';
+import s from './VendorStatement.module.css';
 
 // Premium, vendor-facing settlement statement. Rendered off-screen and snapshot
 // to PNG for sharing, so it uses an explicit LIGHT palette (not theme vars) —
@@ -25,9 +26,9 @@ const perUnit = (totalCents, units) => Math.round((totalCents || 0) / (units || 
 
 function Row({ label, value, strong, color, big }) {
   return (
-    <div className="ui-flex ui-spread" style={{ alignItems: 'baseline', padding: big ? '10px 0' : '6px 0' }}>
-      <span style={{ color: strong ? INK : MUTED, fontSize: big ? '15px' : '13px', fontWeight: strong ? 700 : 500 }}>{label}</span>
-      <span style={{ color: color || INK, fontSize: big ? '22px' : '14px', fontWeight: strong || big ? 800 : 600, fontVariantNumeric: 'tabular-nums' }}>{value}</span>
+    <div className={`ui-flex ui-spread ${s.row} ${(big) ? s.rowOn : s.rowOff}`}>
+      <span className={`${(big) ? s.textOn : s.textOff} ${(strong) ? s.textOn2 : s.textOff2}`} style={{ color: strong ? INK : MUTED }}>{label}</span>
+      <span className={s.text} style={{ color: color || INK, fontSize: big ? '22px' : '14px', fontWeight: strong || big ? 800 : 600 }}>{value}</span>
     </div>
   );
 }
@@ -44,53 +45,45 @@ export default function VendorStatement({ id, row, paidCents = 0, range = {}, br
   const splitLabel = splitLabelFor(row.splitType, row.commissionPercent, t);
 
   return (
-    <div id={id} className="ui-r-xl" style={{
-      width: '680px',
-      boxSizing: 'border-box',
-      background: '#ffffff',
-      color: INK,
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-      padding: '0',
-      overflow: 'hidden'
-    }}>
+    <div id={id} className={`ui-r-xl ${s.boxStatementFor}`} style={{ color: INK }}>
       {/* Header band */}
-      <div className="ui-row ui-spread" style={{ background: INK, color: '#fff', padding: '28px 40px' }}>
+      <div className={`ui-row ui-spread ${s.row2}`} style={{ background: INK }}>
         <div className="ui-row ui-gap-5">
           {branding.logo
-            ? <img src={branding.logo} alt="" className="ui-r-md" style={{ height: '48px', width: '48px', objectFit: 'contain', background: '#fff', padding: '4px' }} />
+            ? <img src={branding.logo} alt="" className={`ui-r-md ${s.image}`} />
             : null}
           <div>
-            <div className="ui-fs-lg ui-fw-heavy" style={{ letterSpacing: '0.2px' }}>{shopName}</div>
-            {branding.subheader ? <div className="ui-fs-xs" style={{ color: '#cbd5e1', marginTop: '2px' }}>{branding.subheader}</div> : null}
+            <div className={`ui-fs-lg ui-fw-heavy ${s.box}`}>{shopName}</div>
+            {branding.subheader ? <div className={`ui-fs-xs ${s.box2}`}>{branding.subheader}</div> : null}
           </div>
         </div>
-        <div style={{ textAlign: 'right' }}>
-          <div className="ui-fs-xs ui-fw-bold" style={{ letterSpacing: '2px', color: '#cbd5e1' }}>{t('vendors.statementTitle').toUpperCase()}</div>
-          <div className="ui-fs-xs" style={{ color: '#94a3b8', marginTop: '4px' }}>{generated}</div>
+        <div className={s.box3}>
+          <div className={`ui-fs-xs ui-fw-bold ${s.box4}`}>{t('vendors.statementTitle').toUpperCase()}</div>
+          <div className={`ui-fs-xs ${s.box5}`}>{generated}</div>
         </div>
       </div>
 
       {/* Accent rule */}
-      <div style={{ height: '4px', background: ACCENT }} />
+      <div className={s.box6} style={{ background: ACCENT }} />
 
-      <div style={{ padding: '32px 40px 36px' }}>
+      <div className={s.boxStatementFor2}>
         {/* Vendor + period */}
-        <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start', marginBottom: '24px' }}>
+        <div className={`ui-flex ui-spread ${s.rowStatementFor}`}>
           <div>
-            <div className="ui-fs-xs ui-fw-bold" style={{ color: MUTED, textTransform: 'uppercase', letterSpacing: '1px' }}>{t('vendors.statementFor')}</div>
-            <div className="ui-fs-xl ui-fw-heavy" style={{ marginTop: '4px' }}>{row.vendorName}</div>
-            <div className="ui-r-pill ui-fs-xs ui-fw-bold" style={{ display: 'inline-block', marginTop: '8px', color: ACCENT, background: tint(ACCENT), padding: '4px 12px' }}>{splitLabel}</div>
+            <div className={`ui-fs-xs ui-fw-bold ${s.statementFor}`} style={{ color: MUTED }}>{t('vendors.statementFor')}</div>
+            <div className={`ui-fs-xl ui-fw-heavy ${s.box7}`}>{row.vendorName}</div>
+            <div className={`ui-r-pill ui-fs-xs ui-fw-bold ${s.box8}`} style={{ color: ACCENT, background: tint(ACCENT) }}>{splitLabel}</div>
           </div>
-          <div style={{ textAlign: 'right' }}>
-            <div className="ui-fs-xs ui-fw-bold" style={{ color: MUTED, textTransform: 'uppercase', letterSpacing: '1px' }}>{t('vendors.statementPeriod')}</div>
-            <div className="ui-fs-md ui-fw-bold" style={{ marginTop: '6px' }}>{range.from || '—'}</div>
+          <div className={s.box3}>
+            <div className={`ui-fs-xs ui-fw-bold ${s.statementFor}`} style={{ color: MUTED }}>{t('vendors.statementPeriod')}</div>
+            <div className={`ui-fs-md ui-fw-bold ${s.box9}`}>{range.from || '—'}</div>
             <div className="ui-fs-xs" style={{ color: MUTED }}>{t('vendors.to').toLowerCase()}</div>
             <div className="ui-fs-md ui-fw-bold">{range.to || '—'}</div>
           </div>
         </div>
 
         {/* Items — split-type aware breakdown */}
-        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '24px' }}>
+        <table className={s.tableColVendor}>
           <thead>
             <tr>
               <th style={{ ...HEAD, textAlign: 'left' }}>{t('vendors.colVendor')}</th>
@@ -117,31 +110,31 @@ export default function VendorStatement({ id, row, paidCents = 0, range = {}, br
           </tbody>
         </table>
         {/* Deal terms line — reinforces the split applied to this statement */}
-        <div className="ui-fs-xs" style={{ color: MUTED, margin: '-12px 0 24px' }}>
+        <div className={`ui-fs-xs ${s.box10}`} style={{ color: MUTED }}>
           {splitTerms(row, t)}
         </div>
 
         {/* Summary panel */}
-        <div className="ui-r-lg" style={{ background: PANEL, padding: '20px 24px', border: `1px solid ${HAIR}` }}>
+        <div className={`ui-r-lg ${s.boxColGross}`} style={{ background: PANEL, border: `1px solid ${HAIR}` }}>
           <Row label={t('vendors.colGross')} value={formatForDisplay(row.grossCents)} />
           {row.refundCents ? <Row label={t('vendors.colRefunds')} value={`- ${formatForDisplay(row.refundCents)}`} color="#dc2626" /> : null}
           {hasTax ? <Row label={t('vendors.colBase')} value={formatForDisplay(row.baseCents)} /> : null}
           {hasTax ? <Row label={t('vendors.colTax')} value={formatForDisplay(row.taxCents)} /> : null}
           <Row label={splitLabel} value={`- ${formatForDisplay(row.commissionCents)}`} color="#dc2626" />
-          <div style={{ borderTop: `1px solid ${HAIR}`, margin: '8px 0 2px' }} />
+          <div className={s.box11} style={{ borderTop: `1px solid ${HAIR}` }} />
           <Row label={t('vendors.colPayout')} value={formatForDisplay(row.payoutCents)} strong big color={ACCENT} />
           {paidCents ? <Row label={t('vendors.colPaid')} value={`- ${formatForDisplay(paidCents)}`} color={MUTED} /> : null}
-          <div className="ui-r-md ui-row ui-spread" style={{ marginTop: '12px', background: balance > 0 ? '#fef3c7' : '#dcfce7', padding: '14px 18px' }}>
+          <div className={`ui-r-md ui-row ui-spread ${s.rowColBalance} ${(balance > 0) ? s.rowColBalanceOn : s.rowColBalanceOff}`}>
             <span className="ui-fs-sm ui-fw-heavy" style={{ color: INK }}>{t('vendors.colBalance')}</span>
-            <span className="ui-fs-xl ui-fw-heavy" style={{ color: balance > 0 ? '#92400e' : '#15803d', fontVariantNumeric: 'tabular-nums' }}>{formatForDisplay(balance)}</span>
+            <span className={`ui-fs-xl ui-fw-heavy ${s.text} ${(balance > 0) ? s.textOn3 : s.textOff3}`}>{formatForDisplay(balance)}</span>
           </div>
         </div>
 
         {/* Footer */}
-        <div style={{ marginTop: '28px', textAlign: 'center', color: MUTED }}>
+        <div className={s.boxStatementThanks} style={{ color: MUTED }}>
           <div className="ui-fs-sm ui-fw-bold" style={{ color: INK }}>{t('vendors.statementThanks')}</div>
-          {branding.footer ? <div className="ui-fs-xs" style={{ marginTop: '4px' }}>{branding.footer}</div> : null}
-          <div className="ui-fs-xs" style={{ marginTop: '10px', color: '#9ca3af' }}>{shopName} · {generated}</div>
+          {branding.footer ? <div className={`ui-fs-xs ${s.box7}`}>{branding.footer}</div> : null}
+          <div className={`ui-fs-xs ${s.box12}`}>{shopName} · {generated}</div>
         </div>
       </div>
     </div>

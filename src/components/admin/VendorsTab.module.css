@@ -1,0 +1,303 @@
+/* VendorsTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin-bottom: var(--sp-1);
+}
+
+.subtitle {
+  margin-bottom: var(--sp-7);
+}
+
+.registry {
+  margin-top: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.boxName {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: end;
+  margin-bottom: var(--sp-5);
+}
+
+.active {
+  padding-bottom: var(--sp-4);
+  white-space: nowrap;
+}
+
+.row {
+  padding: var(--sp-4) 18px;
+  background: #27ae60;
+  color: white;
+  border: none;
+}
+
+.cancel {
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-main);
+}
+
+.box {
+  margin-bottom: var(--sp-4);
+}
+
+.commissionBaseLabel {
+  max-width: 320px;
+  margin-bottom: var(--sp-4);
+}
+
+.commissionHint {
+  margin: 0 0 var(--sp-5);
+}
+
+.btnEdit {
+  background: var(--bg-surface);
+  padding: var(--sp-3) 10px;
+}
+
+.btnDelete {
+  background: var(--bg-surface);
+  color: #e74c3c;
+  padding: var(--sp-3) 10px;
+}
+
+.rowReport {
+  align-items: end;
+  margin-bottom: var(--sp-5);
+}
+
+.report {
+  margin: 0;
+}
+
+.rowFrom {
+  align-items: end;
+}
+
+.exportCSV {
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+}
+
+.rowMenuFallback {
+  align-items: flex-start;
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-4) 14px;
+  background: var(--bg-main);
+}
+
+.menuFallbackHint {
+  display: block;
+}
+
+.boxColVendor {
+  overflow-x: auto;
+}
+
+.tableColVendor {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.Icon2 {
+  vertical-align: middle;
+  margin-right: var(--sp-2);
+  color: var(--text-muted);
+}
+
+.btnShareStatement {
+  background: var(--bg-main);
+  padding: var(--sp-2) 10px;
+  display: inline-flex;
+  align-items: center;
+  margin-right: var(--sp-2);
+}
+
+.btnRecordPayment {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: var(--sp-2) 10px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tr {
+  background: var(--bg-main);
+}
+
+.trTotals {
+  border-top: 1px solid var(--border);
+}
+
+.payHint {
+  margin: var(--sp-4) 0 0;
+}
+
+.box2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.box3 {
+  background: var(--bg-main);
+  padding: 14px var(--sp-5);
+}
+
+.box4 {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.box5 {
+  margin-top: var(--sp-1);
+}
+
+.centerShareStatement {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: var(--z-overlay);
+  padding: var(--sp-6);
+}
+
+.stackSharePdf {
+  margin-top: var(--sp-3);
+}
+
+.rowSharePdf {
+  padding: var(--sp-5);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  text-align: left;
+}
+
+.sharePdfHint {
+  display: block;
+  opacity: 0.85;
+}
+
+.btnDownload {
+  padding: 0 var(--sp-5);
+  background: var(--bg-main);
+}
+
+.rowSharePng {
+  padding: var(--sp-5);
+  background: var(--bg-main);
+  text-align: left;
+}
+
+.payCancel {
+  padding: var(--sp-4);
+  background: transparent;
+  border: none;
+}
+
+.box6 {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  pointer-events: none;
+}
+
+.rowPayPostExpense {
+  align-items: flex-start;
+}
+
+.input {
+  margin-top: 2px;
+}
+
+.rowPayCancel {
+  justify-content: flex-end;
+  margin-top: var(--sp-1);
+}
+
+/* Former shared style constants. */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--sp-7);
+  margin-bottom: var(--sp-7);
+}
+
+.input_ {
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  outline: none;
+  font-weight: bold;
+}
+
+.th {
+  text-align: right;
+  padding: 10px var(--sp-4);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.td {
+  text-align: right;
+  padding: var(--sp-4);
+  font-weight: bold;
+  color: var(--text-main);
+}
+
+.boxOn {
+  font-size: 1.35rem;
+}
+
+.boxOff {
+  font-size: 1.15rem;
+}
+
+.textOn {
+  color: #e74c3c;
+}
+
+.selectSplitPercentage {
+  cursor: pointer;
+}
+
+.colVendor {
+  text-align: left;
+}
+
+.td2 {
+  color: var(--text-muted);
+}
+
+.tdShareStatement {
+  white-space: nowrap;
+}
+
+.td3 {
+  text-align: left;
+  font-weight: normal;
+  color: var(--text-muted);
+  padding-left: var(--sp-8);
+}
+
+.td4 {
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.boxShareStatement {
+  margin-bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+}

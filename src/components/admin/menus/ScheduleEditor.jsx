@@ -3,7 +3,9 @@ import { Icon } from '@iconify/react';
 import { addSchedule, updateSchedule, deleteSchedule, DAY_ORDER, daysToBitmask, bitmaskToDays } from '../../../api/menus';
 import { useTranslation } from '../../../hooks/useTranslation';
 import Field from './Field';
-import { dayLabel, inputStyle, btnSecondary, dangerBtn } from './menuShared';
+import { dayLabel } from './menuShared';
+import ms from './menuShared.module.css';
+import s from './ScheduleEditor.module.css';
 
 export function ScheduleEditor({ menu, onChange, showAlert }) {
   const { t } = useTranslation();
@@ -21,14 +23,14 @@ export function ScheduleEditor({ menu, onChange, showAlert }) {
   }
 
   return (
-    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)' }}>
-      <div className="ui-row ui-spread" style={{ marginBottom: 12 }}>
-        <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
+    <div className={`ui-sep-t ${s.boxAddSchedule}`}>
+      <div className={`ui-row ui-spread ${s.rowAddSchedule}`}>
+        <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
           {menu.schedules.length === 0
             ? t('menusTab.noSchedules')
             : t('menusTab.anySchedule')}
         </p>
-        <button onClick={add} style={btnSecondary}>
+        <button onClick={add} className={ms.btnSecondary}>
           <Icon icon="lucide:plus" /> {t('menusTab.addSchedule')}
         </button>
       </div>
@@ -66,7 +68,7 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
   }
 
   return (
-    <div className="ui-r-md ui-border ui-stack ui-gap-4" style={{ background: 'var(--bg-surface)', padding: 14 }}>
+    <div className={`ui-r-md ui-border ui-stack ui-gap-4 ${s.stackFromTime}`}>
       <div className="ui-flex ui-wrap ui-gap-2">
         {DAY_ORDER.map(d => {
           const on = days.includes(d);
@@ -74,50 +76,44 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
             <button
               key={d}
               onClick={() => toggleDay(d)}
-              className="ui-r-pill ui-border ui-fs-xs ui-fw-heavy ui-clickable" style={{
-                padding: '8px 14px',
-                background: on ? 'var(--brand-color)' : 'var(--bg-main)',
-                color: on ? 'white' : 'var(--text-main)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em'
-              }}
+              className={`ui-r-pill ui-border ui-fs-xs ui-fw-heavy ui-clickable ${s.btn} ${(on) ? s.btnOn : s.btnOff}`}
             >{dayLabel(d, t)}</button>
           );
         })}
-        <span className="ui-text-muted ui-fs-xs" style={{ alignSelf: 'center', marginLeft: 8 }}>
+        <span className={`ui-text-muted ui-fs-xs ${s.text2}`}>
           {days.length === 0 ? t('menusTab.everyDay') : ''}
         </span>
       </div>
 
-      <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}>
+      <div className={`ui-gap-4 ${s.boxFromTime}`}>
         <Field label={t('menusTab.fromTime')}>
           <input type="time" value={startTime}
             onChange={e => setStartTime(e.target.value)}
             onBlur={() => flush({ startTime })}
-            style={inputStyle} />
+ className={ms.inputStyle} />
         </Field>
         <Field label={t('menusTab.toTime')}>
           <input type="time" value={endTime}
             onChange={e => setEndTime(e.target.value)}
             onBlur={() => flush({ endTime })}
-            style={inputStyle} />
+ className={ms.inputStyle} />
         </Field>
         <Field label={t('menusTab.fromDate')}>
           <input type="date" value={startDate}
             onChange={e => setStartDate(e.target.value)}
             onBlur={() => flush({ startDate })}
-            style={inputStyle} />
+ className={ms.inputStyle} />
         </Field>
         <Field label={t('menusTab.toDate')}>
           <input type="date" value={endDate}
             onChange={e => setEndDate(e.target.value)}
             onBlur={() => flush({ endDate })}
-            style={inputStyle} />
+ className={ms.inputStyle} />
         </Field>
       </div>
 
-      <div className="ui-flex" style={{ justifyContent: 'flex-end' }}>
-        <button onClick={onRemove} style={dangerBtn}>
+      <div className={`ui-flex ${s.rowDeleteSchedule}`}>
+        <button onClick={onRemove} className={ms.dangerBtn}>
           <Icon icon="lucide:trash-2" /> {t('menusTab.deleteSchedule')}
         </button>
       </div>

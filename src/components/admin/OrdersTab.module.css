@@ -1,0 +1,39 @@
+/* OrdersTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.text {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.boxNoHistory {
+  padding: 80px var(--sp-6);
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border);
+}
+
+.Icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+  opacity: 0.2;
+  margin-bottom: var(--sp-6);
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-6);
+}

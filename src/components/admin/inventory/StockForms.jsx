@@ -1,63 +1,64 @@
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../../hooks/useTranslation';
+import s from './StockForms.module.css';
 
 export function AddItemForm({ handleAddItem, newItem, setNewItem }) {
   const { t } = useTranslation();
   return (
-    <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', marginBottom: '24px', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }}>
-      <h3 className="ui-row ui-gap-3" style={{ marginTop: 0, marginBottom: '20px' }}>
-        <Icon icon="lucide:package-plus" style={{ color: 'var(--brand-color)' }} />
+    <div className={`ui-r-card ui-border ${s.boxReceiveTitle}`}>
+      <h3 className={`ui-row ui-gap-3 ${s.receiveTitle}`}>
+        <Icon icon="lucide:package-plus" className={s.Icon} />
         {t('inv.receiveTitle')}
       </h3>
-      <div className="admin-form-grid ui-gap-5" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1.3fr auto', alignItems: 'flex-end' }}>
+      <div className={`admin-form-grid ui-gap-5 ${s.boxItemName}`}>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.itemName')}</label>
-          <input type="text" value={newItem.name} onChange={e => setNewItem({ ...newItem, name: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.itemName')}</label>
+          <input type="text" value={newItem.name} onChange={e => setNewItem({ ...newItem, name: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.stockQty')}</label>
-          <input type="number" value={newItem.current_stock} onChange={e => setNewItem({ ...newItem, current_stock: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.stockQty')}</label>
+          <input type="number" value={newItem.current_stock} onChange={e => setNewItem({ ...newItem, current_stock: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.unit')}</label>
-          <select value={newItem.unit} onChange={e => setNewItem({ ...newItem, unit: e.target.value })} className="ui-r-md ui-border ui-text-main ui-clickable" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }}>
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.unit')}</label>
+          <select value={newItem.unit} onChange={e => setNewItem({ ...newItem, unit: e.target.value })} className={`ui-r-md ui-border ui-text-main ui-clickable ${s.input}`}>
             <option value="g">{t('inv.unitG')}</option>
             <option value="ml">{t('inv.unitMl')}</option>
             <option value="units">{t('inv.unitPieces')}</option>
           </select>
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.totalCost')}</label>
-          <input type="number" placeholder={t('inv.invoiceTotal')} value={newItem.total_cost} onChange={e => setNewItem({ ...newItem, total_cost: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.totalCost')}</label>
+          <input type="number" placeholder={t('inv.invoiceTotal')} value={newItem.total_cost} onChange={e => setNewItem({ ...newItem, total_cost: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.paidWith') || '¿Cómo se pagó?'}</label>
-          <select value={newItem.paymentSource} onChange={e => setNewItem({ ...newItem, paymentSource: e.target.value })} className="ui-r-md ui-border ui-text-main ui-clickable" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} title="Solo aplica si hay costo">
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.paidWith') || '¿Cómo se pagó?'}</label>
+          <select value={newItem.paymentSource} onChange={e => setNewItem({ ...newItem, paymentSource: e.target.value })} className={`ui-r-md ui-border ui-text-main ui-clickable ${s.input}`} title="Solo aplica si hay costo">
             <option value="caja">{t('inv.paidCaja') || 'Caja Chica'}</option>
             <option value="banco">{t('inv.paidBanco') || 'Banco'}</option>
             <option value="dueno">{t('inv.paidOwner') || 'Dueño (mi dinero)'}</option>
           </select>
         </div>
-        <button onClick={handleAddItem} className="ui-r-md ui-fw-bold ui-clickable" style={{ padding: '12px 24px', background: '#2ecc71', color: 'white', border: 'none', boxShadow: '0 4px 10px rgba(46, 204, 113, 0.2)' }}>{t('inv.btnSave')}</button>
+        <button onClick={handleAddItem} className={`ui-r-md ui-fw-bold ui-clickable ${s.btnSave}`}>{t('inv.btnSave')}</button>
       </div>
 
       {/* Batch tracking: for roasted coffee / in-house batches received here
           (e.g. outsourced roasting). Reveals the roast + received dates. */}
-      <div className="ui-sep-t" style={{ marginTop: '18px', paddingTop: '16px' }}>
+      <div className={`ui-sep-t ${s.boxTrackBatches}`}>
         <label className="ui-row ui-gap-4 ui-text-main ui-fw-bold ui-clickable">
           <input type="checkbox" className="switch ui-clickable" checked={newItem.trackLots} onChange={e => setNewItem({ ...newItem, trackLots: e.target.checked })} style={{ width: '18px', height: '18px' }} />
-          <Icon icon="lucide:layers" style={{ color: '#16a085' }} />
+          <Icon icon="lucide:layers" className={s.Icon2} />
           {t('inv.trackBatches')}
         </label>
         {newItem.trackLots && (
-          <div className="ui-flex ui-wrap ui-gap-5" style={{ marginTop: '14px' }}>
-            <div style={{ flex: '1 1 180px' }}>
-              <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.madeDate')}</label>
-              <input type="date" value={newItem.madeDate} onChange={e => setNewItem({ ...newItem, madeDate: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <div className={`ui-flex ui-wrap ui-gap-5 ${s.rowMadeDate}`}>
+            <div className={s.boxMadeDate}>
+              <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.madeDate')}</label>
+              <input type="date" value={newItem.madeDate} onChange={e => setNewItem({ ...newItem, madeDate: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
             </div>
-            <div style={{ flex: '1 1 180px' }}>
-              <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.receivedDate')}</label>
-              <input type="date" value={newItem.receivedDate} onChange={e => setNewItem({ ...newItem, receivedDate: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+            <div className={s.boxMadeDate}>
+              <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.receivedDate')}</label>
+              <input type="date" value={newItem.receivedDate} onChange={e => setNewItem({ ...newItem, receivedDate: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
             </div>
           </div>
         )}
@@ -69,62 +70,62 @@ export function AddItemForm({ handleAddItem, newItem, setNewItem }) {
 export function TransformForm({ handleTransformStock, setTransformForm, sortedItems, transformForm }) {
   const { t } = useTranslation();
   return (
-    <div className="ui-r-card" style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', marginBottom: '24px', border: '1px solid #e67e22', boxShadow: '0 10px 20px rgba(230, 126, 34, 0.05)' }}>
-      <h3 className="ui-row ui-gap-3" style={{ marginTop: 0, marginBottom: '20px', color: '#e67e22' }}>
+    <div className={`ui-r-card ${s.boxRoastTitle}`}>
+      <h3 className={`ui-row ui-gap-3 ${s.roastTitle}`}>
         <Icon icon="lucide:flame" />
         {t('inv.roastTitle')}
       </h3>
-      <div className="admin-form-grid ui-gap-5" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', alignItems: 'flex-end' }}>
-        <div style={{ minWidth: '150px' }}>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.rawMaterial')}</label>
-          <select value={transformForm.sourceItemId} onChange={e => setTransformForm({ ...transformForm, sourceItemId: e.target.value })} className="ui-r-md ui-border ui-text-main ui-clickable" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }}>
+      <div className={`admin-form-grid ui-gap-5 ${s.boxRawMaterial2}`}>
+        <div className={s.boxRawMaterial}>
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.rawMaterial')}</label>
+          <select value={transformForm.sourceItemId} onChange={e => setTransformForm({ ...transformForm, sourceItemId: e.target.value })} className={`ui-r-md ui-border ui-text-main ui-clickable ${s.input}`}>
             <option value="">{t('inv.selectOption')}</option>
             {sortedItems.map(item => <option key={item.id} value={item.id}>{item.name} ({t('inv.has')} {item.current_stock}{item.unit})</option>)}
           </select>
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.usedQty')}</label>
-          <input type="number" value={transformForm.amountUsed} onChange={e => setTransformForm({ ...transformForm, amountUsed: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.usedQty')}</label>
+          <input type="number" value={transformForm.amountUsed} onChange={e => setTransformForm({ ...transformForm, amountUsed: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.yieldQty')}</label>
-          <input type="number" value={transformForm.yieldQty} onChange={e => setTransformForm({ ...transformForm, yieldQty: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.yieldQty')}</label>
+          <input type="number" value={transformForm.yieldQty} onChange={e => setTransformForm({ ...transformForm, yieldQty: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.opCost')}</label>
-          <input type="number" placeholder="e.g. 275" value={transformForm.operationalCost} onChange={e => setTransformForm({ ...transformForm, operationalCost: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.opCost')}</label>
+          <input type="number" placeholder="e.g. 275" value={transformForm.operationalCost} onChange={e => setTransformForm({ ...transformForm, operationalCost: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.paidWith') || '¿Cómo se pagó?'}</label>
-          <select value={transformForm.paymentSource} onChange={e => setTransformForm({ ...transformForm, paymentSource: e.target.value })} className="ui-r-md ui-border ui-text-main ui-clickable" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} title="Solo aplica si hay costo de operación">
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.paidWith') || '¿Cómo se pagó?'}</label>
+          <select value={transformForm.paymentSource} onChange={e => setTransformForm({ ...transformForm, paymentSource: e.target.value })} className={`ui-r-md ui-border ui-text-main ui-clickable ${s.input}`} title="Solo aplica si hay costo de operación">
             <option value="caja">{t('inv.paidCaja') || 'Caja Chica'}</option>
             <option value="banco">{t('inv.paidBanco') || 'Banco'}</option>
             <option value="dueno">{t('inv.paidOwner') || 'Dueño (mi dinero)'}</option>
           </select>
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.madeDate')}</label>
-          <input type="date" value={transformForm.madeDate} onChange={e => setTransformForm({ ...transformForm, madeDate: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.madeDate')}</label>
+          <input type="date" value={transformForm.madeDate} onChange={e => setTransformForm({ ...transformForm, madeDate: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.receivedDate')}</label>
-          <input type="date" value={transformForm.receivedDate} onChange={e => setTransformForm({ ...transformForm, receivedDate: e.target.value })} className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }} />
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.receivedDate')}</label>
+          <input type="date" value={transformForm.receivedDate} onChange={e => setTransformForm({ ...transformForm, receivedDate: e.target.value })} className={`ui-r-md ui-border ui-text-main ${s.input}`} />
         </div>
         <div>
-          <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '6px' }}>{t('inv.targetItem')}</label>
+          <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.itemName}`}>{t('inv.targetItem')}</label>
           <input
             type="text"
             list="inventory-names"
             placeholder={t('inv.typeNewOrSelect')}
             value={transformForm.targetItemName}
             onChange={e => setTransformForm({ ...transformForm, targetItemName: e.target.value })}
-            className="ui-r-md ui-border ui-text-main" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-r-md ui-border ui-text-main ${s.input}`}
           />
           <datalist id="inventory-names">
             {sortedItems.map(item => <option key={item.id} value={item.name} />)}
           </datalist>
         </div>
-        <button onClick={handleTransformStock} className="ui-r-md ui-fw-bold ui-clickable" style={{ padding: '12px 24px', background: '#e67e22', color: 'white', border: 'none', boxShadow: '0 4px 10px rgba(230, 126, 34, 0.2)' }}>{t('inv.btnProcess')}</button>
+        <button onClick={handleTransformStock} className={`ui-r-md ui-fw-bold ui-clickable ${s.btnProcess}`}>{t('inv.btnProcess')}</button>
       </div>
     </div>
   );

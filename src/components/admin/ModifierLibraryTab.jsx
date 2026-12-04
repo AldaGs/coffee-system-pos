@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatForDisplay, fromCents } from '../../utils/moneyUtils';
 import InfoTip from '../shared/InfoTip';
+import s from './ModifierLibraryTab.module.css';
 
 function ModifierLibraryTab({
   menuData,
@@ -66,19 +67,19 @@ function ModifierLibraryTab({
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header" style={{ marginBottom: '40px' }}>
-        <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('mods.title')}{' '}<InfoTip text={t('pageInfo.modifiers')} section="modifiers" /></h1>
-        <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('mods.subtitle')}</p>
+      <div className={`admin-section-header ${s.boxTitle}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('mods.title')}{' '}<InfoTip text={t('pageInfo.modifiers')} section="modifiers" /></h1>
+        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('mods.subtitle')}</p>
       </div>
 
-      <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(350px, 100%), 1fr))', alignItems: 'flex-start' }}>
+      <div className={`admin-grid-responsive ui-gap-8 ${s.boxCreateGroup}`}>
 
         {/* LEFT COLUMN - CREATION FORMS */}
-        <div className="ui-stack ui-gap-8" style={{ minWidth: 0 }}>
+        <div className={`ui-stack ui-gap-8 ${s.stackCreateGroup}`}>
 
           <div className="ui-card">
-            <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
-              <Icon icon="lucide:layers" style={{ color: 'var(--brand-color)' }} />
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.createGroup}`}>
+              <Icon icon="lucide:layers" className={s.Icon} />
               {t('mods.createGroup')}
             </h3>
             <div className="ui-flex ui-wrap ui-gap-4">
@@ -87,9 +88,9 @@ function ModifierLibraryTab({
                 placeholder={t('mods.placeholderGroup')}
                 value={newModGroupName}
                 onChange={(e) => setNewModGroupName(e.target.value)}
-                className="ui-r-md ui-border ui-grow ui-text-main ui-fw-bold" style={{ flexBasis: '160px', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+                className={`ui-r-md ui-border ui-grow ui-text-main ui-fw-bold ${s.inputPlaceholderGroup}`}
               />
-              <button onClick={handleAddModifierGroup} className="ui-r-md ui-center ui-gap-3 ui-fw-bold ui-clickable" style={{ flex: '1 0 auto', padding: '14px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
+              <button onClick={handleAddModifierGroup} className={`ui-r-md ui-center ui-gap-3 ui-fw-bold ui-clickable ${s.btnCreate}`}>
                 <Icon icon="lucide:plus" />
                 {t('mods.btnCreate')}
               </button>
@@ -97,8 +98,8 @@ function ModifierLibraryTab({
           </div>
 
           <div className="ui-card">
-            <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
-              <Icon icon="lucide:list-plus" style={{ color: 'var(--brand-color)' }} />
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.createGroup}`}>
+              <Icon icon="lucide:list-plus" className={s.Icon} />
               {t('mods.addOption')}
             </h3>
             <div className="ui-stack ui-gap-5">
@@ -107,7 +108,7 @@ function ModifierLibraryTab({
                 <select
                   value={newModOption.groupKey}
                   onChange={(e) => setNewModOption({ ...newModOption, groupKey: e.target.value })}
-                  className="ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectSelectGroup}`}
                 >
                   <option value="">{t('mods.selectGroup')}</option>
                   {Object.keys(menuData.modifierGroups).map(key => <option key={key} value={key}>{key.replace('_', ' ').toUpperCase()}</option>)}
@@ -121,12 +122,12 @@ function ModifierLibraryTab({
                   placeholder={t('mods.placeholderOption')}
                   value={newModOption.name}
                   onChange={(e) => setNewModOption({ ...newModOption, name: e.target.value })}
-                  className="ui-r-md ui-border ui-text-main ui-fw-bold" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
+                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ${s.selectSelectGroup}`}
                 />
               </div>
 
-              <label className="ui-border ui-r-md ui-row ui-gap-4 ui-clickable" style={{ padding: '16px', background: 'var(--bg-main)', transition: 'all 0.2s' }}>
-                <input type="checkbox" className="switch" checked={newModOption.isTextInput} onChange={(e) => setNewModOption({ ...newModOption, isTextInput: e.target.checked })} style={{ width: '20px', height: '20px', accentColor: 'var(--brand-color)' }} />
+              <label className={`ui-border ui-r-md ui-row ui-gap-4 ui-clickable ${s.rowIsTextField}`}>
+                <input type="checkbox" className={`switch ${s.input}`} checked={newModOption.isTextInput} onChange={(e) => setNewModOption({ ...newModOption, isTextInput: e.target.checked })} style={{ width: '20px', height: '20px' }} />
                 <span className="ui-text-main ui-fw-bold">{t('mods.isTextField')}</span>
               </label>
 
@@ -134,28 +135,28 @@ function ModifierLibraryTab({
                 <div className="ui-stack ui-gap-6">
                   <div className="ui-stack ui-gap-3">
                     <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('mods.labelPrice') || 'Extra Cost'}</label>
-                    <div style={{ position: 'relative' }}>
-                      <span className="ui-text-muted ui-fw-bold" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }}>$</span>
+                    <div className={s.boxPlaceholderPrice}>
+                      <span className={`ui-text-muted ui-fw-bold ${s.text}`}>$</span>
                       <input
                         type="number"
                         placeholder={t('mods.placeholderPrice')}
                         value={newModOption.price}
                         onChange={(e) => setNewModOption({ ...newModOption, price: e.target.value })}
-                        className="ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-heavy" style={{ width: '100%', padding: '14px 14px 14px 32px', background: 'var(--bg-main)', outline: 'none' }}
+                        className={`ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-heavy ${s.inputPlaceholderPrice}`}
                       />
                     </div>
                   </div>
 
                   {/* INVENTORY LINKING UI */}
-                  <div className="ui-border ui-r-xl ui-stack ui-gap-5" style={{ padding: '24px', background: 'var(--bg-main)' }}>
-                    <h4 className="ui-row ui-gap-3 ui-text-main ui-fs-md ui-fw-heavy" style={{ margin: 0 }}>
-                      <Icon icon="lucide:package-check" style={{ color: 'var(--brand-color)' }} />
+                  <div className={`ui-border ui-r-xl ui-stack ui-gap-5 ${s.stackInvActions}`}>
+                    <h4 className={`ui-row ui-gap-3 ui-text-main ui-fs-md ui-fw-heavy ${s.title}`}>
+                      <Icon icon="lucide:package-check" className={s.Icon} />
                       {t('mods.invActions')}
                     </h4>
 
                     <div className="ui-stack ui-gap-3">
                       <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('mods.itemToDeduct')}</label>
-                      <select value={newModOption.deductionTargetId || ""} onChange={(e) => pickInventoryTarget('deductionTarget', e.target.value)} className="ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px', background: 'var(--bg-surface)', outline: 'none' }}>
+                      <select value={newModOption.deductionTargetId || ""} onChange={(e) => pickInventoryTarget('deductionTarget', e.target.value)} className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectNoDeduction}`}>
                         <option value="">{t('mods.noDeduction')}</option>
                         {inventoryItems.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
                       </select>
@@ -163,7 +164,7 @@ function ModifierLibraryTab({
 
                     <div className="ui-stack ui-gap-3">
                       <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('mods.itemToReplace')}</label>
-                      <select value={newModOption.substitutionTargetId || ""} onChange={(e) => pickInventoryTarget('substitutionTarget', e.target.value)} className="ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px', background: 'var(--bg-surface)', outline: 'none' }}>
+                      <select value={newModOption.substitutionTargetId || ""} onChange={(e) => pickInventoryTarget('substitutionTarget', e.target.value)} className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectNoDeduction}`}>
                         <option value="">{t('mods.noSubstitution')}</option>
                         {inventoryItems.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
                       </select>
@@ -172,20 +173,20 @@ function ModifierLibraryTab({
                 </div>
               )}
 
-              <div className="ui-flex ui-gap-4" style={{ marginTop: '8px' }}>
+              <div className={`ui-flex ui-gap-4 ${s.row}`}>
                 <button
                   onClick={editingModOption ? () => {
                     handleUpdateModifierOption(editingModOption.groupKey, editingModOption.optionData.id, newModOption);
                     setEditingModOption(null);
                   } : handleAddModifierOption}
-                  className="ui-r-lg ui-center ui-gap-4 ui-flex-1 ui-fs-lg ui-fw-heavy ui-clickable" style={{ padding: '16px', background: editingModOption ? '#f39c12' : '#27ae60', color: 'white', border: 'none', boxShadow: editingModOption ? '0 8px 20px rgba(243, 156, 18, 0.2)' : '0 8px 20px rgba(39, 174, 96, 0.2)' }}
+                  className={`ui-r-lg ui-center ui-gap-4 ui-flex-1 ui-fs-lg ui-fw-heavy ui-clickable ${s.center} ${(editingModOption) ? s.centerOn : s.centerOff}`}
                 >
                   <Icon icon="lucide:save" />
                   {editingModOption ? t('common.saveChanges') : t('mods.btnAddOption')}
                 </button>
 
                 {editingModOption && (
-                  <button onClick={cancelEditOption} className="ui-border ui-r-lg ui-center ui-text-muted ui-fs-lg ui-fw-heavy ui-clickable" style={{ padding: '16px', background: 'var(--bg-surface)' }} title="Cancel Edit">
+                  <button onClick={cancelEditOption} className={`ui-border ui-r-lg ui-center ui-text-muted ui-fs-lg ui-fw-heavy ui-clickable ${s.center2}`} title="Cancel Edit">
                     <Icon icon="lucide:x" />
                   </button>
                 )}
@@ -195,9 +196,9 @@ function ModifierLibraryTab({
         </div>
 
         {/* RIGHT COLUMN - RENDERED GROUPS */}
-        <div className="ui-card" style={{ height: 'fit-content' }}>
-          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
-            <Icon icon="lucide:layout-grid" style={{ color: 'var(--brand-color)' }} />
+        <div className={`ui-card ${s.boxGlobalGroups}`}>
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.createGroup}`}>
+            <Icon icon="lucide:layout-grid" className={s.Icon} />
             {t('mods.globalGroups')}
           </h3>
 
@@ -206,34 +207,34 @@ function ModifierLibraryTab({
               const groupHidden = !!menuData.modifierGroupSettings?.[groupKey]?.isHidden;
               const groupPublicHidden = !!menuData.modifierGroupSettings?.[groupKey]?.publicHidden;
               return (
-              <div key={groupKey} className="ui-border ui-r-xl" style={{ background: 'var(--bg-main)', overflow: 'hidden', opacity: groupHidden ? 0.55 : 1 }}>
-                <div className="ui-sep-b ui-row ui-spread ui-wrap ui-gap-3" style={{ background: 'rgba(0,0,0,0.02)', padding: '16px 20px' }}>
+              <div key={groupKey} className={`ui-border ui-r-xl ${s.boxSave} ${(groupHidden) ? s.boxSaveOn : s.boxSaveOff}`}>
+                <div className={`ui-sep-b ui-row ui-spread ui-wrap ui-gap-3 ${s.rowSave}`}>
                   {editingModGroup === groupKey ? (
-                    <div className="ui-flex ui-gap-3 ui-flex-1" style={{ marginRight: '16px' }}>
+                    <div className={`ui-flex ui-gap-3 ui-flex-1 ${s.rowSave2}`}>
                       <input
                         type="text"
                         value={modGroupEditValue}
                         onChange={(e) => setModGroupEditValue(e.target.value)}
-                        className="ui-r-sm ui-border ui-flex-1 ui-text-main ui-fw-bold" style={{ padding: '8px 12px', background: 'var(--bg-main)', outline: 'none' }}
+                        className={`ui-r-sm ui-border ui-flex-1 ui-text-main ui-fw-bold ${s.row2}`}
                         autoFocus
                       />
-                      <button onClick={() => { handleRenameModifierGroup(groupKey, modGroupEditValue); setEditingModGroup(null); }} className="ui-r-sm ui-fw-bold ui-clickable" style={{ background: '#27ae60', border: 'none', color: 'white', padding: '0 12px' }}>
+                      <button onClick={() => { handleRenameModifierGroup(groupKey, modGroupEditValue); setEditingModGroup(null); }} className={`ui-r-sm ui-fw-bold ui-clickable ${s.save}`}>
                         {t('common.save')}
                       </button>
-                      <button onClick={() => setEditingModGroup(null)} className="ui-border ui-r-sm ui-text-muted ui-clickable" style={{ background: 'var(--bg-surface)', padding: '0 12px' }}>
+                      <button onClick={() => setEditingModGroup(null)} className={`ui-border ui-r-sm ui-text-muted ui-clickable ${s.cancel}`}>
                         {t('common.cancel')}
                       </button>
                     </div>
                   ) : (
-                    <span className="ui-text-main ui-fs-lg ui-fw-heavy" style={{ textTransform: 'capitalize' }}>
+                    <span className={`ui-text-main ui-fs-lg ui-fw-heavy ${s.text2}`}>
                       {groupKey.replace('_', ' ')}
                       {groupHidden && (
-                        <span className="ui-text-muted ui-fs-xs ui-fw-bold" style={{ marginLeft: '8px', textTransform: 'uppercase' }}>
+                        <span className={`ui-text-muted ui-fs-xs ui-fw-bold ${s.groupHiddenBadge}`}>
                           {t('mods.groupHiddenBadge') || 'hidden'}
                         </span>
                       )}
                       {!groupHidden && groupPublicHidden && (
-                        <span className="ui-fs-xs ui-fw-bold" style={{ marginLeft: '8px', color: '#e67e22', textTransform: 'uppercase' }}>
+                        <span className={`ui-fs-xs ui-fw-bold ${s.groupCashierOnlyBadge}`}>
                           {t('mods.groupCashierOnlyBadge') || 'cashier only'}
                         </span>
                       )}
@@ -242,64 +243,64 @@ function ModifierLibraryTab({
 
                   {!editingModGroup || editingModGroup !== groupKey ? (
                     <div className="ui-row ui-wrap ui-gap-3">
-                      <label className="ui-border ui-r-md ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold ui-clickable" style={{ padding: '4px 10px', background: 'var(--bg-surface)' }} title={t('mods.allowMultipleHint') || 'Let cashier pick more than one option from this group'}>
+                      <label className={`ui-border ui-r-md ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold ui-clickable ${s.allowMultiple}`} title={t('mods.allowMultipleHint') || 'Let cashier pick more than one option from this group'}>
                         <input
-                          type="checkbox" className="switch"
+                          type="checkbox" className={`switch ${s.input}`}
                           checked={!!menuData.modifierGroupSettings?.[groupKey]?.allowMultiple}
                           onChange={() => handleToggleModifierGroupMulti && handleToggleModifierGroupMulti(groupKey)}
-                          style={{ accentColor: 'var(--brand-color)' }}
+
                         />
                         {t('mods.allowMultiple') || 'Allow multiple'}
                       </label>
                       <button
                         onClick={() => handleToggleModifierGroupPublicHidden && handleToggleModifierGroupPublicHidden(groupKey)}
-                        className="ui-r-md ui-center ui-clickable" style={{ background: groupPublicHidden ? 'rgba(230, 126, 34, 0.15)' : 'rgba(52, 152, 219, 0.1)', border: 'none', color: groupPublicHidden ? '#e67e22' : '#3498db', height: '32px', width: '32px' }}
+                        className={`ui-r-md ui-center ui-clickable ${s.center3} ${(groupPublicHidden) ? s.centerOn2 : s.centerOff2}`}
                         title={groupPublicHidden ? (t('mods.titleShowGroupOnline') || 'Cashier only — click to show on online menu') : (t('mods.titleHideGroupOnline') || 'Make cashier only (hide from online menu)')}
                       >
-                        <Icon icon={groupPublicHidden ? 'lucide:globe-lock' : 'lucide:globe'} style={{ fontSize: '1.1rem' }} />
+                        <Icon icon={groupPublicHidden ? 'lucide:globe-lock' : 'lucide:globe'} className={s.Icon2} />
                       </button>
                       <button
                         onClick={() => handleToggleModifierGroupHidden && handleToggleModifierGroupHidden(groupKey)}
-                        className="ui-r-md ui-center ui-clickable" style={{ background: 'rgba(52, 152, 219, 0.1)', border: 'none', color: '#3498db', height: '32px', width: '32px' }}
+                        className={`ui-r-md ui-center ui-clickable ${s.center4}`}
                         title={groupHidden ? (t('mods.titleShowGroup') || 'Show on menu & register') : (t('mods.titleHideGroup') || 'Hide from menu & register')}
                       >
-                        <Icon icon={groupHidden ? 'lucide:eye-off' : 'lucide:eye'} style={{ fontSize: '1.1rem' }} />
+                        <Icon icon={groupHidden ? 'lucide:eye-off' : 'lucide:eye'} className={s.Icon2} />
                       </button>
-                      <button onClick={() => { setEditingModGroup(groupKey); setModGroupEditValue(groupKey.replace('_', ' ')); }} className="ui-r-md ui-center ui-clickable" style={{ background: 'rgba(52, 152, 219, 0.1)', border: 'none', color: '#3498db', height: '32px', width: '32px' }} title="Rename Group">
-                        <Icon icon="lucide:edit-3" style={{ fontSize: '1.1rem' }} />
+                      <button onClick={() => { setEditingModGroup(groupKey); setModGroupEditValue(groupKey.replace('_', ' ')); }} className={`ui-r-md ui-center ui-clickable ${s.center4}`} title="Rename Group">
+                        <Icon icon="lucide:edit-3" className={s.Icon2} />
                       </button>
-                      <button onClick={() => handleDeleteModifierGroup(groupKey)} className="ui-r-md ui-center ui-clickable" style={{ background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', height: '32px', width: '32px' }} title="Delete Entire Group">
-                        <Icon icon="lucide:trash-2" style={{ fontSize: '1.1rem' }} />
+                      <button onClick={() => handleDeleteModifierGroup(groupKey)} className={`ui-r-md ui-center ui-clickable ${s.center5}`} title="Delete Entire Group">
+                        <Icon icon="lucide:trash-2" className={s.Icon2} />
                       </button>
                     </div>
                   ) : null}
                 </div>
 
-                <div style={{ padding: '8px' }}>
+                <div className={s.boxNoOptions}>
                   {menuData.modifierGroups[groupKey].length === 0 ? (
-                    <div className="ui-text-muted ui-fs-sm" style={{ padding: '24px', textAlign: 'center', fontStyle: 'italic' }}>
+                    <div className={`ui-text-muted ui-fs-sm ${s.noOptions}`}>
                       {t('mods.noOptions')}
                     </div>
                   ) : (
                     <div className="ui-stack ui-gap-3">
                       {menuData.modifierGroups[groupKey].map(opt => (
-                        <div key={opt.id} className="ui-r-md ui-border ui-row ui-spread ui-wrap ui-gap-3" style={{ padding: '12px 16px', background: 'var(--bg-surface)' }}>
-                          <div className="ui-stack ui-gap-1 ui-flex-1" style={{ minWidth: '150px' }}>
+                        <div key={opt.id} className={`ui-r-md ui-border ui-row ui-spread ui-wrap ui-gap-3 ${s.rowBadgeText}`}>
+                          <div className={`ui-stack ui-gap-1 ui-flex-1 ${s.stackBadgeText}`}>
                             <div className="ui-row ui-wrap ui-gap-4">
                               <span className="ui-text-main ui-fw-bold">{opt.name}</span>
                               {opt.isTextInput ? (
-                                <span className="ui-r-md ui-fs-xs ui-fw-heavy" style={{ background: 'rgba(52, 152, 219, 0.1)', color: '#3498db', padding: '4px 10px', textTransform: 'uppercase', border: '1px solid rgba(52, 152, 219, 0.2)' }}>
+                                <span className={`ui-r-md ui-fs-xs ui-fw-heavy ${s.badgeText}`}>
                                   {t('mods.badgeText')}
                                 </span>
                               ) : (
-                                <span className="ui-fs-sm ui-fw-heavy" style={{ color: '#27ae60' }}>+{formatForDisplay(opt.price)}</span>
+                                <span className={`ui-fs-sm ui-fw-heavy ${s.text3}`}>+{formatForDisplay(opt.price)}</span>
                               )}
                             </div>
 
                             {/* INVENTORY BADGE UI */}
                             {(opt.deductionTarget || opt.substitutionTarget) && (
                               <div className="ui-row ui-wrap ui-gap-1 ui-text-muted ui-fs-sm">
-                                <Icon icon="lucide:refresh-cw" style={{ fontSize: '0.9rem' }} />
+                                <Icon icon="lucide:refresh-cw" className={s.Icon3} />
                                 <span>
                                   {opt.substitutionTarget ? `${t('mods.swaps')} [${opt.substitutionTarget}] ${t('mods.for')} ` : `${t('mods.consumes')} `}
                                   <strong className="ui-text-brand">{opt.deductionTarget}</strong>
@@ -308,11 +309,11 @@ function ModifierLibraryTab({
                             )}
                           </div>
                           <div className="ui-flex ui-gap-3">
-                            <button onClick={() => startEditOption(groupKey, opt)} className="ui-r-md ui-center ui-clickable" style={{ background: 'rgba(52, 152, 219, 0.1)', border: 'none', color: '#3498db', height: '32px', width: '32px' }}>
-                              <Icon icon="lucide:edit-3" style={{ fontSize: '1.1rem' }} />
+                            <button onClick={() => startEditOption(groupKey, opt)} className={`ui-r-md ui-center ui-clickable ${s.center4}`}>
+                              <Icon icon="lucide:edit-3" className={s.Icon2} />
                             </button>
-                            <button onClick={() => handleDeleteModifierOption(groupKey, opt.id, opt.name)} className="ui-r-md ui-center ui-clickable" style={{ background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', height: '32px', width: '32px' }}>
-                              <Icon icon="lucide:x" style={{ fontSize: '1.1rem' }} />
+                            <button onClick={() => handleDeleteModifierOption(groupKey, opt.id, opt.name)} className={`ui-r-md ui-center ui-clickable ${s.center5}`}>
+                              <Icon icon="lucide:x" className={s.Icon2} />
                             </button>
                           </div>
                         </div>

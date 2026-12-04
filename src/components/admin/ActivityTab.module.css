@@ -1,0 +1,94 @@
+/* ActivityTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.selectFilterToday {
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-surface);
+  outline: none;
+}
+
+.row {
+  padding: var(--sp-4);
+  background: var(--bg-surface);
+}
+
+.boxLoading {
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.loading {
+  padding: 40px;
+  text-align: center;
+}
+
+.boxNoActivity {
+  padding: 60px var(--sp-6);
+  text-align: center;
+}
+
+.Icon2 {
+  font-size: 3rem;
+  opacity: 0.3;
+  margin-bottom: var(--sp-4);
+}
+
+.row2 {
+  align-items: flex-start;
+  padding: var(--sp-6);
+}
+
+.center {
+  min-width: 48px;
+  height: 48px;
+  background: var(--bg-main);
+}
+
+.Icon3 {
+  font-size: 1.4rem;
+}
+
+.row3 {
+  align-items: flex-start;
+  margin-bottom: var(--sp-1);
+}
+
+.text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.row4 {
+  margin: var(--sp-2) 0 0;
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-7);
+}
+
+.rowOn {
+  border-bottom: 1px solid var(--border);
+}
+
+.rowOff {
+  border-bottom: none;
+}
+
+.rowOn2 {
+  background: transparent;
+}
+
+.rowOff2 {
+  background: rgba(0,0,0,0.02);
+}

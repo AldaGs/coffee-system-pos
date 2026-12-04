@@ -1,0 +1,159 @@
+/* VendorStatement: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.row {
+  align-items: baseline;
+}
+
+.text {
+  font-variant-numeric: tabular-nums;
+}
+
+.boxStatementFor {
+  width: 680px;
+  box-sizing: border-box;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding: 0;
+  overflow: hidden;
+}
+
+.row2 {
+  color: #fff;
+  padding: 28px 40px;
+}
+
+.image {
+  height: 48px;
+  width: 48px;
+  object-fit: contain;
+  background: #fff;
+  padding: var(--sp-1);
+}
+
+.box {
+  letter-spacing: 0.2px;
+}
+
+.box2 {
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.box3 {
+  text-align: right;
+}
+
+.box4 {
+  letter-spacing: 2px;
+  color: #cbd5e1;
+}
+
+.box5 {
+  color: #94a3b8;
+  margin-top: var(--sp-1);
+}
+
+.box6 {
+  height: 4px;
+}
+
+.boxStatementFor2 {
+  padding: var(--sp-8) 40px 36px;
+}
+
+.rowStatementFor {
+  align-items: flex-start;
+  margin-bottom: var(--sp-7);
+}
+
+.statementFor {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.box7 {
+  margin-top: var(--sp-1);
+}
+
+.box8 {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  padding: var(--sp-1) var(--sp-4);
+}
+
+.box9 {
+  margin-top: var(--sp-2);
+}
+
+.tableColVendor {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--sp-7);
+}
+
+.box10 {
+  margin: -12px 0 var(--sp-7);
+}
+
+.boxColGross {
+  padding: var(--sp-6) var(--sp-7);
+}
+
+.box11 {
+  margin: var(--sp-3) 0 2px;
+}
+
+.rowColBalance {
+  margin-top: var(--sp-4);
+  padding: 14px 18px;
+}
+
+.boxStatementThanks {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.box12 {
+  margin-top: 10px;
+  color: #9ca3af;
+}
+
+.rowOn {
+  padding: 10px 0;
+}
+
+.rowOff {
+  padding: var(--sp-2) 0;
+}
+
+.textOn {
+  font-size: 15px;
+}
+
+.textOff {
+  font-size: 13px;
+}
+
+.textOn2 {
+  font-weight: 700;
+}
+
+.textOff2 {
+  font-weight: 500;
+}
+
+.rowColBalanceOn {
+  background: #fef3c7;
+}
+
+.rowColBalanceOff {
+  background: #dcfce7;
+}
+
+.textOn3 {
+  color: #92400e;
+}
+
+.textOff3 {
+  color: #15803d;
+}

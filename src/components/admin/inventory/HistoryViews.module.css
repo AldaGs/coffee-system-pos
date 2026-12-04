@@ -1,0 +1,109 @@
+/* HistoryViews: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxDeletedTitle {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.rowDeletedTitle {
+  margin-bottom: var(--sp-6);
+}
+
+.deletedTitle {
+  margin: 0;
+  color: #e74c3c;
+}
+
+.boxFilterAll {
+  width: 250px;
+}
+
+.selectFilterAll {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.boxThDate {
+  overflow-x: auto;
+}
+
+.thDate {
+  text-align: left;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.thQty {
+  text-align: right;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.td {
+  padding: var(--sp-4);
+}
+
+.text {
+  background: var(--bg-main);
+  padding: var(--sp-1) var(--sp-3);
+}
+
+.td2 {
+  padding: var(--sp-4);
+  text-align: right;
+}
+
+.noHistory {
+  padding: var(--sp-7);
+  text-align: center;
+}
+
+.centerHistoryTitle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: var(--z-overlay);
+  padding: var(--sp-6);
+}
+
+.stackHistoryTitle {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.historyTitle {
+  margin: 0;
+  color: #8e44ad;
+}
+
+.row {
+  background: transparent;
+  border: none;
+}
+
+.rowThDate {
+  overflow-y: auto;
+}
+
+.tableThDate {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.tableThDate2 {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}

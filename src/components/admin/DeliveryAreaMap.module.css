@@ -1,0 +1,58 @@
+/* DeliveryAreaMap: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  display: grid;
+}
+
+.row {
+  max-height: 12vh;
+  overflow-y: auto;
+}
+
+.Icon {
+  color: #c0392b;
+}
+
+.small {
+  display: block;
+  margin-top: var(--sp-1);
+}
+
+/* Former shared style constants. */
+.input {
+  padding: var(--sp-3) 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.boxOn {
+  height: 100%;
+}
+
+.boxOff {
+  height: 280px;
+}
+
+.btn {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.input2 {
+  width: 80px;
+}
+
+.btn2 {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn3 {
+  cursor: pointer;
+  padding: var(--sp-2) var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

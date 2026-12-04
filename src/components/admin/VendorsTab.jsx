@@ -10,6 +10,7 @@ import { shareElementAsPNG, shareBlob } from '../../utils/sharingUtils';
 import { buildVendorStatementPdf } from '../../utils/vendorStatementPdf';
 import VendorStatement from './VendorStatement';
 import InfoTip from '../shared/InfoTip';
+import s from './VendorsTab.module.css';
 
 // The active cashier (for stamping who recorded a payout), best-effort.
 function activeCashierName() {
@@ -39,10 +40,6 @@ function defaultRange() {
   return { from: iso(first), to: iso(now) };
 }
 
-const card = { background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)', padding: '24px', marginBottom: '24px' };
-const inputStyle = { padding: '12px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' };
-const th = { textAlign: 'right', padding: '10px 12px', fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' };
-const td = { textAlign: 'right', padding: '12px', fontWeight: 'bold', color: 'var(--text-main)' };
 
 const EMPTY_FORM = { name: '', contact: '', commissionPercent: '0', splitType: 'percentage', commissionBase: 'gross', isActive: true };
 
@@ -280,28 +277,28 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
 
   return (
     <div>
-      <h2 className="ui-text-main" style={{ marginBottom: '4px' }}>{t('vendors.title')}{' '}<InfoTip text={t('pageInfo.vendors')} section="vendors" /></h2>
-      <p className="ui-text-muted" style={{ marginBottom: '24px' }}>{t('vendors.subtitle')}</p>
+      <h2 className={`ui-text-main ${s.title}`}>{t('vendors.title')}{' '}<InfoTip text={t('pageInfo.vendors')} section="vendors" /></h2>
+      <p className={`ui-text-muted ${s.subtitle}`}>{t('vendors.subtitle')}</p>
 
       {/* --- REGISTRY --- */}
-      <div style={card}>
-        <h3 className="ui-row ui-gap-3 ui-text-main" style={{ marginTop: 0 }}>
-          <Icon icon="lucide:store" style={{ color: 'var(--brand-color)' }} />
+      <div className={s.card}>
+        <h3 className={`ui-row ui-gap-3 ui-text-main ${s.registry}`}>
+          <Icon icon="lucide:store" className={s.Icon} />
           {t('vendors.registry')}
         </h3>
 
-        <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', alignItems: 'end', marginBottom: '16px' }}>
+        <div className={`ui-gap-4 ${s.boxName}`}>
           <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
             {t('vendors.name')}
-            <input style={inputStyle} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="AldaGs" />
+            <input className={s.input_} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="AldaGs" />
           </label>
           <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
             {t('vendors.contact')}
-            <input style={inputStyle} value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} placeholder="55…" />
+            <input className={s.input_} value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} placeholder="55…" />
           </label>
           <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
             {t('vendors.splitType')}
-            <select style={{ ...inputStyle, cursor: 'pointer' }} value={form.splitType} onChange={(e) => setForm({ ...form, splitType: e.target.value })}>
+            <select className={`${s.input_} ${s.selectSplitPercentage}`} value={form.splitType} onChange={(e) => setForm({ ...form, splitType: e.target.value })}>
               <option value="percentage">{t('vendors.splitPercentage')}</option>
               <option value="cost">{t('vendors.splitCost')}</option>
               <option value="fixed">{t('vendors.splitFixed')}</option>
@@ -312,44 +309,44 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
           {(
             <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
               {t('vendors.commission')}
-              <input style={inputStyle} type="number" min="0" max="100" step="0.5" value={form.commissionPercent} onChange={(e) => setForm({ ...form, commissionPercent: e.target.value })} />
+              <input className={s.input_} type="number" min="0" max="100" step="0.5" value={form.commissionPercent} onChange={(e) => setForm({ ...form, commissionPercent: e.target.value })} />
             </label>
           )}
-          <label className="ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold ui-clickable" style={{ paddingBottom: '12px', whiteSpace: 'nowrap' }}>
+          <label className={`ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold ui-clickable ${s.active}`}>
             <input type="checkbox" className="switch" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
             {t('vendors.active')}
           </label>
           <div className="ui-flex ui-gap-3">
-            <button disabled={busy} onClick={saveVendor} className="ui-r-md ui-row ui-gap-2 ui-fw-heavy ui-clickable" style={{ padding: '12px 18px', background: '#27ae60', color: 'white', border: 'none' }}>
+            <button disabled={busy} onClick={saveVendor} className={`ui-r-md ui-row ui-gap-2 ui-fw-heavy ui-clickable ${s.row}`}>
               <Icon icon="lucide:save" />{editingId ? t('vendors.save') : t('vendors.addVendor')}
             </button>
             {editingId && (
-              <button disabled={busy} onClick={resetForm} className="ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px 16px', background: 'var(--bg-main)' }}>
+              <button disabled={busy} onClick={resetForm} className={`ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable ${s.cancel}`}>
                 {t('vendors.cancel')}
               </button>
             )}
           </div>
         </div>
         {form.splitType !== 'percentage' && (
-          <div className="ui-text-muted ui-fs-xs" style={{ marginBottom: '12px' }}>{t(form.splitType === 'fixed' ? 'vendors.fixedPerItemNote' : 'vendors.costPerItemNote')}</div>
+          <div className={`ui-text-muted ui-fs-xs ${s.box}`}>{t(form.splitType === 'fixed' ? 'vendors.fixedPerItemNote' : 'vendors.costPerItemNote')}</div>
         )}
         {(
-          <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold" style={{ maxWidth: '320px', marginBottom: '12px' }}>
+          <label className={`ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold ${s.commissionBaseLabel}`}>
             {t('vendors.commissionBaseLabel')}
-            <select style={{ ...inputStyle, cursor: 'pointer' }} value={form.commissionBase} onChange={(e) => setForm({ ...form, commissionBase: e.target.value })}>
+            <select className={`${s.input_} ${s.selectSplitPercentage}`} value={form.commissionBase} onChange={(e) => setForm({ ...form, commissionBase: e.target.value })}>
               <option value="gross">{t('vendors.commissionBaseGross')}</option>
               <option value="base">{t('vendors.commissionBaseBase')}</option>
             </select>
           </label>
         )}
-        <p className="ui-text-muted ui-fs-xs" style={{ margin: '0 0 16px' }}>{t('vendors.commissionHint')}</p>
+        <p className={`ui-text-muted ui-fs-xs ${s.commissionHint}`}>{t('vendors.commissionHint')}</p>
 
         {vendors.length === 0 ? (
           <p className="ui-text-muted">{t('vendors.noVendors')}</p>
         ) : (
           <div className="ui-stack ui-gap-3">
             {vendors.map((v) => (
-              <div key={v.id} className="ui-r-md ui-border ui-row ui-gap-4" style={{ padding: '12px 16px', background: 'var(--bg-main)' }}>
+              <div key={v.id} className={`ui-r-md ui-border ui-row ui-gap-4 ${s.cancel}`}>
                 <div className="ui-grow">
                   <div className="ui-text-main ui-fw-bold">
                     {v.name}{v.isActive === false ? ' · ✕' : ''}
@@ -361,10 +358,10 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                       : `${splitLabel(v.splitType, v.commissionPercent, t)} · ${v.commissionPercent}%`}
                   </div>
                 </div>
-                <button onClick={() => startEdit(v)} title={t('vendors.edit')} className="ui-border ui-r-md ui-text-brand ui-clickable" style={{ background: 'var(--bg-surface)', padding: '8px 10px' }}>
+                <button onClick={() => startEdit(v)} title={t('vendors.edit')} className={`ui-border ui-r-md ui-text-brand ui-clickable ${s.btnEdit}`}>
                   <Icon icon="lucide:edit-3" />
                 </button>
-                <button onClick={() => removeVendor(v)} title={t('vendors.delete')} className="ui-border ui-r-md ui-clickable" style={{ background: 'var(--bg-surface)', color: '#e74c3c', padding: '8px 10px' }}>
+                <button onClick={() => removeVendor(v)} title={t('vendors.delete')} className={`ui-border ui-r-md ui-clickable ${s.btnDelete}`}>
                   <Icon icon="lucide:trash-2" />
                 </button>
               </div>
@@ -374,33 +371,33 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
       </div>
 
       {/* --- SETTLEMENT REPORT --- */}
-      <div style={card}>
-        <div className="ui-flex ui-spread ui-wrap ui-gap-4" style={{ alignItems: 'end', marginBottom: '16px' }}>
-          <h3 className="ui-row ui-gap-3 ui-text-main" style={{ margin: 0 }}>
-            <Icon icon="lucide:scale" style={{ color: 'var(--brand-color)' }} />
+      <div className={s.card}>
+        <div className={`ui-flex ui-spread ui-wrap ui-gap-4 ${s.rowReport}`}>
+          <h3 className={`ui-row ui-gap-3 ui-text-main ${s.report}`}>
+            <Icon icon="lucide:scale" className={s.Icon} />
             {t('vendors.report')}
           </h3>
-          <div className="ui-flex ui-wrap ui-gap-4" style={{ alignItems: 'end' }}>
+          <div className={`ui-flex ui-wrap ui-gap-4 ${s.rowFrom}`}>
             <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-xs ui-fw-bold">
               {t('vendors.from')}
-              <input style={inputStyle} type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} />
+              <input className={s.input_} type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} />
             </label>
             <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-xs ui-fw-bold">
               {t('vendors.to')}
-              <input style={inputStyle} type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} />
+              <input className={s.input_} type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} />
             </label>
-            <button onClick={exportCSV} className="ui-r-md ui-row ui-gap-2 ui-fw-heavy ui-clickable" style={{ padding: '12px 16px', background: 'var(--brand-color)', color: 'white', border: 'none' }}>
+            <button onClick={exportCSV} className={`ui-r-md ui-row ui-gap-2 ui-fw-heavy ui-clickable ${s.exportCSV}`}>
               <Icon icon="lucide:download" />{t('vendors.exportCSV')}
             </button>
           </div>
         </div>
 
         {itemVendorMap.size > 0 && (
-          <label className="ui-r-md ui-border ui-flex ui-gap-3 ui-clickable" style={{ alignItems: 'flex-start', marginBottom: '16px', padding: '12px 14px', background: 'var(--bg-main)' }}>
-            <input type="checkbox" className="switch" checked={useMenuFallback} onChange={(e) => setUseMenuFallback(e.target.checked)} style={{ marginTop: '2px' }} />
+          <label className={`ui-r-md ui-border ui-flex ui-gap-3 ui-clickable ${s.rowMenuFallback}`}>
+            <input type="checkbox" className={`switch ${s.input}`} checked={useMenuFallback} onChange={(e) => setUseMenuFallback(e.target.checked)} />
             <span>
               <span className="ui-text-main ui-fw-bold">{t('vendors.menuFallback')}</span>
-              <span className="ui-text-muted ui-fs-xs" style={{ display: 'block' }}>{t('vendors.menuFallbackHint')}{' '}<InfoTip text={t('vendors.menuFallbackInfo')} section="vendors" /></span>
+              <span className={`ui-text-muted ui-fs-xs ${s.menuFallbackHint}`}>{t('vendors.menuFallbackHint')}{' '}<InfoTip text={t('vendors.menuFallbackInfo')} section="vendors" /></span>
             </span>
           </label>
         )}
@@ -408,49 +405,49 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
         {rows.length === 0 ? (
           <p className="ui-text-muted">{t('vendors.noSales')}</p>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <div className={s.boxColVendor}>
+            <table className={s.tableColVendor}>
               <thead>
                 <tr className="ui-sep-b">
-                  <th style={{ ...th, textAlign: 'left' }}>{t('vendors.colVendor')}</th>
-                  <th style={th}>{t('vendors.colUnits')}</th>
-                  <th style={th}>{t('vendors.colGross')}</th>
-                  <th style={th}>{t('vendors.colRefunds')}</th>
-                  <th style={th}>{t('vendors.colNet')}</th>
-                  <th style={th}>{t('vendors.colCommission')}</th>
-                  <th style={th}>{t('vendors.colPayout')}</th>
-                  <th style={th}>{t('vendors.colPaid')}</th>
-                  <th style={th}>{t('vendors.colBalance')}</th>
-                  <th style={th}></th>
+                  <th className={`${s.th} ${s.colVendor}`}>{t('vendors.colVendor')}</th>
+                  <th className={s.th}>{t('vendors.colUnits')}</th>
+                  <th className={s.th}>{t('vendors.colGross')}</th>
+                  <th className={s.th}>{t('vendors.colRefunds')}</th>
+                  <th className={s.th}>{t('vendors.colNet')}</th>
+                  <th className={s.th}>{t('vendors.colCommission')}</th>
+                  <th className={s.th}>{t('vendors.colPayout')}</th>
+                  <th className={s.th}>{t('vendors.colPaid')}</th>
+                  <th className={s.th}>{t('vendors.colBalance')}</th>
+                  <th className={s.th}></th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
                   <Fragment key={r.key}>
                     <tr className="ui-sep-b ui-clickable" onClick={() => setExpanded(expanded === r.key ? null : r.key)}>
-                      <td style={{ ...td, textAlign: 'left' }}>
-                        <Icon icon={expanded === r.key ? 'lucide:chevron-down' : 'lucide:chevron-right'} style={{ verticalAlign: 'middle', marginRight: '6px', color: 'var(--text-muted)' }} />
+                      <td className={`${s.td} ${s.colVendor}`}>
+                        <Icon icon={expanded === r.key ? 'lucide:chevron-down' : 'lucide:chevron-right'} className={s.Icon2} />
                         {r.vendorName}{r.isHouse ? ` · ${t('vendors.house')}` : ` · ${r.splitType === 'percentage' ? `${r.commissionPercent}%` : splitLabel(r.splitType, r.commissionPercent, t)}`}
                       </td>
-                      <td style={td}>{r.units}</td>
-                      <td style={td}>{formatForDisplay(r.grossCents)}</td>
-                      <td style={{ ...td, color: r.refundCents ? '#e74c3c' : 'var(--text-muted)' }}>{r.refundCents ? `-${formatForDisplay(r.refundCents)}` : '—'}</td>
-                      <td style={td}>{formatForDisplay(r.netCents)}</td>
-                      <td style={td}>{r.isHouse ? '—' : formatForDisplay(r.commissionCents)}</td>
-                      <td style={{ ...td, color: 'var(--brand-color)' }}>{formatForDisplay(r.payoutCents)}</td>
+                      <td className={s.td}>{r.units}</td>
+                      <td className={s.td}>{formatForDisplay(r.grossCents)}</td>
+                      <td className={s.td} style={{ color: r.refundCents ? '#e74c3c' : 'var(--text-muted)' }}>{r.refundCents ? `-${formatForDisplay(r.refundCents)}` : '—'}</td>
+                      <td className={s.td}>{formatForDisplay(r.netCents)}</td>
+                      <td className={s.td}>{r.isHouse ? '—' : formatForDisplay(r.commissionCents)}</td>
+                      <td className={`${s.td} ${s.Icon}`}>{formatForDisplay(r.payoutCents)}</td>
                       {(() => {
-                        if (r.isHouse) return (<><td style={{ ...td, color: 'var(--text-muted)' }}>—</td><td style={{ ...td, color: 'var(--text-muted)' }}>—</td><td style={td}></td></>);
+                        if (r.isHouse) return (<><td className={`${s.td} ${s.td2}`}>—</td><td className={`${s.td} ${s.td2}`}>—</td><td className={s.td}></td></>);
                         const paid = paidFor(r);
                         const balance = r.payoutCents - paid;
                         return (
                           <>
-                            <td style={{ ...td, color: paid ? 'var(--text-main)' : 'var(--text-muted)' }}>{paid ? formatForDisplay(paid) : '—'}</td>
-                            <td style={{ ...td, color: balance > 0 ? '#e67e22' : (balance < 0 ? '#e74c3c' : '#27ae60') }}>{formatForDisplay(balance)}</td>
-                            <td style={{ ...td, whiteSpace: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
-                              <button onClick={() => setShareRow(r)} disabled={sharing} title={t('vendors.shareStatement')} className="ui-border ui-r-md ui-gap-1 ui-text-brand ui-fw-heavy ui-clickable" style={{ background: 'var(--bg-main)', padding: '6px 10px', display: 'inline-flex', alignItems: 'center', marginRight: '6px' }}>
+                            <td className={s.td} style={{ color: paid ? 'var(--text-main)' : 'var(--text-muted)' }}>{paid ? formatForDisplay(paid) : '—'}</td>
+                            <td className={s.td} style={{ color: balance > 0 ? '#e67e22' : (balance < 0 ? '#e74c3c' : '#27ae60') }}>{formatForDisplay(balance)}</td>
+                            <td className={`${s.td} ${s.tdShareStatement}`} onClick={(e) => e.stopPropagation()}>
+                              <button onClick={() => setShareRow(r)} disabled={sharing} title={t('vendors.shareStatement')} className={`ui-border ui-r-md ui-gap-1 ui-text-brand ui-fw-heavy ui-clickable ${s.btnShareStatement}`}>
                                 <Icon icon="lucide:share-2" />
                               </button>
-                              <button onClick={() => openPay(r)} title={t('vendors.recordPayment')} className="ui-r-md ui-gap-1 ui-fw-heavy ui-clickable" style={{ background: '#27ae60', color: 'white', border: 'none', padding: '6px 10px', display: 'inline-flex', alignItems: 'center' }}>
+                              <button onClick={() => openPay(r)} title={t('vendors.recordPayment')} className={`ui-r-md ui-gap-1 ui-fw-heavy ui-clickable ${s.btnRecordPayment}`}>
                                 <Icon icon="lucide:hand-coins" />
                               </button>
                             </td>
@@ -459,35 +456,35 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                       })()}
                     </tr>
                     {expanded === r.key && r.items.map((it) => (
-                      <tr key={`${r.key}::${it.name}`} style={{ background: 'var(--bg-main)' }}>
-                        <td style={{ ...td, textAlign: 'left', fontWeight: 'normal', color: 'var(--text-muted)', paddingLeft: '32px' }}>{it.name}</td>
-                        <td style={{ ...td, fontWeight: 'normal', color: 'var(--text-muted)' }}>{it.units}</td>
-                        <td style={{ ...td, fontWeight: 'normal', color: 'var(--text-muted)' }}>{formatForDisplay(it.grossCents)}</td>
-                        <td style={td} colSpan={7}></td>
+                      <tr key={`${r.key}::${it.name}`} className={s.tr}>
+                        <td className={`${s.td} ${s.td3}`}>{it.name}</td>
+                        <td className={`${s.td} ${s.td4}`}>{it.units}</td>
+                        <td className={`${s.td} ${s.td4}`}>{formatForDisplay(it.grossCents)}</td>
+                        <td className={s.td} colSpan={7}></td>
                       </tr>
                     ))}
                   </Fragment>
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ borderTop: '1px solid var(--border)' }}>
-                  <td style={{ ...td, textAlign: 'left' }}>{t('vendors.totals')}</td>
-                  <td style={td}>{totals.units}</td>
-                  <td style={td}>{formatForDisplay(totals.grossCents)}</td>
-                  <td style={td}>{totals.refundCents ? `-${formatForDisplay(totals.refundCents)}` : '—'}</td>
-                  <td style={td}>{formatForDisplay(totals.netCents)}</td>
-                  <td style={td}>{formatForDisplay(totals.commissionCents)}</td>
-                  <td style={{ ...td, color: 'var(--brand-color)' }}>{formatForDisplay(totals.payoutCents)}</td>
-                  <td style={td}>{totalPaid ? formatForDisplay(totalPaid) : '—'}</td>
-                  <td style={{ ...td, color: totalBalance > 0 ? '#e67e22' : (totalBalance < 0 ? '#e74c3c' : '#27ae60') }}>{formatForDisplay(totalBalance)}</td>
-                  <td style={td}></td>
+                <tr className={s.trTotals}>
+                  <td className={`${s.td} ${s.colVendor}`}>{t('vendors.totals')}</td>
+                  <td className={s.td}>{totals.units}</td>
+                  <td className={s.td}>{formatForDisplay(totals.grossCents)}</td>
+                  <td className={s.td}>{totals.refundCents ? `-${formatForDisplay(totals.refundCents)}` : '—'}</td>
+                  <td className={s.td}>{formatForDisplay(totals.netCents)}</td>
+                  <td className={s.td}>{formatForDisplay(totals.commissionCents)}</td>
+                  <td className={`${s.td} ${s.Icon}`}>{formatForDisplay(totals.payoutCents)}</td>
+                  <td className={s.td}>{totalPaid ? formatForDisplay(totalPaid) : '—'}</td>
+                  <td className={s.td} style={{ color: totalBalance > 0 ? '#e67e22' : (totalBalance < 0 ? '#e74c3c' : '#27ae60') }}>{formatForDisplay(totalBalance)}</td>
+                  <td className={s.td}></td>
                 </tr>
               </tfoot>
             </table>
           </div>
         )}
         {rows.length > 0 && (
-          <p className="ui-text-muted ui-fs-xs" style={{ margin: '12px 0 0' }}>{t('vendors.payHint')}</p>
+          <p className={`ui-text-muted ui-fs-xs ${s.payHint}`}>{t('vendors.payHint')}</p>
         )}
       </div>
 
@@ -507,17 +504,17 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
           { label: t('vendors.booksOutstanding'), value: totalBalance, color: totalBalance > 0 ? '#e67e22' : '#27ae60', strong: true, hint: t('vendors.booksOutstandingHint') },
         ];
         return (
-          <div style={card}>
-            <h3 className="ui-row ui-gap-3 ui-text-main" style={{ marginTop: 0 }}>
-              <Icon icon="lucide:book-open-check" style={{ color: 'var(--brand-color)' }} />
+          <div className={s.card}>
+            <h3 className={`ui-row ui-gap-3 ui-text-main ${s.registry}`}>
+              <Icon icon="lucide:book-open-check" className={s.Icon} />
               {t('vendors.booksTitle')}
               <InfoTip text={t('vendors.booksNote')} section="vendors" />
             </h3>
-            <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+            <div className={`ui-gap-4 ${s.box2}`}>
               {tiles.map((tile) => (
-                <div key={tile.label} className="ui-border ui-r-lg" style={{ background: 'var(--bg-main)', padding: '14px 16px' }}>
-                  <div className="ui-text-muted ui-fs-xs ui-fw-bold" style={{ textTransform: 'uppercase', letterSpacing: '0.03em' }}>{tile.label}{' '}<InfoTip text={tile.hint} section="vendors" /></div>
-                  <div className="ui-fw-heavy" style={{ fontSize: tile.strong ? '1.35rem' : '1.15rem', color: tile.color, marginTop: '4px' }}>{formatForDisplay(tile.value)}</div>
+                <div key={tile.label} className={`ui-border ui-r-lg ${s.box3}`}>
+                  <div className={`ui-text-muted ui-fs-xs ui-fw-bold ${s.box4}`}>{tile.label}{' '}<InfoTip text={tile.hint} section="vendors" /></div>
+                  <div className={`ui-fw-heavy ${s.box5} ${(tile.strong) ? s.boxOn : s.boxOff}`} style={{ color: tile.color }}>{formatForDisplay(tile.value)}</div>
                 </div>
               ))}
             </div>
@@ -526,9 +523,9 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
       })()}
 
       {/* --- PAYOUT HISTORY --- */}
-      <div style={card}>
-        <h3 className="ui-row ui-gap-3 ui-text-main" style={{ marginTop: 0 }}>
-          <Icon icon="lucide:history" style={{ color: 'var(--brand-color)' }} />
+      <div className={s.card}>
+        <h3 className={`ui-row ui-gap-3 ui-text-main ${s.registry}`}>
+          <Icon icon="lucide:history" className={s.Icon} />
           {t('vendors.history')}
         </h3>
         {(!payouts || payouts.length === 0) ? (
@@ -536,10 +533,10 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
         ) : (
           <div className="ui-stack ui-gap-3">
             {payouts.map((p) => (
-              <div key={p.local_id || p.id} className="ui-r-md ui-border ui-row ui-gap-4" style={{ padding: '12px 16px', background: 'var(--bg-main)' }}>
+              <div key={p.local_id || p.id} className={`ui-r-md ui-border ui-row ui-gap-4 ${s.cancel}`}>
                 <div className="ui-grow">
                   <div className="ui-text-main ui-fw-bold">
-                    {p.vendor_name} · <span style={{ color: p.amount < 0 ? '#e74c3c' : 'var(--brand-color)' }}>{formatForDisplay(Math.round(Number(p.amount) || 0))}</span>
+                    {p.vendor_name} · <span className={`${(p.amount < 0) ? s.textOn : s.Icon}`}>{formatForDisplay(Math.round(Number(p.amount) || 0))}</span>
                   </div>
                   <div className="ui-text-muted ui-fs-xs">
                     {new Date(p.created_at).toLocaleDateString()} · {p.method || 'cash'}
@@ -548,7 +545,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                   </div>
                 </div>
                 {p.amount >= 0 && (
-                  <button onClick={() => undoPayout(p)} title={t('vendors.reverse')} className="ui-border ui-r-md ui-clickable" style={{ background: 'var(--bg-surface)', color: '#e74c3c', padding: '8px 10px' }}>
+                  <button onClick={() => undoPayout(p)} title={t('vendors.reverse')} className={`ui-border ui-r-md ui-clickable ${s.btnDelete}`}>
                     <Icon icon="lucide:undo-2" />
                   </button>
                 )}
@@ -560,36 +557,36 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
 
       {/* --- SHARE FORMAT CHOOSER --- */}
       {shareRow && (
-        <div onClick={() => setShareRow(null)} className="ui-center" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', padding: '20px' }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ ...card, marginBottom: 0, width: '100%', maxWidth: '420px', boxShadow: '0 12px 40px rgba(0,0,0,0.35)' }}>
-            <h3 className="ui-text-main" style={{ marginTop: 0 }}>{t('vendors.shareStatement')}</h3>
-            <p className="ui-text-muted ui-fs-sm" style={{ marginTop: 0 }}>{shareRow.vendorName} · {range.from || ''} → {range.to || ''}</p>
-            <div className="ui-stack ui-gap-4" style={{ marginTop: '8px' }}>
+        <div onClick={() => setShareRow(null)} className={`ui-center ${s.centerShareStatement}`}>
+          <div onClick={(e) => e.stopPropagation()} className={`${s.card} ${s.boxShareStatement}`}>
+            <h3 className={`ui-text-main ${s.registry}`}>{t('vendors.shareStatement')}</h3>
+            <p className={`ui-text-muted ui-fs-sm ${s.registry}`}>{shareRow.vendorName} · {range.from || ''} → {range.to || ''}</p>
+            <div className={`ui-stack ui-gap-4 ${s.stackSharePdf}`}>
               <div className="ui-flex ui-gap-3">
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf')} className="ui-r-lg ui-row ui-gap-4 ui-flex-1 ui-clickable" style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', textAlign: 'left' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf')} className={`ui-r-lg ui-row ui-gap-4 ui-flex-1 ui-clickable ${s.rowSharePdf}`}>
                 <Icon icon="lucide:file-text" width="24" />
                 <span>
-                  <span className="ui-fs-md ui-fw-heavy" style={{ display: 'block' }}>{t('vendors.sharePdf')}</span>
-                  <span className="ui-fs-xs" style={{ display: 'block', opacity: 0.85 }}>{t('vendors.sharePdfHint')}</span>
+                  <span className={`ui-fs-md ui-fw-heavy ${s.menuFallbackHint}`}>{t('vendors.sharePdf')}</span>
+                  <span className={`ui-fs-xs ${s.sharePdfHint}`}>{t('vendors.sharePdfHint')}</span>
                 </span>
               </button>
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf', true)} title={t('vendors.download')} aria-label={t('vendors.download')} className="ui-border ui-r-lg ui-text-brand ui-clickable" style={{ padding: '0 16px', background: 'var(--bg-main)' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf', true)} title={t('vendors.download')} aria-label={t('vendors.download')} className={`ui-border ui-r-lg ui-text-brand ui-clickable ${s.btnDownload}`}>
                   <Icon icon="lucide:download" width="22" />
                 </button>
               </div>
               <div className="ui-flex ui-gap-3">
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png')} className="ui-border ui-r-lg ui-row ui-gap-4 ui-flex-1 ui-text-main ui-clickable" style={{ padding: '16px', background: 'var(--bg-main)', textAlign: 'left' }}>
-                <Icon icon="lucide:image" width="24" style={{ color: 'var(--brand-color)' }} />
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png')} className={`ui-border ui-r-lg ui-row ui-gap-4 ui-flex-1 ui-text-main ui-clickable ${s.rowSharePng}`}>
+                <Icon icon="lucide:image" width="24" className={s.Icon} />
                 <span>
-                  <span className="ui-fs-md ui-fw-heavy" style={{ display: 'block' }}>{t('vendors.sharePng')}</span>
-                  <span className="ui-text-muted ui-fs-xs" style={{ display: 'block' }}>{t('vendors.sharePngHint')}</span>
+                  <span className={`ui-fs-md ui-fw-heavy ${s.menuFallbackHint}`}>{t('vendors.sharePng')}</span>
+                  <span className={`ui-text-muted ui-fs-xs ${s.menuFallbackHint}`}>{t('vendors.sharePngHint')}</span>
                 </span>
               </button>
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png', true)} title={t('vendors.download')} aria-label={t('vendors.download')} className="ui-border ui-r-lg ui-text-brand ui-clickable" style={{ padding: '0 16px', background: 'var(--bg-main)' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png', true)} title={t('vendors.download')} aria-label={t('vendors.download')} className={`ui-border ui-r-lg ui-text-brand ui-clickable ${s.btnDownload}`}>
                   <Icon icon="lucide:download" width="22" />
                 </button>
               </div>
-              <button disabled={sharing} onClick={() => setShareRow(null)} className="ui-text-muted ui-fw-bold ui-clickable" style={{ padding: '12px', background: 'transparent', border: 'none' }}>
+              <button disabled={sharing} onClick={() => setShareRow(null)} className={`ui-text-muted ui-fw-bold ui-clickable ${s.payCancel}`}>
                 {t('vendors.payCancel')}
               </button>
             </div>
@@ -599,7 +596,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
 
       {/* --- OFF-SCREEN STATEMENT (rendered only while sharing) --- */}
       {statementRow && (
-        <div style={{ position: 'fixed', left: '-99999px', top: 0, pointerEvents: 'none' }} aria-hidden="true">
+        <div className={s.box6} aria-hidden="true">
           <VendorStatement
             id="vendor-statement-capture"
             row={statementRow}
@@ -614,21 +611,21 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
 
       {/* --- RECORD PAYMENT MODAL --- */}
       {payFor && (
-        <div onClick={() => setPayFor(null)} className="ui-center" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', padding: '20px' }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ ...card, marginBottom: 0, width: '100%', maxWidth: '420px', boxShadow: '0 12px 40px rgba(0,0,0,0.35)' }}>
-            <h3 className="ui-text-main" style={{ marginTop: 0 }}>{t('vendors.payTitle')}</h3>
-            <p className="ui-text-muted ui-fs-sm" style={{ marginTop: 0 }}>
+        <div onClick={() => setPayFor(null)} className={`ui-center ${s.centerShareStatement}`}>
+          <div onClick={(e) => e.stopPropagation()} className={`${s.card} ${s.boxShareStatement}`}>
+            <h3 className={`ui-text-main ${s.registry}`}>{t('vendors.payTitle')}</h3>
+            <p className={`ui-text-muted ui-fs-sm ${s.registry}`}>
               {payFor.vendorName} · {t('vendors.colPayout')}: <strong>{formatForDisplay(payFor.payoutCents)}</strong>
               {' · '}{t('vendors.colBalance')}: <strong>{formatForDisplay(payFor.payoutCents - paidFor(payFor))}</strong>
             </p>
-            <div className="ui-stack ui-gap-4" style={{ marginTop: '8px' }}>
+            <div className={`ui-stack ui-gap-4 ${s.stackSharePdf}`}>
               <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
                 {t('vendors.payAmount')}
-                <input style={inputStyle} type="number" min="0" step="0.01" autoFocus value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
+                <input className={s.input_} type="number" min="0" step="0.01" autoFocus value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
               </label>
               <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
                 {t('vendors.payMethod')}
-                <select style={{ ...inputStyle, cursor: 'pointer' }} value={payForm.method} onChange={(e) => setPayForm({ ...payForm, method: e.target.value })}>
+                <select className={`${s.input_} ${s.selectSplitPercentage}`} value={payForm.method} onChange={(e) => setPayForm({ ...payForm, method: e.target.value })}>
                   <option value="cash">{t('vendors.methodCash')}</option>
                   <option value="transfer">{t('vendors.methodTransfer')}</option>
                   <option value="other">{t('vendors.methodOther')}</option>
@@ -636,20 +633,20 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
               </label>
               <label className="ui-stack ui-gap-2 ui-text-muted ui-fs-sm ui-fw-bold">
                 {t('vendors.payNote')}
-                <input style={inputStyle} value={payForm.note} onChange={(e) => setPayForm({ ...payForm, note: e.target.value })} />
+                <input className={s.input_} value={payForm.note} onChange={(e) => setPayForm({ ...payForm, note: e.target.value })} />
               </label>
-              <label className="ui-flex ui-gap-3 ui-text-muted ui-fs-sm ui-clickable" style={{ alignItems: 'flex-start' }}>
-                <input type="checkbox" checked={payForm.postExpense} onChange={(e) => setPayForm({ ...payForm, postExpense: e.target.checked })} style={{ marginTop: '2px' }} />
+              <label className={`ui-flex ui-gap-3 ui-text-muted ui-fs-sm ui-clickable ${s.rowPayPostExpense}`}>
+                <input type="checkbox" checked={payForm.postExpense} onChange={(e) => setPayForm({ ...payForm, postExpense: e.target.checked })} className={s.input} />
                 <span>
                   <span className="ui-text-main ui-fw-bold">{t('vendors.payPostExpense')}</span>
-                  <span className="ui-fs-xs" style={{ display: 'block' }}>{t('vendors.payPostExpenseHint')}</span>
+                  <span className={`ui-fs-xs ${s.menuFallbackHint}`}>{t('vendors.payPostExpenseHint')}</span>
                 </span>
               </label>
-              <div className="ui-flex ui-gap-3" style={{ justifyContent: 'flex-end', marginTop: '4px' }}>
-                <button disabled={busy} onClick={() => setPayFor(null)} className="ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px 16px', background: 'var(--bg-main)' }}>
+              <div className={`ui-flex ui-gap-3 ${s.rowPayCancel}`}>
+                <button disabled={busy} onClick={() => setPayFor(null)} className={`ui-border ui-r-md ui-text-main ui-fw-bold ui-clickable ${s.cancel}`}>
                   {t('vendors.payCancel')}
                 </button>
-                <button disabled={busy} onClick={submitPay} className="ui-r-md ui-row ui-gap-2 ui-fw-heavy ui-clickable" style={{ padding: '12px 18px', background: '#27ae60', color: 'white', border: 'none' }}>
+                <button disabled={busy} onClick={submitPay} className={`ui-r-md ui-row ui-gap-2 ui-fw-heavy ui-clickable ${s.row}`}>
                   <Icon icon="lucide:hand-coins" />{t('vendors.payConfirm')}
                 </button>
               </div>

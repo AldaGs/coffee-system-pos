@@ -1,0 +1,43 @@
+/* SalesTrends: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.noSales {
+  font-style: italic;
+}
+
+.trends {
+  margin-bottom: var(--sp-6);
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+/* Former shared style constants. */
+.card {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  border-radius: var(--admin-card-radius);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.cardTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-6);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+}
+
+.boxBusyHours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  margin-bottom: var(--sp-7);
+}
+
+.boxDailyOrders {
+  margin-bottom: 40px;
+}

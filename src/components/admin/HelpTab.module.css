@@ -1,0 +1,139 @@
+/* HelpTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px var(--sp-3);
+}
+
+.Icon {
+  font-size: 0.75rem;
+}
+
+.box {
+  scroll-margin-top: 16px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.row {
+  width: 100%;
+  padding: 14px var(--sp-5);
+  background: transparent;
+  border: none;
+  text-align: left;
+}
+
+.Icon2 {
+  font-size: 1.25rem;
+  color: var(--brand-color);
+  flex-shrink: 0;
+}
+
+.Icon3 {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.stack {
+  padding: 0 var(--sp-5) 18px;
+}
+
+.text2 {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.box2 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--sp-3);
+}
+
+.stack2 {
+  margin: 0;
+}
+
+.box3 {
+  border-left: 1.5px solid var(--brand-color);
+  padding-left: var(--sp-4);
+}
+
+.dd {
+  margin: 2px 0 0;
+  line-height: 1.5;
+}
+
+.row2 {
+  align-items: flex-start;
+}
+
+.Icon4 {
+  font-size: 1rem;
+  color: var(--brand-color);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.box4 {
+  line-height: 1.5;
+}
+
+.boxTitle {
+  max-width: 860px;
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-2);
+}
+
+.Icon5 {
+  font-size: 1.8rem;
+  color: var(--brand-color);
+}
+
+.intro {
+  margin-top: 0;
+  margin-bottom: 18px;
+  line-height: 1.55;
+}
+
+.boxSearchPlaceholder {
+  position: relative;
+  margin-bottom: var(--sp-6);
+}
+
+.Icon6 {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.inputSearchPlaceholder {
+  width: 100%;
+  padding: var(--sp-4) 14px var(--sp-4) 42px;
+  background: var(--bg-surface);
+  box-sizing: border-box;
+}
+
+.noResults {
+  text-align: center;
+  padding: var(--sp-8) 0;
+}
+
+.boxDoLabel {
+  margin-bottom: 26px;
+}
+
+.title {
+  margin: 0 0 var(--sp-4);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

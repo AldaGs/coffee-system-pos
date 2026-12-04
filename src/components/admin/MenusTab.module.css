@@ -1,0 +1,38 @@
+/* MenusTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0;
+}
+
+.stackNewNamePlaceholder {
+  background: var(--bg-surface);
+  padding: var(--sp-6);
+  margin-bottom: var(--sp-7);
+}
+
+.rowNewNamePlaceholder {
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.input {
+  display: none;
+}
+
+.Icon {
+  animation: spin 1s linear infinite;
+}
+
+.stack {
+  margin-top: var(--sp-7);
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-8);
+  align-items: flex-start;
+}

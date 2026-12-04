@@ -5,6 +5,7 @@ import { supabase } from '../../supabaseClient';
 import { useTranslation } from '../../hooks/useTranslation';
 import * as alerts from '../../services/orderAlerts';
 import InfoTip from '../shared/InfoTip';
+import s from './PaymentAlertCards.module.css';
 
 // Shop-wide integrations shown in General Settings (cloud mode only): Clip is
 // used by the Register's payment links and online checkout alike; alerts cover
@@ -77,16 +78,16 @@ export function AlertsCard({ input, showAlert }) {
   return (
     <Card icon="lucide:bell-ring" title={t('alerts.title')} info={t('alerts.info')} section="settings">
       <small className="ui-text-muted">{t('alerts.hint')}</small>
-      {!status.pg_net && <small style={{ color: '#e74c3c' }}>{t('alerts.noPgNet')}</small>}
+      {!status.pg_net && <small className={s.noPgNet}>{t('alerts.noPgNet')}</small>}
       <label className="ui-row ui-gap-4 ui-clickable">
         <input type="checkbox" className="switch" checked={!!status.enabled} disabled={!!busy} onChange={e => run('toggle', () => save(e.target.checked))} />
         <span>{t('alerts.enabled')}</span>
       </label>
 
-      <strong style={{ marginTop: 8 }}><Icon icon="logos:telegram" /> Telegram</strong>
+      <strong className={s.strong}><Icon icon="logos:telegram" /> Telegram</strong>
       {status.telegram && <strong className="ui-text-brand">{t('alerts.telegramLinked').replace('{n}', status.chats)}</strong>}
       {(!status.telegram || editToken) && <>
-        <small className="ui-text-muted" style={{ whiteSpace: 'pre-line' }}>{t('alerts.telegramSteps')}</small>
+        <small className={`ui-text-muted ${s.telegramSteps}`}>{t('alerts.telegramSteps')}</small>
         <input style={input} type="password" autoComplete="new-password" placeholder={t('alerts.botToken')} value={token} onChange={e => setToken(e.target.value)} />
       </>}
       <div className="ui-flex ui-wrap ui-gap-3">
@@ -100,7 +101,7 @@ export function AlertsCard({ input, showAlert }) {
         {status.chats > 0 && <button type="button" style={btn} disabled={!!busy} onClick={() => run('clear', () => save(status.enabled, { clearChats: true }))}>{t('alerts.unlink')}</button>}
       </div>
 
-      <strong style={{ marginTop: 8 }}><Icon icon="lucide:smartphone" /> {t('alerts.push')}</strong>
+      <strong className={s.strong}><Icon icon="lucide:smartphone" /> {t('alerts.push')}</strong>
       <small className="ui-text-muted">{t('alerts.pushHint').replace('{n}', status.devices)}</small>
       {!alerts.pushSupported()
         ? <small className="ui-text-muted">{t('alerts.pushUnsupported')}</small>
@@ -141,8 +142,8 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
     setSaving(false);
   };
   const section = (key, icon, title) => (
-    <fieldset className="ui-border ui-r-md ui-gap-3" style={{ padding: 12, display: 'grid', margin: 0 }}>
-      <legend className="ui-fw-heavy" style={{ padding: '0 6px' }}><Icon icon={icon} /> {title}</legend>
+    <fieldset className={`ui-border ui-r-md ui-gap-3 ${s.fieldset}`}>
+      <legend className={`ui-fw-heavy ${s.legend}`}><Icon icon={icon} /> {title}</legend>
       {alerts.ALERT_EVENTS.map((ev) => (
         <label key={ev} className="ui-row ui-gap-4 ui-clickable">
           <input type="checkbox" checked={draft[key].includes(ev)} onChange={() => toggle(key, ev)} />
@@ -164,7 +165,7 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
                 : <small className="ui-text-muted">{t('alerts.prefsNoPush')}</small>}
               {telegram && section('telegram', 'logos:telegram', t('alerts.prefsTelegram'))}
             </>}
-            <div className="ui-flex ui-gap-3" style={{ justifyContent: 'flex-end' }}>
+            <div className={`ui-flex ui-gap-3 ${s.rowCancel}`}>
               <button type="button" style={btn} onClick={onClose}>{t('common.cancel')}</button>
               <button type="button" style={{ ...btn, background: 'var(--brand-color)', color: '#fff' }} disabled={!draft || saving} onClick={save}>{saving ? '…' : t('common.save')}</button>
             </div>
@@ -178,9 +179,9 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
 // Same card look as General Settings.
 export function Card({ icon, title, info, section, children }) {
   return (
-    <div className="ui-card ui-stack ui-gap-4" style={{ breakInside: 'avoid', marginBottom: 32 }}>
-      <h3 className="ui-row ui-gap-3 ui-text-main" style={{ margin: 0 }}>
-        <Icon icon={icon} style={{ color: 'var(--brand-color)' }} />{title}
+    <div className={`ui-card ui-stack ui-gap-4 ${s.stack}`}>
+      <h3 className={`ui-row ui-gap-3 ui-text-main ${s.row}`}>
+        <Icon icon={icon} className={s.Icon} />{title}
         {info && <InfoTip text={info} section={section} />}
       </h3>
       {children}

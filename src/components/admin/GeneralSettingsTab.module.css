@@ -1,0 +1,34 @@
+/* GeneralSettingsTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin-bottom: var(--sp-3);
+}
+
+.btnSave {
+  padding: 14px 28px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.boxTitle {
+  overflow-x: visible;
+}
+
+.rowTitle {
+  align-items: flex-end;
+}
+
+.box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  align-items: start;
+}
+
+.box2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  align-items: start;
+  margin-top: var(--sp-8);
+}

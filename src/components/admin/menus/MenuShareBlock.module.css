@@ -1,0 +1,45 @@
+/* MenuShareBlock: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.noCredentials {
+  padding: 18px;
+  background: var(--bg-main);
+}
+
+.canvas {
+  background: white;
+  padding: var(--sp-1);
+}
+
+.stackDirectLink {
+  min-width: 220px;
+}
+
+.directLink {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.text {
+  margin: 0;
+}
+
+.row {
+  background: var(--bg-surface);
+  padding: var(--sp-3) 10px;
+}
+
+.row2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn {
+  padding: var(--sp-2) 10px;
+  font-size: 0.78rem;
+}
+
+.btn2 {
+  align-self: flex-start;
+}

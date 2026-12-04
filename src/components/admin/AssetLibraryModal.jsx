@@ -10,6 +10,7 @@
 // `onSelect` being present is what enables the per-asset "Usar" action.
 
 import { Icon } from '@iconify/react';
+import s from './AssetLibraryModal.module.css';
 
 function formatSize(bytes) {
   if (!bytes && bytes !== 0) return '';
@@ -29,59 +30,59 @@ function AssetLibraryModal({
   onClose,
 }) {
   return (
-    <div style={overlayStyle} onClick={onClose}>
-      <div style={modalStyle} onClick={e => e.stopPropagation()}>
-        <header style={headerStyle}>
+    <div className={s.overlay} onClick={onClose}>
+      <div className={s.modal} onClick={e => e.stopPropagation()}>
+        <header className={s.header}>
           <div>
-            <h3 className="ui-fs-lg ui-fw-heavy" style={{ margin: 0 }}>Biblioteca de imágenes</h3>
-            <p className="ui-text-muted ui-fs-sm" style={{ margin: '4px 0 0' }}>
+            <h3 className={`ui-fs-lg ui-fw-heavy ${s.title}`}>Biblioteca de imágenes</h3>
+            <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
               {onSelect ? 'Elige una imagen existente o sube una nueva.' : 'Imágenes en uso y disponibles para reutilizar.'}
             </p>
           </div>
-          <button onClick={onClose} style={closeBtnStyle} aria-label="Cerrar"><Icon icon="lucide:x" /></button>
+          <button onClick={onClose} className={s.closeBtn} aria-label="Cerrar"><Icon icon="lucide:x" /></button>
         </header>
 
-        <div style={toolbarStyle}>
+        <div className={s.toolbar}>
           <span className="ui-text-muted ui-fs-sm ui-fw-bold">
             {assets.length} {assets.length === 1 ? 'imagen' : 'imágenes'}
           </span>
-          <button onClick={onUploadNew} disabled={busy} style={uploadBtnStyle}>
+          <button onClick={onUploadNew} disabled={busy} className={s.uploadBtn}>
             <Icon icon="lucide:upload" /> Subir nueva
           </button>
         </div>
 
-        <div style={bodyStyle}>
+        <div className={s.body}>
           {loading ? (
-            <div style={emptyStyle}><Icon icon="lucide:loader-2" className="spin" /> Cargando…</div>
+            <div className={s.empty}><Icon icon="lucide:loader-2" className="spin" /> Cargando…</div>
           ) : assets.length === 0 ? (
-            <div style={emptyStyle}>
-              <Icon icon="lucide:image" style={{ fontSize: '2rem', opacity: 0.4 }} />
-              <p style={{ margin: '8px 0 0' }}>Aún no hay imágenes. Sube la primera.</p>
+            <div className={s.empty}>
+              <Icon icon="lucide:image" className={s.Icon} />
+              <p className={s.text2}>Aún no hay imágenes. Sube la primera.</p>
             </div>
           ) : (
-            <div style={gridStyle}>
+            <div className={s.grid}>
               {assets.map(asset => {
                 const users = usageByPath?.get(asset.path) || [];
                 const inUse = users.length > 0;
                 return (
-                  <div key={asset.path} style={cardStyle}>
-                    <div style={thumbWrapStyle}>
-                      <img src={asset.url} alt="" style={thumbImgStyle} loading="lazy" />
+                  <div key={asset.path} className={s.card}>
+                    <div className={s.thumbWrap}>
+                      <img src={asset.url} alt="" className={s.thumbImg} loading="lazy" />
                       {inUse && (
-                        <span style={usageBadgeStyle} title={users.join(', ')}>
-                          <Icon icon="lucide:link" style={{ fontSize: '0.7rem' }} />
+                        <span className={s.usageBadge} title={users.join(', ')}>
+                          <Icon icon="lucide:link" className={s.Icon2} />
                           {users.length}
                         </span>
                       )}
                     </div>
-                    <div style={cardMetaStyle}>
+                    <div className={s.cardMeta}>
                       <span className="ui-text-muted ui-fs-xs">{formatSize(asset.size)}</span>
                       <div className="ui-flex ui-gap-2">
                         {onSelect && (
                           <button
                             onClick={() => onSelect(asset.url)}
                             disabled={busy}
-                            style={useBtnStyle}
+ className={s.useBtn}
                             title="Usar esta imagen"
                           >
                             <Icon icon="lucide:check" /> Usar
@@ -90,7 +91,7 @@ function AssetLibraryModal({
                         <button
                           onClick={() => onDelete(asset.path)}
                           disabled={busy || inUse}
-                          style={{ ...delBtnStyle, opacity: inUse ? 0.35 : 1, cursor: inUse ? 'not-allowed' : 'pointer' }}
+                          className={s.delBtn} style={{ opacity: inUse ? 0.35 : 1, cursor: inUse ? 'not-allowed' : 'pointer' }}
                           title={inUse ? `En uso por: ${users.join(', ')}` : 'Eliminar'}
                         >
                           <Icon icon="lucide:trash-2" />
@@ -108,59 +109,5 @@ function AssetLibraryModal({
   );
 }
 
-const overlayStyle = {
-  position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)',
-  display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-overlay)', padding: 16,
-};
-const modalStyle = {
-  background: 'var(--bg-surface)', borderRadius: 'var(--r-lg)', width: '100%', maxWidth: 720,
-  maxHeight: '85vh', display: 'flex', flexDirection: 'column', overflow: 'hidden',
-  boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
-};
-const headerStyle = {
-  display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
-  padding: '20px', borderBottom: '1px solid var(--border)',
-};
-const closeBtnStyle = { background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '1.2rem', color: 'var(--text-muted)' };
-const toolbarStyle = {
-  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-  padding: '12px 20px', borderBottom: '1px solid var(--border)',
-};
-const uploadBtnStyle = {
-  display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px',
-  borderRadius: 'var(--r-md)', background: 'var(--brand-color)', color: 'white', border: 'none',
-  fontWeight: 800, cursor: 'pointer',
-};
-const bodyStyle = { padding: 20, overflowY: 'auto' };
-const emptyStyle = {
-  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-  gap: 8, padding: '48px 16px', color: 'var(--text-muted)', textAlign: 'center',
-};
-const gridStyle = {
-  display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 14,
-};
-const cardStyle = {
-  border: '1px solid var(--border)', borderRadius: 'var(--r-md)', overflow: 'hidden', background: 'var(--bg-main)',
-};
-const thumbWrapStyle = { position: 'relative', width: '100%', aspectRatio: '1 / 1', background: 'var(--bg-surface)' };
-const thumbImgStyle = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' };
-const usageBadgeStyle = {
-  position: 'absolute', top: 6, right: 6, display: 'inline-flex', alignItems: 'center', gap: 3,
-  padding: '2px 7px', borderRadius: 'var(--r-pill)', background: 'rgba(39,174,96,0.95)', color: 'white',
-  fontSize: '0.7rem', fontWeight: 800,
-};
-const cardMetaStyle = {
-  display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', gap: 6,
-};
-const useBtnStyle = {
-  display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 'var(--r-sm)',
-  background: 'var(--brand-color)', color: 'white', border: 'none', fontWeight: 700,
-  fontSize: '0.8rem', cursor: 'pointer',
-};
-const delBtnStyle = {
-  display: 'inline-flex', alignItems: 'center', padding: '6px 8px', borderRadius: 'var(--r-sm)',
-  background: 'transparent', color: '#e74c3c', border: '1px solid rgba(231,76,60,0.25)',
-  fontSize: '0.85rem',
-};
 
 export default AssetLibraryModal;

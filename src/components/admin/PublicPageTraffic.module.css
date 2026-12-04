@@ -1,0 +1,133 @@
+/* PublicPageTraffic: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  min-width: 0;
+}
+
+.row {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.open {
+  padding: var(--sp-4) 18px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+}
+
+.rowClose {
+  padding: var(--sp-5);
+}
+
+.rowClose2 {
+  background: none;
+  padding: var(--sp-3);
+}
+
+.box2 {
+  overflow-y: auto;
+  padding: var(--sp-5);
+  min-height: 0;
+}
+
+.row2 {
+  margin-bottom: var(--sp-4);
+}
+
+.btn {
+  padding: var(--sp-3) 14px;
+}
+
+.box3 {
+  height: 8px;
+  background: var(--border);
+  margin-top: var(--sp-1);
+}
+
+.box4 {
+  height: 100%;
+  background: var(--brand-color);
+}
+
+.tableItem {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Former shared style constants. */
+.card {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  border-radius: var(--admin-card-radius);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.cardTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-6);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+}
+
+.td {
+  text-align: right;
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--text-main);
+}
+
+.boxFunnel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.btnOn {
+  background: var(--brand-color);
+  color: white;
+}
+
+.btnOff {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.btnOn2 {
+  border: 1px solid var(--brand-color);
+}
+
+.btnOff2 {
+  border: 1px solid var(--border);
+}
+
+.boxOpen {
+  margin-top: var(--sp-7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.box5 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.boxItems {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+}
+
+.td2 {
+  text-align: left;
+}

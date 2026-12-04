@@ -1,0 +1,223 @@
+/* OnlineOrdersTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0;
+}
+
+.save {
+  padding: 14px 28px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.boxTitle {
+  columns: 350px;
+  column-gap: 32px;
+}
+
+.legacy {
+  color: #ad6500;
+}
+
+.labelMenu {
+  display: grid;
+}
+
+.row {
+  padding-top: var(--sp-3);
+}
+
+.rowAdd {
+  justify-content: flex-end;
+}
+
+.rowSave {
+  overflow-y: auto;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  padding-right: var(--sp-1);
+}
+
+.boxSave {
+  padding: var(--sp-4);
+  display: grid;
+}
+
+.rowSave2 {
+  align-items: stretch;
+  min-width: 0;
+}
+
+.Icon {
+  flex-shrink: 0;
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fieldsetName {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+}
+
+.Icon2 {
+  color: #c0392b;
+}
+
+.rowRemoveHours {
+  padding: var(--sp-3) 0;
+}
+
+.btn {
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.btn2 {
+  padding: var(--sp-3) 14px;
+}
+
+.stackSlots {
+  padding-top: var(--sp-5);
+}
+
+.rowClipAutoAccept {
+  align-items: flex-start;
+}
+
+.transferLegacy {
+  white-space: pre-wrap;
+}
+
+.box {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.row2 {
+  padding: var(--sp-1) 0;
+}
+
+.box2 {
+  margin: var(--sp-2) 0 2px;
+}
+
+.row3 {
+  padding: 3px 0;
+}
+
+/* Former shared style constants. */
+.row_ {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--sp-2) 0;
+}
+
+.input {
+  padding: 10px var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-8);
+}
+
+.btnOn {
+  background: var(--brand-color);
+  color: white;
+}
+
+.btnOff {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.labelEnabled {
+  cursor: pointer;
+}
+
+.openEditor {
+  cursor: pointer;
+  font-weight: 800;
+  align-self: flex-start;
+}
+
+.add {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.btn3 {
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnSave {
+  cursor: pointer;
+  width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.btnRemove {
+  cursor: pointer;
+  width: 42px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #c0392b;
+}
+
+.inputName {
+  flex: 1;
+  min-width: 100px;
+}
+
+.input2 {
+  width: 90px;
+}
+
+.input3 {
+  width: 65px;
+}
+
+.input4 {
+  width: 75px;
+}
+
+.btn4 {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input5 {
+  width: 80px;
+}

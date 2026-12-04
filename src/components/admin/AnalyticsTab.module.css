@@ -1,0 +1,361 @@
+/* AnalyticsTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.boxFilterToday {
+  position: relative;
+}
+
+.Icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.selectFilterToday {
+  padding: var(--sp-4) var(--sp-5) var(--sp-4) 38px;
+  background: var(--bg-surface);
+  outline: none;
+  appearance: none;
+}
+
+.input {
+  padding: var(--sp-2) 10px;
+  background: var(--bg-surface);
+  outline: none;
+}
+
+.text {
+  margin-top: 14px;
+}
+
+.exportCSV {
+  padding: var(--sp-4) var(--sp-6);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.menuHealth {
+  margin-bottom: var(--sp-6);
+}
+
+.Icon2 {
+  color: var(--brand-color);
+}
+
+.boxGrossRevenue {
+  --accent: #3498db;
+}
+
+.rowGrossRevenue {
+  align-items: flex-start;
+}
+
+.grossRevenue {
+  margin: 0 0 var(--sp-3) 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.Icon3 {
+  color: #3498db;
+  font-size: 1.5rem;
+}
+
+.text2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  letter-spacing: -1px;
+}
+
+.boxCogs {
+  --accent: #e67e22;
+}
+
+.Icon4 {
+  color: #e67e22;
+  font-size: 1.5rem;
+}
+
+.text3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #e67e22;
+  letter-spacing: -1px;
+}
+
+.row {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: rgba(243, 156, 18, 0.1);
+  color: #b9770e;
+}
+
+.Icon5 {
+  flex-shrink: 0;
+}
+
+.boxGrossProfit {
+  --accent: #2ecc71;
+}
+
+.Icon6 {
+  color: #2ecc71;
+  font-size: 1.5rem;
+}
+
+.text4 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #2ecc71;
+  letter-spacing: -1px;
+}
+
+.boxWastage {
+  --accent: #e74c3c;
+}
+
+.Icon7 {
+  color: #e74c3c;
+  font-size: 1.5rem;
+}
+
+.text5 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #e74c3c;
+  letter-spacing: -1px;
+}
+
+.boxExpenses {
+  --accent: #f39c12;
+}
+
+.Icon8 {
+  color: #f39c12;
+  font-size: 1.5rem;
+}
+
+.text6 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #f39c12;
+  letter-spacing: -1px;
+}
+
+.boxNetProfit {
+  --accent: #27ae60;
+}
+
+.Icon9 {
+  color: #27ae60;
+  font-size: 1.5rem;
+}
+
+.text7 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #27ae60;
+  letter-spacing: -1px;
+}
+
+.boxTips {
+  --accent: #8e44ad;
+}
+
+.Icon10 {
+  color: #8e44ad;
+  font-size: 1.5rem;
+}
+
+.text8 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #8e44ad;
+  letter-spacing: -1px;
+}
+
+.boxTipsPayable {
+  --accent: #16a085;
+}
+
+.tipsPayable {
+  margin: 0 0 var(--sp-1) 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.Icon11 {
+  color: #16a085;
+  font-size: 1.5rem;
+}
+
+.text9 {
+  margin: var(--sp-3) 0 0 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  letter-spacing: -1px;
+}
+
+.rowTipsAccrued {
+  margin-top: var(--sp-3);
+}
+
+.boxInvValue {
+  --accent: #9b59b6;
+}
+
+.Icon12 {
+  color: #9b59b6;
+  font-size: 1.5rem;
+}
+
+.text10 {
+  margin: var(--sp-3) 0 0 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #9b59b6;
+  letter-spacing: -1px;
+}
+
+.topItems {
+  margin-top: 0;
+  margin-bottom: var(--sp-7);
+}
+
+.noSales {
+  font-style: italic;
+}
+
+.stackSold {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rowSold {
+  padding: var(--sp-5);
+  background: var(--bg-main);
+}
+
+.center {
+  height: 32px;
+  width: 32px;
+}
+
+.sold {
+  background: var(--brand-color);
+  padding: var(--sp-2) 14px;
+  color: white;
+}
+
+.center2 {
+  height: 48px;
+  width: 48px;
+  background: var(--brand-color);
+  color: white;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+}
+
+.box {
+  text-align: right;
+}
+
+.box2 {
+  color: #27ae60;
+}
+
+.Icon13 {
+  color: #16a085;
+}
+
+.rowTickets {
+  margin-bottom: 10px;
+}
+
+.center3 {
+  height: 40px;
+  width: 40px;
+  color: white;
+}
+
+.Icon14 {
+  font-size: 1.2rem;
+}
+
+.box3 {
+  height: 6px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.box4 {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.Icon15 {
+  color: #e67e22;
+}
+
+.Icon16 {
+  color: #9b59b6;
+}
+
+.text11 {
+  color: #f39c12;
+}
+
+.Icon17 {
+  color: #8e44ad;
+}
+
+.rowPromoTotalGiven {
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-5);
+  background: rgba(142, 68, 173, 0.06);
+  border: 1px solid rgba(142, 68, 173, 0.2);
+}
+
+.text12 {
+  color: #e74c3c;
+}
+
+.rowTitle {
+  margin-bottom: 40px;
+}
+
+.rowDateStart {
+  background: var(--bg-main);
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.boxGrossRevenue2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-bottom: 40px;
+}
+
+.boxTopItems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.centerOn {
+  background: #f1c40f;
+  color: white;
+}
+
+.centerOff {
+  background: var(--border);
+  color: var(--text-muted);
+}

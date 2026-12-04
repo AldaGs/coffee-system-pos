@@ -1,0 +1,112 @@
+/* TeamTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.inputLabelName {
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.boxLabelPin {
+  position: relative;
+}
+
+.Icon2 {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.inputLabelPin {
+  width: 100%;
+  padding: 14px 14px 14px 42px;
+  background: var(--bg-main);
+  outline: none;
+  letter-spacing: 8px;
+  box-sizing: border-box;
+}
+
+.btnAdd {
+  padding: var(--sp-5);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  margin-top: var(--sp-3);
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.2);
+}
+
+.listTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-7);
+}
+
+.boxLabelName {
+  overflow-x: auto;
+}
+
+.theadLabelName {
+  background: var(--bg-main);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.labelName {
+  padding: var(--sp-5);
+}
+
+.colActions {
+  padding: var(--sp-5);
+  text-align: right;
+}
+
+.center {
+  width: 32px;
+  height: 32px;
+  background: var(--bg-main);
+}
+
+.text {
+  padding: var(--sp-1) 10px;
+  text-transform: uppercase;
+}
+
+.btn {
+  background: rgba(231, 76, 60, 0.05);
+  border: none;
+  color: #e74c3c;
+  padding: var(--sp-3);
+  transition: all 0.2s;
+}
+
+.Icon3 {
+  font-size: 1.1rem;
+}
+
+.boxTitle {
+  margin-bottom: 40px;
+}
+
+.boxLabelName2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  align-items: flex-start;
+}
+
+.tableLabelName {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}

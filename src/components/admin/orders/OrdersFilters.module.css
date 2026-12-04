@@ -1,0 +1,43 @@
+/* OrdersFilters: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  position: relative;
+}
+
+.Icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input {
+  padding: var(--sp-4) var(--sp-5) var(--sp-4) 38px;
+  background: var(--bg-surface);
+  outline: none;
+  min-width: 240px;
+}
+
+.selectCustomRange {
+  padding: var(--sp-4) var(--sp-5) var(--sp-4) 38px;
+  background: var(--bg-surface);
+  outline: none;
+  appearance: none;
+}
+
+.input2 {
+  padding: var(--sp-2) 10px;
+  background: var(--bg-surface);
+  outline: none;
+}
+
+.text {
+  margin-top: 14px;
+}
+
+.rowDateStart {
+  background: var(--bg-main);
+  padding: var(--sp-2) var(--sp-4);
+}

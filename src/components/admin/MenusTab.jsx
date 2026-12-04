@@ -24,7 +24,9 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { useMenusList } from './menus/useMenusList';
 import { MenuCard, ConflictBanner } from './menus/MenuCard';
 import { PublicMenuContent } from './menus/PublicMenuContent';
-import { btnPrimary, btnSecondary, progressLabel } from './menus/menuShared';
+import { progressLabel } from './menus/menuShared';
+import ms from './menus/menuShared.module.css';
+import s from './MenusTab.module.css';
 
 function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
   const { t } = useTranslation();
@@ -58,19 +60,19 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header ui-flex ui-spread ui-wrap ui-gap-5" style={{ marginBottom: 32, alignItems: 'flex-start' }}>
+      <div className={`admin-section-header ui-flex ui-spread ui-wrap ui-gap-5 ${s.rowTitle}`}>
         <div>
-          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('menusTab.title')}{' '}<InfoTip text={t('pageInfo.menus')} section="menus" /></h1>
-          <p className="ui-text-muted ui-fs-md" style={{ margin: '4px 0 0' }}>
+          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('menusTab.title')}{' '}<InfoTip text={t('pageInfo.menus')} section="menus" /></h1>
+          <p className={`ui-text-muted ui-fs-md ${s.subtitle}`}>
             {t('menusTab.subtitle')}
           </p>
         </div>
-        <button onClick={openTvView} style={btnSecondary} title={t('menusTab.tvTitle')}>
+        <button onClick={openTvView} className={ms.btnSecondary} title={t('menusTab.tvTitle')}>
           <Icon icon="lucide:tv" /> {t('menusTab.tvButton')}
         </button>
       </div>
 
-      <div className="ui-r-card ui-border ui-stack ui-gap-5" style={{ background: 'var(--bg-surface)', padding: 20, marginBottom: 24 }}>
+      <div className={`ui-r-card ui-border ui-stack ui-gap-5 ${s.stackNewNamePlaceholder}`}>
         <div className="ui-flex ui-wrap ui-gap-4">
           <input
             type="text"
@@ -78,19 +80,19 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
             value={newName}
             onChange={e => setNewName(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
-            className="ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold" style={{ padding: 14, background: 'var(--bg-main)', outline: 'none' }}
+            className={`ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold ${s.rowNewNamePlaceholder}`}
           />
-          <button onClick={handleCreate} style={btnPrimary}>
+          <button onClick={handleCreate} className={ms.btnPrimary}>
             <Icon icon="lucide:plus" /> {t('menusTab.btnCreate')}
           </button>
-          <button onClick={() => fileInputRef.current?.click()} style={btnSecondary} disabled={!!uploadProgress}>
+          <button onClick={() => fileInputRef.current?.click()} className={ms.btnSecondary} disabled={!!uploadProgress}>
             <Icon icon="lucide:upload" /> {t('menusTab.btnUpload')}
           </button>
           <input
             ref={fileInputRef}
             type="file"
             accept="application/pdf,image/png,image/jpeg,image/webp"
-            style={{ display: 'none' }}
+ className={s.input}
             onChange={e => {
               const f = e.target.files?.[0];
               e.target.value = ''; // allow re-uploading the same file later
@@ -100,11 +102,11 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
         </div>
         {uploadProgress && (
           <div className="ui-row ui-gap-4 ui-text-muted ui-fs-sm">
-            <Icon icon="lucide:loader" style={{ animation: 'spin 1s linear infinite' }} />
+            <Icon icon="lucide:loader" className={s.Icon} />
             {progressLabel(uploadProgress, t)}
           </div>
         )}
-        <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
+        <p className={`ui-text-muted ui-fs-sm ${s.title}`}>
           {t('menusTab.uploadHint').replace('{pdf}', Math.round(MAX_PDF_BYTES / 1024 / 1024)).replace('{img}', Math.round(MAX_IMAGE_BYTES / 1024 / 1024))}
         </p>
       </div>
@@ -115,7 +117,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
 
       <ConflictBanner conflicts={findScheduleConflicts(menus)} />
 
-      <div className="ui-stack ui-gap-5" style={{ marginTop: 24 }}>
+      <div className={`ui-stack ui-gap-5 ${s.stack}`}>
         {menus.map(menu => (
           <MenuCard
             key={menu.id}

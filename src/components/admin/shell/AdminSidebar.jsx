@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { CommandPalette } from '../../ui/arc';
+import s from './AdminSidebar.module.css';
 
 export default function AdminSidebar({
   tabs, activeTab, isAdvanced, shopName, isOpen, onClose, onOpenTab, onGoToSettings, onLogout, onBackToRegister,
@@ -52,45 +53,36 @@ export default function AdminSidebar({
       <div className={`admin-overlay ${isOpen ? 'open' : ''}`} onClick={onClose}></div>
 
       <aside className={`admin-aside ${isOpen ? 'open' : ''}`}>
-        <div className="ui-row ui-spread ui-shrink-0" style={{ padding: '24px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-          <h2 className="ui-row ui-gap-3 ui-fs-lg" style={{ margin: 0 }}>
-            <Icon icon="lucide:store" style={{ color: 'var(--brand-color)' }} />
+        <div className={`ui-row ui-spread ui-shrink-0 ${s.rowClose}`}>
+          <h2 className={`ui-row ui-gap-3 ui-fs-lg ${s.row}`}>
+            <Icon icon="lucide:store" className={s.Icon} />
             <span>{shopName} | admin</span>
           </h2>
-          <button className="desktop-hidden ui-flex ui-fs-xl ui-clickable" onClick={onClose} aria-label={t('common.close')} style={{ background: 'transparent', border: 'none', color: 'white' }}>
+          <button className={`desktop-hidden ui-flex ui-fs-xl ui-clickable ${s.rowClose2}`} onClick={onClose} aria-label={t('common.close')}>
             <Icon icon="lucide:x" />
           </button>
         </div>
         <button
           onClick={() => setIsPaletteOpen(true)}
-          className="ui-r-sm ui-row ui-gap-4 ui-shrink-0 ui-fs-md ui-clickable" style={{ margin: '12px 16px 0', padding: '10px 14px', background: 'rgba(255,255,255,0.08)', color: 'inherit', border: '1px solid rgba(255,255,255,0.15)' }}
+          className={`ui-r-sm ui-row ui-gap-4 ui-shrink-0 ui-fs-md ui-clickable ${s.rowPaletteOpen}`}
         >
           <Icon icon="lucide:search" />
           <span>{t('admin.paletteOpen')}</span>
         </button>
-        <nav className="admin-aside-nav ui-stack ui-gap-1 ui-flex-1" style={{ padding: '16px 0', overflowY: 'auto', minHeight: 0, WebkitOverflowScrolling: 'touch' }}>
+        <nav className={`admin-aside-nav ui-stack ui-gap-1 ui-flex-1 ${s.stackAdvancedBadge}`}>
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => onOpenTab(tab)}
-                className="ui-row ui-gap-4 ui-fs-md ui-clickable" style={{
-                  padding: '12px 24px',
-                  textAlign: 'left',
-                  background: active ? 'rgba(255,255,255,0.15)' : 'transparent',
-                  border: 'none',
-                  color: 'white',
-                  opacity: isLocked(tab) ? 0.45 : 1,
-                  borderLeft: active ? '2px solid var(--brand-color)' : '2px solid transparent',
-                  transition: 'all 0.2s'
-                }}
+                className={`ui-row ui-gap-4 ui-fs-md ui-clickable ${s.rowAdvancedBadge} ${(active) ? s.rowAdvancedBadgeOn : s.rowAdvancedBadgeOff} ${(isLocked(tab)) ? s.rowAdvancedBadgeOn2 : s.rowAdvancedBadgeOff2}`}
               >
-                <Icon icon={tab.icon} style={{ fontSize: '1.2rem', opacity: active ? 1 : 0.7 }} />
+                <Icon icon={tab.icon} className={s.Icon2} style={{ opacity: active ? 1 : 0.7 }} />
                 <span className="ui-flex-1">{tab.label}</span>
                 {isLocked(tab) && (
-                  <span className="ui-r-pill ui-row ui-gap-1 ui-fs-xs ui-fw-bold" style={{ padding: '2px 8px', background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.65)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    <Icon icon="lucide:lock" style={{ fontSize: '0.7rem' }} />
+                  <span className={`ui-r-pill ui-row ui-gap-1 ui-fs-xs ui-fw-bold ${s.advancedBadge}`}>
+                    <Icon icon="lucide:lock" className={s.Icon3} />
                     {t('settings.advancedBadge')}
                   </span>
                 )}
@@ -98,22 +90,22 @@ export default function AdminSidebar({
             );
           })}
         </nav>
-        <div className="ui-stack ui-gap-4 ui-shrink-0" style={{ padding: '24px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <div className={`ui-stack ui-gap-4 ui-shrink-0 ${s.stackAdvancedMode}`}>
           {!isAdvanced && (
             <div
               onClick={onGoToSettings}
-              className="ui-r-md ui-row ui-gap-3 ui-fs-sm ui-clickable" style={{ padding: '10px 14px', background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.7)', border: '1px dashed rgba(255,255,255,0.2)' }}
+              className={`ui-r-md ui-row ui-gap-3 ui-fs-sm ui-clickable ${s.rowAdvancedMode}`}
               title={t('settings.advancedMode')}
             >
-              <Icon icon="lucide:lock" style={{ fontSize: '1rem' }} />
+              <Icon icon="lucide:lock" className={s.Icon4} />
               <span>{t('settings.liteMode')}{t('settings.advancedMode')}</span>
             </div>
           )}
-          <button onClick={onLogout} className="ui-r-sm ui-center ui-gap-3 ui-fw-bold ui-clickable" style={{ width: '100%', padding: '12px', background: 'transparent', color: '#ccc', border: '1px solid rgba(255,255,255,0.3)' }}>
+          <button onClick={onLogout} className={`ui-r-sm ui-center ui-gap-3 ui-fw-bold ui-clickable ${s.centerSignOut}`}>
             <Icon icon="lucide:log-out" />
             <span>{t('admin.signOut')}</span>
           </button>
-          <button onClick={onBackToRegister} className="ui-r-sm ui-center ui-gap-3 ui-fw-bold ui-clickable" style={{ width: '100%', padding: '12px', background: '#bd301e', color: 'white', border: 'none', boxShadow: '0 4px 10px rgba(41, 128, 185, 0.3)' }}>
+          <button onClick={onBackToRegister} className={`ui-r-sm ui-center ui-gap-3 ui-fw-bold ui-clickable ${s.centerBackToReg}`}>
             <Icon icon="lucide:layout-dashboard" />
             <span>{t('admin.backToReg')}</span>
           </button>

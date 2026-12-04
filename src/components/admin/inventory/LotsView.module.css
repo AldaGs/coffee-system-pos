@@ -1,0 +1,186 @@
+/* LotsView: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxLotsTitle {
+  background: var(--bg-surface);
+  padding: var(--admin-padding);
+  margin-bottom: var(--sp-7);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.rowLotsTitle {
+  margin-bottom: var(--sp-3);
+}
+
+.lotsTitle {
+  margin: 0;
+  color: #16a085;
+}
+
+.boxFilterAll {
+  width: 220px;
+}
+
+.selectFilterAll {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.row {
+  padding: 10px var(--sp-5);
+  color: white;
+  border: none;
+}
+
+.lotsSubtitle {
+  margin: 0 0 var(--sp-6);
+}
+
+.boxAddBatchTitle {
+  background: rgba(22, 160, 133, 0.05);
+  border: 1px solid rgba(22, 160, 133, 0.25);
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+
+.addBatchTitle {
+  color: #16a085;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-4);
+}
+
+.rowItemName {
+  align-items: flex-end;
+}
+
+.boxItemName {
+  flex: 2 1 200px;
+}
+
+.itemName {
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.selectSelectOption {
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--bg-main);
+  outline: none;
+}
+
+.boxThReceivedQty {
+  flex: 1 1 120px;
+}
+
+.boxMadeDate {
+  flex: 1 1 150px;
+}
+
+.btnSave {
+  padding: var(--sp-4) 22px;
+  background: #16a085;
+  color: white;
+  border: none;
+}
+
+.addBatchHint {
+  margin: var(--sp-4) 0 0;
+}
+
+.boxThLotCode {
+  overflow-x: auto;
+}
+
+.thLotCode {
+  text-align: left;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.thReceivedQty {
+  text-align: right;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.td {
+  padding: var(--sp-4);
+  font-family: monospace;
+}
+
+.Icon {
+  vertical-align: middle;
+  margin-right: var(--sp-2);
+  color: var(--text-muted);
+}
+
+.td2 {
+  padding: var(--sp-4);
+}
+
+.td3 {
+  padding: var(--sp-4);
+  text-align: right;
+}
+
+.tdDrawdownTitle {
+  padding: 0 var(--sp-4) var(--sp-5) 34px;
+  background: rgba(22, 160, 133, 0.04);
+}
+
+.drawdownTitle {
+  text-transform: uppercase;
+  padding: var(--sp-4) 0 var(--sp-2);
+}
+
+.drawdownEmpty {
+  padding: var(--sp-3) 0 var(--sp-1);
+}
+
+.tableDrawdownTicket {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.td4 {
+  padding: 5px 0;
+  width: 190px;
+}
+
+.drawdownTicket {
+  padding: 5px 0;
+}
+
+.td5 {
+  padding: 5px 0;
+  text-align: right;
+}
+
+.lotsEmpty {
+  padding: var(--sp-8);
+  text-align: center;
+}
+
+.tableThLotCode {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+.rowOn {
+  background: #95a5a6;
+}
+
+.rowOff {
+  background: #16a085;
+}
+
+.trOn {
+  border-bottom: none;
+}
+
+.trOff {
+  border-bottom: 1px solid var(--border);
+}

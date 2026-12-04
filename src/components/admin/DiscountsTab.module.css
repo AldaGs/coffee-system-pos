@@ -1,0 +1,352 @@
+/* DiscountsTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  background: var(--brand-color);
+  color: white;
+  padding: 1px var(--sp-3);
+}
+
+.Icon {
+  margin-left: auto;
+}
+
+.stack {
+  margin-top: 14px;
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.createTitle {
+  margin-top: 0;
+  margin-bottom: var(--sp-7);
+}
+
+.Icon2 {
+  color: var(--brand-color);
+}
+
+.center {
+  flex: 1 1 45%;
+  min-width: 0;
+  padding: var(--sp-4);
+}
+
+.boxLabelType {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.boxPlaceholderValue {
+  position: relative;
+}
+
+.text2 {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.btn {
+  flex: 1 1 45%;
+  min-width: 0;
+  padding: 10px;
+}
+
+.btn2 {
+  background: rgba(231, 76, 60, 0.08);
+  color: #e74c3c;
+  border: none;
+  width: 38px;
+  height: 38px;
+}
+
+.addComboItem {
+  padding: 10px;
+  background: transparent;
+}
+
+.btn3 {
+  flex: 1 1 auto;
+  min-width: 42px;
+  padding: 9px var(--sp-1);
+}
+
+.btnAdd {
+  padding: var(--sp-5);
+  background: #27ae60;
+  color: white;
+  border: none;
+  margin-top: var(--sp-1);
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.2);
+}
+
+.boxActiveTitle {
+  height: fit-content;
+}
+
+.boxNoRules {
+  padding: 40px var(--sp-6);
+  text-align: center;
+  background: var(--bg-main);
+  border: 1px dashed var(--border);
+}
+
+.Icon3 {
+  font-size: 3rem;
+  color: var(--text-muted);
+  opacity: 0.2;
+  margin-bottom: var(--sp-5);
+}
+
+.row {
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.center2 {
+  height: 48px;
+  width: 48px;
+}
+
+.Icon4 {
+  font-size: 1.4rem;
+}
+
+.box {
+  min-width: 0;
+}
+
+.row2 {
+  margin-top: 10px;
+}
+
+.text3 {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--bg-surface);
+}
+
+.Icon5 {
+  font-size: 0.85rem;
+}
+
+.center3 {
+  height: 40px;
+  width: 40px;
+  border: none;
+}
+
+.Icon6 {
+  font-size: 1.2rem;
+}
+
+.centerBtnDelete {
+  height: 40px;
+  width: 40px;
+  background: rgba(231, 76, 60, 0.05);
+  color: #e74c3c;
+  border: none;
+}
+
+/* Former shared style constants. */
+.input {
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  outline: none;
+  font-weight: bold;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Former shared style constants. */
+.label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.boxTitle {
+  margin-bottom: 40px;
+}
+
+.boxCreateTitle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  align-items: flex-start;
+}
+
+.input2 {
+  accent-color: var(--brand-color);
+}
+
+.rowBtnDelete {
+  align-items: flex-start;
+  padding: var(--sp-6);
+  background: var(--bg-main);
+  transition: all 0.3s;
+}
+
+.text4 {
+  height: 3px;
+  width: 3px;
+  background: var(--border);
+}
+
+.centerOn {
+  background: rgba(52, 152, 219, 0.08);
+  color: var(--brand-color);
+}
+
+.centerOff {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.btnOn {
+  background: rgba(52, 152, 219, 0.08);
+}
+
+.btnOff {
+  background: var(--bg-main);
+}
+
+.btnOn2 {
+  background: var(--brand-color);
+  color: white;
+}
+
+.btnOff2 {
+  background: var(--bg-main);
+  color: var(--text-muted);
+}
+
+.rowBtnDeleteOn {
+  border: 1px solid var(--brand-color);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
+}
+
+.rowBtnDeleteOff {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.rowBtnDeleteOn2 {
+  opacity: 1;
+}
+
+.rowBtnDeleteOff2 {
+  opacity: 0.6;
+}
+
+.centerOn2 {
+  background: rgba(52, 152, 219, 0.1);
+  color: var(--brand-color);
+}
+
+.centerOff2 {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.centerOn3 {
+  background: rgba(241, 196, 15, 0.1);
+  color: #f1c40f;
+}
+
+.centerOff3 {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27ae60;
+}
+
+.centerOn4 {
+  border: 1px solid var(--brand-color);
+}
+
+.centerOff4 {
+  border: 1px solid var(--border);
+}
+
+.details {
+  gap: 0;
+}
+
+.summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.codeLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inputCodePlaceholder {
+  text-transform: uppercase;
+}
+
+.selectTypePerc {
+  cursor: pointer;
+}
+
+.inputPlaceholderValue {
+  width: 100%;
+  padding: 14px 14px 14px var(--sp-8);
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+
+.input3 {
+  font-weight: 900;
+}
+
+.selectSelectItemPlaceholder {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.inputMinQtyShort {
+  width: 64px;
+  padding: 10px;
+  text-align: center;
+}
+
+.moreOptions {
+  margin: var(--sp-1) 0 -8px;
+}
+
+.recurrenceTitle {
+  margin-top: var(--sp-2);
+}

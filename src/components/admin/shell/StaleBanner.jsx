@@ -1,5 +1,6 @@
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../../hooks/useTranslation';
+import s from './StaleBanner.module.css';
 
 // Shown while the cached dashboard is being checked against the server, or when
 // that check failed: the numbers are last-known and edits are queued, not lost.
@@ -9,17 +10,12 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
   return (
     <div
       role="status"
-      className="ui-r-md ui-row ui-gap-4 ui-text-main" style={{
-        padding: '12px 16px',
-        marginBottom: '20px',
-        background: 'rgba(230,126,34,0.12)',
-        border: '1px solid rgba(230,126,34,0.35)'
-      }}
+      className={`ui-r-md ui-row ui-gap-4 ui-text-main ${s.row}`}
     >
       <Icon
         icon={checking ? 'lucide:refresh-cw' : 'lucide:cloud-off'}
-        className={checking ? 'spin' : ''}
-        style={{ fontSize: '1.4rem', color: '#e67e22', flexShrink: 0 }}
+        className={`${(checking ? 'spin' : '') || ''} ${s.Icon}`}
+
       />
       <div className="ui-grow">
         <div className="ui-fw-heavy">{checking ? t('admin.staleChecking') : t('admin.staleTitle')}</div>
@@ -32,14 +28,7 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
       <button
         onClick={onRetry}
         disabled={checking}
-        className="ui-r-pill ui-shrink-0 ui-fw-bold" style={{
-          padding: '8px 14px',
-          border: '1px solid rgba(230,126,34,0.5)',
-          background: 'transparent',
-          color: '#e67e22',
-          cursor: checking ? 'default' : 'pointer',
-          opacity: checking ? 0.6 : 1
-        }}
+        className={`ui-r-pill ui-shrink-0 ui-fw-bold ${s.btn} ${(checking) ? s.btnOn : s.btnOff}`}
       >
         {checking ? t('admin.staleChecking') : t('admin.staleRetry')}
       </button>

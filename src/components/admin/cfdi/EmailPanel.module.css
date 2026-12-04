@@ -1,0 +1,62 @@
+/* EmailPanel: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stackEmailTitle {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  margin-bottom: var(--sp-7);
+}
+
+.emailTitle {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.input {
+  padding: 10px 14px;
+  background: var(--bg-main);
+}
+
+.messageTitle {
+  margin-top: var(--sp-1);
+}
+
+.code {
+  background: var(--bg-main);
+  padding: 1px 5px;
+}
+
+.textareaMessagePlaceholder {
+  padding: 10px 14px;
+  background: var(--bg-main);
+  resize: vertical;
+  font-family: inherit;
+}
+
+.iframeEmailPreviewTitle {
+  width: 100%;
+  height: 360px;
+  background: white;
+}
+
+.save {
+  background: var(--brand-color);
+  color: white;
+  border: none;
+  padding: 10px var(--sp-6);
+}
+
+.preview {
+  background: transparent;
+  padding: 10px var(--sp-6);
+}
+
+.saveOn {
+  opacity: 0.5;
+}
+
+.saveOff {
+  opacity: 1;
+}

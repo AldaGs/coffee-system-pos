@@ -1,0 +1,61 @@
+/* PublicMenuContent: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxContentTitle {
+  background: var(--bg-surface);
+  margin-top: var(--sp-7);
+  overflow: hidden;
+}
+
+.rowContentTitle {
+  width: 100%;
+  padding: var(--sp-6);
+  background: transparent;
+  border: none;
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.stackContentDesc {
+  padding: var(--sp-6);
+}
+
+.contentDesc {
+  margin: 0;
+}
+
+.box {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rowDateTitle {
+  padding: 10px var(--sp-4);
+  background: var(--bg-main);
+}
+
+.row {
+  min-width: 160px;
+  flex: 1 1 160px;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inputDateTitle {
+  padding: 10px var(--sp-4);
+  background: var(--bg-surface);
+  outline: none;
+}
+
+.inputWaTitle {
+  flex: 2 1 220px;
+  min-width: 180px;
+  padding: 10px var(--sp-4);
+  background: var(--bg-surface);
+  outline: none;
+}

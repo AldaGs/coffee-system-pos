@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04). Phases 0–3 done; Phase 4 (admin) next. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). Phases 0–4 done; Phase 5 (public and shared pages) next. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -269,6 +269,43 @@ Per tab:
 - What's left goes into `TabName.module.css`.
 
 Done when: every admin file has only runtime inline values.
+
+**Done (2026-12-04), as codemod passes rather than one tab per commit.** Every
+pass is mechanical, so one reviewed commit was clearer than about 60
+near-identical ones.
+
+| Pass | Moved | Into |
+|---|---|---|
+| Static props → `Component.module.css` (the Phase 3 codemod) | 3,454 props | 62 new module files |
+| File-local style constants (`const card = {…}` used only as a DOM style) | 76 constants | module classes; constant deleted |
+| `menus/menuShared.js` exported style objects | 9 constants, 6 importers | shared `menus/menuShared.module.css` (`import ms …`) |
+| Elements that also carry an App.css class | 177 props | module classes |
+| Literal ternaries `c ? 'a' : 'b'` and `` `1px solid ${c ? a : b}` `` | 210 props | class pairs toggled in `className` (`xOn` / `xOff`) |
+| Statics next to conditional spreads, or with a `className` variable | 165 props | module classes |
+
+**Guards that kept behavior the same:**
+- A property stays inline if App.css has a more specific, non-`!important`
+  rule for it on the element's class. The pairs were computed from App.css and
+  index.css.
+- A static is moved only if no earlier spread could set the same key.
+- A constant converts only when every reference is a DOM `style`, with
+  leading or non-overlapping spreads.
+
+**Results:**
+- Admin `style={{}}`: 1,741 → 100. `style={constant}`: 223 → 26.
+- What's left is runtime values (widths from data, user colors, chart
+  geometry), objects with spreads whose keys aren't known, App.css-shadowed
+  properties, and `VendorStatement`'s printable statement, whose colors come
+  from JS constants.
+
+**Checked on the demo store:** Analytics, Menu, Ticket Settings and General
+match the earlier screenshots.
+
+**Found, not caused here:** Ticket History rows are 162px tall (the actions
+cell wraps its 4 buttons), so the table is about 29,000px tall. The preview's
+screenshot can't paint it and shows a blank box, though the rows are there
+and clickable. It's identical with this phase stashed, so it predates the
+migration.
 
 ### Phase 5: Public and shared pages
 

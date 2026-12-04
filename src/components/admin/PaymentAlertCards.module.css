@@ -1,0 +1,40 @@
+/* PaymentAlertCards: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.noPgNet {
+  color: #e74c3c;
+}
+
+.strong {
+  margin-top: var(--sp-3);
+}
+
+.telegramSteps {
+  white-space: pre-line;
+}
+
+.fieldset {
+  padding: var(--sp-4);
+  display: grid;
+  margin: 0;
+}
+
+.legend {
+  padding: 0 var(--sp-2);
+}
+
+.rowCancel {
+  justify-content: flex-end;
+}
+
+.stack {
+  break-inside: avoid;
+  margin-bottom: var(--sp-8);
+}
+
+.row {
+  margin: 0;
+}
+
+.Icon {
+  color: var(--brand-color);
+}

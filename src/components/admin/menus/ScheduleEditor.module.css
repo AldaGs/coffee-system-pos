@@ -1,0 +1,49 @@
+/* ScheduleEditor: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxAddSchedule {
+  padding: 18px;
+  background: var(--bg-main);
+}
+
+.rowAddSchedule {
+  margin-bottom: var(--sp-4);
+}
+
+.text {
+  margin: 0;
+}
+
+.stackFromTime {
+  background: var(--bg-surface);
+  padding: 14px;
+}
+
+.btn {
+  padding: var(--sp-3) 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.text2 {
+  align-self: center;
+  margin-left: var(--sp-3);
+}
+
+.boxFromTime {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.rowDeleteSchedule {
+  justify-content: flex-end;
+}
+
+.btnOn {
+  background: var(--brand-color);
+  color: white;
+}
+
+.btnOff {
+  background: var(--bg-main);
+  color: var(--text-main);
+}

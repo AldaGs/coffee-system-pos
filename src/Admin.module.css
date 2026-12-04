@@ -1,0 +1,31 @@
+/* Admin: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.Icon {
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+
+.title {
+  margin: 0;
+}
+
+.rowSaving {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #27ae60;
+  color: white;
+  padding: var(--sp-4) var(--sp-7);
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+  animation: slideInRight 0.3s ease;
+}
+
+.rowTitle {
+  margin-bottom: var(--sp-7);
+}
+
+.row {
+  background: var(--bg-surface);
+  padding: 10px;
+}

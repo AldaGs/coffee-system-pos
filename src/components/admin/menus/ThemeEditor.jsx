@@ -3,7 +3,8 @@ import { updateMenu } from '../../../api/menus';
 import { FONT_PRESETS } from '../../../utils/menuTheme';
 import { useTranslation } from '../../../hooks/useTranslation';
 import Field from './Field';
-import { inputStyle } from './menuShared';
+import ms from './menuShared.module.css';
+import s from './ThemeEditor.module.css';
 
 // Phase 4b theme tokens. Writes onto menu.data.theme. Defaults (left empty)
 // let the template fall back to its built-in look, so adopting themes is
@@ -25,12 +26,12 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
   }
 
   return (
-    <div className="ui-sep-t ui-sep--dashed ui-stack ui-gap-5" style={{ paddingTop: 14 }}>
-      <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.style')}</p>
+    <div className={`ui-sep-t ui-sep--dashed ui-stack ui-gap-5 ${s.stackStyle}`}>
+      <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.style}`}>{t('menusTab.style')}</p>
 
-      <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
+      <div className={`ui-gap-4 ${s.boxFont}`}>
         <Field label={t('menusTab.font')}>
-          <select value={theme.font_preset || 'system'} onChange={e => patchTheme({ font_preset: e.target.value })} style={inputStyle}>
+          <select value={theme.font_preset || 'system'} onChange={e => patchTheme({ font_preset: e.target.value })} className={ms.inputStyle}>
             {Object.entries(FONT_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
         </Field>
@@ -43,18 +44,14 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
             ].map(d => {
               const on = (theme.density || 'cozy') === d.id;
               return (
-                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className="ui-r-sm ui-border ui-flex-1 ui-fs-xs ui-fw-bold ui-clickable" style={{
-                  padding: '10px 6px',
-                  background: on ? 'var(--brand-color)' : 'var(--bg-surface)',
-                  color: on ? 'white' : 'var(--text-main)'
-                }}>{d.label}</button>
+                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className={`ui-r-sm ui-border ui-flex-1 ui-fs-xs ui-fw-bold ui-clickable ${s.row} ${(on) ? s.rowOn : s.rowOff}`}>{d.label}</button>
               );
             })}
           </div>
         </Field>
       </div>
 
-      <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))' }}>
+      <div className={`ui-gap-4 ${s.boxColorBackground}`}>
         <ColorField label={t('menusTab.colorBackground')} value={theme.background} onClear={() => patchTheme({ background: '' })} onChange={v => patchTheme({ background: v })} />
         <ColorField label={t('menusTab.colorText')} value={theme.text}       onClear={() => patchTheme({ text: '' })}       onChange={v => patchTheme({ text: v })} />
         <ColorField label={t('menusTab.colorAccent')} value={theme.accent}     onClear={() => patchTheme({ accent: '' })}     onChange={v => patchTheme({ accent: v })} />
@@ -66,11 +63,11 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
           placeholder="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap"
           defaultValue={theme.google_font_url || ''}
           onBlur={e => patchTheme({ google_font_url: e.target.value.trim() })}
-          style={inputStyle}
+ className={ms.inputStyle}
         />
       </Field>
 
-      <label className="ui-row ui-gap-3 ui-clickable" style={{ marginBottom: 12 }}>
+      <label className={`ui-row ui-gap-3 ui-clickable ${s.hideTitle}`}>
         <input type="checkbox" className="switch" checked={!!theme.hide_title} onChange={e => patchTheme({ hide_title: e.target.checked })} />
         {t('menusTab.hideTitle')}
       </label>
@@ -81,7 +78,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
           placeholder={t('menusTab.orderLogoPlaceholder')}
           defaultValue={theme.logo_url || ''}
           onBlur={e => patchTheme({ logo_url: e.target.value.trim() })}
-          style={inputStyle}
+ className={ms.inputStyle}
         />
       </Field>
 
@@ -91,7 +88,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
           placeholder={t('menusTab.homeUrlPlaceholder')}
           defaultValue={theme.home_url || ''}
           onBlur={e => patchTheme({ home_url: e.target.value.trim() })}
-          style={inputStyle}
+ className={ms.inputStyle}
         />
       </Field>
 
@@ -101,7 +98,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
           placeholder=".tp-order button { border-radius: 999px; }"
           defaultValue={theme.custom_css || ''}
           onBlur={e => patchTheme({ custom_css: e.target.value })}
-          style={{ ...inputStyle, fontFamily: 'monospace', resize: 'vertical' }}
+          className={`${ms.inputStyle} ${s.textarea}`}
         />
       </Field>
     </div>
@@ -117,11 +114,11 @@ function ColorField({ label, value, onChange, onClear }) {
           type="color"
           value={value || '#000000'}
           onChange={e => onChange(e.target.value)}
-          className="ui-border ui-r-xs ui-clickable" style={{ width: 36, height: 32, background: 'transparent', padding: 0 }}
+          className={`ui-border ui-r-xs ui-clickable ${s.input}`}
         />
         <code className="ui-flex-1 ui-text-muted ui-fs-xs">{value || 'auto'}</code>
         {value && (
-          <button onClick={onClear} title={t('menusTab.clear')} className="ui-text-muted ui-clickable" style={{ background: 'transparent', border: 'none', padding: 4 }}>
+          <button onClick={onClear} title={t('menusTab.clear')} className={`ui-text-muted ui-clickable ${s.btnClear}`}>
             <Icon icon="lucide:x" />
           </button>
         )}

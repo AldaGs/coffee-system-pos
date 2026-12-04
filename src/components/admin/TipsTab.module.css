@@ -1,0 +1,109 @@
+/* TipsTab: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.boxBalance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-bottom: var(--sp-8);
+}
+
+.boxBalance2 {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  border-top: 2px solid #16a085;
+}
+
+.balance {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.box {
+  margin-top: var(--sp-2);
+}
+
+.boxAccrued {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+}
+
+.formRecordPayout {
+  background: var(--bg-surface);
+  padding: var(--sp-7);
+  margin-bottom: var(--sp-8);
+}
+
+.recordPayout {
+  margin-top: 0;
+}
+
+.boxAmount {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.input {
+  padding: var(--sp-4);
+  background: var(--bg-main);
+}
+
+.row {
+  margin-top: var(--sp-5);
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: var(--sp-4) var(--sp-7);
+  background: var(--brand-color);
+  color: white;
+  border: none;
+}
+
+.noEvents {
+  font-style: italic;
+}
+
+.row2 {
+  padding: var(--sp-4) 14px;
+  background: var(--bg-main);
+}
+
+.text {
+  width: 8px;
+  height: 8px;
+}
+
+.boxTitle {
+  margin-bottom: var(--sp-7);
+}
+
+.boxOn {
+  color: #e74c3c;
+}
+
+.boxOff {
+  color: #16a085;
+}
+
+.btnOn {
+  cursor: wait;
+}
+
+.btnOff {
+  cursor: pointer;
+}
+
+.boxOn2 {
+  color: #27ae60;
+}
+
+.boxOff2 {
+  color: #e67e22;
+}

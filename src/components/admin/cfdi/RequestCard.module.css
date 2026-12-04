@@ -1,0 +1,179 @@
+/* RequestCard: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stackStatusRequested {
+  background: var(--bg-surface);
+  padding: var(--sp-6);
+}
+
+.rowStatusRequested {
+  align-items: flex-start;
+  padding-bottom: var(--sp-5);
+}
+
+.box {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 5px 0;
+}
+
+.row {
+  gap: 6px 15px;
+}
+
+.rowStatusRequested2 {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.statusRequested {
+  background: rgba(52, 152, 219, 0.1);
+  color: #2980b9;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.statusReopened {
+  background: rgba(243, 156, 18, 0.1);
+  color: #d68910;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.text {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27ae60;
+  padding: var(--sp-2) var(--sp-4);
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.row2 {
+  background: none;
+  border: none;
+  color: #27ae60;
+  padding: 0;
+}
+
+.statusCanceled {
+  background: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.statusDeclined {
+  background: rgba(127, 140, 141, 0.12);
+  color: #7f8c8d;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.rowCopyLink {
+  background: var(--bg-main);
+  padding: var(--sp-2);
+}
+
+.box2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.text2 {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  background: none;
+  border: none;
+  padding: 2px;
+}
+
+.row3 {
+  margin: 0;
+  color: #d68910;
+  align-items: flex-start;
+}
+
+.Icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.rowDeclineTitle {
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: var(--sp-5);
+}
+
+.declineTitle {
+  background: transparent;
+  border: 1px solid #e74c3c;
+  color: #c0392b;
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.btn2 {
+  background: transparent;
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.markIssued {
+  border: none;
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.row4 {
+  background: rgba(52, 152, 219, 0.1);
+  border: 1px solid #3498db;
+  color: #2980b9;
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.cancelTitle {
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid #e74c3c;
+  color: #c0392b;
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.rowOn {
+  color: #27ae60;
+}
+
+.rowOff {
+  color: #e74c3c;
+}
+
+.markIssuedOn {
+  background: var(--brand-color);
+  color: white;
+  cursor: pointer;
+}
+
+.markIssuedOff {
+  background: var(--bg-main);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.rowOn2 {
+  color: #c0392b;
+}
+
+.rowOff2 {
+  color: var(--text-main);
+}
+
+.rowOn3 {
+  border: 1px solid #e74c3c;
+}
+
+.rowOff3 {
+  border: 1px solid var(--border);
+}

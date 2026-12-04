@@ -14,6 +14,7 @@ import { StoreIdentitySection, BrandingSection, AccessSection } from './settings
 import { SchemaSection } from './settings/SchemaSection';
 import { WorkflowCard } from './settings/WorkflowCard';
 import { DeviceCard, AccountCard } from './settings/DeviceSections';
+import s from './GeneralSettingsTab.module.css';
 
 const LAYOUT_MODE_KEY = 'tinypos_layout_mode';
 const integrationInput = { padding: '10px 12px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
@@ -59,27 +60,25 @@ function GeneralSettingsTab({
   // otherwise make this element its own scroll container and stop the sticky
   // header from ever sticking to .admin-main's scrollport.
   return (
-    <div className="admin-section fade-in" style={{ overflowX: 'visible' }}>
+    <div className={`admin-section fade-in ${s.boxTitle}`}>
       {/* Sticky so Save stays reachable without scrolling back down — this page
           is long. Negative margins + matching padding let the background span
           .admin-main's 40px padding, so content scrolls under it cleanly. */}
       <div
-        className="admin-section-header settings-sticky-header ui-flex ui-spread ui-wrap ui-gap-6"
-        style={{
-          alignItems: 'flex-end'
-        }}
+        className={`admin-section-header settings-sticky-header ui-flex ui-spread ui-wrap ui-gap-6 ${s.rowTitle}`}
+
       >
         <div>
-          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ marginBottom: '8px' }}>{t('settings.title')}{' '}<InfoTip text={t('pageInfo.settings')} section="settings" /></h1>
+          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('settings.title')}{' '}<InfoTip text={t('pageInfo.settings')} section="settings" /></h1>
           <p className="ui-text-muted ui-fs-lg">{t('settings.subtitle')}</p>
         </div>
-        <button onClick={handleSaveGeneralSettings} className="ui-r-lg ui-center ui-gap-4 ui-shrink-0 ui-fs-md ui-fw-bold ui-clickable" style={{ padding: '14px 28px', background: 'var(--brand-color)', color: 'white', border: 'none', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
+        <button onClick={handleSaveGeneralSettings} className={`ui-r-lg ui-center ui-gap-4 ui-shrink-0 ui-fs-md ui-fw-bold ui-clickable ${s.btnSave}`}>
           <Icon icon="lucide:save" />
           {t('settings.btnSave')}
         </button>
       </div>
 
-      <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', alignItems: 'start' }}>
+      <div className={`admin-grid-responsive ui-gap-8 ${s.box}`}>
 
         {/* --- LEFT COLUMN: CORE SETTINGS --- */}
         <div className="ui-card ui-stack ui-gap-7">
@@ -106,7 +105,7 @@ function GeneralSettingsTab({
       </div>
 
       {!isLocalMode() && (
-        <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', alignItems: 'start', marginTop: '32px' }}>
+        <div className={`admin-grid-responsive ui-gap-8 ${s.box2}`}>
           <ClipCard input={integrationInput} showAlert={showAlert} />
           <AlertsCard input={integrationInput} showAlert={showAlert} />
         </div>
