@@ -19,6 +19,10 @@
   --stroke-strong: 1px;   /* was 2px */
   --stroke-accent: 2px;   /* was 4px (colored top bars on admin cards) */
 
+  /* Concentric corners: an element nested in a ui- container gets
+     radius = container radius − container padding, never below --r-min. */
+  --r-min: var(--r-sm);
+
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
   --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.18);
 }
@@ -43,7 +47,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 18px;
-  border-radius: var(--r-lg);
+  border-radius: var(--in-r, var(--r-lg));
   background: var(--bg-main);
   border: var(--stroke) solid var(--border);
 }
@@ -53,7 +57,7 @@
 .ui-input {
   width: 100%;
   padding: 12px;
-  border-radius: var(--r-md);
+  border-radius: var(--in-r, var(--r-md));
   border: var(--stroke) solid var(--border);
   background: var(--bg-main);
   color: var(--text-main);
@@ -61,8 +65,8 @@
   outline: none;
 }
 .ui-input:focus-visible { border-color: var(--brand-color); }
-.ui-input--sm { padding: 8px 10px; border-radius: var(--r-sm); font-size: 0.9rem; }
-.ui-input--lg { padding: 16px; border-radius: var(--r-sm); font-size: 1.5rem; }
+.ui-input--sm { padding: 8px 10px; border-radius: var(--in-r, var(--r-sm)); font-size: 0.9rem; }
+.ui-input--lg { padding: 16px; border-radius: var(--in-r, var(--r-sm)); font-size: 1.5rem; }
 .ui-input--brand { border-color: var(--brand-color); }
 .ui-input.is-invalid { border-color: #e74c3c; }
 textarea.ui-input { resize: vertical; font-family: inherit; }
@@ -96,7 +100,7 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   justify-content: center;
   gap: 6px;
   padding: 8px 12px;
-  border-radius: var(--r-sm);
+  border-radius: var(--in-r, var(--r-sm));
   border: var(--stroke) solid var(--border);
   background: var(--bg-main);
   color: var(--text-main);
@@ -154,12 +158,12 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
 /* --- Blocks --- */
 
 /* Tinted inner block, no border. Add ui-inset--bordered for a framed tile. */
-.ui-inset { padding: 12px; border-radius: var(--r-sm); background: var(--bg-main); }
+.ui-inset { padding: 12px; border-radius: var(--in-r, var(--r-sm)); background: var(--bg-main); }
 .ui-inset--bordered { border: var(--stroke) solid var(--border); }
 
 /* Framed block on the current surface (list rows, order cards). */
-.ui-tile { padding: 12px; border-radius: var(--r-md); border: var(--stroke) solid var(--border); }
-.ui-tile--sm { padding: 8px; border-radius: var(--r-sm); }
+.ui-tile { padding: 12px; border-radius: var(--in-r, var(--r-md)); border: var(--stroke) solid var(--border); }
+.ui-tile--sm { padding: 8px; border-radius: var(--in-r, var(--r-sm)); }
 
 /* Tone-tinted message (success, warning…). */
 .ui-note {
@@ -167,7 +171,7 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   align-items: center;
   gap: 8px;
   padding: 12px;
-  border-radius: var(--r-sm);
+  border-radius: var(--in-r, var(--r-sm));
   font-weight: 700;
   background: color-mix(in srgb, var(--tone, var(--brand-color)) 10%, transparent);
   color: var(--tone, var(--brand-color));
@@ -180,7 +184,7 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   justify-content: center;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: var(--r-sm);
+  border-radius: var(--in-r, var(--r-sm));
   font-weight: 800;
   background: var(--tone, var(--brand-color));
   color: #fff;
@@ -218,6 +222,33 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   background: var(--bg-surface);
   color: var(--text-main);
   box-shadow: var(--shadow-modal);
+}
+
+/* --- Concentric corners ---
+   Each container hands its children `--in-r` (its own radius minus its padding).
+   Set on the children, not the container, so a nested container still takes its
+   parent's value for itself and hands a new one down. ui- components read --in-r
+   with their usual radius as the fallback. ui-r-* utilities still win. */
+.ui-card > *     { --in-r: max(var(--r-min), calc(var(--admin-card-radius, var(--r-xl)) - var(--admin-padding, 32px))); }
+.ui-modal > *    { --in-r: max(var(--r-min), calc(var(--r-lg) - 24px)); }
+.ui-panel > *    { --in-r: max(var(--r-min), calc(var(--r-lg) - 18px)); }
+.ui-inset > *,
+.ui-note > *,
+.ui-tile > *     { --in-r: max(var(--r-min), calc(var(--r-md) - 12px)); }
+.ui-tile--sm > * { --in-r: max(var(--r-min), calc(var(--r-sm) - 8px)); }
+
+/* --- Squircles ---
+   Every rounded corner becomes a squircle where the browser supports
+   corner-shape (Chromium); elsewhere corners stay plain round. Pills and
+   circles stay round: a squircle "circle" reads as a rounded square. */
+@supports (corner-shape: squircle) {
+  *, *::before, *::after { corner-shape: squircle; }
+  .ui-r-pill, .ui-r-round, .ui-pill, .ui-btn--pill,
+  [style*="border-radius: 50%"], [style*="border-radius: 999px"], [style*="border-radius: 9999px"], [style*="var(--r-pill)"],
+  input[type="checkbox"].switch, input[type="checkbox"].switch::after,
+  .spinner, .lock-btn, .mobile-cart-fab, .order-flow-new-btn, .order-flow-ticket-count {
+    corner-shape: round;
+  }
 }
 
 /* --- Radius utilities (!important: they replace inline styles, so they must beat class rules too) --- */
