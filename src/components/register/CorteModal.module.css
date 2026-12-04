@@ -1,0 +1,60 @@
+/* CorteModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.rowModalTitle {
+  margin-bottom: var(--sp-6);
+}
+
+.modalTitle {
+  margin: 0;
+}
+
+.insetBreakdown {
+  --pad: 16px;
+  margin-bottom: var(--sp-6);
+}
+
+.breakdown {
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.rowCashSales {
+  margin-bottom: var(--sp-2);
+}
+
+.rowCashExpenses {
+  margin-bottom: var(--sp-4);
+  color: #e74c3c;
+}
+
+.text {
+  color: #e74c3c;
+}
+
+.rowExpectedInDrawer {
+  border-top-width: var(--stroke-strong);
+  padding-top: 10px;
+}
+
+.text2 {
+  color: #27ae60;
+}
+
+.inputActualPlaceholder {
+  padding: 15px;
+  text-align: center;
+  background: var(--bg-surface);
+}
+
+.btnCloseShift {
+  margin-top: var(--sp-6);
+}
+
+/* Sits below the PIN pad (--z-overlay) so a PIN challenge can open over it. */
+.modal {
+  width: min(450px, 100%);
+}
+
+.overlay {
+  z-index: 100;
+}

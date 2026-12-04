@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import s from './QuantityEditModal.module.css';
 
 function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
   const [qty, setQty] = useState(item ? String(item.qty || 1) : '');
@@ -15,9 +16,9 @@ function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
 
   return (
     <div className="modal-overlay">
-      <div className="modal-content" style={{ maxWidth: '320px' }}>
+      <div className={`ui-modal ${s.modal}`}>
         <h2>Ingresar nueva cantidad</h2>
-        <p className="ui-text-muted ui-fs-md" style={{ marginBottom: '16px' }}>
+        <p className={`ui-text-muted ui-fs-md ${s.text}`}>
           {item.emoji} {item.name}
         </p>
         <input
@@ -27,8 +28,8 @@ function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
           onChange={(e) => setQty(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') handleConfirm(); if (e.key === 'Escape') onClose(); }}
           autoFocus
-          className="ui-input ui-input--lg ui-input--brand ui-fs-2xl"
-          style={{ padding: '14px', textAlign: 'center', marginBottom: '20px' }}
+          className={`ui-input ui-input--lg ui-input--brand ui-fs-2xl ${s.input}`}
+
         />
         <div className="modal-actions">
           <button className="btn-cancel" onClick={onClose}>Cancelar</button>

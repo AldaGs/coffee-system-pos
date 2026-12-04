@@ -1,0 +1,208 @@
+/* CheckoutModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.modalCashTitle {
+  text-align: center;
+  width: min(480px, 100%);
+}
+
+.cashTitle {
+  margin-bottom: 10px;
+}
+
+.insetCashToCharge {
+  margin-bottom: var(--sp-5);
+}
+
+.text {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.cashReceived {
+  display: block;
+  margin-bottom: var(--sp-2);
+  text-align: left;
+}
+
+.box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--sp-5);
+}
+
+.btn {
+  padding: var(--sp-4) var(--sp-2);
+}
+
+.note {
+  display: block;
+  --pad: 16px;
+  margin-bottom: var(--sp-5);
+  border-color: var(--tone);
+}
+
+.cashConfirm {
+  flex: 2;
+}
+
+.modalTitle {
+  text-align: center;
+  width: min(600px, 100%);
+}
+
+.insetTotalDue {
+  justify-content: center;
+  margin-bottom: var(--sp-6);
+  --pad: 15px;
+}
+
+.text2 {
+  margin: 5px 0 0 0;
+}
+
+.boxPaid {
+  padding-left: var(--sp-6);
+}
+
+.text3 {
+  margin: 5px 0 0 0;
+  color: #27ae60;
+}
+
+.text4 {
+  margin: 5px 0 0 0;
+  color: #e74c3c;
+}
+
+.centerTipLabel {
+  margin-bottom: var(--sp-6);
+}
+
+.inset {
+  padding: var(--sp-1) var(--sp-4);
+}
+
+.input {
+  border: none;
+  background: transparent;
+  width: 50px;
+  outline: none;
+  text-align: right;
+}
+
+.text5 {
+  margin-left: 2px;
+  margin-right: var(--sp-3);
+}
+
+.text6 {
+  padding-left: var(--sp-3);
+}
+
+.row {
+  margin-bottom: var(--sp-7);
+}
+
+.btn2 {
+  flex: 1 1 45%;
+  padding: var(--sp-4) var(--sp-3);
+}
+
+.boxCash {
+  text-align: left;
+  min-height: 150px;
+}
+
+.insetEvenSubtitle {
+  --pad: 20px;
+}
+
+.evenSubtitle {
+  margin-bottom: var(--sp-5);
+  text-align: center;
+}
+
+.btn3 {
+  padding: 10px var(--sp-6);
+}
+
+.boxPerPerson {
+  text-align: center;
+  margin-bottom: var(--sp-6);
+}
+
+.perPerson {
+  display: block;
+  margin-top: 5px;
+}
+
+.cash {
+  flex: 1 1 30%;
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-3);
+}
+
+.stackTipSuffix {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: var(--sp-1);
+}
+
+.boxTipSuffix {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.text7 {
+  text-decoration: line-through;
+}
+
+.text8 {
+  margin-left: var(--sp-2);
+  color: #e74c3c;
+}
+
+.rowCash {
+  justify-content: flex-end;
+  flex: 1 1 auto;
+}
+
+.cash2 {
+  padding: var(--sp-3) 10px;
+  white-space: nowrap;
+}
+
+.customSubtitle {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.stackCash {
+  justify-content: flex-end;
+}
+
+.cash3 {
+  padding: 10px;
+}
+
+.boxPaymentLog {
+  padding-top: var(--sp-5);
+}
+
+.paymentLog {
+  margin: 0 0 10px 0;
+}
+
+.row2 {
+  padding: var(--sp-3) 0;
+}
+
+.rowBtnSave {
+  margin-top: var(--sp-7);
+}
+
+/* A product already paid in a split: dimmed. */
+.productRow[data-paid] {
+  background: rgba(0, 0, 0, 0.05);
+  opacity: 0.6;
+}

@@ -1,0 +1,20 @@
+/* Register: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.outOfDate {
+  background: #f39c12;
+  color: white;
+  padding: var(--sp-3);
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-overlay);
+}
+
+.box {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  pointer-events: none;
+}

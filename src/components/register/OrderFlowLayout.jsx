@@ -4,6 +4,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { getOrderedVisibleCategories } from '../../utils/categoryUtils';
 import RegisterActionBar from './RegisterActionBar';
+import s from './OrderFlowLayout.module.css';
 
 // OrderFlowLayout — the "Mesas/Pedidos" (Full Service) layout.
 //
@@ -117,7 +118,7 @@ function OrderFlowLayout({
   const floorBtn = tableScope ? (
     <button type="button" onClick={onBackToFloor}
       aria-label={t('reg.backToFloor')} title={t('reg.backToFloor')}
-      className="ui-btn ui-btn--solid ui-btn--pill ui-gap-1 ui-shrink-0 ui-fs-sm" style={{ padding: '8px 14px' }}>
+      className={`ui-btn ui-btn--solid ui-btn--pill ui-gap-1 ui-shrink-0 ui-fs-sm ${s.backToFloor}`}>
       <Icon icon="lucide:layout-grid" /> {t('reg.backToFloor')}
     </button>
   ) : null;
@@ -127,15 +128,15 @@ function OrderFlowLayout({
       {/* --- LEFT: ACTIVE TICKETS (30%) --- */}
       <section className={`order-flow-pane order-flow-tickets ${ticketsHidden}`}>
         <div className="order-flow-tickets-header">
-          <div className="ui-row ui-gap-3" style={{ minWidth: 0 }}>
+          <div className={`ui-row ui-gap-3 ${s.rowBackToFloor}`}>
             {tableScope && (
               <button type="button" onClick={onBackToFloor}
                 aria-label={t('reg.backToFloor')} title={t('reg.backToFloor')}
-                className="ui-btn ui-btn--solid ui-btn--pill ui-gap-1 ui-shrink-0 ui-fs-sm" style={{ padding: '6px 12px' }}>
+                className={`ui-btn ui-btn--solid ui-btn--pill ui-gap-1 ui-shrink-0 ui-fs-sm ${s.backToFloor2}`}>
                 <Icon icon="lucide:arrow-left" /> {t('reg.backToFloor')}
               </button>
             )}
-            <h2 className="ui-text-main ui-fs-lg" style={{ margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <h2 className={`ui-text-main ui-fs-lg ${s.title}`}>
               {tableScope
                 ? `${t('admin.tables')} ${tableScope.number}${tableScope.name ? ` · ${tableScope.name}` : ''}`
                 : t('register.activeTicketsTitle')}
@@ -157,7 +158,7 @@ function OrderFlowLayout({
         <div className="order-flow-ticket-list">
           {visibleTickets.length === 0 ? (
             <div className="order-flow-empty">
-              <Icon icon="lucide:receipt" style={{ fontSize: '2rem', opacity: 0.3 }} />
+              <Icon icon="lucide:receipt" className={s.Icon} />
               <p>{t('register.noActiveTickets')}</p>
             </div>
           ) : (
@@ -171,7 +172,7 @@ function OrderFlowLayout({
                   className={`order-flow-ticket-card ${isActive ? 'active' : ''}`}
                 >
                   <div className="order-flow-ticket-name">
-                    <Icon icon="lucide:user" style={{ fontSize: '0.95rem', opacity: 0.7 }} />
+                    <Icon icon="lucide:user" className={s.Icon2} />
                     {ticket.name}
                   </div>
                   <span className="order-flow-ticket-count">{ticketItemCount(ticket)}</span>
@@ -206,7 +207,7 @@ function OrderFlowLayout({
 
             {!activeTicket && (
               <div className="order-flow-menu-hint">
-                <Icon icon="lucide:hand-pointer" style={{ fontSize: '1.1rem', flexShrink: 0 }} />
+                <Icon icon="lucide:hand-pointer" className={s.Icon3} />
                 <span>{t('register.selectTicketHint')}</span>
               </div>
             )}
@@ -251,7 +252,7 @@ function OrderFlowLayout({
 
             {!activeTicket && (
               <div className="order-flow-menu-hint">
-                <Icon icon="lucide:hand-pointer" style={{ fontSize: '1.1rem', flexShrink: 0 }} />
+                <Icon icon="lucide:hand-pointer" className={s.Icon3} />
                 <span>{t('register.selectTicketHint')}</span>
               </div>
             )}
@@ -266,12 +267,12 @@ function OrderFlowLayout({
                     className="item-btn order-flow-category-btn"
                   >
                     <span className="item-name">{category}</span>
-                    <Icon icon="lucide:chevron-right" style={{ fontSize: '1.2rem', opacity: 0.5 }} />
+                    <Icon icon="lucide:chevron-right" className={s.Icon4} />
                   </button>
                 ))}
               </div>
             ) : (
-              <div style={{ padding: '40px', textAlign: 'center', color: '#888' }}>
+              <div className={s.box}>
                 <h3>No menu items found.</h3>
                 <p>Head over to the Admin dashboard to create your first category!</p>
               </div>

@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04). Phases 0–2 done; Phase 3 (register) next. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). Phases 0–3 done; Phase 4 (admin) next. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -218,6 +218,42 @@ a caller's style.
 
 Done when: register components have only runtime inline values, and `App.css`
 keeps only truly global rules or is gone.
+
+**Done (2026-12-04).**
+- **Modules:** a codemod moved 493 static properties from 21 register files
+  into 19 `Component.module.css` files. Identical style objects share a class.
+  Each class is named from the translation key the element shows
+  (`.cashReceived`) or from its role plus the first key inside
+  (`.insetCashToCharge`). Margins and paddings that sit on the scale use
+  `--sp-*`.
+- **Elements that also had an App.css class** (`modal-content`, `total-row`,
+  the checkout buttons) were done by hand:
+  - Five modals moved from `modal-overlay/modal-content` to
+    `ui-overlay/ui-modal`, a small visual change: the concentric corners and
+    max-height of the other modals.
+  - Checkout buttons use `:global(.checkout-actions) .x`, so they still beat
+    App.css's mobile `.checkout-actions button` rule, as inline did.
+- **Conditional styles are now `data-` attributes:** paid lines and products,
+  the subtotal with a discount, the paid-online charge button, the active
+  floor zone and the saving expense button.
+- **Still inline in the register (5):** the boot background color,
+  floor-table position and size, legend colors, and the `HoldToConfirm`
+  component's style prop (Arc, not a DOM element). The receipt images stay out
+  of scope (34).
+- **App.css:** 30 rules for 17 classes nothing references were removed
+  (menu-item-btn, ticket-header, cancel-btn, recipe-calc-row…).
+  - **Deviation:** the plan said to move the register parts of App.css into
+    modules. They're already global CSS, and moving them would mean renaming
+    every class use for no gain in control, so they stay. Pre-existing:
+    `.lock-btn` has an invalid `padding: '10px 16px'` (quoted), which browsers
+    ignore.
+- **Bug fixed:** my Phase 2a register pass had given the loyalty phone input
+  two `className` attributes, so the error-shake never showed. Fixed, and
+  `src/tests/jsxAttributes.test.js` now fails on any repeated JSX attribute.
+- **Checked on the demo store:** register, checkout (including by-product mode
+  and a paid row), the ticket's paid line, the options sheet, the discount PIN
+  and sheet, and the totals with a 10% discount.
+- **Ratchet:** register 333 → 39.
 
 ### Phase 4: Admin, one tab per commit
 

@@ -1,0 +1,103 @@
+/* OnlineOrdersInbox: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.deliveryStage {
+  font-size: inherit;
+  background: transparent;
+}
+
+.tileQuoteContact {
+  width: 100%;
+  display: grid;
+}
+
+.input {
+  width: 90px;
+  margin-left: var(--sp-2);
+  padding: var(--sp-2);
+}
+
+.saveQuote {
+  --tone: #2763a6;
+}
+
+.markReady {
+  --tone: #16a085;
+}
+
+.input2 {
+  width: 100%;
+  padding: var(--sp-2);
+}
+
+.btnCancel {
+  --tone: #7f8c8d;
+}
+
+.sendTrackLink {
+  text-decoration: none;
+}
+
+.tileInboxTitle {
+  --pad: 10px;
+  margin-bottom: var(--sp-4);
+}
+
+.inboxTitle {
+  margin-bottom: var(--sp-2);
+}
+
+.overlayNotes {
+  z-index: var(--z-overlay-raised);
+}
+
+.modalNotes {
+  --pad: 20px;
+  width: min(480px, 100%);
+  max-height: 80dvh;
+}
+
+.notes {
+  margin-top: 0;
+}
+
+.Icon {
+  vertical-align: -2px;
+}
+
+.text {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.row {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.text2 {
+  margin-right: auto;
+}
+
+.overlayInboxTitle {
+  z-index: var(--z-fullscreen);
+}
+
+.modalInboxTitle {
+  width: min(560px, 100%);
+  max-height: 85dvh;
+  --pad: 20px;
+}
+
+.tileMap {
+  --pad: 14px;
+  margin-bottom: var(--sp-4);
+}
+
+.ul {
+  margin: var(--sp-3) 0;
+  padding-left: 18px;
+}
+
+.box {
+  margin-bottom: var(--sp-3);
+}

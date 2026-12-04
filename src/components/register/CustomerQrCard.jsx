@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
+import s from './CustomerQrCard.module.css';
 
 /**
  * A customer's personal loyalty QR — their reusable "digital card". It encodes
@@ -34,16 +35,16 @@ function CustomerQrCard({ phone, compact = false }) {
   };
 
   return (
-    <div className="ui-stack ui-gap-4" style={{ alignItems: 'center' }}>
+    <div className={`ui-stack ui-gap-4 ${s.stack}`}>
       <img
         src={dataUrl}
         alt={t('card.alt') || 'Loyalty QR card'}
-        className="ui-r-md" style={{ width: compact ? 160 : 240, height: compact ? 160 : 240, background: '#fff', padding: '8px' }}
+        className={`ui-r-md ${s.image} ${compact ? s.qrCompact : s.qrFull}`}
       />
       {!compact && (
         <button
           onClick={download}
-          className="ui-btn ui-gap-3 ui-fs-md" style={{ padding: '10px 16px' }}
+          className={`ui-btn ui-gap-3 ui-fs-md ${s.save}`}
         >
           <Icon icon="lucide:download" /> {t('card.save') || 'Save card'}
         </button>

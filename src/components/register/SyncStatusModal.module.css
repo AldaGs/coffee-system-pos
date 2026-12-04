@@ -1,0 +1,37 @@
+/* SyncStatusModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.rowTitle {
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  margin: 0;
+}
+
+.noteOfflineTitle {
+  display: block;
+  --pad: 16px;
+  margin-bottom: var(--sp-6);
+  border-color: var(--tone);
+}
+
+.boxOfflineTitle {
+  margin-bottom: var(--sp-4);
+}
+
+.pending {
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.rowTickets {
+  padding: var(--sp-4);
+}
+
+.btnClose {
+  margin-top: var(--sp-6);
+}
+
+.modal {
+  width: min(400px, 100%);
+}

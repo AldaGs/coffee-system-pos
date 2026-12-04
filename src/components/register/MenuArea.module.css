@@ -1,0 +1,17 @@
+/* MenuArea: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.row {
+  margin-bottom: var(--sp-5);
+  position: relative;
+}
+
+.title {
+  margin: 0;
+}
+
+.box {
+  padding: 40px;
+  text-align: center;
+  color: #888;
+  grid-column: 1 / -1;
+}

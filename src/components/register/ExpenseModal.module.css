@@ -1,0 +1,34 @@
+/* ExpenseModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.rowTitle {
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  margin: 0;
+}
+
+.amount {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
+.inputAmountPlaceholder {
+  padding: 15px;
+}
+
+/* Sits below the PIN pad (--z-overlay) so a PIN challenge can open over it. */
+.modal {
+  width: min(400px, 100%);
+}
+
+.overlay {
+  z-index: 100;
+}
+
+.saveBtn {
+  margin-top: 10px;
+}
+.saveBtn[data-saving] {
+  --tone: var(--text-muted);
+}

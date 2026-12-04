@@ -6,6 +6,7 @@ import { supabase } from '../../supabaseClient';
 import { computeStarsForTicket } from '../../hooks/useLoyalty';
 import { isCloudReachable } from '../../utils/network';
 import { needsCustomerCapture, isLoyaltyActive } from '../../utils/customerCapture';
+import s from './CustomerStrip.module.css';
 
 const formatPhone = (p) => (p || '').replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3');
 
@@ -75,10 +76,10 @@ function CustomerStrip() {
     return (
       <button
         onClick={openModal}
-        className="ui-btn ui-btn--block ui-btn--dashed ui-r-md ui-gap-3 ui-text-main ui-fs-md"
-        style={{ margin: '0 0 12px 0', padding: '12px 16px', background: 'var(--bg-main)' }}
+        className={`ui-btn ui-btn--block ui-btn--dashed ui-r-md ui-gap-3 ui-text-main ui-fs-md ${s.addCustomer}`}
+
       >
-        <Icon icon="lucide:user-plus" style={{ color: 'var(--brand-color)', fontSize: '1.2rem' }} />
+        <Icon icon="lucide:user-plus" className={s.Icon} />
         {t('cust.addCustomer') || '+ Customer'}
       </button>
     );
@@ -95,13 +96,13 @@ function CustomerStrip() {
   const netAfter = Math.max(0, baseVisits + projectedStars - pending);
 
   return (
-    <div className="ui-stack ui-gap-3" style={{ margin: '0 0 12px 0' }}>
+    <div className={`ui-stack ui-gap-3 ${s.stack}`}>
       <div
         onClick={openModal}
-        className="ui-tile ui-row ui-gap-4 ui-clickable"
-        style={{ padding: '12px 14px', background: 'var(--bg-main)' }}
+        className={`ui-tile ui-row ui-gap-4 ui-clickable ${s.tile}`}
+
       >
-        <Icon icon="lucide:star" style={{ color: '#f1c40f', fontSize: '1.3rem', flexShrink: 0 }} />
+        <Icon icon="lucide:star" className={s.Icon2} />
         <div className="ui-grow">
           <div className="ui-text-main ui-fs-md ui-fw-bold">
             {currentVisits === null
@@ -109,7 +110,7 @@ function CustomerStrip() {
               : `${baseVisits}/${target} · ${formatPhone(phone)}`}
           </div>
           {currentVisits !== null && (
-            <div className="ui-fs-sm" style={{ color: isCompleted ? '#27ae60' : 'var(--text-muted)' }}>
+            <div className={`ui-fs-sm ${isCompleted ? s.completed : 'ui-text-muted'}`}>
               {isCompleted
                 ? `✓ ${t('cust.programCompleted') || 'Program completed'}`
                 : pending > 0
@@ -121,24 +122,24 @@ function CustomerStrip() {
         <button
           onClick={onDetach}
           aria-label={t('cust.detachAria') || 'Remove customer'}
-          className="ui-icon-btn" style={{ padding: '4px' }}
+          className={`ui-icon-btn ${s.btn}`}
         >
-          <Icon icon="lucide:x" style={{ fontSize: '1.1rem' }} />
+          <Icon icon="lucide:x" className={s.Icon3} />
         </button>
       </div>
 
       {canRedeem && (
         <button
           onClick={onRedeem}
-          className="ui-btn ui-btn--solid tone-pink ui-r-md ui-gap-3 ui-fs-md"
-          style={{ padding: '10px 14px' }}
+          className={`ui-btn ui-btn--solid tone-pink ui-r-md ui-gap-3 ui-fs-md ${s.redeemHere}`}
+
         >
           <Icon icon="lucide:gift" />
           {t('cust.redeemHere') || 'Apply free reward'}
         </button>
       )}
       {pending > 0 && (
-        <div className="ui-note tone-success ui-gap-2 ui-fs-sm" style={{ padding: '8px 12px', borderColor: 'transparent' }}>
+        <div className={`ui-note tone-success ui-gap-2 ui-fs-sm ${s.pendingApplied}`}>
           <Icon icon="lucide:check-circle" />
           {t('cust.pendingApplied') || 'Reward applied — will burn on payment'}
         </div>

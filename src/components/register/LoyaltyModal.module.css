@@ -1,0 +1,120 @@
+/* LoyaltyModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.row {
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  margin: 0;
+}
+
+.btn {
+  padding: 15px;
+}
+
+.saved {
+  margin-bottom: var(--sp-5);
+  justify-content: center;
+}
+
+.box {
+  margin-bottom: var(--sp-5);
+}
+
+.cardHint {
+  margin: 0 0 10px;
+}
+
+.btnSendWA {
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+.Icon {
+  font-size: 1.4rem;
+}
+
+.done {
+  padding: 13px;
+}
+
+.tileRewardReady {
+  background: rgba(255, 20, 147, 0.05);
+  border-color: var(--tone);
+  --pad: 20px;
+  margin-bottom: var(--sp-6);
+}
+
+.box2 {
+  margin-bottom: 10px;
+}
+
+.Icon2 {
+  font-size: 3rem;
+  color: #ff1493;
+}
+
+.rewardReady {
+  color: #ff1493;
+  margin: 0 0 10px 0;
+}
+
+.afterPay {
+  margin: var(--sp-4) 0 0 0;
+  font-style: italic;
+}
+
+.tileVisitLabel {
+  background: var(--bg-main);
+  --pad: 20px;
+  margin-bottom: var(--sp-6);
+}
+
+.visitLabel {
+  margin: 0 0 10px 0;
+}
+
+.afterPay2 {
+  margin: 0 0 var(--sp-3) 0;
+  font-style: italic;
+}
+
+.row2 {
+  margin: 10px 0;
+  justify-content: center;
+}
+
+.Icon3 {
+  color: #f1c40f;
+}
+
+.redeemedNotice {
+  display: block;
+  margin-bottom: 10px;
+  border-color: transparent;
+}
+
+.Icon4 {
+  margin-right: var(--sp-2);
+}
+
+.modal {
+  width: min(400px, 100%);
+}
+.modal {
+  text-align: center;
+}
+
+.phoneInput {
+  padding: 15px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: var(--sp-6);
+}
+
+.sendBtn {
+  padding: 15px;
+}
+.sendBtnSecondary {
+  color: var(--text-muted);
+}

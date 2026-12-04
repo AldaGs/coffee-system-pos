@@ -1,0 +1,23 @@
+/* CustomerQrCard: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stack {
+  align-items: center;
+}
+
+.image {
+  background: #fff;
+  padding: var(--sp-3);
+}
+
+.save {
+  padding: 10px var(--sp-5);
+}
+
+.qrFull {
+  width: 240px;
+  height: 240px;
+}
+.qrCompact {
+  width: 160px;
+  height: 160px;
+}

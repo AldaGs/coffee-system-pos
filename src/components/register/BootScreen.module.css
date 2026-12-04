@@ -1,0 +1,37 @@
+/* BootScreen: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stack {
+  height: 100dvh;
+  width: 100vw;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-main, system-ui);
+}
+
+.image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: var(--sp-7);
+}
+
+.center {
+  width: 100px;
+  height: 100px;
+  background: var(--brand-color, #3498db);
+  color: white;
+  font-size: 4rem;
+  margin-bottom: var(--sp-7);
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+}
+
+.h1 {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 var(--sp-5) 0;
+}
+
+.text {
+  margin-top: var(--sp-7);
+  opacity: 0.7;
+}

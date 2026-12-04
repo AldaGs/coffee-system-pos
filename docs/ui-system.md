@@ -91,6 +91,15 @@ must beat class rules the way inline did.
   class rules.
 - `ui-border`, `ui-sep-t/b/l/r` (+ `ui-sep--dashed`): 1px `var(--border)` lines.
 
+## Per-component CSS Modules
+
+One-off styles for a single component live in `Component.module.css` next to
+it (`import s from './Component.module.css'`, then `className={s.x}`). Use
+`data-` attributes for states (`data-paid`, `data-active`) and style them with
+`.x[data-paid]`, instead of conditional inline styles. To beat an App.css rule
+that targets the element by tag, scope the module selector under the global
+parent: `:global(.checkout-actions) .chargeBtn`.
+
 ## Rules for new UI
 
 1. Use `ui-` classes and tokens, and a `--z-*` layer token instead of a raw

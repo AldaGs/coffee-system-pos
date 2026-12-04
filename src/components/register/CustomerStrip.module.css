@@ -1,0 +1,48 @@
+/* CustomerStrip: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.addCustomer {
+  margin: 0 0 var(--sp-4) 0;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-main);
+}
+
+.Icon {
+  color: var(--brand-color);
+  font-size: 1.2rem;
+}
+
+.stack {
+  margin: 0 0 var(--sp-4) 0;
+}
+
+.tile {
+  padding: var(--sp-4) 14px;
+  background: var(--bg-main);
+}
+
+.Icon2 {
+  color: #f1c40f;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.btn {
+  padding: var(--sp-1);
+}
+
+.Icon3 {
+  font-size: 1.1rem;
+}
+
+.redeemHere {
+  padding: 10px 14px;
+}
+
+.pendingApplied {
+  padding: var(--sp-3) var(--sp-4);
+  border-color: transparent;
+}
+
+.completed {
+  color: #27ae60;
+}

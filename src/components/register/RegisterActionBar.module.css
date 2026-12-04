@@ -1,0 +1,38 @@
+/* RegisterActionBar: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.btnTitle {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--bg-surface);
+}
+
+.Icon {
+  font-size: 1.2rem;
+}
+
+.pill {
+  background: var(--bg-surface);
+  border-color: var(--border);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.Icon2 {
+  font-size: 1.1rem;
+}
+
+.gasto {
+  padding: var(--sp-3) var(--sp-5);
+}
+
+.Icon3 {
+  font-size: 0.95rem;
+}
+
+/* Invisible click-catcher that closes the mobile menu. */
+.menuScrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background: transparent;
+}

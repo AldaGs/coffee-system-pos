@@ -1,0 +1,133 @@
+/* TicketArea: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.banner {
+  margin-bottom: var(--sp-4);
+}
+
+.title {
+  margin: 0;
+}
+
+.stackNoOrders {
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6);
+  text-align: center;
+}
+
+.noOrders {
+  margin-bottom: 10px;
+}
+
+.noOrdersDesc {
+  margin-bottom: var(--sp-6);
+}
+
+.btnStart {
+  padding: var(--sp-4) var(--sp-7);
+}
+
+.Icon {
+  font-size: 2.4rem;
+  opacity: 0.25;
+}
+
+.emptyTicketTitle {
+  margin: var(--sp-2) 0 2px;
+}
+
+.emptyTicketDesc {
+  margin: 0 0 var(--sp-5);
+}
+
+.stackProdPaid {
+  align-items: flex-start;
+  width: 100%;
+}
+
+.btn {
+  padding: 2px var(--sp-3);
+  min-width: 36px;
+  opacity: 1;
+}
+
+.prodPaid {
+  margin-left: var(--sp-3);
+}
+
+.text {
+  margin-left: 10px;
+}
+
+.text2 {
+  text-decoration: line-through;
+  margin-right: var(--sp-2);
+}
+
+.freeLoyalty {
+  color: #ff1493;
+}
+
+.row {
+  width: 100%;
+  padding-left: 10px;
+  padding-right: 30px;
+}
+
+.strong {
+  margin-left: var(--sp-1);
+}
+
+.Icon2 {
+  font-size: 0.95rem;
+}
+
+.mobileHeader {
+  padding: var(--sp-5);
+}
+
+/* A ticket line already paid in a split payment. */
+.stackProdPaid[data-paid] {
+  opacity: 0.6;
+}
+
+/* Totals block. The subtotal is the headline until a discount appears. */
+.subtotal {
+  margin-bottom: var(--sp-5);
+  font-size: var(--fs-xl);
+  color: var(--text-main);
+}
+.subtotal[data-has-discount] {
+  margin-bottom: var(--sp-1);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+.autoDiscount {
+  margin-bottom: var(--sp-1);
+  color: #27ae60;
+}
+.manualDiscount {
+  margin-bottom: var(--sp-1);
+  color: #e74c3c;
+}
+.total {
+  margin-bottom: var(--sp-5);
+}
+
+/* Checkout buttons. Scoped under .checkout-actions so these beat App.css's
+   mobile `.checkout-actions button` rule, as the inline styles they replace did. */
+:global(.checkout-actions) .optionsBtn {
+  flex: 0 0 auto;
+  width: 60px;
+  padding: var(--sp-5) 0;
+}
+:global(.checkout-actions) .kdsBtn {
+  flex: 0 0 auto;
+  padding: var(--sp-5);
+}
+:global(.checkout-actions) .chargeBtn {
+  flex: 1;
+}
+.chargeBtn[data-paid-online] {
+  background: #27ae60;
+}

@@ -10,6 +10,7 @@ import {
   ONLINE_STATUS_RANK, acceptOnlineOrder, openAutoAcceptedOrder, rejectOnlineOrder, setOnlineOrderStatus, confirmShippingQuote,
   releaseClipOrder, expireClipOrder, updateOnlineOrderContact
 } from '../../services/onlineOrders';
+import s from './OnlineOrdersInbox.module.css';
 
 const PAY_ICON = { cash: 'lucide:banknote', card: 'lucide:credit-card', transfer: 'lucide:landmark', clip: 'lucide:link' };
 // The customer's checkout link stops at pay_by; the Register waits this much longer before voiding,
@@ -233,7 +234,7 @@ export default function OnlineOrdersInbox({
     const st = o.active_ticket_id != null ? fulStatus[String(o.active_ticket_id)] : null;
     if (!st || !['delivery', 'shipping'].includes(o.order_type)) return null;
     return (
-      <span className="ui-pill ui-pill--outline ui-gap-2" style={{ fontSize: 'inherit', background: 'transparent' }}>
+      <span className={`ui-pill ui-pill--outline ui-gap-2 ${s.deliveryStage}`}>
         <Icon icon="lucide:truck" /> {t('oo.delivery_stage')}: {stageLabels[st] || st}
       </span>
     );
@@ -243,14 +244,14 @@ export default function OnlineOrdersInbox({
   const actions = (o) => (<>
                   {o.order_type === 'shipping' && o.status !== 'quote_pending' && <span className="ui-fw-bold">{t('oo.shippingQuoted')}: {formatForDisplay(o.shipping_quote_cents || 0)}</span>}
                   {o.order_type === 'shipping' && canQuote && (
-                    <div className="ui-tile ui-tile--sm ui-gap-2" style={{ width: '100%', display: 'grid' }}>
+                    <div className={`ui-tile ui-tile--sm ui-gap-2 ${s.tileQuoteContact}`}>
                       <strong>{o.status === 'quote_pending' ? t('oo.quotePending') : t('oo.reviseShipping')}</strong>
                       <small>{t('oo.quoteContact')}</small>
                       <label>{t('oo.shippingPrice')} <input type="number" min="0" step="0.5" value={quoteInput(o)}
                         onChange={(e) => setQuoteDrafts((p) => ({ ...p, [o.id]: e.target.value }))}
-                        style={{ width: 90, marginLeft: 6, padding: 6 }} /></label>
+ className={s.input} /></label>
                       <label><input type="checkbox" checked={!!quoteAgreed[o.id]} onChange={(e) => setQuoteAgreed((p) => ({ ...p, [o.id]: e.target.checked }))} /> {t('oo.quoteAgreed')}</label>
-                      <button type="button" disabled={busy === o.id || !quoteAgreed[o.id]} onClick={() => saveQuote(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#2763a6' }}>{t('oo.saveQuote')}</button>
+                      <button type="button" disabled={busy === o.id || !quoteAgreed[o.id]} onClick={() => saveQuote(o)} className={`ui-btn ui-btn--solid ${s.saveQuote}`}>{t('oo.saveQuote')}</button>
                     </div>
                   )}
                   {o.order_type === 'shipping' && !canQuote && <small>{t('oo.quoteAdminOnly')}</small>}
@@ -263,19 +264,19 @@ export default function OnlineOrdersInbox({
                     <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'preparing'))} className="ui-btn ui-btn--solid tone-info">{t('oo.markPreparing')}</button>
                   </>)}
                   {(o.status === 'accepted' || o.status === 'preparing') && (
-                    <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'ready'))} className="ui-btn ui-btn--solid" style={{ '--tone': '#16a085' }}>{t('oo.markReady')}</button>
+                    <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'ready'))} className={`ui-btn ui-btn--solid ${s.markReady}`}>{t('oo.markReady')}</button>
                   )}
                   {['accepted', 'preparing', 'ready'].includes(o.status) && (contactDrafts[o.id] ? (
-                    <div className="ui-tile ui-tile--sm ui-gap-2" style={{ width: '100%', display: 'grid' }}>
-                      <label>{t('oo.phone')} <input type="tel" value={contactDrafts[o.id].phone} onChange={(e) => setContact(o, 'phone', e.target.value)} style={{ width: '100%', padding: 6 }} /></label>
-                      {o.order_type !== 'pickup' && <label>{t('oo.address')} <textarea rows={2} value={contactDrafts[o.id].address} onChange={(e) => setContact(o, 'address', e.target.value)} style={{ width: '100%', padding: 6 }} /></label>}
+                    <div className={`ui-tile ui-tile--sm ui-gap-2 ${s.tileQuoteContact}`}>
+                      <label>{t('oo.phone')} <input type="tel" value={contactDrafts[o.id].phone} onChange={(e) => setContact(o, 'phone', e.target.value)} className={s.input2} /></label>
+                      {o.order_type !== 'pickup' && <label>{t('oo.address')} <textarea rows={2} value={contactDrafts[o.id].address} onChange={(e) => setContact(o, 'address', e.target.value)} className={s.input2} /></label>}
                       <div className="ui-flex ui-gap-2">
-                        <button type="button" disabled={busy === o.id} onClick={() => saveContact(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#2763a6' }}>{t('oo.saveContact')}</button>
-                        <button type="button" onClick={() => setContactDrafts(({ [o.id]: _, ...rest }) => rest)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('reg.btnCancel')}</button>
+                        <button type="button" disabled={busy === o.id} onClick={() => saveContact(o)} className={`ui-btn ui-btn--solid ${s.saveQuote}`}>{t('oo.saveContact')}</button>
+                        <button type="button" onClick={() => setContactDrafts(({ [o.id]: _, ...rest }) => rest)} className={`ui-btn ui-btn--solid ${s.btnCancel}`}>{t('reg.btnCancel')}</button>
                       </div>
                     </div>
-                  ) : <button type="button" disabled={busy === o.id} onClick={() => editContact(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('oo.editContact')}</button>)}
-                  <a href={`https://wa.me/${waPhone(o.phone)}?text=${encodeURIComponent(`${t('oo.trackMsg')} ${trackUrl(o.token)}`)}`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn--solid tone-whatsapp" style={{ textDecoration: 'none' }}>{t('oo.sendTrackLink')}</a>
+                  ) : <button type="button" disabled={busy === o.id} onClick={() => editContact(o)} className={`ui-btn ui-btn--solid ${s.btnCancel}`}>{t('oo.editContact')}</button>)}
+                  <a href={`https://wa.me/${waPhone(o.phone)}?text=${encodeURIComponent(`${t('oo.trackMsg')} ${trackUrl(o.token)}`)}`} target="_blank" rel="noopener noreferrer" className={`ui-btn ui-btn--solid tone-whatsapp ${s.sendTrackLink}`}>{t('oo.sendTrackLink')}</a>
   </>);
 
   const [copiedPhone, setCopiedPhone] = useState(null);
@@ -297,8 +298,8 @@ export default function OnlineOrdersInbox({
   return (
     <>
       {current && slot && createPortal(
-        <div className="ui-tile" style={{ '--pad': '10px', marginBottom: 12 }}>
-          <div className="ui-fw-bold" style={{ marginBottom: 6 }}>{t('oo.inboxTitle')} · {t(`oo.st_${current.status}`)}</div>
+        <div className={`ui-tile ${s.tileInboxTitle}`}>
+          <div className={`ui-fw-bold ${s.inboxTitle}`}>{t('oo.inboxTitle')} · {t(`oo.st_${current.status}`)}</div>
           <div className="ui-flex ui-wrap ui-gap-3">
             {stageChip(current)}
             {current.notes && <button type="button" onClick={() => setNotesOpen(true)} className="ui-btn ui-btn--solid tone-purple"><Icon icon="lucide:sticky-note" /> {t('oo.viewNotes')}</button>}
@@ -306,20 +307,20 @@ export default function OnlineOrdersInbox({
           </div>
           {notesOpen && current.notes && createPortal(
             <div role="dialog" aria-modal="true" aria-label={t('oo.notes')} onClick={() => setNotesOpen(false)}
-              className="ui-overlay" style={{ zIndex: 'var(--z-overlay-raised)' }}>
-              <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ '--pad': '20px', width: 'min(480px, 100%)', maxHeight: '80dvh' }}>
-                <h3 style={{ marginTop: 0 }}><Icon icon="lucide:sticky-note" style={{ verticalAlign: '-2px' }} /> {t('oo.notes')} · {current.customer_name}</h3>
-                <p className="ui-fs-md" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{current.notes}</p>
-                <button type="button" onClick={() => setNotesOpen(false)} className="ui-btn ui-btn--solid ui-btn--block" style={{ '--tone': '#7f8c8d' }}>{t('oo.closeNotes')}</button>
+              className={`ui-overlay ${s.overlayNotes}`}>
+              <div onClick={(e) => e.stopPropagation()} className={`ui-modal ${s.modalNotes}`}>
+                <h3 className={s.notes}><Icon icon="lucide:sticky-note" className={s.Icon} /> {t('oo.notes')} · {current.customer_name}</h3>
+                <p className={`ui-fs-md ${s.text}`}>{current.notes}</p>
+                <button type="button" onClick={() => setNotesOpen(false)} className={`ui-btn ui-btn--solid ui-btn--block ${s.btnCancel}`}>{t('oo.closeNotes')}</button>
               </div>
             </div>, document.body)}
           {/* Contact the customer: copy the number or open a WhatsApp chat. */}
-          <div className="ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-3" style={{ marginTop: 10, paddingTop: 10 }}>
-            <span className="ui-fw-bold" style={{ marginRight: 'auto' }}>{current.customer_name} · {showPhone(current.phone)}</span>
-            <button type="button" onClick={() => copyPhone(current.phone)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>
+          <div className={`ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-3 ${s.row}`}>
+            <span className={`ui-fw-bold ${s.text2}`}>{current.customer_name} · {showPhone(current.phone)}</span>
+            <button type="button" onClick={() => copyPhone(current.phone)} className={`ui-btn ui-btn--solid ${s.btnCancel}`}>
               <Icon icon={copiedPhone === current.phone ? 'lucide:check' : 'lucide:copy'} /> {copiedPhone === current.phone ? t('oo.copied') : t('oo.copyPhone')}
             </button>
-            <a href={`https://wa.me/${waPhone(current.phone)}`} target="_blank" rel="noopener noreferrer" className="ui-btn ui-btn--solid tone-whatsapp" style={{ textDecoration: 'none' }}>
+            <a href={`https://wa.me/${waPhone(current.phone)}`} target="_blank" rel="noopener noreferrer" className={`ui-btn ui-btn--solid tone-whatsapp ${s.sendTrackLink}`}>
               <Icon icon="logos:whatsapp-icon" /> WhatsApp
             </a>
           </div>
@@ -333,12 +334,12 @@ export default function OnlineOrdersInbox({
       </button>
 
       {open && (
-        <div onClick={() => setOpen(false)} className="ui-overlay" style={{ zIndex: 'var(--z-fullscreen)' }}>
-          <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ width: 'min(560px, 100%)', maxHeight: '85dvh', '--pad': '20px' }}>
-            <h3 style={{ marginTop: 0 }}>{t('oo.inboxTitle')}</h3>
+        <div onClick={() => setOpen(false)} className={`ui-overlay ${s.overlayInboxTitle}`}>
+          <div onClick={(e) => e.stopPropagation()} className={`ui-modal ${s.modalInboxTitle}`}>
+            <h3 className={s.notes}>{t('oo.inboxTitle')}</h3>
             {orders.length === 0 && <p className="ui-text-muted">{t('oo.noOrders')}</p>}
             {orders.map((o) => (
-              <div key={o.id} className="ui-tile" style={{ '--pad': '14px', marginBottom: 12 }}>
+              <div key={o.id} className={`ui-tile ${s.tileMap}`}>
                 <div className="ui-flex ui-spread ui-gap-3">
                   <strong>{o.customer_name} · {showPhone(o.phone)}</strong>
                   <span className="ui-fw-bold">{t(`oo.st_${o.status}`)}</span>
@@ -349,24 +350,24 @@ export default function OnlineOrdersInbox({
                   </div>
                 )}
                 {o.pickup_at && <div className="ui-text-muted">{t('oo.pickupAt')}: {new Date(o.pickup_at).toLocaleString()}</div>}
-                {o.payment_method && <div className="ui-fw-bold"><Icon icon={PAY_ICON[o.payment_method]} style={{ verticalAlign: '-2px' }} /> {o.payment_method === 'clip' ? `Clip · ${o.payment_status === 'paid' ? 'PAGADO ✓' : 'pendiente de pago'}` : t(`check.${o.payment_method}`)}{o.cash_amount_cents != null && ` · ${t('oo.paysWith')} ${formatForDisplay(o.cash_amount_cents)} · ${t('oo.change')} ${formatForDisplay(o.cash_amount_cents - o.total_cents)}`}</div>}
+                {o.payment_method && <div className="ui-fw-bold"><Icon icon={PAY_ICON[o.payment_method]} className={s.Icon} /> {o.payment_method === 'clip' ? `Clip · ${o.payment_status === 'paid' ? 'PAGADO ✓' : 'pendiente de pago'}` : t(`check.${o.payment_method}`)}{o.cash_amount_cents != null && ` · ${t('oo.paysWith')} ${formatForDisplay(o.cash_amount_cents)} · ${t('oo.change')} ${formatForDisplay(o.cash_amount_cents - o.total_cents)}`}</div>}
                 {o.notes && <div className="ui-text-muted">{o.notes}</div>}
-                <ul style={{ margin: '8px 0', paddingLeft: 18 }}>
+                <ul className={s.ul}>
                   {(o.items || []).map((l, i) => (
                     <li key={i}>{l.qty}x {l.name}{l.modifiers?.length ? ` (${l.modifiers.map((m) => m.name).join(', ')})` : ''}</li>
                   ))}
                 </ul>
-                <div className="ui-fw-heavy" style={{ marginBottom: 8 }}>{o.status === 'quote_pending' ? `${t('oo.subtotal')}: ` : ''}{formatForDisplay(o.total_cents)}{o.status === 'quote_pending' && ` · ${t('oo.shippingPrice')}: ${t('oo.quotePending')}`}</div>
+                <div className={`ui-fw-heavy ${s.box}`}>{o.status === 'quote_pending' ? `${t('oo.subtotal')}: ` : ''}{formatForDisplay(o.total_cents)}{o.status === 'quote_pending' && ` · ${t('oo.shippingPrice')}: ${t('oo.quotePending')}`}</div>
                 <div className="ui-flex ui-wrap ui-gap-3">
                   {stageChip(o)}
                   {actions(o)}
                   {o.active_ticket_id != null && (
-                    <button type="button" onClick={() => { setActiveTicketId(o.active_ticket_id); setOpen(false); }} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('oo.openTicket')}</button>
+                    <button type="button" onClick={() => { setActiveTicketId(o.active_ticket_id); setOpen(false); }} className={`ui-btn ui-btn--solid ${s.btnCancel}`}>{t('oo.openTicket')}</button>
                   )}
                 </div>
               </div>
             ))}
-            <button type="button" onClick={() => setOpen(false)} className="ui-btn ui-btn--solid ui-btn--block" style={{ '--tone': '#7f8c8d' }}>{t('common.close')}</button>
+            <button type="button" onClick={() => setOpen(false)} className={`ui-btn ui-btn--solid ui-btn--block ${s.btnCancel}`}>{t('common.close')}</button>
           </div>
         </div>
       )}

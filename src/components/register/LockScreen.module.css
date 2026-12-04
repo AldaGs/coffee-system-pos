@@ -1,0 +1,86 @@
+/* LockScreen: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stackWho {
+  position: relative;
+  height: 100dvh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.h1 {
+  margin-bottom: var(--sp-3);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.who {
+  margin-bottom: 40px;
+  margin-top: 0;
+}
+
+.row {
+  justify-content: center;
+}
+
+.btn {
+  height: 120px;
+  width: 120px;
+  border-color: transparent;
+  background: var(--bg-surface);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  flex-direction: column;
+  transition: transform 0.1s;
+}
+
+.center {
+  height: 50px;
+  width: 50px;
+  background: var(--brand-color);
+  color: white;
+}
+
+.stackWelcome {
+  align-items: center;
+}
+
+.welcome {
+  margin: 0;
+}
+
+.input {
+  padding: 15px;
+  width: 150px;
+  text-align: center;
+  letter-spacing: 8px;
+  background: var(--bg-surface);
+}
+
+.rowBtnBack {
+  width: 100%;
+}
+
+.btnBack {
+  padding: 15px;
+}
+
+.btnUnlock {
+  flex: 2;
+  padding: 15px;
+}
+
+.boxAdmin {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.admin {
+  width: calc(100vw - 200px);
+  max-width: 500px;
+  padding: var(--sp-5);
+}

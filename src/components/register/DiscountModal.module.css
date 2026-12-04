@@ -1,0 +1,57 @@
+/* DiscountModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxPresetsTitle {
+  margin-bottom: var(--sp-6);
+}
+
+.presetsTitle {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.btn {
+  padding: 10px 14px;
+}
+
+.inputCouponPlaceholder {
+  width: auto;
+  text-transform: uppercase;
+}
+
+.couponApply {
+  padding: var(--sp-4) 18px;
+}
+
+.couponInvalid {
+  color: #e74c3c;
+  margin-top: var(--sp-2);
+}
+
+.pillClose {
+  margin-top: var(--sp-3);
+  margin-right: var(--sp-3);
+  padding: var(--sp-2) 10px;
+}
+
+.btnClose {
+  color: white;
+}
+
+.perc {
+  padding: var(--sp-4);
+}
+
+.stack {
+  margin-bottom: var(--sp-7);
+}
+
+.input {
+  padding: 15px;
+  text-align: center;
+  background: var(--bg-surface);
+}
+
+.btnApply {
+  flex: 2;
+}

@@ -2,6 +2,7 @@ import { usePos } from '../../utils/PosContext';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { BottomSheet } from '../ui/arc';
+import s from './ModifierModal.module.css';
 
 function ModifierModal({
   isModalOpen, setIsModalOpen, setPendingItem
@@ -31,15 +32,15 @@ function ModifierModal({
           .filter(modKey => menuData.modifierGroups[modKey] && !menuData.modifierGroupSettings?.[modKey]?.isHidden)
           .map(modKey => (
           <div key={modKey} className="modifier-group">
-            <h4 style={{ textTransform: 'capitalize' }}>{modKey.replace('_', ' ')}</h4>
+            <h4 className={s.heading}>{modKey.replace('_', ' ')}</h4>
             {menuData.modifierGroups[modKey].map(option => {
               const existingMod = pendingItem.selectedModifiers.find(m => m.id === option.id);
               const isSelected = !!existingMod;
               
               if (option.isTextInput) {
                 return (
-                  <div key={option.id} style={{ marginBottom: '10px' }}>
-                    <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '4px' }}>
+                  <div key={option.id} className={s.boxTypeHere}>
+                    <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.label}`}>
                       {option.name}
                     </label>
                     <input 
@@ -57,8 +58,7 @@ function ModifierModal({
                 <button 
                   key={option.id} 
                   onClick={() => handleToggleModifier(modKey, option)} 
-                  className={`modifier-btn ${isSelected ? 'selected' : ''}`} 
-                  style={{ margin: '4px' }}
+                  className={`modifier-btn ${s.option} ${isSelected ? 'selected' : ''}`}
                 >
                   {option.name} {option.price > 0 && `(+${formatForDisplay(option.price)})`}
                 </button>

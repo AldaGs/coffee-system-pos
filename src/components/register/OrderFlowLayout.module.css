@@ -1,0 +1,46 @@
+/* OrderFlowLayout: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.backToFloor {
+  padding: var(--sp-3) 14px;
+}
+
+.rowBackToFloor {
+  min-width: 0;
+}
+
+.backToFloor2 {
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.title {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.Icon {
+  font-size: 2rem;
+  opacity: 0.3;
+}
+
+.Icon2 {
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.Icon3 {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.Icon4 {
+  font-size: 1.2rem;
+  opacity: 0.5;
+}
+
+.box {
+  padding: 40px;
+  text-align: center;
+  color: #888;
+}

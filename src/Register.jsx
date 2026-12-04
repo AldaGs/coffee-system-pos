@@ -54,6 +54,7 @@ import PinChallengeModal from './components/register/PinChallengeModal';
 import SyncStatusModal from './components/register/SyncStatusModal';
 import DiscountModal from './components/register/DiscountModal';
 import TicketImage from './components/register/TicketImage';
+import s from './Register.module.css';
 
 const getOrCreateDeviceId = () => {
   let id = localStorage.getItem('tinypos_device_id');
@@ -284,7 +285,7 @@ function Register() {
             it — see ConnectionStatusPill usage there. */}
         {/* Issue 8: Out of date banner */}
         {lastSyncedAt && (new Date() - new Date(lastSyncedAt) > 24 * 60 * 60 * 1000) && (
-          <div className="ui-fs-sm ui-fw-bold" style={{ background: '#f39c12', color: 'white', padding: '8px', textAlign: 'center', width: '100%', position: 'absolute', top: 0, left: 0, zIndex: 'var(--z-overlay)' }}>
+          <div className={`ui-fs-sm ui-fw-bold ${s.outOfDate}`}>
             ⚠️ {t('sync.outOfDate') || 'Menu potentially out of date. Syncing...'}
           </div>
         )}
@@ -409,7 +410,7 @@ function Register() {
         <DiscountModal isDiscountModalOpen={isDiscountModalOpen} setIsDiscountModalOpen={setIsDiscountModalOpen} discountForm={discountForm} setDiscountForm={setDiscountForm} handleApplyDiscount={handleApplyDiscount} handleRemoveDiscount={handleRemoveDiscount} activeTicket={activeTicket} menuData={menuData} handleToggleManualRule={handleToggleManualRule} isAdvancedMode={posSettings?.isAdvancedMode} />
 
         {/* Hidden TicketImage for PNG Capture */}
-        <div style={{ position: 'absolute', top: '-9999px', left: '-9999px', pointerEvents: 'none' }}>
+        <div className={s.box}>
           {enrichedActiveTicket && (
             <TicketImage
               id="ticket-to-capture"

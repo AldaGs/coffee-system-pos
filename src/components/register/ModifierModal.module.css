@@ -1,0 +1,18 @@
+/* ModifierModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.heading {
+  text-transform: capitalize;
+}
+
+.boxTypeHere {
+  margin-bottom: 10px;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--sp-1);
+}
+
+.option {
+  margin: var(--sp-1);
+}
