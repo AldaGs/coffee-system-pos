@@ -118,8 +118,8 @@ function MenuHistoryPanel({ onAfterRestore }) {
             const label = meta.labelKey ? t(meta.labelKey) : v.reason;
             return (
               <li key={v.id} style={rowStyle}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <div className="ui-grow">
+                  <div className="ui-row ui-wrap ui-gap-3">
                     <span style={{ ...badgeStyle, background: meta.color }}>{label}</span>
                     <span style={timeStyle}>{relTime(v.created_at, t)}</span>
                   </div>
@@ -127,7 +127,7 @@ function MenuHistoryPanel({ onAfterRestore }) {
                     <div style={triggerStyle}>{v.trigger_op}</div>
                   )}
                 </div>
-                <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
+                <div className="ui-flex ui-gap-3 ui-shrink-0">
                   <button
                     onClick={() => handlePreview(v)}
                     className="ui-border" style={{ ...btnStyle, background: 'var(--bg-main)', color: 'var(--text-main)' }}
@@ -153,7 +153,7 @@ function MenuHistoryPanel({ onAfterRestore }) {
       {preview && (
         <div style={previewOverlay} onClick={() => setPreview(null)}>
           <div style={previewBox} onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <div className="ui-row ui-spread" style={{ marginBottom: 12 }}>
               <strong>{t('menuHistory.version')} #{preview.id} — {new Date(preview.created_at).toLocaleString()}</strong>
               <button onClick={() => setPreview(null)} style={closeBtn}><Icon icon="lucide:x" /></button>
             </div>

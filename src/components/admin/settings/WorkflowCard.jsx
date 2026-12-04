@@ -7,44 +7,37 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
   const { showAlert, showConfirm } = useDialog();
   return (
     <>
-    <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      <h3 style={{ margin: '0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+    <div className="ui-card ui-stack ui-gap-7">
+      <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0' }}>
         <Icon icon="lucide:users" style={{ color: 'var(--brand-color)' }} />
         {t('settings.workflow')}
       </h3>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>{t('settings.visibility')}</label>
+      <div className="ui-stack ui-gap-3">
+        <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.visibility')}</label>
         <select
           value={generalSettings.ticketVisibility || 'open'}
           onChange={(e) => setGeneralSettings({ ...generalSettings, ticketVisibility: e.target.value })}
-          className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+          className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
         >
           <option value="open">{t('settings.visibilityOpen')}</option>
           <option value="isolated">{t('settings.visibilityIsolated')}</option>
         </select>
-        <small style={{ color: 'var(--text-muted)' }}>{t('settings.visibilityDesc')}</small>
+        <small className="ui-text-muted">{t('settings.visibilityDesc')}</small>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="ui-stack ui-gap-3">
+        <label className="ui-row ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold">
           <Icon icon="lucide:zap" style={{ color: 'var(--brand-color)' }} />
           {t('settings.advancedMode')}
         </label>
         <button
           type="button"
           onClick={handleAdvancedModeToggle}
-          className="ui-border ui-r-md" style={{
+          className="ui-border ui-r-md ui-row ui-spread ui-text-main ui-fs-md ui-fw-bold ui-clickable" style={{
             width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
             padding: '14px 16px',
-            background: 'var(--bg-main)',
-            cursor: 'pointer',
-            color: 'var(--text-main)',
-            fontSize: '1rem',
-            fontWeight: 'bold'
+            background: 'var(--bg-main)'
           }}
         >
           <span>{isAdvancedOn ? 'ON' : 'OFF'}</span>
@@ -72,57 +65,57 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
             />
           </span>
         </button>
-        <small style={{ color: 'var(--text-muted)' }}>{t('settings.advancedModeDesc')}</small>
+        <small className="ui-text-muted">{t('settings.advancedModeDesc')}</small>
       </div>
 
       <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
           <Icon icon="lucide:monitor-play" style={{ color: 'var(--brand-color)' }} />
           {t('settings.kdsTitle')}
         </h3>
         
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="ui-stack ui-gap-4">
+          <label className="ui-row ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold">
             {t('settings.kdsEnable')}
           </label>
           <select
             value={generalSettings.kdsEnabled === true}
             onChange={(e) => setGeneralSettings({ ...generalSettings, kdsEnabled: e.target.value === 'true' })}
-            className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
           >
             <option value={false}>{t('settings.kdsOff')}</option>
             <option value={true}>{t('settings.kdsOn')}</option>
           </select>
-          <small style={{ color: 'var(--text-muted)' }}>{t('settings.kdsEnableHint')}</small>
+          <small className="ui-text-muted">{t('settings.kdsEnableHint')}</small>
 
           {generalSettings.kdsEnabled && (
             <>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem', marginTop: '12px' }}>{t('settings.kdsMode')}</label>
+              <label className="ui-text-main ui-fs-sm ui-fw-bold" style={{ marginTop: '12px' }}>{t('settings.kdsMode')}</label>
               <select
                 value={generalSettings.kdsMode || 'immediate'}
                 onChange={(e) => setGeneralSettings({ ...generalSettings, kdsMode: e.target.value })}
-                className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+                className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
               >
                 <option value="immediate">{t('settings.kdsImmediate')}</option>
                 <option value="manual">{t('settings.kdsManual')}</option>
               </select>
-              <small style={{ color: 'var(--text-muted)' }}>{t('settings.kdsModeHint')}</small>
+              <small className="ui-text-muted">{t('settings.kdsModeHint')}</small>
             </>
           )}
         </div>
       </div>
 
       <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
           <Icon icon="lucide:hash" style={{ color: 'var(--brand-color)' }} />
           {t('settings.orderNums')}
         </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>{t('settings.resetPolicy')}</label>
+        <div className="ui-stack ui-gap-4">
+          <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.resetPolicy')}</label>
           <select
             value={generalSettings.orderResetPolicy || 'daily'}
             onChange={(e) => setGeneralSettings({ ...generalSettings, orderResetPolicy: e.target.value })}
-            className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
           >
             <option value="never">{t('settings.resetNever')}</option>
             <option value="daily">{t('settings.resetDaily')}</option>
@@ -130,7 +123,7 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
             <option value="monthly">{t('settings.resetMonthly')}</option>
             <option value="yearly">{t('settings.resetYearly')}</option>
           </select>
-          <small style={{ color: 'var(--text-muted)' }}>{t('settings.resetFreqDesc')}</small>
+          <small className="ui-text-muted">{t('settings.resetFreqDesc')}</small>
 
           <button
             onClick={() => {
@@ -144,17 +137,11 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
                 }
               );
             }}
-            className="ui-r-md" style={{
+            className="ui-r-md ui-row ui-gap-3 ui-fs-sm ui-fw-bold ui-clickable" style={{
               padding: '12px 20px',
               background: 'transparent',
               color: '#e74c3c',
               border: '1px solid rgba(231, 76, 60, 0.3)',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              fontSize: '0.9rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
               width: 'fit-content',
               marginTop: '8px',
               transition: 'all 0.2s'
@@ -169,58 +156,58 @@ export function WorkflowCard({ generalSettings, handleAdvancedModeToggle, isAdva
       </div>
 
       <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
           <Icon icon="lucide:clipboard-check" style={{ color: 'var(--brand-color)' }} />
           {t('settings.shiftMgmt')}
         </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>{t('settings.enableCorte')}</label>
+        <div className="ui-stack ui-gap-3">
+          <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.enableCorte')}</label>
           <select
             value={generalSettings.enableCorte !== false}
             onChange={(e) => setGeneralSettings({ ...generalSettings, enableCorte: e.target.value === 'true' })}
-            className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
           >
             <option value={true}>{t('settings.corteYes')}</option>
             <option value={false}>{t('settings.corteNo')}</option>
           </select>
-          <small style={{ color: 'var(--text-muted)' }}>{t('settings.corteDesc')}</small>
+          <small className="ui-text-muted">{t('settings.corteDesc')}</small>
         </div>
       </div>
 
       <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
           <Icon icon="lucide:alert-circle" style={{ color: 'var(--brand-color)' }} />
           {t('settings.lowStockThreshold')}
         </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>{t('settings.lowStockThreshold')}</label>
+        <div className="ui-stack ui-gap-3">
+          <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.lowStockThreshold')}</label>
           <input
             type="number"
             min="0"
             value={generalSettings.lowStockThreshold !== undefined ? generalSettings.lowStockThreshold : 0}
             onChange={(e) => setGeneralSettings({ ...generalSettings, lowStockThreshold: parseInt(e.target.value) || 0 })}
-            className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }}
+            className="ui-border ui-r-md ui-text-main ui-fs-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
           />
-          <small style={{ color: 'var(--text-muted)' }}>{t('settings.lowStockThresholdDesc')}</small>
+          <small className="ui-text-muted">{t('settings.lowStockThresholdDesc')}</small>
         </div>
       </div>
 
       <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
-        <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 16px 0' }}>
           <Icon icon="lucide:printer" style={{ color: 'var(--brand-color)' }} />
           {t('settings.hardware')}
         </h3>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>{t('settings.printerSize')}</label>
+        <div className="ui-stack ui-gap-3">
+          <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.printerSize')}</label>
           <select
             value={generalSettings.printerSize || '80mm'}
             onChange={(e) => setGeneralSettings({ ...generalSettings, printerSize: e.target.value })}
-            className="ui-border ui-r-md" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', fontSize: '1rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+            className="ui-border ui-r-md ui-text-main ui-fs-md ui-clickable" style={{ width: '100%', boxSizing: 'border-box', padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
           >
             <option value="80mm">{t('settings.printer80')}</option>
             <option value="58mm">{t('settings.printer58')}</option>
           </select>
-          <small style={{ color: 'var(--text-muted)' }}>{t('settings.printerDesc')}</small>
+          <small className="ui-text-muted">{t('settings.printerDesc')}</small>
         </div>
       </div>
     </div>

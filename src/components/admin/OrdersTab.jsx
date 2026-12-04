@@ -80,17 +80,17 @@ function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeF
         </div>
       )}
 
-      <div className="admin-section-header" style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+      <div className="admin-section-header ui-row ui-spread ui-wrap ui-gap-6" style={{ marginBottom: '20px' }}>
         <div>
-          <h1 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: '800' }}>{t('orders.title')}{' '}<InfoTip text={t('pageInfo.orders')} section="orders" /></h1>
-          <p style={{ color: 'var(--text-muted)', margin: '4px 0 0 0', fontSize: '1.1rem' }}>{t('orders.subtitle')}</p>
+          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('orders.title')}{' '}<InfoTip text={t('pageInfo.orders')} section="orders" /></h1>
+          <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('orders.subtitle')}</p>
         </div>
         <OrdersFilters search={search} setSearch={setSearch} timeFilter={timeFilter} setTimeFilter={setTimeFilter} dateRange={dateRange} setDateRange={setDateRange} t={t} lang={lang} />
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="ui-stack ui-gap-4">
         {dexieSales.length > 0 && visibleSales.length === 0 && (
-          <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: '40px 0', fontWeight: 'bold' }}>
+          <p className="ui-text-muted ui-fw-bold" style={{ textAlign: 'center', padding: '40px 0' }}>
             {lang === 'es' ? `Sin resultados para "${search}"` : `No results for "${search}"`}
           </p>
         )}
@@ -109,7 +109,7 @@ function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeF
         {dexieSales.length === 0 && (
           <div className="ui-r-xl" style={{ padding: '80px 20px', textAlign: 'center', background: 'var(--bg-surface)', border: '1px dashed var(--border)' }}>
             <Icon icon="lucide:receipt" style={{ fontSize: '4rem', color: 'var(--text-muted)', opacity: 0.2, marginBottom: '20px' }} />
-            <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '1.2rem', fontWeight: 'bold' }}>
+            <p className="ui-text-muted ui-fs-lg ui-fw-bold" style={{ margin: 0 }}>
               {t('orders.noHistory')}
             </p>
           </div>

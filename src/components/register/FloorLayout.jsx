@@ -95,10 +95,10 @@ export default function FloorLayout({
 
   if (!floor) {
     return (
-      <main className="floor-layout" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 16px' }}>{actionBar}</div>
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 40 }}>
+      <main className="floor-layout ui-stack ui-grow" style={{ height: '100%', minHeight: 0 }}>
+        <div className="ui-flex" style={{ justifyContent: 'flex-end', padding: '10px 16px' }}>{actionBar}</div>
+        <div className="ui-center ui-flex-1">
+          <div className="ui-text-muted" style={{ textAlign: 'center', padding: 40 }}>
             <Icon icon="lucide:armchair" style={{ fontSize: '2.5rem', opacity: 0.4 }} />
             <p>{t('reg.tableNoFloor')}</p>
           </div>
@@ -108,11 +108,11 @@ export default function FloorLayout({
   }
 
   return (
-    <main className="floor-layout" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+    <main className="floor-layout ui-stack ui-grow" style={{ height: '100%', minHeight: 0 }}>
       {/* Header: zone tabs + legend + system toolbar */}
-      <div className="ui-sep-b" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', flexWrap: 'wrap' }}>
+      <div className="ui-sep-b ui-row ui-wrap ui-gap-4" style={{ padding: '10px 16px' }}>
         {floors.length > 1 && (
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div className="ui-flex ui-gap-2">
             {floors.map((f, i) => (
               <button key={f.id} onClick={() => setZoneIdx(i)}
                 className={`ui-btn ui-btn--pill${i === zoneIdx ? ' ui-btn--solid' : ''}`}
@@ -122,18 +122,18 @@ export default function FloorLayout({
             ))}
           </div>
         )}
-        <div style={{ display: 'flex', gap: 12 }}>
+        <div className="ui-flex ui-gap-4">
           <Legend label={t('reg.tableAvailable')} color={STATUS_STYLE.available.border} hollow />
           <Legend label={t('reg.tableSeated')} color={STATUS_STYLE.seated.bg} />
           <Legend label={t('reg.tableOrdered')} color={STATUS_STYLE.ordered.bg} />
         </div>
-        <div style={{ flex: 1 }} />
+        <div className="ui-flex-1" />
         {actionBar}
       </div>
 
       {/* Floor canvas — percentage-positioned tables against the authored size.
           The board is sized in JS (board.w/h) to preserve the floor's aspect. */}
-      <div ref={boardAreaRef} style={{ flex: 1, minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, overflow: 'hidden' }}>
+      <div ref={boardAreaRef} className="ui-center ui-flex-1" style={{ minHeight: 360, padding: 20, overflow: 'hidden' }}>
         <div style={{ position: 'relative', width: board.w, height: board.h,
           background: 'var(--bg-card)', boxShadow: 'inset 0 0 0 1px var(--border)' }} className="ui-r-lg">
           {tables.map(tb => {
@@ -145,28 +145,33 @@ export default function FloorLayout({
             return (
               <button key={tb.id} type="button" onClick={() => onSelectTable(tb)}
                 title={tb.name || `#${tb.number}`}
-                style={{
+                className="ui-stack ui-gap-1 ui-fw-heavy ui-clickable" style={{
                   position: 'absolute',
-                  left: `${(tb.x / size.w) * 100}%`, top: `${(tb.y / size.h) * 100}%`,
-                  width: `${(tb.w / size.w) * 100}%`, height: `${(tb.h / size.h) * 100}%`,
+                  left: `${(tb.x / size.w) * 100}%`,
+                  top: `${(tb.y / size.h) * 100}%`,
+                  width: `${(tb.w / size.w) * 100}%`,
+                  height: `${(tb.h / size.h) * 100}%`,
                   transform: tb.rotation ? `rotate(${tb.rotation}deg)` : undefined,
-                  background: st.bg, color: st.text,
+                  background: st.bg,
+                  color: st.text,
                   border: `1.5px solid ${st.border}`,
                   borderRadius: isRound ? '50%' : 'var(--r-md)',
                   boxShadow: status === 'available' ? 'none' : '0 2px 8px rgba(0,0,0,0.18)',
-                  cursor: 'pointer', display: 'flex', flexDirection: 'column',
-                  alignItems: 'center', justifyContent: 'center', gap: 3, padding: 4,
-                  fontWeight: 800, lineHeight: 1.05, overflow: 'hidden',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: 4,
+                  lineHeight: 1.05,
+                  overflow: 'hidden'
                 }}>
-                <span style={{ fontSize: 'clamp(1.05rem, 2.4vw, 1.7rem)', fontWeight: 900 }}>{tb.number || '?'}</span>
-                {tb.name && <span style={{ fontSize: 'clamp(0.7rem, 1.2vw, 0.92rem)', fontWeight: 700, opacity: 0.95 }}>{tb.name}</span>}
+                <span className="ui-fw-heavy" style={{ fontSize: 'clamp(1.05rem, 2.4vw, 1.7rem)' }}>{tb.number || '?'}</span>
+                {tb.name && <span className="ui-fw-bold" style={{ fontSize: 'clamp(0.7rem, 1.2vw, 0.92rem)', opacity: 0.95 }}>{tb.name}</span>}
                 {list.length > 0 ? (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 'clamp(0.72rem, 1.3vw, 0.95rem)', fontWeight: 700 }}>
+                  <span className="ui-row ui-gap-2 ui-fw-bold" style={{ fontSize: 'clamp(0.72rem, 1.3vw, 0.95rem)' }}>
                     <Icon icon="lucide:receipt-text" /> {list.length}
                     <Icon icon="lucide:shopping-cart" style={{ marginLeft: 2 }} /> {itemCount}
                   </span>
                 ) : (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 'clamp(0.78rem, 1.4vw, 1rem)', fontWeight: 700 }}>
+                  <span className="ui-row ui-gap-2 ui-fw-bold" style={{ fontSize: 'clamp(0.78rem, 1.4vw, 1rem)' }}>
                     <Icon icon="lucide:users" /> {tb.seats}
                   </span>
                 )}
@@ -181,7 +186,7 @@ export default function FloorLayout({
 
 function Legend({ label, color, hollow }) {
   return (
-    <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-main)' }}>
+    <span className="ui-row ui-gap-2 ui-text-main ui-fs-xs ui-fw-bold">
       <span className="ui-r-xs" style={{ width: 14, height: 14, background: hollow ? 'transparent' : color, border: `var(--stroke-strong) solid ${color}` }} />
       {label}
     </span>

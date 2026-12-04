@@ -64,55 +64,44 @@ function QueueSection({ icon, title, items, summarize, onDiscardOne, onDiscardAl
   if (!items || items.length === 0) return null;
   return (
     <div style={{ marginBottom: '20px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <h4 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div className="ui-row ui-spread" style={{ marginBottom: '10px' }}>
+        <h4 className="ui-row ui-gap-3 ui-text-main" style={{ margin: 0 }}>
           <Icon icon={icon} style={{ color: '#e67e22' }} />
-          {title} <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>({items.length})</span>
+          {title} <span className="ui-text-muted ui-fw-bold">({items.length})</span>
         </h4>
         <button
           onClick={onDiscardAll}
           disabled={disabled}
-          className="ui-r-sm" style={{
+          className="ui-r-sm ui-fs-sm ui-fw-bold" style={{
             padding: '8px 12px',
             border: '1px solid #e74c3c',
             background: 'transparent',
             color: '#e74c3c',
             cursor: disabled ? 'not-allowed' : 'pointer',
-            opacity: disabled ? 0.5 : 1,
-            fontWeight: 700,
-            fontSize: '0.85rem'
+            opacity: disabled ? 0.5 : 1
           }}
         >
           {t('pendingSync.clearAll')}
         </button>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div className="ui-stack ui-gap-3">
         {items.map((it, idx) => (
-          <div key={it.id ?? it.local_id ?? idx} className="ui-border ui-r-md" style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
+          <div key={it.id ?? it.local_id ?? idx} className="ui-border ui-r-md ui-row ui-spread ui-gap-4" style={{
             padding: '12px 14px',
-            background: 'var(--bg-main)',
-            gap: '12px'
+            background: 'var(--bg-main)'
           }}>
-            <span style={{ flex: 1, fontSize: '0.88rem', color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={summarize(it)}>
+            <span className="ui-flex-1 ui-text-main ui-fs-sm" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={summarize(it)}>
               {summarize(it)}
             </span>
             <button
               onClick={() => onDiscardOne(it, idx)}
               disabled={disabled}
-              className="ui-r-sm ui-border" style={{
+              className="ui-r-sm ui-border ui-row ui-gap-2 ui-fs-sm ui-fw-bold" style={{
                 padding: '6px 10px',
                 background: 'transparent',
                 color: '#e74c3c',
                 cursor: disabled ? 'not-allowed' : 'pointer',
-                opacity: disabled ? 0.5 : 1,
-                fontWeight: 700,
-                fontSize: '0.8rem',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px'
+                opacity: disabled ? 0.5 : 1
               }}
               aria-label={t('pendingSync.discard')}
             >
@@ -289,28 +278,26 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
   // --- Card chrome ---
   return (
     <div className="ui-border" style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: 'var(--admin-card-radius, 18px)', marginTop: '32px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      <div className="ui-flex ui-spread ui-wrap ui-gap-5" style={{ alignItems: 'flex-start', marginBottom: '16px' }}>
         <div>
-          <h2 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.4rem' }}>
+          <h2 className="ui-row ui-gap-4 ui-text-main ui-fs-xl" style={{ margin: 0 }}>
             <Icon icon="lucide:cloud-off" style={{ color: '#e74c3c' }} />
             {t('pendingSync.title')}
           </h2>
-          <p style={{ margin: '4px 0 0 0', color: 'var(--text-muted)', fontSize: '0.95rem' }}>
+          <p className="ui-text-muted ui-fs-md" style={{ margin: '4px 0 0 0' }}>
             {t('pendingSync.subtitle')}
           </p>
         </div>
-        <div className="ui-r-md" style={{ background: totalCount === 0 ? 'rgba(39,174,96,0.10)' : 'rgba(231,76,60,0.10)', color: totalCount === 0 ? '#27ae60' : '#e74c3c', padding: '10px 14px', fontWeight: 800 }}>
+        <div className="ui-r-md ui-fw-heavy" style={{ background: totalCount === 0 ? 'rgba(39,174,96,0.10)' : 'rgba(231,76,60,0.10)', color: totalCount === 0 ? '#27ae60' : '#e74c3c', padding: '10px 14px' }}>
           {totalCount} {t('pendingSync.queued')}
         </div>
       </div>
 
-      <div className="ui-r-md" style={{
+      <div className="ui-r-md ui-text-main ui-fs-sm" style={{
         padding: '12px 14px',
         background: isOnline && hasSession ? 'rgba(39,174,96,0.08)' : 'rgba(231,76,60,0.08)',
         border: `1px solid ${isOnline && hasSession ? '#27ae60' : '#e74c3c'}`,
-        marginBottom: '20px',
-        fontSize: '0.9rem',
-        color: 'var(--text-main)'
+        marginBottom: '20px'
       }}>
         {isOnline && hasSession
           ? t('pendingSync.statusReady')
@@ -320,31 +307,27 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
       {!isUnlocked ? (
         <div className="ui-r-md ui-border ui-sep--dashed" style={{ textAlign: 'center', padding: '24px 16px', background: 'var(--bg-main)' }}>
           <Icon icon="lucide:lock" style={{ fontSize: '2rem', color: 'var(--text-muted)' }} />
-          <p style={{ color: 'var(--text-muted)', margin: '12px 0 16px 0' }}>{t('pendingSync.lockedDesc')}</p>
+          <p className="ui-text-muted" style={{ margin: '12px 0 16px 0' }}>{t('pendingSync.lockedDesc')}</p>
           <button
             onClick={() => { setPinInput(''); setPinError(false); setPinModalOpen(true); }}
-            className="ui-r-md" style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 700 }}
+            className="ui-r-md ui-fw-bold ui-clickable" style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none' }}
           >
             <Icon icon="lucide:unlock" /> {t('pendingSync.unlock')}
           </button>
         </div>
       ) : (
         <>
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+          <div className="ui-flex ui-wrap ui-gap-4" style={{ marginBottom: '20px' }}>
             <button
               onClick={handleTrySync}
               disabled={busy || !isOnline || !hasSession || totalCount === 0}
-              className="ui-r-md" style={{
+              className="ui-r-md ui-row ui-gap-3 ui-fw-bold" style={{
                 padding: '12px 16px',
                 border: 'none',
                 background: '#2980b9',
                 color: 'white',
                 cursor: (busy || !isOnline || !hasSession || totalCount === 0) ? 'not-allowed' : 'pointer',
-                opacity: (busy || !isOnline || !hasSession || totalCount === 0) ? 0.55 : 1,
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
+                opacity: (busy || !isOnline || !hasSession || totalCount === 0) ? 0.55 : 1
               }}
             >
               <Icon icon={busy ? 'lucide:loader-2' : 'lucide:refresh-cw'} className={busy ? 'spin' : ''} />
@@ -352,14 +335,14 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
             </button>
             <button
               onClick={() => setIsUnlocked(false)}
-              className="ui-r-md ui-border" style={{ padding: '12px 14px', background: 'transparent', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 700 }}
+              className="ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px 14px', background: 'transparent' }}
             >
               <Icon icon="lucide:lock" /> {t('pendingSync.relock')}
             </button>
           </div>
 
           {totalCount === 0 ? (
-            <p style={{ color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', padding: '20px 0' }}>
+            <p className="ui-text-muted" style={{ fontStyle: 'italic', textAlign: 'center', padding: '20px 0' }}>
               {t('pendingSync.empty')}
             </p>
           ) : (

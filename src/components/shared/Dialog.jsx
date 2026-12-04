@@ -39,13 +39,13 @@ function Dialog({ uiDialog, closeDialog }) {
             }}
             onPointerDownOutside={(event) => event.preventDefault()}
           >
-            <div style={{ fontSize: '3.5rem', marginBottom: '10px', color: 'var(--brand-color)' }} aria-hidden="true">
+            <div className="ui-text-brand" style={{ fontSize: '3.5rem', marginBottom: '10px' }} aria-hidden="true">
               {uiDialog.type === 'alert' && <Icon icon="lucide:alert-circle" />}
               {uiDialog.type === 'prompt' && <Icon icon="lucide:plus-circle" />}
               {uiDialog.type === 'confirm' && <Icon icon="lucide:alert-triangle" />}
             </div>
-            <DialogPrimitive.Title asChild><h2 style={{ color: 'var(--text-main)', marginBottom: '16px', marginTop: 0 }}>{uiDialog.title}</h2></DialogPrimitive.Title>
-            <DialogPrimitive.Description asChild><p style={{ fontSize: '1.1rem', marginBottom: uiDialog.type === 'prompt' ? '16px' : '24px', color: 'var(--text-muted)', whiteSpace: 'pre-wrap' }}>{uiDialog.message}</p></DialogPrimitive.Description>
+            <DialogPrimitive.Title asChild><h2 className="ui-text-main" style={{ marginBottom: '16px', marginTop: 0 }}>{uiDialog.title}</h2></DialogPrimitive.Title>
+            <DialogPrimitive.Description asChild><p className="ui-text-muted ui-fs-lg" style={{ marginBottom: uiDialog.type === 'prompt' ? '16px' : '24px', whiteSpace: 'pre-wrap' }}>{uiDialog.message}</p></DialogPrimitive.Description>
 
 
             {uiDialog.type === 'prompt' && (
@@ -65,18 +65,18 @@ function Dialog({ uiDialog, closeDialog }) {
                   }
                 }}
                 onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); handleConfirm(); } }}
-                className="ui-r-sm ui-border" style={{ width: '100%', padding: '14px', fontSize: '1.4rem', fontWeight: 'bold', textAlign: uiDialog.inputMode === 'decimal' ? 'center' : 'left', background: 'var(--bg-main)', color: 'var(--text-main)', marginBottom: '24px', outline: 'none' }}
+                className="ui-r-sm ui-border ui-text-main ui-fs-xl ui-fw-bold" style={{ width: '100%', padding: '14px', textAlign: uiDialog.inputMode === 'decimal' ? 'center' : 'left', background: 'var(--bg-main)', marginBottom: '24px', outline: 'none' }}
                 placeholder={uiDialog.inputMode === 'decimal' ? '0.00' : '...'}
               />
             )}
 
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+            <div className="ui-flex ui-gap-4" style={{ justifyContent: 'center' }}>
               {(uiDialog.type === 'confirm' || uiDialog.type === 'prompt') && (
-                <button onClick={closeDialog} className="ui-r-sm" style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem' }}>
+                <button onClick={closeDialog} className="ui-r-sm ui-flex-1 ui-text-main ui-fs-md ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'transparent', border: '1px solid var(--border)' }}>
                   {uiDialog.cancelText || 'Cancel'}
                 </button>
               )}
-              <button onClick={handleConfirm} className="ui-r-sm" style={{ flex: 1, padding: '14px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem' }}>
+              <button onClick={handleConfirm} className="ui-r-sm ui-flex-1 ui-fs-md ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'var(--brand-color)', color: 'white', border: 'none' }}>
                 {uiDialog.type === 'alert' ? 'OK' : uiDialog.confirmText || 'Confirm'}
               </button>
             </div>

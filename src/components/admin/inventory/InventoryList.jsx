@@ -13,17 +13,17 @@ export function LowStockAlert({ returnToItemId, setActiveView, setAuditingItem, 
   if (lowItems.length === 0) return null;
   return (
     <div className="ui-r-card" style={{ background: 'rgba(231, 76, 60, 0.06)', border: '1px solid rgba(231, 76, 60, 0.25)', padding: '16px 20px', marginBottom: '24px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px', color: '#c0392b', fontWeight: 800 }}>
+      <div className="ui-row ui-gap-4 ui-fw-heavy" style={{ marginBottom: '12px', color: '#c0392b' }}>
         <Icon icon="lucide:alert-triangle" style={{ fontSize: '1.3rem' }} />
         {t('inv.reorderAlertTitle')} · {lowItems.length}
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+      <div className="ui-flex ui-wrap ui-gap-3">
         {lowItems.map(item => (
           <button
             key={item.id}
             onClick={() => { returnToItemId.current = item.id; setRestockingItem({ ...item, qtyBought: '', totalPaid: '', paymentSource: 'caja', madeDate: todayStr(), receivedDate: todayStr() }); setEditingItem(null); setAuditingItem(null); setActiveView('list'); }}
             title={t('inv.restock')}
-            className="ui-r-xl" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 14px', background: 'var(--bg-surface)', border: '1px solid rgba(231, 76, 60, 0.3)', cursor: 'pointer', color: 'var(--text-main)', fontWeight: 'bold', fontSize: '0.9rem' }}
+            className="ui-r-xl ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold ui-clickable" style={{ display: 'inline-flex', alignItems: 'center', padding: '8px 14px', background: 'var(--bg-surface)', border: '1px solid rgba(231, 76, 60, 0.3)' }}
           >
             <Icon icon="lucide:package-plus" style={{ color: '#27ae60' }} />
             {item.name}
@@ -51,12 +51,12 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
             {
               key: 'name', label: t('inv.thName'),
               // The ref lets an edit/restock panel scroll its row back into view on close.
-              render: (_, row) => <span ref={(el) => { if (el) rowRefs.current.set(row.item.id, el); else rowRefs.current.delete(row.item.id); }} style={{ fontWeight: 700, scrollMarginTop: '16px', scrollMarginBottom: '16px' }}>{row.name}</span>,
+              render: (_, row) => <span ref={(el) => { if (el) rowRefs.current.set(row.item.id, el); else rowRefs.current.delete(row.item.id); }} className="ui-fw-bold" style={{ scrollMarginTop: '16px', scrollMarginBottom: '16px' }}>{row.name}</span>,
             },
             {
               key: 'current_stock', label: t('inv.thStock'), numeric: false,
               render: (_, { item }) => (
-                <div className="ui-r-xl" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: isLowStock(item) ? 'rgba(231, 76, 60, 0.1)' : 'rgba(46, 204, 113, 0.1)', color: isLowStock(item) ? '#e74c3c' : '#27ae60', fontWeight: 'bold', fontSize: '0.95rem' }} title={Number(item.reorder_point) > 0 ? `${t('inv.reorderPoint')}: ${item.reorder_point} ${item.unit}` : undefined}>
+                <div className="ui-r-xl ui-gap-3 ui-fs-md ui-fw-bold" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 12px', background: isLowStock(item) ? 'rgba(231, 76, 60, 0.1)' : 'rgba(46, 204, 113, 0.1)', color: isLowStock(item) ? '#e74c3c' : '#27ae60' }} title={Number(item.reorder_point) > 0 ? `${t('inv.reorderPoint')}: ${item.reorder_point} ${item.unit}` : undefined}>
                   <Icon icon={isLowStock(item) ? 'lucide:alert-circle' : 'lucide:check-circle'} />
                   {item.current_stock} {item.unit}
                 </div>
@@ -65,7 +65,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
             {
               key: 'unit_cost', label: t('inv.thCost'), numeric: false,
               render: (_, { item }) => (
-                <span style={{ color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+                <span className="ui-text-muted" style={{ fontFamily: 'monospace' }}>
                   {formatMillicentsForDisplay(item.unit_cost || 0)} / {item.unit}
                 </span>
               ),
@@ -84,7 +84,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
                     title={t('inv.thActions')}
                     aria-haspopup="menu"
                     aria-expanded={menuOpenId === item.id}
-                    className="ui-border ui-r-md" style={{ padding: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex' }}
+                    className="ui-border ui-r-md ui-flex ui-text-main ui-clickable" style={{ padding: '10px', background: 'var(--bg-main)' }}
                   >
                     <Icon icon="lucide:more-vertical" style={{ fontSize: '1.2rem' }} />
                   </button>

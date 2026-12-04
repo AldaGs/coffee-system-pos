@@ -158,7 +158,7 @@ export default function PinMap({ pin, address, onPin, s, areas = [], lang = 'es'
 
   return (
     <div>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+      <div className="ui-flex ui-wrap ui-gap-3" style={{ marginBottom: 8 }}>
         <button type="button" style={btn} onClick={search}>{s.pinSearch}</button>
         <button type="button" style={{ ...btn, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={locate}>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /><path d="M12 1v4M12 19v4M1 12h4M19 12h4" /></svg>
@@ -168,16 +168,16 @@ export default function PinMap({ pin, address, onPin, s, areas = [], lang = 'es'
         <button type="button" style={btn} aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? s.pinReduce : s.pinExpand}</button>
       </div>
       <div ref={el} className="ui-r-md" style={{ height: expanded ? 'min(65dvh, 600px)' : 220, border: '1px solid #ddd', zIndex: 0 }} />
-      {coverage.length > 0 && <div style={{ marginTop: 8, display: 'grid', gap: 6 }}>
+      {coverage.length > 0 && <div className="ui-gap-2" style={{ marginTop: 8, display: 'grid' }}>
         <small style={{ color: '#555' }}>{s.zoneCostInfo}</small>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {coverage.map((area, index) => <span key={area.id || index} className="ui-r-xs" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 7px', border: '1px solid #ddd', fontSize: '0.8rem' }}>
+        <div className="ui-flex ui-wrap ui-gap-3">
+          {coverage.map((area, index) => <span key={area.id || index} className="ui-r-xs ui-gap-2 ui-fs-sm" style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 7px', border: '1px solid #ddd' }}>
             <span aria-hidden="true" className="ui-r-xxs" style={{ width: 10, height: 10, background: area.color }} />
             {area.name}: {formatForDisplay(area.feeCents, lang)}
           </span>)}
         </div>
       </div>}
-      <div style={{ fontSize: '0.8rem', color: '#777', marginTop: 4 }}>{msg || s.pinHint}</div>
+      <div className="ui-fs-sm" style={{ color: '#777', marginTop: 4 }}>{msg || s.pinHint}</div>
     </div>
   );
 }

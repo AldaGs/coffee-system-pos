@@ -65,7 +65,7 @@ export default function ConnectionStatusPill({ onClick, hideWhenHealthy = true, 
         {pending > 0 && state !== 'online' && (
           <span
             aria-hidden="true"
-            className="ui-r-pill" style={{
+            className="ui-r-pill ui-fw-heavy" style={{
               position: 'absolute',
               top: '-4px',
               right: '-4px',
@@ -78,7 +78,6 @@ export default function ConnectionStatusPill({ onClick, hideWhenHealthy = true, 
               background: v.fg,
               color: '#fff',
               fontSize: '0.62rem',
-              fontWeight: 800,
               lineHeight: 1,
               boxShadow: '0 0 0 2px var(--bg, #fff)'
             }}

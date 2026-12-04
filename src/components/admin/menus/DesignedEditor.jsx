@@ -22,30 +22,30 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
     } catch (err) { showAlert?.('Error', err.message); }
   }
   return (
-    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+    <div className="ui-sep-t ui-stack ui-gap-5" style={{ padding: 18, background: 'var(--bg-main)' }}>
+      <label className="ui-row ui-gap-4 ui-clickable">
         <input
           type="checkbox" className="switch"
           checked={data.hide_out_of_stock === true}
           onChange={e => patch({ hide_out_of_stock: e.target.checked })}
         />
-        <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+        <span className="ui-text-main ui-fs-sm">
           {t('menusTab.hideOos')}
-          <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
+          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
             {t('menusTab.hideOosLiveHint')}
           </span>
         </span>
       </label>
 
-      <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+      <label className="ui-row ui-gap-4 ui-clickable">
         <input
           type="checkbox" className="switch"
           checked={data.show_modifiers !== false}
           onChange={e => patch({ show_modifiers: e.target.checked })}
         />
-        <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+        <span className="ui-text-main ui-fs-sm">
           Mostrar modificadores
-          <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
+          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
             (opciones bajo cada producto)
           </span>
         </span>
@@ -80,24 +80,19 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
   }
 
   return (
-    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div className="ui-sep-t ui-stack ui-gap-5" style={{ padding: 18, background: 'var(--bg-main)' }}>
       <div>
-        <p style={{ margin: '0 0 8px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.template')}</p>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.template')}</p>
+        <div className="ui-flex ui-wrap ui-gap-3">
           {[
             { id: 'list',       label: t('menusTab.tplList'),       icon: 'lucide:align-justify' },
             { id: 'cards',      label: t('menusTab.tplCards'),      icon: 'lucide:layout-grid' },
             { id: 'chalkboard', label: t('menusTab.tplChalkboard'), icon: 'lucide:square-pen' }
           ].map(tpl => (
-            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className="ui-r-md ui-border" style={{
+            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className="ui-r-md ui-border ui-row ui-gap-2 ui-fw-heavy ui-clickable" style={{
               padding: '10px 14px',
               background: template === tpl.id ? 'var(--brand-color)' : 'var(--bg-surface)',
-              color: template === tpl.id ? 'white' : 'var(--text-main)',
-              cursor: 'pointer',
-              fontWeight: 800,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6
+              color: template === tpl.id ? 'white' : 'var(--text-main)'
             }}>
               <Icon icon={tpl.icon} />{tpl.label}
             </button>
@@ -106,35 +101,29 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
       </div>
 
       <div>
-        <p style={{ margin: '0 0 8px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.categories')}</p>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <button onClick={toggleAll} className="ui-r-pill ui-border" style={{
+        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.categories')}</p>
+        <div className="ui-flex ui-wrap ui-gap-2">
+          <button onClick={toggleAll} className="ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable" style={{
             padding: '6px 12px',
             background: all ? 'var(--brand-color)' : 'var(--bg-surface)',
-            color: all ? 'white' : 'var(--text-main)',
-            cursor: 'pointer',
-            fontWeight: 700,
-            fontSize: '0.8rem'
+            color: all ? 'white' : 'var(--text-main)'
           }}>{t('menusTab.allCategories')}</button>
           {categoryNames.map(name => {
             const on = !all && selected.includes(name);
             return (
-              <button key={name} onClick={() => toggleCategory(name)} className="ui-r-pill ui-border" style={{
+              <button key={name} onClick={() => toggleCategory(name)} className="ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable" style={{
                 padding: '6px 12px',
                 background: on ? 'var(--brand-color)' : 'var(--bg-surface)',
-                color: on ? 'white' : 'var(--text-main)',
-                cursor: 'pointer',
-                fontWeight: 700,
-                fontSize: '0.8rem'
+                color: on ? 'white' : 'var(--text-main)'
               }}>{name}</button>
             );
           })}
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.accentColor')}</p>
-        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className="ui-border ui-r-sm" style={{ width: 40, height: 32, background: 'transparent', cursor: 'pointer' }} />
+      <div className="ui-row ui-gap-4">
+        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.accentColor')}</p>
+        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className="ui-border ui-r-sm ui-clickable" style={{ width: 40, height: 32, background: 'transparent' }} />
         {accent && (
           <button onClick={() => applyAccent('')} style={{ ...btnSecondary, padding: '6px 12px', fontSize: '0.8rem' }}>
             {t('menusTab.useBrandDefault')}
@@ -142,44 +131,44 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
         )}
       </div>
 
-      <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+      <label className="ui-row ui-gap-4 ui-clickable">
         <input
           type="checkbox" className="switch"
           checked={data.hide_out_of_stock !== false}
           onChange={e => patch({ hide_out_of_stock: e.target.checked })}
         />
-        <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+        <span className="ui-text-main ui-fs-sm">
           {t('menusTab.hideOos')}
-          <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
+          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
             {t('menusTab.hideOosHint')}
           </span>
         </span>
       </label>
 
-      <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+      <label className="ui-row ui-gap-4 ui-clickable">
         <input
           type="checkbox" className="switch"
           checked={data.show_modifiers !== false}
           onChange={e => patch({ show_modifiers: e.target.checked })}
         />
-        <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+        <span className="ui-text-main ui-fs-sm">
           Mostrar modificadores
-          <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
+          <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
             (opciones bajo cada producto)
           </span>
         </span>
       </label>
 
       {template === 'list' && (
-        <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
+        <label className="ui-row ui-gap-4 ui-clickable">
           <input
             type="checkbox" className="switch"
             checked={data.list_show_images === true}
             onChange={e => patch({ list_show_images: e.target.checked })}
           />
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <span className="ui-text-main ui-fs-sm">
             {t('menusTab.showImages')}
-            <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginLeft: 4 }}>
+            <span className="ui-text-muted ui-fw-regular" style={{ marginLeft: 4 }}>
               {t('menusTab.showImagesHint')}
             </span>
           </span>
@@ -247,10 +236,10 @@ function CanvasBetaToggle({ menu, data, onChange, showAlert, onOpenCanvas, templ
   const templateLabel = TEMPLATE_LABEL[template] || TEMPLATE_LABEL.list;
 
   return (
-    <div className="ui-sep-t ui-sep--dashed" style={{ paddingTop: 14, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-      <div style={{ flex: 1, minWidth: 220 }}>
-        <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.canvasTitle')}</p>
-        <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+    <div className="ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4" style={{ paddingTop: 14 }}>
+      <div className="ui-flex-1" style={{ minWidth: 220 }}>
+        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.canvasTitle')}</p>
+        <p className="ui-text-muted ui-fs-xs" style={{ margin: '4px 0 0' }}>
           {hasDoc
             ? t('menusTab.canvasActiveDesc')
             : t('menusTab.canvasSeedDesc').replace('{template}', templateLabel)}

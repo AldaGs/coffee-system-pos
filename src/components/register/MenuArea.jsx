@@ -12,7 +12,7 @@ function MenuArea({
 
   return (
     <main className="menu-area">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', position: 'relative' }}>
+      <div className="ui-row ui-spread" style={{ marginBottom: '16px', position: 'relative' }}>
         <h2 style={{ margin: 0 }}>{activeCategory}</h2>
         <RegisterActionBar
           isMobileMenuOpen={isMobileMenuOpen}

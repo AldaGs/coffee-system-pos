@@ -35,8 +35,8 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
     >
         {presetRules.length > 0 && (
           <div style={{ marginBottom: '20px' }}>
-            <div style={{ fontSize: '0.75rem', fontWeight: '900', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>{t('discModal.presetsTitle')}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <div className="ui-text-muted ui-fs-xs ui-fw-heavy" style={{ letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '10px' }}>{t('discModal.presetsTitle')}</div>
+            <div className="ui-flex ui-wrap ui-gap-3">
               {presetRules.map(rule => {
                 const on = activatedIds.includes(rule.id);
                 const amountLabel = rule.kind === 'buyXgetY'
@@ -56,45 +56,45 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
 
         {isAdvancedMode && (
           <div style={{ marginBottom: '20px' }}>
-            <div style={{ fontSize: '0.75rem', fontWeight: '900', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>{t('discModal.couponTitle')}</div>
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="ui-text-muted ui-fs-xs ui-fw-heavy" style={{ letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: '10px' }}>{t('discModal.couponTitle')}</div>
+            <div className="ui-flex ui-gap-3">
               <input
                 type="text"
                 value={codeInput}
                 onChange={(e) => { setCodeInput(e.target.value); setCodeError(false); }}
                 onKeyDown={(e) => { if (e.key === 'Enter') applyCode(); }}
                 placeholder={t('discModal.couponPlaceholder')}
-                className={`ui-input${codeError ? ' is-invalid' : ''}`} style={{ flex: 1, width: 'auto', fontWeight: 'bold', textTransform: 'uppercase' }}
+                className={`ui-input${codeError ? ' is-invalid' : ''} ui-flex-1 ui-fw-bold`} style={{ width: 'auto', textTransform: 'uppercase' }}
               />
-              <button onClick={applyCode} className="ui-btn ui-btn--solid tone-purple" style={{ padding: '12px 18px', fontSize: '1rem' }}>{t('discModal.couponApply')}</button>
+              <button onClick={applyCode} className="ui-btn ui-btn--solid tone-purple ui-fs-md" style={{ padding: '12px 18px' }}>{t('discModal.couponApply')}</button>
             </div>
-            {codeError && <div style={{ color: '#e74c3c', fontSize: '0.8rem', marginTop: '6px', fontWeight: 'bold' }}>{t('discModal.couponInvalid')}</div>}
+            {codeError && <div className="ui-fs-sm ui-fw-bold" style={{ color: '#e74c3c', marginTop: '6px' }}>{t('discModal.couponInvalid')}</div>}
             {activatedIds.map(id => allRules.find(r => r.id === id && r.code)).filter(Boolean).map(r => (
-              <div key={r.id} className="ui-pill ui-pill--solid tone-purple" style={{ gap: '6px', marginTop: '8px', marginRight: '8px', padding: '6px 10px', fontSize: '0.85rem' }}>
+              <div key={r.id} className="ui-pill ui-pill--solid tone-purple ui-gap-2 ui-fs-sm" style={{ marginTop: '8px', marginRight: '8px', padding: '6px 10px' }}>
                 {r.name}
-                <button onClick={() => handleToggleManualRule(r)} aria-label={t('common.close')} className="ui-icon-btn" style={{ color: 'white', fontSize: '1rem' }}>✕</button>
+                <button onClick={() => handleToggleManualRule(r)} aria-label={t('common.close')} className="ui-icon-btn ui-fs-md" style={{ color: 'white' }}>✕</button>
               </div>
             ))}
           </div>
         )}
 
-        <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+        <div className="ui-flex ui-gap-4" style={{ marginBottom: '20px' }}>
           <button 
             onClick={() => setDiscountForm({ ...discountForm, type: 'percentage' })} 
-            className={`ui-btn tone-purple${discountForm.type === 'percentage' ? ' ui-btn--soft' : ''}`} style={{ flex: 1, padding: '12px', fontSize: '1rem' }}
+            className={`ui-btn tone-purple${discountForm.type === 'percentage' ? ' ui-btn--soft' : ''} ui-flex-1 ui-fs-md`} style={{ padding: '12px' }}
           >
             {t('discModal.perc')}
           </button>
           <button 
             onClick={() => setDiscountForm({ ...discountForm, type: 'flat' })} 
-            className={`ui-btn tone-purple${discountForm.type === 'flat' ? ' ui-btn--soft' : ''}`} style={{ flex: 1, padding: '12px', fontSize: '1rem' }}
+            className={`ui-btn tone-purple${discountForm.type === 'flat' ? ' ui-btn--soft' : ''} ui-flex-1 ui-fs-md`} style={{ padding: '12px' }}
           >
             {t('discModal.flat')}
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>
+        <div className="ui-stack ui-gap-3" style={{ marginBottom: '24px' }}>
+          <label className="ui-text-main ui-fw-bold">
             {discountForm.type === 'percentage' ? t('discModal.labelPerc') : t('discModal.labelFlat')}
           </label>
           <input
@@ -117,9 +117,9 @@ function DiscountModal({ isDiscountModalOpen, setIsDiscountModalOpen, discountFo
           />
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div className="ui-flex ui-gap-4">
           {activeTicket?.discount && (
-            <button onClick={handleRemoveDiscount} className="ui-btn ui-btn--lg ui-btn--outline tone-danger" style={{ flex: 1 }}>
+            <button onClick={handleRemoveDiscount} className="ui-btn ui-btn--lg ui-btn--outline tone-danger ui-flex-1">
               {t('discModal.btnRemove')}
             </button>
           )}

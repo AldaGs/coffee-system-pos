@@ -64,29 +64,25 @@ function GeneralSettingsTab({
           is long. Negative margins + matching padding let the background span
           .admin-main's 40px padding, so content scrolls under it cleanly. */}
       <div
-        className="admin-section-header settings-sticky-header"
+        className="admin-section-header settings-sticky-header ui-flex ui-spread ui-wrap ui-gap-6"
         style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: '20px',
-          flexWrap: 'wrap',
+          alignItems: 'flex-end'
         }}
       >
         <div>
-          <h1 style={{ color: 'var(--text-main)', fontSize: '2rem', marginBottom: '8px', fontWeight: '800' }}>{t('settings.title')}{' '}<InfoTip text={t('pageInfo.settings')} section="settings" /></h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>{t('settings.subtitle')}</p>
+          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ marginBottom: '8px' }}>{t('settings.title')}{' '}<InfoTip text={t('pageInfo.settings')} section="settings" /></h1>
+          <p className="ui-text-muted ui-fs-lg">{t('settings.subtitle')}</p>
         </div>
-        <button onClick={handleSaveGeneralSettings} className="ui-r-lg" style={{ flexShrink: 0, padding: '14px 28px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
+        <button onClick={handleSaveGeneralSettings} className="ui-r-lg ui-center ui-gap-4 ui-shrink-0 ui-fs-md ui-fw-bold ui-clickable" style={{ padding: '14px 28px', background: 'var(--brand-color)', color: 'white', border: 'none', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
           <Icon icon="lucide:save" />
           {t('settings.btnSave')}
         </button>
       </div>
 
-      <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '32px', alignItems: 'start' }}>
+      <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', alignItems: 'start' }}>
 
         {/* --- LEFT COLUMN: CORE SETTINGS --- */}
-        <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="ui-card ui-stack ui-gap-7">
 
           <StoreIdentitySection brandColorInput={brandColorInput} brandColorInvalid={brandColorInvalid} commitBrandColor={commitBrandColor} generalSettings={generalSettings} setBrandColorInput={setBrandColorInput} setBrandColorInvalid={setBrandColorInvalid} setGeneralSettings={setGeneralSettings} />
 
@@ -98,7 +94,7 @@ function GeneralSettingsTab({
         </div>
 
         {/* --- RIGHT COLUMN: WORKFLOW & HARDWARE --- */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        <div className="ui-stack ui-gap-8">
 
           <WorkflowCard generalSettings={generalSettings} handleAdvancedModeToggle={handleAdvancedModeToggle} isAdvancedOn={isAdvancedOn} setGeneralSettings={setGeneralSettings} />
 
@@ -110,7 +106,7 @@ function GeneralSettingsTab({
       </div>
 
       {!isLocalMode() && (
-        <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '32px', alignItems: 'start', marginTop: '32px' }}>
+        <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', alignItems: 'start', marginTop: '32px' }}>
           <ClipCard input={integrationInput} showAlert={showAlert} />
           <AlertsCard input={integrationInput} showAlert={showAlert} />
         </div>

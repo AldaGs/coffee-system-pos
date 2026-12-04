@@ -8,22 +8,22 @@ export function DeviceCard({ handleLayoutModeChange, layoutMode }) {
   return (
     <>
     {/* --- DEVICE SETTINGS (LOCAL-ONLY, NOT SYNCED) --- */}
-    <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="ui-card ui-stack ui-gap-6">
       <div>
-        <h3 style={{ margin: '0 0 6px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ margin: '0 0 6px 0' }}>
           <Icon icon="lucide:smartphone" style={{ color: 'var(--brand-color)' }} />
           {t('settings.deviceTitle')}
         </h3>
-        <small style={{ color: 'var(--text-muted)', display: 'block', lineHeight: 1.4 }}>
+        <small className="ui-text-muted" style={{ display: 'block', lineHeight: 1.4 }}>
           {t('settings.deviceDesc')}
         </small>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>{t('settings.layoutMode')}</label>
-        <small style={{ color: 'var(--text-muted)', marginTop: '-4px' }}>{t('settings.layoutModeDesc')}</small>
+      <div className="ui-stack ui-gap-4">
+        <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.layoutMode')}</label>
+        <small className="ui-text-muted" style={{ marginTop: '-4px' }}>{t('settings.layoutModeDesc')}</small>
 
-        <div role="radiogroup" aria-label={t('settings.layoutMode')} style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
+        <div role="radiogroup" aria-label={t('settings.layoutMode')} className="ui-stack ui-gap-4" style={{ marginTop: '4px' }}>
           {[
             { value: 'cafe', icon: 'lucide:zap', label: t('settings.layoutCafe'), desc: t('settings.layoutCafeDesc') },
             { value: 'orders', icon: 'lucide:layout-list', label: t('settings.layoutOrders'), desc: t('settings.layoutOrdersDesc') },
@@ -33,12 +33,9 @@ export function DeviceCard({ handleLayoutModeChange, layoutMode }) {
             return (
               <label
                 key={opt.value}
-                className="ui-r-md" style={{
-                  display: 'flex',
+                className="ui-r-md ui-flex ui-gap-5 ui-clickable" style={{
                   alignItems: 'flex-start',
-                  gap: '14px',
                   padding: '14px',
-                  cursor: 'pointer',
                   background: 'var(--bg-main)',
                   border: selected ? '1px solid var(--brand-color)' : '1px solid var(--border)',
                   boxShadow: selected ? '0 0 0 1px var(--brand-color)' : 'none',
@@ -51,21 +48,21 @@ export function DeviceCard({ handleLayoutModeChange, layoutMode }) {
                   value={opt.value}
                   checked={selected}
                   onChange={() => handleLayoutModeChange(opt.value)}
-                  style={{ width: '20px', height: '20px', accentColor: 'var(--brand-color)', flexShrink: 0, marginTop: '2px' }}
+                  className="ui-shrink-0" style={{ width: '20px', height: '20px', accentColor: 'var(--brand-color)', marginTop: '2px' }}
                 />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div className="ui-grow">
+                  <div className="ui-row ui-gap-3 ui-text-main ui-fs-md ui-fw-heavy">
                     <Icon icon={opt.icon} style={{ color: 'var(--brand-color)' }} />
                     {opt.label}
                   </div>
-                  <div style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: '2px', lineHeight: 1.4 }}>{opt.desc}</div>
+                  <div className="ui-text-muted ui-fs-sm" style={{ marginTop: '2px', lineHeight: 1.4 }}>{opt.desc}</div>
                 </div>
               </label>
             );
           })}
         </div>
 
-        <small style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+        <small className="ui-row ui-gap-2 ui-text-muted" style={{ marginTop: '2px' }}>
           <Icon icon="lucide:hard-drive" style={{ fontSize: '0.95rem' }} />
           {t('settings.layoutLocalNote')}
         </small>
@@ -80,7 +77,7 @@ export function AccountCard() {
   return (
     <>
     {/* --- BOTTOM ACTIONS --- (Save moved to the sticky header above) */}
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="ui-stack ui-gap-6">
       {isLocalMode() ? (
         /* Local mode: no cloud connection to disconnect. Offer the upgrade
            to a free cloud backup instead. */
@@ -89,23 +86,23 @@ export function AccountCard() {
           padding: '24px',
           backgroundColor: 'rgba(52, 152, 219, 0.06)'
         }}>
-          <h3 style={{ marginTop: 0, color: 'var(--text-main)', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <h3 className="ui-row ui-gap-3 ui-text-main ui-fs-lg" style={{ marginTop: 0 }}>
             <Icon icon="lucide:cloud-upload" style={{ color: '#3498db' }} />
             {t('settings.cloudBackupTitle')}
           </h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '20px', lineHeight: '1.4' }}>
+          <p className="ui-text-muted ui-fs-sm" style={{ marginBottom: '20px', lineHeight: '1.4' }}>
             {t('settings.cloudBackupDesc')}
           </p>
           <button
             onClick={beginCloudUpgrade}
-            className="ui-r-md" style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+            className="ui-r-md ui-center ui-gap-3 ui-fw-heavy ui-clickable" style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none' }}
           >
             <Icon icon="lucide:cloud-upload" />
             {t('settings.cloudBackupBtn')}
           </button>
           <button
             onClick={() => { window.location.href = '/upgrade-guide'; }}
-            style={{ width: '100%', marginTop: '10px', padding: '10px', background: 'transparent', color: 'var(--text-muted)', border: 'none', cursor: 'pointer', fontSize: '0.85rem', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+            className="ui-text-muted ui-fs-sm ui-clickable" style={{ width: '100%', marginTop: '10px', padding: '10px', background: 'transparent', border: 'none', textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
             {t('settings.cloudBackupHow')}
           </button>
@@ -116,11 +113,11 @@ export function AccountCard() {
           padding: '24px',
           backgroundColor: 'rgba(231, 76, 60, 0.05)'
         }}>
-          <h3 style={{ marginTop: 0, color: '#d63031', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <h3 className="ui-row ui-gap-3 ui-fs-lg" style={{ marginTop: 0, color: '#d63031' }}>
             <Icon icon="lucide:alert-triangle" />
             {t('settings.dangerZone')}
           </h3>
-          <p style={{ color: '#d63031', fontSize: '0.85rem', marginBottom: '20px', lineHeight: '1.4' }}>
+          <p className="ui-fs-sm" style={{ color: '#d63031', marginBottom: '20px', lineHeight: '1.4' }}>
             {t('settings.disconnectDesc')}
           </p>
 

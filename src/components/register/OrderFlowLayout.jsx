@@ -117,7 +117,7 @@ function OrderFlowLayout({
   const floorBtn = tableScope ? (
     <button type="button" onClick={onBackToFloor}
       aria-label={t('reg.backToFloor')} title={t('reg.backToFloor')}
-      className="ui-btn ui-btn--solid ui-btn--pill" style={{ gap: 4, padding: '8px 14px', fontSize: '0.85rem', flexShrink: 0 }}>
+      className="ui-btn ui-btn--solid ui-btn--pill ui-gap-1 ui-shrink-0 ui-fs-sm" style={{ padding: '8px 14px' }}>
       <Icon icon="lucide:layout-grid" /> {t('reg.backToFloor')}
     </button>
   ) : null;
@@ -127,21 +127,21 @@ function OrderFlowLayout({
       {/* --- LEFT: ACTIVE TICKETS (30%) --- */}
       <section className={`order-flow-pane order-flow-tickets ${ticketsHidden}`}>
         <div className="order-flow-tickets-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+          <div className="ui-row ui-gap-3" style={{ minWidth: 0 }}>
             {tableScope && (
               <button type="button" onClick={onBackToFloor}
                 aria-label={t('reg.backToFloor')} title={t('reg.backToFloor')}
-                className="ui-btn ui-btn--solid ui-btn--pill" style={{ gap: 4, padding: '6px 12px', fontSize: '0.85rem', flexShrink: 0 }}>
+                className="ui-btn ui-btn--solid ui-btn--pill ui-gap-1 ui-shrink-0 ui-fs-sm" style={{ padding: '6px 12px' }}>
                 <Icon icon="lucide:arrow-left" /> {t('reg.backToFloor')}
               </button>
             )}
-            <h2 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <h2 className="ui-text-main ui-fs-lg" style={{ margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {tableScope
                 ? `${t('admin.tables')} ${tableScope.number}${tableScope.name ? ` · ${tableScope.name}` : ''}`
                 : t('register.activeTicketsTitle')}
             </h2>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="ui-row ui-gap-3">
             <button type="button" className="order-flow-new-btn" onClick={startNewTicket}>
               <Icon icon="lucide:plus" />
               {t('register.newTicketShort')}

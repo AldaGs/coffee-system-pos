@@ -232,15 +232,15 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', flexWrap: 'wrap', gap: '20px' }}>
+      <div className="admin-section-header ui-row ui-spread ui-wrap ui-gap-6" style={{ marginBottom: '40px' }}>
         <div>
-          <h1 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: '800' }}>{t('analytics.title')}{' '}<InfoTip text={t('pageInfo.analytics')} section="analytics" /></h1>
-          <p style={{ color: 'var(--text-muted)', margin: '4px 0 0 0', fontSize: '1.1rem' }}>{t('analytics.subtitle')}</p>
+          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('analytics.title')}{' '}<InfoTip text={t('pageInfo.analytics')} section="analytics" /></h1>
+          <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('analytics.subtitle')}</p>
         </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="ui-row ui-wrap ui-gap-4">
           <div style={{ position: 'relative' }}>
             <Icon icon="lucide:calendar" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
-            <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="ui-r-md ui-border" style={{ padding: '12px 16px 12px 38px', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer', appearance: 'none' }}>
+            <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px 16px 12px 38px', background: 'var(--bg-surface)', outline: 'none', appearance: 'none' }}>
               <option value="today">{t('analytics.filterToday')}</option>
               <option value="week">{t('analytics.filterWeek')}</option>
               <option value="month">{t('analytics.filterMonth')}</option>
@@ -252,9 +252,9 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           </div>
 
           {timeFilter === 'custom' && (
-            <div className="fade-in ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg-main)', padding: '6px 12px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <label style={{ fontSize: '0.70rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('analytics.dateStart')}</label>
+            <div className="fade-in ui-r-md ui-border ui-row ui-gap-4" style={{ background: 'var(--bg-main)', padding: '6px 12px' }}>
+              <div className="ui-stack ui-gap-1">
+                <label className="ui-text-muted ui-fs-xs ui-fw-bold">{t('analytics.dateStart')}</label>
                 <input
                   type="date"
                   value={dateRange?.start || ''}
@@ -268,25 +268,25 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                     }
                     setDateRange({ start: newStart, end: newEnd });
                   }}
-                  className="ui-r-sm ui-border" style={{ padding: '6px 10px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+                  className="ui-r-sm ui-border ui-text-main" style={{ padding: '6px 10px', background: 'var(--bg-surface)', outline: 'none' }}
                 />
               </div>
-              <span style={{ fontWeight: 'bold', color: 'var(--text-muted)', marginTop: '14px' }}>—</span>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <label style={{ fontSize: '0.70rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('analytics.dateEnd')}</label>
+              <span className="ui-text-muted ui-fw-bold" style={{ marginTop: '14px' }}>—</span>
+              <div className="ui-stack ui-gap-1">
+                <label className="ui-text-muted ui-fs-xs ui-fw-bold">{t('analytics.dateEnd')}</label>
                 <input
                   type="date"
                   value={dateRange?.end || ''}
                   min={dateRange?.start || ''} // BULLETPROOF: Native browser lock
                   max={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setDateRange({ ...dateRange, end: e.target.value })}
-                  className="ui-r-sm ui-border" style={{ padding: '6px 10px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+                  className="ui-r-sm ui-border ui-text-main" style={{ padding: '6px 10px', background: 'var(--bg-surface)', outline: 'none' }}
                 />
               </div>
             </div>
           )}
 
-          <button onClick={handleDownloadCSV} className="ui-r-md" style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
+          <button onClick={handleDownloadCSV} className="ui-r-md ui-row ui-gap-3 ui-fw-bold ui-clickable" style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
             <Icon icon="lucide:download" />
             {t('analytics.exportCSV')}
           </button>
@@ -297,27 +297,27 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
       <SalesTrends filteredSales={filteredSales} allSales={allSales} />
 
       {/* --- ROW 1: MENU HEALTH --- */}
-      <h3 style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', fontSize: '1.2rem' }}>
+      <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ marginBottom: '20px' }}>
         <Icon icon="lucide:bar-chart-3" style={{ color: 'var(--brand-color)' }} />
         {t('analytics.menuHealth')}
       </h3>
-      <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+      <div className="admin-grid-responsive ui-gap-7" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', marginBottom: '40px' }}>
         <div className="ui-card ui-card--accent" style={{ '--accent': '#3498db' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.grossRevenue')} {tip('grossRevenue')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.grossRevenue')} {tip('grossRevenue')}</h3>
             <Icon icon="lucide:trending-up" style={{ color: '#3498db', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: 'var(--text-main)', letterSpacing: '-1px' }}>{formatForDisplay(totalRevenue)}</p>
+          <p className="ui-text-main ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', letterSpacing: '-1px' }}>{formatForDisplay(totalRevenue)}</p>
         </div>
 
         <div className="ui-card ui-card--accent" style={{ '--accent': '#e67e22' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.cogs')} {tip('cogs')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.cogs')} {tip('cogs')}</h3>
             <Icon icon="lucide:shopping-bag" style={{ color: '#e67e22', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#e67e22', letterSpacing: '-1px' }}>-{formatForDisplay(totalCOGS)}</p>
+          <p className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#e67e22', letterSpacing: '-1px' }}>-{formatForDisplay(totalCOGS)}</p>
           {untrackedItemCount > 0 && (
-            <div className="ui-r-sm" style={{ marginTop: '12px', padding: '8px 12px', background: 'rgba(243, 156, 18, 0.1)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', color: '#b9770e' }}>
+            <div className="ui-r-sm ui-row ui-gap-3 ui-fs-xs" style={{ marginTop: '12px', padding: '8px 12px', background: 'rgba(243, 156, 18, 0.1)', color: '#b9770e' }}>
               <Icon icon="lucide:alert-triangle" style={{ flexShrink: 0 }} />
               <span>{t('analytics.untrackedWarning').replace('{count}', untrackedItemCount)}</span>
             </div>
@@ -325,64 +325,64 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         <div className="ui-card ui-card--accent" style={{ '--accent': '#2ecc71' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.grossProfit')} {tip('grossProfit')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.grossProfit')} {tip('grossProfit')}</h3>
             <Icon icon="lucide:badge-dollar-sign" style={{ color: '#2ecc71', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#2ecc71', letterSpacing: '-1px' }}>{formatForDisplay(trueGrossProfit)}</p>
+          <p className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#2ecc71', letterSpacing: '-1px' }}>{formatForDisplay(trueGrossProfit)}</p>
         </div>
       </div>
 
       {/* --- ROW 2: BUSINESS HEALTHCARE --- */}
-      <h3 style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', fontSize: '1.2rem' }}>
+      <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ marginBottom: '20px' }}>
         <Icon icon="lucide:activity" style={{ color: 'var(--brand-color)' }} />
         {t('analytics.bizHealth')}
       </h3>
-      <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+      <div className="admin-grid-responsive ui-gap-7" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', marginBottom: '40px' }}>
         <div className="ui-card ui-card--accent" style={{ '--accent': '#e74c3c' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.wastage')} {tip('wastage')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.wastage')} {tip('wastage')}</h3>
             <Icon icon="lucide:trash-2" style={{ color: '#e74c3c', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#e74c3c', letterSpacing: '-1px' }}>-{formatForDisplay(totalWastage)}</p>
+          <p className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#e74c3c', letterSpacing: '-1px' }}>-{formatForDisplay(totalWastage)}</p>
         </div>
 
         <div className="ui-card ui-card--accent" style={{ '--accent': '#f39c12' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.expenses')} {tip('expenses')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.expenses')} {tip('expenses')}</h3>
             <Icon icon="lucide:receipt" style={{ color: '#f39c12', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#f39c12', letterSpacing: '-1px' }}>-{formatForDisplay(totalExpenses)}</p>
+          <p className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#f39c12', letterSpacing: '-1px' }}>-{formatForDisplay(totalExpenses)}</p>
         </div>
 
         <div className="ui-card ui-card--accent" style={{ '--accent': '#27ae60' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.netProfit')} {tip('netProfit')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.netProfit')} {tip('netProfit')}</h3>
             <Icon icon="lucide:rocket" style={{ color: '#27ae60', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#27ae60', letterSpacing: '-1px' }}>{formatForDisplay(trueNetProfit)}</p>
+          <p className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#27ae60', letterSpacing: '-1px' }}>{formatForDisplay(trueNetProfit)}</p>
         </div>
 
         {/* --- TIPS CARD --- */}
         <div className="ui-card ui-card--accent" style={{ '--accent': '#8e44ad' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.tips')} {tip('tips')}</h3>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
+            <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 8px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.tips')} {tip('tips')}</h3>
             <Icon icon="lucide:heart-handshake" style={{ color: '#8e44ad', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#8e44ad', letterSpacing: '-1px' }}>{formatForDisplay(totalTips)}</p>
+          <p className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#8e44ad', letterSpacing: '-1px' }}>{formatForDisplay(totalTips)}</p>
         </div>
 
         {/* --- TIPS PAYABLE (LIABILITY) CARD --- */}
         <div className="ui-card ui-card--accent" style={{ '--accent': '#16a085' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
             <div>
-              <h3 style={{ margin: '0 0 4px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.tipsPayable')} {tip('tipsPayable')}</h3>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('analytics.tipsPayableDesc')}</span>
+              <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.tipsPayable')} {tip('tipsPayable')}</h3>
+              <span className="ui-text-muted ui-fs-xs">{t('analytics.tipsPayableDesc')}</span>
             </div>
             <Icon icon="lucide:wallet" style={{ color: '#16a085', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: '8px 0 0 0', fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: tipsPayable.balance < 0 ? '#e74c3c' : '#16a085', letterSpacing: '-1px' }}>{formatForDisplay(tipsPayable.balance)}</p>
-          <div style={{ display: 'flex', gap: 12, marginTop: 8, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+          <p className="ui-fw-heavy" style={{ margin: '8px 0 0 0', fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: tipsPayable.balance < 0 ? '#e74c3c' : '#16a085', letterSpacing: '-1px' }}>{formatForDisplay(tipsPayable.balance)}</p>
+          <div className="ui-flex ui-gap-4 ui-text-muted ui-fs-xs" style={{ marginTop: 8 }}>
             <span>{t('analytics.tipsAccrued')}: <b>{formatForDisplay(tipsPayable.accrued)}</b></span>
             <span>{t('analytics.tipsPaidOut')}: <b>{formatForDisplay(tipsPayable.paid)}</b></span>
           </div>
@@ -390,35 +390,35 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* --- INVENTORY ASSET VALUE CARD --- */}
         <div className="ui-card ui-card--accent" style={{ '--accent': '#9b59b6' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div className="ui-flex ui-spread" style={{ alignItems: 'flex-start' }}>
             <div>
-              <h3 style={{ margin: '0 0 4px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.invValue')} {tip('invValue')}</h3>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('analytics.invValueDesc')}</span>
+              <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('analytics.invValue')} {tip('invValue')}</h3>
+              <span className="ui-text-muted ui-fs-xs">{t('analytics.invValueDesc')}</span>
             </div>
             <Icon icon="lucide:boxes" style={{ color: '#9b59b6', fontSize: '1.5rem' }} />
           </div>
-          <p style={{ margin: '8px 0 0 0', fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#9b59b6', letterSpacing: '-1px' }}>{formatForDisplay(totalInventoryValue)}</p>
+          <p className="ui-fw-heavy" style={{ margin: '8px 0 0 0', fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', color: '#9b59b6', letterSpacing: '-1px' }}>{formatForDisplay(totalInventoryValue)}</p>
         </div>
       </div>
 
-      <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '32px' }}>
+      <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))' }}>
         {/* TOP ITEMS */}
         <div className="ui-card">
-          <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
+          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
             <Icon icon="lucide:award" style={{ color: 'var(--brand-color)' }} />
             {t('analytics.topItems')}
           </h3>
-          {topItemsArray.length === 0 ? (<p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noSales')}</p>) : (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {topItemsArray.length === 0 ? (<p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noSales')}</p>) : (
+            <ul className="ui-stack ui-gap-4" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {topItemsArray.map(([itemName, count], index) => (
-                <li key={itemName} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span className="ui-r-md" style={{ height: '32px', width: '32px', background: index === 0 ? '#f1c40f' : 'var(--border)', color: index === 0 ? 'white' : 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.9rem' }}>
+                <li key={itemName} className="ui-r-lg ui-border ui-row ui-spread" style={{ padding: '16px', background: 'var(--bg-main)' }}>
+                  <div className="ui-row ui-gap-4">
+                    <span className="ui-r-md ui-center ui-fs-sm ui-fw-bold" style={{ height: '32px', width: '32px', background: index === 0 ? '#f1c40f' : 'var(--border)', color: index === 0 ? 'white' : 'var(--text-muted)' }}>
                       {index + 1}
                     </span>
-                    <span style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1.1rem' }}>{itemName}</span>
+                    <span className="ui-text-main ui-fs-lg ui-fw-bold">{itemName}</span>
                   </div>
-                  <span className="ui-r-md" style={{ fontWeight: '800', background: 'var(--brand-color)', padding: '6px 14px', color: 'white', fontSize: '0.9rem' }}>
+                  <span className="ui-r-md ui-fs-sm ui-fw-heavy" style={{ background: 'var(--brand-color)', padding: '6px 14px', color: 'white' }}>
                     {count} {t('analytics.sold')}
                   </span>
                 </li>
@@ -429,25 +429,25 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* TEAM PERFORMANCE */}
         <div className="ui-card">
-          <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
+          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
             <Icon icon="lucide:users-2" style={{ color: 'var(--brand-color)' }} />
             {t('analytics.teamPerf')}
           </h3>
-          {filteredSales.length === 0 ? (<p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noCashier')}</p>) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {filteredSales.length === 0 ? (<p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noCashier')}</p>) : (
+            <div className="ui-stack ui-gap-5">
               {teamPerformance.map(([name, data]) => (
-                <div key={name} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <div className="ui-r-lg" style={{ height: '48px', width: '48px', background: 'var(--brand-color)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.2rem', boxShadow: '0 4px 10px rgba(52, 152, 219, 0.2)' }}>
+                <div key={name} className="ui-r-lg ui-border ui-row ui-spread" style={{ padding: '16px', background: 'var(--bg-main)' }}>
+                  <div className="ui-row ui-gap-5">
+                    <div className="ui-r-lg ui-center ui-fs-lg ui-fw-heavy" style={{ height: '48px', width: '48px', background: 'var(--brand-color)', color: 'white', boxShadow: '0 4px 10px rgba(52, 152, 219, 0.2)' }}>
                       {name.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <div style={{ fontWeight: '800', color: 'var(--text-main)', fontSize: '1.1rem' }}>{name}</div>
-                      <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{data.tickets} {t('analytics.tickets')}</div>
+                      <div className="ui-text-main ui-fs-lg ui-fw-heavy">{name}</div>
+                      <div className="ui-text-muted ui-fs-sm">{data.tickets} {t('analytics.tickets')}</div>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.3rem', fontWeight: '900', color: '#27ae60' }}>{formatForDisplay(data.sales)}</div>
+                    <div className="ui-fs-lg ui-fw-heavy" style={{ color: '#27ae60' }}>{formatForDisplay(data.sales)}</div>
                   </div>
                 </div>
               ))}
@@ -457,7 +457,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* SALES BY PAYMENT METHOD — reconciliation aid */}
         <div className="ui-card">
-          <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
+          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
             <Icon icon="lucide:wallet-cards" style={{ color: '#16a085' }} />
             {t('analytics.salesByMethod')}
             {tip('salesByMethod')}
@@ -471,29 +471,29 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
             ];
             const total = rows.reduce((s, r) => s + (salesByMethod[r.key]?.amount || 0), 0);
             if (total === 0) {
-              return <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noMethodData')}</p>;
+              return <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noMethodData')}</p>;
             }
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="ui-stack ui-gap-4">
                 {rows.map(r => {
                   const amount = salesByMethod[r.key]?.amount || 0;
                   const count = salesByMethod[r.key]?.count || 0;
                   const pct = total > 0 ? (amount / total) * 100 : 0;
                   return (
                     <div key={r.key} className="ui-r-lg ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          <div className="ui-r-md" style={{ height: '40px', width: '40px', background: r.color, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div className="ui-row ui-spread" style={{ marginBottom: '10px' }}>
+                        <div className="ui-row ui-gap-4">
+                          <div className="ui-r-md ui-center" style={{ height: '40px', width: '40px', background: r.color, color: 'white' }}>
                             <Icon icon={r.icon} style={{ fontSize: '1.2rem' }} />
                           </div>
                           <div>
-                            <div style={{ fontWeight: '800', color: 'var(--text-main)' }}>{r.label}</div>
-                            <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{count} {t('analytics.tickets')}</div>
+                            <div className="ui-text-main ui-fw-heavy">{r.label}</div>
+                            <div className="ui-text-muted ui-fs-sm">{count} {t('analytics.tickets')}</div>
                           </div>
                         </div>
                         <div style={{ textAlign: 'right' }}>
-                          <div style={{ fontSize: '1.2rem', fontWeight: '900', color: r.color }}>{formatForDisplay(amount)}</div>
-                          <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{pct.toFixed(1)}%</div>
+                          <div className="ui-fs-lg ui-fw-heavy" style={{ color: r.color }}>{formatForDisplay(amount)}</div>
+                          <div className="ui-text-muted ui-fs-sm">{pct.toFixed(1)}%</div>
                         </div>
                       </div>
                       <div className="ui-r-pill" style={{ height: '6px', background: 'var(--border)', overflow: 'hidden' }}>
@@ -509,22 +509,22 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* COGS BY PRODUCT */}
         <div className="ui-card">
-          <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
+          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
             <Icon icon="lucide:shopping-bag" style={{ color: '#e67e22' }} />
             {t('analytics.cogsByProduct')}
             {tip('cogsByProduct')}
           </h3>
           {cogsByProduct.length === 0 ? (
-            <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noCogsData')}</p>
+            <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noCogsData')}</p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="ui-stack ui-gap-4">
               {cogsByProduct.map(([productName, data]) => (
-                <div key={productName} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                    <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{productName}</span>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{data.qty} {t('analytics.sold')}</span>
+                <div key={productName} className="ui-r-lg ui-border ui-row ui-spread" style={{ padding: '16px', background: 'var(--bg-main)' }}>
+                  <div className="ui-stack ui-gap-1">
+                    <span className="ui-text-main ui-fw-bold">{productName}</span>
+                    <span className="ui-text-muted ui-fs-sm">{data.qty} {t('analytics.sold')}</span>
                   </div>
-                  <span style={{ fontWeight: '800', color: '#e67e22' }}>-{formatForDisplay(data.cogs)}</span>
+                  <span className="ui-fw-heavy" style={{ color: '#e67e22' }}>-{formatForDisplay(data.cogs)}</span>
                 </div>
               ))}
             </div>
@@ -533,18 +533,18 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* EXPENSES BY CATEGORY */}
         <div className="ui-card">
-          <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
+          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
             <Icon icon="lucide:layers" style={{ color: '#9b59b6' }} />
             {t('analytics.expensesByCategory')}
           </h3>
           {Object.keys(expensesByCategory).length === 0 ? (
-            <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noExpenses')}</p>
+            <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noExpenses')}</p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="ui-stack ui-gap-4">
               {Object.entries(expensesByCategory).sort((a, b) => b[1] - a[1]).map(([category, amount]) => (
-                <div key={category} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
-                  <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{category}</span>
-                  <span style={{ fontWeight: '800', color: '#f39c12' }}>{formatForDisplay(amount)}</span>
+                <div key={category} className="ui-r-lg ui-border ui-row ui-spread" style={{ padding: '16px', background: 'var(--bg-main)' }}>
+                  <span className="ui-text-main ui-fw-bold">{category}</span>
+                  <span className="ui-fw-heavy" style={{ color: '#f39c12' }}>{formatForDisplay(amount)}</span>
                 </div>
               ))}
             </div>
@@ -553,36 +553,36 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* PROMO PERFORMANCE */}
         <div className="ui-card">
-          <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
+          <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
             <Icon icon="lucide:badge-percent" style={{ color: '#8e44ad' }} />
             {t('analytics.promoTitle')}
             {tip('promo')}
           </h3>
           {(promoPerformance.rules.length === 0 && promoPerformance.manualTotal === 0) ? (
-            <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noPromoData')}</p>
+            <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noPromoData')}</p>
           ) : (
             <>
-              <div className="ui-r-lg" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', marginBottom: '16px', background: 'rgba(142, 68, 173, 0.06)', border: '1px solid rgba(142, 68, 173, 0.2)' }}>
-                <span style={{ fontWeight: '800', color: 'var(--text-main)' }}>{t('analytics.promoTotalGiven')}</span>
-                <span style={{ fontSize: '1.3rem', fontWeight: '900', color: '#8e44ad' }}>-{formatForDisplay(promoPerformance.totalGiven)}</span>
+              <div className="ui-r-lg ui-row ui-spread" style={{ padding: '16px', marginBottom: '16px', background: 'rgba(142, 68, 173, 0.06)', border: '1px solid rgba(142, 68, 173, 0.2)' }}>
+                <span className="ui-text-main ui-fw-heavy">{t('analytics.promoTotalGiven')}</span>
+                <span className="ui-fs-lg ui-fw-heavy" style={{ color: '#8e44ad' }}>-{formatForDisplay(promoPerformance.totalGiven)}</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="ui-stack ui-gap-4">
                 {promoPerformance.rules.map((r) => (
-                  <div key={r.name} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{r.name}</span>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{r.count} {t('analytics.promoRedemptions')}</span>
+                  <div key={r.name} className="ui-r-lg ui-border ui-row ui-spread" style={{ padding: '16px', background: 'var(--bg-main)' }}>
+                    <div className="ui-stack ui-gap-1">
+                      <span className="ui-text-main ui-fw-bold">{r.name}</span>
+                      <span className="ui-text-muted ui-fs-sm">{r.count} {t('analytics.promoRedemptions')}</span>
                     </div>
-                    <span style={{ fontWeight: '800', color: '#8e44ad' }}>-{formatForDisplay(r.amount)}</span>
+                    <span className="ui-fw-heavy" style={{ color: '#8e44ad' }}>-{formatForDisplay(r.amount)}</span>
                   </div>
                 ))}
                 {promoPerformance.manualTotal > 0 && (
-                  <div className="ui-r-lg ui-border ui-sep--dashed" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('analytics.promoManual')}</span>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{promoPerformance.manualCount} {t('analytics.promoRedemptions')}</span>
+                  <div className="ui-r-lg ui-border ui-sep--dashed ui-row ui-spread" style={{ padding: '16px', background: 'var(--bg-main)' }}>
+                    <div className="ui-stack ui-gap-1">
+                      <span className="ui-text-main ui-fw-bold">{t('analytics.promoManual')}</span>
+                      <span className="ui-text-muted ui-fs-sm">{promoPerformance.manualCount} {t('analytics.promoRedemptions')}</span>
                     </div>
-                    <span style={{ fontWeight: '800', color: '#e74c3c' }}>-{formatForDisplay(promoPerformance.manualTotal)}</span>
+                    <span className="ui-fw-heavy" style={{ color: '#e74c3c' }}>-{formatForDisplay(promoPerformance.manualTotal)}</span>
                   </div>
                 )}
               </div>

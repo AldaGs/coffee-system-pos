@@ -62,26 +62,24 @@ export default function RecipeCostCalculator() {
   const fmt = (n) => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 2 });
 
   return (
-    <div style={{
+    <div className="ui-stack" style={{
       minHeight: '100dvh',
       backgroundColor: 'var(--bg-main, #f4f6f8)',
       fontFamily: 'var(--font-main, system-ui)',
       color: 'var(--text-main, #111827)',
-      display: 'flex',
-      flexDirection: 'column',
-      overflow: 'auto',
+      overflow: 'auto'
     }}>
       {/* NAV */}
-      <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '20px 5%', alignItems: 'center', backgroundColor: 'var(--bg-surface, white)', borderBottom: '1px solid var(--border, #e5e7eb)', position: 'sticky', top: 0, zIndex: 10 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <nav className="ui-row ui-spread" style={{ padding: '20px 5%', backgroundColor: 'var(--bg-surface, white)', borderBottom: '1px solid var(--border, #e5e7eb)', position: 'sticky', top: 0, zIndex: 10 }}>
+        <div className="ui-row ui-gap-4">
           <img src="/icon.svg" alt="tinypos" className="ui-r-md" style={{ width: '40px', height: '40px' }} />
-          <span style={{ fontSize: '1.3rem', fontWeight: '900', color: 'var(--text-main)', letterSpacing: '-0.5px' }}>tinypos</span>
-          <span style={{ color: 'var(--text-muted)', fontWeight: '300', fontSize: '1.4rem' }}>/</span>
-          <span style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-muted)' }}>Calculadora de Recetas</span>
+          <span className="ui-text-main ui-fs-lg ui-fw-heavy" style={{ letterSpacing: '-0.5px' }}>tinypos</span>
+          <span className="ui-text-muted ui-fs-xl" style={{ fontWeight: '300' }}>/</span>
+          <span className="ui-text-muted ui-fs-md ui-fw-bold">Calculadora de Recetas</span>
         </div>
         <a
           href="/"
-          className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-muted)', textDecoration: 'none', fontWeight: '600', fontSize: '0.95rem', padding: '8px 16px', transition: 'all 0.2s' }}
+          className="ui-r-md ui-border ui-row ui-gap-2 ui-text-muted ui-fs-md ui-fw-bold" style={{ textDecoration: 'none', padding: '8px 16px', transition: 'all 0.2s' }}
         >
           <Icon icon="lucide:arrow-left" />
           Volver
@@ -89,32 +87,32 @@ export default function RecipeCostCalculator() {
       </nav>
 
       {/* BODY */}
-      <main style={{ flex: 1, padding: 'clamp(32px, 6vw, 64px) 5%', maxWidth: '1000px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
+      <main className="ui-flex-1" style={{ padding: 'clamp(32px, 6vw, 64px) 5%', maxWidth: '1000px', margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
 
         {/* HEADER */}
-        <div style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
+        <div className="ui-flex ui-spread ui-wrap ui-gap-6" style={{ marginBottom: '32px', alignItems: 'flex-start' }}>
           <div>
-            <h1 style={{ fontSize: 'clamp(1.8rem, 5vw, 2.5rem)', fontWeight: '800', margin: '0 0 10px', color: 'var(--text-main)', letterSpacing: '-1px' }}>
+            <h1 className="ui-text-main ui-fw-heavy" style={{ fontSize: 'clamp(1.8rem, 5vw, 2.5rem)', margin: '0 0 10px', letterSpacing: '-1px' }}>
               Constructor de Recetas
             </h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', margin: 0 }}>
+            <p className="ui-text-muted ui-fs-lg" style={{ margin: 0 }}>
               Calcula costos y márgenes de ganancia en tiempo real.
             </p>
           </div>
           <button
             onClick={loadExample}
-            className="ui-r-md" style={{ padding: '12px 24px', background: 'var(--brand-color, #f28b05)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(242, 139, 5, 0.2)' }}
+            className="ui-r-md ui-row ui-gap-3 ui-fw-bold ui-clickable" style={{ padding: '12px 24px', background: 'var(--brand-color, #f28b05)', color: 'white', border: 'none', boxShadow: '0 4px 12px rgba(242, 139, 5, 0.2)' }}
           >
             <Icon icon="lucide:coffee" />
             Cargar ejemplo
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        <div className="ui-stack ui-gap-8">
 
           {/* RECIPE INFO */}
-          <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="ui-r-xl ui-border ui-stack ui-gap-3" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)' }}>
+            <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
               <Icon icon="lucide:tag" style={{ color: 'var(--brand-color)' }} />
               Nombre de la receta
             </label>
@@ -122,73 +120,73 @@ export default function RecipeCostCalculator() {
               value={recipeName}
               onChange={e => setRecipeName(e.target.value)}
               placeholder="Ej. Latte de Vainilla"
-              className="ui-border ui-r-md" style={{ padding: '14px', fontSize: '1.2rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+              className="ui-border ui-r-md ui-text-main ui-fs-lg ui-fw-bold" style={{ padding: '14px', background: 'var(--bg-main)', outline: 'none' }}
             />
           </div>
 
           {/* INGREDIENTS LIST */}
           <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)' }}>
-            <div className="ui-sep-b" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
-              <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="ui-sep-b ui-row ui-spread ui-wrap ui-gap-4" style={{ marginBottom: '24px', paddingBottom: '16px' }}>
+              <h3 className="ui-row ui-gap-4 ui-text-main" style={{ margin: 0 }}>
                 <Icon icon="lucide:list-ordered" style={{ color: 'var(--brand-color)' }} />
                 Ingredientes y Costos
               </h3>
-              <button onClick={addIngredient} className="ui-r-md" style={{ padding: '10px 20px', background: 'rgba(242, 139, 5, 0.1)', color: 'var(--brand-color)', border: '1px solid var(--brand-color)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <button onClick={addIngredient} className="ui-r-md ui-row ui-gap-3 ui-text-brand ui-fw-bold ui-clickable" style={{ padding: '10px 20px', background: 'rgba(242, 139, 5, 0.1)', border: '1px solid var(--brand-color)' }}>
                 <Icon icon="lucide:plus-circle" />
                 Agregar fila
               </button>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="ui-stack ui-gap-4">
               {ingredients.map((ing, idx) => {
                 const rowCost = (parseFloat(ing.qty) || 0) * (parseFloat(ing.costPerUnit) || 0);
                 return (
-                  <div key={ing.id} className="recipe-ingredient-row ui-r-lg ui-border" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 44px', gap: '12px', alignItems: 'center', background: 'var(--bg-main)', padding: '12px' }}>
+                  <div key={ing.id} className="recipe-ingredient-row ui-r-lg ui-border ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 44px', alignItems: 'center', background: 'var(--bg-main)', padding: '12px' }}>
 
                     <input
                       value={ing.name}
                       onChange={e => updateIngredient(ing.id, 'name', e.target.value)}
                       placeholder={`Ingrediente ${idx + 1}`}
-                      className="ui-r-md ui-border" style={{ padding: '12px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+                      className="ui-r-md ui-border ui-text-main" style={{ padding: '12px', background: 'var(--bg-surface)', outline: 'none' }}
                     />
 
-                    <div className="ui-border ui-r-md" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-surface)', overflow: 'hidden' }}>
+                    <div className="ui-border ui-r-md ui-row" style={{ background: 'var(--bg-surface)', overflow: 'hidden' }}>
                       <input
                         type="number"
                         placeholder="Cant"
                         value={ing.qty}
                         onChange={e => updateIngredient(ing.id, 'qty', e.target.value)}
-                        style={{ width: '100%', padding: '12px', border: 'none', background: 'transparent', color: 'var(--text-main)', outline: 'none', textAlign: 'right' }}
+                        className="ui-text-main" style={{ width: '100%', padding: '12px', border: 'none', background: 'transparent', outline: 'none', textAlign: 'right' }}
                       />
                       <select
                         value={ing.unit}
                         onChange={e => updateIngredient(ing.id, 'unit', e.target.value)}
-                        style={{ padding: '0 8px', color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 'bold', background: 'rgba(0,0,0,0.03)', border: 'none', height: '42px', outline: 'none' }}
+                        className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ padding: '0 8px', background: 'rgba(0,0,0,0.03)', border: 'none', height: '42px', outline: 'none' }}
                       >
                         {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
                       </select>
                     </div>
 
-                    <div className="ui-border ui-r-md" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-surface)', paddingLeft: '10px' }}>
-                      <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 'bold' }}>$</span>
+                    <div className="ui-border ui-r-md ui-row" style={{ background: 'var(--bg-surface)', paddingLeft: '10px' }}>
+                      <span className="ui-text-muted ui-fs-sm ui-fw-bold">$</span>
                       <input
                         type="number"
                         step="0.01"
                         placeholder="Costo u."
                         value={ing.costPerUnit}
                         onChange={e => updateIngredient(ing.id, 'costPerUnit', e.target.value)}
-                        style={{ width: '100%', padding: '12px', border: 'none', background: 'transparent', color: 'var(--text-main)', outline: 'none' }}
+                        className="ui-text-main" style={{ width: '100%', padding: '12px', border: 'none', background: 'transparent', outline: 'none' }}
                       />
                     </div>
 
-                    <div className="ui-r-md ui-border" style={{ padding: '12px', background: 'var(--bg-surface)', color: 'var(--text-main)', textAlign: 'right', fontWeight: '900' }}>
+                    <div className="ui-r-md ui-border ui-text-main ui-fw-heavy" style={{ padding: '12px', background: 'var(--bg-surface)', textAlign: 'right' }}>
                       {formatForDisplay(toCents(rowCost))}
                     </div>
 
                     <button
                       onClick={() => removeIngredient(ing.id)}
                       disabled={ingredients.length === 1}
-                      className="ui-r-md" style={{ padding: '10px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none', cursor: ingredients.length === 1 ? 'default' : 'pointer', display: 'flex', opacity: ingredients.length === 1 ? 0.3 : 1 }}
+                      className="ui-r-md ui-flex" style={{ padding: '10px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none', cursor: ingredients.length === 1 ? 'default' : 'pointer', opacity: ingredients.length === 1 ? 0.3 : 1 }}
                     >
                       <Icon icon="lucide:trash-2" />
                     </button>
@@ -199,18 +197,18 @@ export default function RecipeCostCalculator() {
           </div>
 
           {/* PROFIT ENGINE */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
+          <div className="ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
 
             {/* TARGET FOOD COST */}
             <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)', borderTop: '2px solid var(--brand-color)' }}>
-              <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
+              <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '24px' }}>
                 <Icon icon="lucide:target" style={{ color: 'var(--brand-color)' }} />
                 Food Cost Objetivo
               </h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '32px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '2.5rem', fontWeight: '900', color: 'var(--text-main)' }}>{targetMargin}%</span>
+              <div className="ui-stack ui-gap-6" style={{ marginBottom: '32px' }}>
+                <div className="ui-row ui-spread">
+                  <span className="ui-text-main ui-fs-3xl ui-fw-heavy">{targetMargin}%</span>
                 </div>
                 <input
                   type="range" min="10" max="60"
@@ -220,16 +218,16 @@ export default function RecipeCostCalculator() {
                 />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div className="ui-stack ui-gap-5">
                 <div className="ui-r-lg" style={{ padding: '20px', background: 'var(--bg-main)', textAlign: 'center' }}>
-                  <p style={{ color: 'var(--text-muted)', margin: '0 0 4px 0', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>Costo total de insumos</p>
-                  <div style={{ fontSize: '1.5rem', fontWeight: '900', color: 'var(--text-main)' }}>{fmt(totalCost)}</div>
+                  <p className="ui-text-muted ui-fs-xs ui-fw-bold" style={{ margin: '0 0 4px 0', textTransform: 'uppercase', letterSpacing: '1px' }}>Costo total de insumos</p>
+                  <div className="ui-text-main ui-fs-xl ui-fw-heavy">{fmt(totalCost)}</div>
                 </div>
 
                 <div className="ui-r-lg" style={{ padding: '24px', background: 'rgba(39, 174, 96, 0.05)', border: '1px solid rgba(39, 174, 96, 0.2)', textAlign: 'center' }}>
-                  <p style={{ color: '#27ae60', margin: '0 0 4px 0', fontWeight: '800', fontSize: '0.85rem' }}>Precio Sugerido</p>
-                  <div style={{ fontSize: '3rem', fontWeight: '900', color: '#27ae60', letterSpacing: '-1px' }}>{fmt(recommendedPrice)}</div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: '#27ae60', fontSize: '0.9rem', marginTop: '4px', fontWeight: 'bold' }}>
+                  <p className="ui-fs-sm ui-fw-heavy" style={{ color: '#27ae60', margin: '0 0 4px 0' }}>Precio Sugerido</p>
+                  <div className="ui-fw-heavy" style={{ fontSize: '3rem', color: '#27ae60', letterSpacing: '-1px' }}>{fmt(recommendedPrice)}</div>
+                  <div className="ui-center ui-gap-1 ui-fs-sm ui-fw-bold" style={{ color: '#27ae60', marginTop: '4px' }}>
                     <Icon icon="lucide:trending-up" />
                     Ganancia bruta: {fmt(expectedProfit)}
                   </div>
@@ -239,19 +237,19 @@ export default function RecipeCostCalculator() {
 
             {/* WHAT-IF ANALYSIS */}
             <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface, white)', padding: '24px', boxShadow: 'var(--shadow-card)' }}>
-              <h3 style={{ marginTop: 0, marginBottom: '8px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
+              <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy" style={{ marginTop: 0, marginBottom: '8px' }}>
                 <Icon icon="lucide:calculator" style={{ color: 'var(--brand-color)' }} />
                 Análisis "¿Y si...?"
               </h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>Ingresa un precio de venta para ver tu margen real.</p>
+              <p className="ui-text-muted ui-fs-md" style={{ marginBottom: '24px' }}>Ingresa un precio de venta para ver tu margen real.</p>
 
-              <div className="ui-r-lg" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-main)', border: '1px solid var(--border)', padding: '0 16px', marginBottom: '24px' }}>
-                <span style={{ fontSize: '1.5rem', color: 'var(--text-muted)', fontWeight: 'bold' }}>$</span>
+              <div className="ui-r-lg ui-row" style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', padding: '0 16px', marginBottom: '24px' }}>
+                <span className="ui-text-muted ui-fs-xl ui-fw-bold">$</span>
                 <input
                   type="number" step="0.01" placeholder="Precio de venta personalizado"
                   value={customPrice}
                   onChange={(e) => setCustomPrice(e.target.value)}
-                  style={{ flex: 1, padding: '16px', border: 'none', background: 'transparent', fontSize: '1rem', color: 'var(--text-main)', outline: 'none', fontWeight: '900' }}
+                  className="ui-flex-1 ui-text-main ui-fs-md ui-fw-heavy" style={{ padding: '16px', border: 'none', background: 'transparent', outline: 'none' }}
                 />
               </div>
 
@@ -265,26 +263,26 @@ export default function RecipeCostCalculator() {
 
                 return (
                   <div className="ui-r-lg" style={{ background: isProfitable ? 'rgba(26, 188, 156, 0.05)' : 'rgba(231, 76, 60, 0.05)', padding: '24px', border: `1px solid ${isProfitable ? 'rgba(26, 188, 156, 0.2)' : 'rgba(231, 76, 60, 0.2)'}` }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: `1px dashed ${isProfitable ? '#1abc9c' : '#e74c3c'}`, paddingBottom: '12px' }}>
-                      <span style={{ color: 'var(--text-main)', fontWeight: 'bold' }}>Ganancia neta</span>
-                      <span style={{ fontWeight: '900', fontSize: '1.8rem', color: isProfitable ? '#1abc9c' : '#e74c3c' }}>
+                    <div className="ui-row ui-spread" style={{ marginBottom: '16px', borderBottom: `1px dashed ${isProfitable ? '#1abc9c' : '#e74c3c'}`, paddingBottom: '12px' }}>
+                      <span className="ui-text-main ui-fw-bold">Ganancia neta</span>
+                      <span className="ui-fs-2xl ui-fw-heavy" style={{ color: isProfitable ? '#1abc9c' : '#e74c3c' }}>
                         {fmt(netProfit)}
                       </span>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span style={{ color: 'var(--text-main)', fontSize: '0.95rem' }}>Margen de utilidad</span>
-                        <span style={{ fontWeight: '800', color: 'var(--brand-color)', fontSize: '1rem' }}>{grossMarginPercentage}%</span>
+                    <div className="ui-stack ui-gap-3">
+                      <div className="ui-flex ui-spread">
+                        <span className="ui-text-main ui-fs-md">Margen de utilidad</span>
+                        <span className="ui-text-brand ui-fs-md ui-fw-heavy">{grossMarginPercentage}%</span>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Costo de insumos (Food Cost)</span>
-                        <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 'bold' }}>{foodCostPercentage}%</span>
+                      <div className="ui-flex ui-spread">
+                        <span className="ui-text-muted ui-fs-sm">Costo de insumos (Food Cost)</span>
+                        <span className="ui-text-muted ui-fs-sm ui-fw-bold">{foodCostPercentage}%</span>
                       </div>
                     </div>
                   </div>
                 );
               })() : (
-                <div className="ui-r-lg ui-border ui-sep--dashed" style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                <div className="ui-r-lg ui-border ui-sep--dashed ui-text-muted ui-fs-sm" style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)' }}>
                   Ingresa un precio para ver el análisis de margen
                 </div>
               )}
@@ -292,10 +290,10 @@ export default function RecipeCostCalculator() {
           </div>
 
           {/* ACTIONS */}
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-end', marginTop: '16px' }}>
+          <div className="ui-flex ui-gap-5" style={{ justifyContent: 'flex-end', marginTop: '16px' }}>
             <button
               onClick={reset}
-              className="ui-r-lg" style={{ padding: '16px 32px', background: 'var(--bg-surface)', border: '1px solid var(--border)', color: 'var(--text-main)', fontWeight: 'bold', cursor: 'pointer', fontSize: '1rem', transition: 'all 0.2s' }}
+              className="ui-r-lg ui-text-main ui-fs-md ui-fw-bold ui-clickable" style={{ padding: '16px 32px', background: 'var(--bg-surface)', border: '1px solid var(--border)', transition: 'all 0.2s' }}
             >
               Limpiar todo
             </button>
@@ -304,13 +302,13 @@ export default function RecipeCostCalculator() {
 
         {/* PROMO FOOTER */}
         <div className="ui-r-xl" style={{ marginTop: '64px', padding: '40px', background: 'linear-gradient(135deg, #0d3a66 0%, #1e4b8a 100%)', color: 'white', textAlign: 'center', boxShadow: '0 20px 40px rgba(13, 58, 102, 0.2)' }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: '1.6rem', fontWeight: '900' }}>¿Gestionas un negocio de café?</h3>
-          <p style={{ margin: '0 0 32px', color: 'rgba(255,255,255,0.8)', fontSize: '1.1rem', maxWidth: '600px', marginInline: 'auto' }}>
+          <h3 className="ui-fs-xl ui-fw-heavy" style={{ margin: '0 0 10px' }}>¿Gestionas un negocio de café?</h3>
+          <p className="ui-fs-lg" style={{ margin: '0 0 32px', color: 'rgba(255,255,255,0.8)', maxWidth: '600px', marginInline: 'auto' }}>
             tinypos automatiza este cálculo vinculando tus compras de inventario con tus ventas reales.
           </p>
           <a
             href="/"
-            className="ui-r-lg" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '16px 40px', background: 'var(--brand-color)', color: 'white', textDecoration: 'none', fontWeight: '900', fontSize: '1.1rem', boxShadow: '0 8px 20px rgba(242, 139, 5, 0.3)' }}
+            className="ui-r-lg ui-gap-4 ui-fs-lg ui-fw-heavy" style={{ display: 'inline-flex', alignItems: 'center', padding: '16px 40px', background: 'var(--brand-color)', color: 'white', textDecoration: 'none', boxShadow: '0 8px 20px rgba(242, 139, 5, 0.3)' }}
           >
             <Icon icon="lucide:sparkles" />
             Usa tinypos gratis
@@ -318,7 +316,7 @@ export default function RecipeCostCalculator() {
         </div>
       </main>
 
-      <footer className="ui-sep-t" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+      <footer className="ui-sep-t ui-text-muted ui-fs-sm" style={{ padding: '32px', textAlign: 'center' }}>
         &copy; {new Date().getFullYear()} tinypos. Diseñado por Aldair Gonzalez Sanchez.
       </footer>
     </div>

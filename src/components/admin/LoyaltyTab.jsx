@@ -106,18 +106,18 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
   return (
     <div className="admin-section fade-in">
       <div className="admin-section-header" style={{ marginBottom: '40px' }}>
-        <h1 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: '800' }}>{t('loyalty.title')}{' '}<InfoTip text={t('pageInfo.loyalty')} section="loyalty" /></h1>
-        <p style={{ color: 'var(--text-muted)', margin: '4px 0 0 0', fontSize: '1.1rem' }}>{t('loyalty.subtitle')}</p>
+        <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('loyalty.title')}{' '}<InfoTip text={t('pageInfo.loyalty')} section="loyalty" /></h1>
+        <p className="ui-text-muted ui-fs-lg" style={{ margin: '4px 0 0 0' }}>{t('loyalty.subtitle')}</p>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-        <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: '32px', alignItems: 'flex-start' }}>
+      <div className="ui-stack ui-gap-8">
+        <div className="admin-grid-responsive ui-gap-8" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', alignItems: 'flex-start' }}>
         
         <div className="ui-card" style={{ width: '100%' }}>
           
           {/* MASTER SWITCH */}
-          <div className="ui-sep-b" style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', paddingBottom: '24px', flexWrap: 'wrap' }}>
-            <div style={{ position: 'relative', display: 'inline-block', width: '56px', height: '28px', flexShrink: 0 }}>
+          <div className="ui-sep-b ui-row ui-wrap ui-gap-5" style={{ marginBottom: '32px', paddingBottom: '24px' }}>
+            <div className="ui-shrink-0" style={{ position: 'relative', display: 'inline-block', width: '56px', height: '28px' }}>
               <input 
                 type="checkbox" 
                 checked={loyaltyForm.isActive || false}
@@ -133,37 +133,34 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
               />
               <label 
                 htmlFor="loyalty-toggle" 
-                className="ui-r-2xl" style={{ position: 'absolute', cursor: 'pointer', top: 0, left: 0, right: 0, bottom: 0, background: loyaltyForm.isActive ? 'var(--brand-color)' : '#ccc', transition: '0.4s' }}
+                className="ui-r-2xl ui-clickable" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: loyaltyForm.isActive ? 'var(--brand-color)' : '#ccc', transition: '0.4s' }}
               >
                 <span className="ui-r-round" style={{ position: 'absolute', height: '20px', width: '20px', left: '4px', bottom: '4px', background: 'white', transition: '0.4s', transform: loyaltyForm.isActive ? 'translateX(28px)' : 'translateX(0)' }}></span>
               </label>
             </div>
-            <div style={{ flex: 1, minWidth: '200px' }}>
-              <h3 style={{ margin: 0, color: 'var(--text-main)', fontSize: '1.1rem', fontWeight: '900' }}>{t('loyalty.enableTracking')}</h3>
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('loyalty.enableDesc')}</p>
+            <div className="ui-flex-1" style={{ minWidth: '200px' }}>
+              <h3 className="ui-text-main ui-fs-lg ui-fw-heavy" style={{ margin: 0 }}>{t('loyalty.enableTracking')}</h3>
+              <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>{t('loyalty.enableDesc')}</p>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', opacity: loyaltyForm.isActive ? 1 : 0.4, pointerEvents: loyaltyForm.isActive ? 'auto' : 'none', transition: 'opacity 0.3s' }}>
+          <div className="ui-stack ui-gap-7" style={{ opacity: loyaltyForm.isActive ? 1 : 0.4, pointerEvents: loyaltyForm.isActive ? 'auto' : 'none', transition: 'opacity 0.3s' }}>
 
             {/* PROGRAM TYPE (recurring vs one-time) */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="ui-stack ui-gap-3">
+              <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
                 <Icon icon="lucide:repeat" style={{ color: 'var(--brand-color)' }} />
                 {t('loyalty.programType') || 'Program type'}
               </label>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div className="ui-stack ui-gap-3">
                 {['multiple', 'single'].map(mode => {
                   const active = (loyaltyForm.programType || 'multiple') === mode;
                   return (
                     <label
                       key={mode}
-                      className="ui-r-md" style={{
-                        display: 'flex',
+                      className="ui-r-md ui-flex ui-gap-4 ui-clickable" style={{
                         alignItems: 'flex-start',
-                        gap: '12px',
                         padding: '14px',
-                        cursor: 'pointer',
                         border: active ? '1px solid var(--brand-color)' : '1px solid var(--border)',
                         background: active ? 'rgba(242, 139, 5, 0.05)' : 'var(--bg-main)'
                       }}
@@ -177,12 +174,12 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
                         style={{ marginTop: '4px' }}
                       />
                       <div>
-                        <div style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>
+                        <div className="ui-text-main ui-fw-bold">
                           {mode === 'multiple'
                             ? (t('loyalty.programMultiple') || 'Recurring')
                             : (t('loyalty.programSingle') || 'One-time')}
                         </div>
-                        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                        <div className="ui-text-muted ui-fs-sm" style={{ marginTop: '2px' }}>
                           {mode === 'multiple'
                             ? (t('loyalty.programMultipleDesc') || 'Customers earn the reward every {N} visits, indefinitely.').replace('{N}', loyaltyForm.visitsRequired || 10)
                             : (t('loyalty.programSingleDesc') || 'Customers earn the reward once. After redeeming, they stop accumulating stars.')}
@@ -195,15 +192,15 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
             </div>
 
             {/* TARGET ITEM DROPDOWN */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="ui-stack ui-gap-3">
+              <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
                 <Icon icon="lucide:target" style={{ color: 'var(--brand-color)' }} />
                 {t('loyalty.earnQuestion')}
               </label>
               <select 
                 value={loyaltyForm.targetItem || 'any'} 
                 onChange={(e) => setLoyaltyForm({ ...loyaltyForm, targetItem: e.target.value })}
-                className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.1rem', fontWeight: 'bold', outline: 'none', cursor: 'pointer', boxSizing: 'border-box' }}
+                className="ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-bold ui-clickable" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', outline: 'none', boxSizing: 'border-box' }}
               >
                 <option value="any">{t('loyalty.anyVisit')}</option>
                 <optgroup label={t('loyalty.specificItems')}>
@@ -212,7 +209,7 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
                   ))}
                 </optgroup>
               </select>
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem', fontStyle: 'italic' }}>
+              <p className="ui-text-muted ui-fs-sm" style={{ margin: 0, fontStyle: 'italic' }}>
                 {(!loyaltyForm.targetItem || loyaltyForm.targetItem === 'any') 
                   ? t('loyalty.anyVisitDesc')
                   : t('loyalty.specificItemDesc')}
@@ -221,15 +218,15 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
 
             {/* EARNING RULE DROPDOWN */}
             {loyaltyForm.targetItem !== 'any' && loyaltyForm.targetItem !== undefined && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '16px', background: 'rgba(52, 152, 219, 0.05)', border: '1px solid rgba(52, 152, 219, 0.2)' }} className="fade-in ui-r-lg">
-                <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '16px', background: 'rgba(52, 152, 219, 0.05)', border: '1px solid rgba(52, 152, 219, 0.2)' }} className="fade-in ui-r-lg ui-stack ui-gap-3">
+                <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
                   <Icon icon="lucide:settings-2" style={{ color: 'var(--brand-color)' }} />
                   {t('loyalty.earningRule')}
                 </label>
                 <select 
                   value={loyaltyForm.countMode || 'per_item'} 
                   onChange={(e) => setLoyaltyForm({ ...loyaltyForm, countMode: e.target.value })}
-                  className="ui-r-md ui-border" style={{ width: '100%', padding: '12px', background: 'var(--bg-surface)', color: 'var(--text-main)', fontSize: '1rem', fontWeight: 'bold', outline: 'none', boxSizing: 'border-box' }}
+                  className="ui-r-md ui-border ui-text-main ui-fs-md ui-fw-bold" style={{ width: '100%', padding: '12px', background: 'var(--bg-surface)', outline: 'none', boxSizing: 'border-box' }}
                 >
                   <option value="per_item">{t('loyalty.ruleAccelerated')}</option>
                   <option value="per_ticket">{t('loyalty.ruleCapped')}</option>
@@ -237,8 +234,8 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
               </div>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="ui-stack ui-gap-3">
+              <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
                 <Icon icon="lucide:star" style={{ color: '#f1c40f' }} />
                 {t('loyalty.starsRequired')}
               </label>
@@ -247,12 +244,12 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
                 min="1"
                 value={loyaltyForm.visitsRequired} 
                 onChange={(e) => setLoyaltyForm({ ...loyaltyForm, visitsRequired: parseInt(e.target.value) || 1 })}
-                className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.2rem', fontWeight: '900', outline: 'none', boxSizing: 'border-box' }}
+                className="ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-heavy" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', outline: 'none', boxSizing: 'border-box' }}
               />
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="ui-stack ui-gap-3">
+              <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
                 <Icon icon="lucide:gift" style={{ color: '#e74c3c' }} />
                 {t('loyalty.rewardQuestion')}
               </label>
@@ -261,21 +258,21 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
                 placeholder={t('loyalty.rewardPlaceholder')}
                 value={loyaltyForm.rewardDescription}
                 onChange={(e) => setLoyaltyForm({ ...loyaltyForm, rewardDescription: e.target.value })}
-                className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1.1rem', fontWeight: 'bold', outline: 'none', boxSizing: 'border-box' }}
+                className="ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-bold" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', outline: 'none', boxSizing: 'border-box' }}
               />
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem', fontStyle: 'italic' }}>{t('loyalty.rewardDesc')}</p>
+              <p className="ui-text-muted ui-fs-sm" style={{ margin: 0, fontStyle: 'italic' }}>{t('loyalty.rewardDesc')}</p>
             </div>
 
             {/* OPTIONAL: link reward to a specific menu item for auto-redeem */}
-            <div className="ui-r-lg" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '16px', background: 'rgba(46, 204, 113, 0.05)', border: '1px solid rgba(46, 204, 113, 0.2)' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="ui-r-lg ui-stack ui-gap-3" style={{ padding: '16px', background: 'rgba(46, 204, 113, 0.05)', border: '1px solid rgba(46, 204, 113, 0.2)' }}>
+              <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
                 <Icon icon="lucide:link-2" style={{ color: '#27ae60' }} />
                 {t('loyalty.rewardItemQuestion') || 'Link reward to a menu item (optional)'}
               </label>
               <select
                 value={loyaltyForm.rewardMenuItem || ''}
                 onChange={(e) => setLoyaltyForm({ ...loyaltyForm, rewardMenuItem: e.target.value || null })}
-                className="ui-r-md ui-border" style={{ width: '100%', padding: '12px', background: 'var(--bg-surface)', color: 'var(--text-main)', fontSize: '1rem', fontWeight: 'bold', outline: 'none', boxSizing: 'border-box' }}
+                className="ui-r-md ui-border ui-text-main ui-fs-md ui-fw-bold" style={{ width: '100%', padding: '12px', background: 'var(--bg-surface)', outline: 'none', boxSizing: 'border-box' }}
               >
                 <option value="">{t('loyalty.rewardItemOffMenu') || 'Off-menu reward (cashier handles manually)'}</option>
                 <optgroup label={t('loyalty.specificItems')}>
@@ -284,14 +281,14 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
                   ))}
                 </optgroup>
               </select>
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem', fontStyle: 'italic' }}>
+              <p className="ui-text-muted ui-fs-sm" style={{ margin: 0, fontStyle: 'italic' }}>
                 {loyaltyForm.rewardMenuItem
                   ? (t('loyalty.rewardItemLinkedDesc') || 'When redeemed, the matching item in the cart is automatically set to free.')
                   : (t('loyalty.rewardItemUnlinkedDesc') || 'Reward is descriptive only; the cashier comps the item or hands over an off-menu gift.')}
               </p>
             </div>
 
-            <button onClick={handleSaveLoyalty} className="ui-r-lg" style={{ width: '100%', padding: '16px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.2rem', marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
+            <button onClick={handleSaveLoyalty} className="ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable" style={{ width: '100%', padding: '16px', background: '#27ae60', color: 'white', border: 'none', marginTop: '16px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
               <Icon icon="lucide:save" />
               {t('settings.save')}
             </button>
@@ -300,23 +297,23 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
 
         {/* --- CUSTOMER LEADERBOARD (paired with Settings on desktop) --- */}
         <div className="ui-card">
-          <h3 style={{ margin: '0 0 24px 0', color: 'var(--text-main)', fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <h3 className="ui-row ui-gap-3 ui-text-main ui-fs-xl" style={{ margin: '0 0 24px 0' }}>
             <Icon icon="lucide:users" style={{ color: 'var(--brand-color)' }} />
             {t('loyalty.customerList')}
           </h3>
 
           {isLoadingCustomers ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('loyalty.loading')}</div>
+            <div className="ui-text-muted" style={{ padding: '40px', textAlign: 'center' }}>{t('loyalty.loading')}</div>
           ) : customers.length === 0 ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('loyalty.noCustomers')}</div>
+            <div className="ui-text-muted" style={{ padding: '40px', textAlign: 'center' }}>{t('loyalty.noCustomers')}</div>
           ) : (
             <div style={{ overflowX: 'auto', maxHeight: '500px', overflowY: 'auto' }}>
               <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead style={{ position: 'sticky', top: 0, background: 'var(--bg-surface)', zIndex: 1 }}>
                   <tr>
-                    <th style={{ padding: '16px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.85rem', letterSpacing: '1px' }}>{t('loyalty.thPhone')}</th>
-                    <th style={{ padding: '16px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.85rem', letterSpacing: '1px' }}>{t('loyalty.thStars')}</th>
-                    <th style={{ padding: '16px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.85rem', letterSpacing: '1px' }}>{t('loyalty.thStatus')}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '16px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thPhone')}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '16px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thStars')}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '16px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thStatus')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -327,19 +324,19 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
 
                     return (
                       <tr key={cust.id} className="ui-sep-b" style={{ transition: 'background 0.2s' }}>
-                        <td data-label={t('loyalty.thPhone')} style={{ padding: '16px', fontWeight: 'bold', fontSize: '1.1rem', color: 'var(--text-main)' }}>
+                        <td data-label={t('loyalty.thPhone')} className="ui-text-main ui-fs-lg ui-fw-bold" style={{ padding: '16px' }}>
                           {cust.phone.replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3')}
                         </td>
-                        <td data-label={t('loyalty.thStars')} style={{ padding: '16px', fontWeight: '900', color: '#f1c40f', fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <td data-label={t('loyalty.thStars')} className="ui-row ui-gap-1 ui-fs-lg ui-fw-heavy" style={{ padding: '16px', color: '#f1c40f' }}>
                           <Icon icon="lucide:star" /> {cust.visits}
                         </td>
                         <td data-label={t('loyalty.thStatus')} style={{ padding: '16px' }}>
                           {isReady ? (
-                            <span className="ui-r-xl" style={{ background: 'rgba(46, 204, 113, 0.1)', color: '#27ae60', padding: '6px 12px', fontWeight: 'bold', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px', width: 'fit-content' }}>
+                            <span className="ui-r-xl ui-row ui-gap-2 ui-fs-sm ui-fw-bold" style={{ background: 'rgba(46, 204, 113, 0.1)', color: '#27ae60', padding: '6px 12px', width: 'fit-content' }}>
                               <Icon icon="lucide:party-popper" /> {t('loyalty.rewardReadyBadge')}
                             </span>
                           ) : (
-                            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                            <span className="ui-text-muted ui-fs-sm">
                               {target - progress} {t('loyalty.moreToGo')}
                             </span>
                           )}
@@ -357,24 +354,21 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
 
         {/* --- LOYALTY ACTIVITY / AUDIT (full width) --- */}
         <div className="ui-card">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
-            <h3 style={{ margin: 0, color: 'var(--text-main)', fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="ui-row ui-spread ui-wrap ui-gap-4" style={{ marginBottom: '24px' }}>
+            <h3 className="ui-row ui-gap-3 ui-text-main ui-fs-xl" style={{ margin: 0 }}>
               <Icon icon="lucide:activity" style={{ color: 'var(--brand-color)' }} />
               {t('loyalty.auditTitle') || 'Loyalty Activity'}
             </h3>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div className="ui-flex ui-wrap ui-gap-3">
               {['today', 'week', 'month', 'all'].map(r => (
                 <button
                   key={r}
                   onClick={() => setAuditRange(r)}
-                  className="ui-r-sm" style={{
+                  className="ui-r-sm ui-fs-sm ui-fw-bold ui-clickable" style={{
                     padding: '8px 14px',
                     border: auditRange === r ? 'none' : '1px solid var(--border)',
                     background: auditRange === r ? 'var(--brand-color)' : 'var(--bg-main)',
-                    color: auditRange === r ? 'white' : 'var(--text-main)',
-                    fontWeight: 'bold',
-                    cursor: 'pointer',
-                    fontSize: '0.9rem'
+                    color: auditRange === r ? 'white' : 'var(--text-main)'
                   }}
                 >
                   {t(`loyalty.range_${r}`) || r}
@@ -384,50 +378,50 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
           </div>
 
           {/* KPI ROW */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+          <div className="ui-gap-5" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', marginBottom: '24px' }}>
             <div className="ui-r-md ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiAwarded') || 'Stars Awarded'}</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#f1c40f', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <div className="ui-text-muted ui-fs-sm" style={{ textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiAwarded') || 'Stars Awarded'}</div>
+              <div className="ui-row ui-gap-1 ui-fs-2xl ui-fw-heavy" style={{ color: '#f1c40f' }}>
                 <Icon icon="lucide:star" /> +{auditStats.awarded}
               </div>
             </div>
             <div className="ui-r-md ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiRedeemed') || 'Stars Redeemed'}</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#ff1493', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <div className="ui-text-muted ui-fs-sm" style={{ textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiRedeemed') || 'Stars Redeemed'}</div>
+              <div className="ui-row ui-gap-1 ui-fs-2xl ui-fw-heavy" style={{ color: '#ff1493' }}>
                 <Icon icon="lucide:gift" /> −{auditStats.redeemed}
               </div>
             </div>
             <div className="ui-r-md ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiNet') || 'Net Change'}</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: auditStats.net >= 0 ? '#27ae60' : '#e74c3c' }}>
+              <div className="ui-text-muted ui-fs-sm" style={{ textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiNet') || 'Net Change'}</div>
+              <div className="ui-fs-2xl ui-fw-heavy" style={{ color: auditStats.net >= 0 ? '#27ae60' : '#e74c3c' }}>
                 {auditStats.net >= 0 ? '+' : ''}{auditStats.net}
               </div>
             </div>
             <div className="ui-r-md ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiRedeemCount') || 'Rewards Given'}</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-main)' }}>{auditStats.redeemCount}</div>
+              <div className="ui-text-muted ui-fs-sm" style={{ textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiRedeemCount') || 'Rewards Given'}</div>
+              <div className="ui-text-main ui-fs-2xl ui-fw-heavy">{auditStats.redeemCount}</div>
             </div>
             <div className="ui-r-md ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiMembers') || 'Active Members' }</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-main)' }}>{auditStats.members}</div>
+              <div className="ui-text-muted ui-fs-sm" style={{ textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.kpiMembers') || 'Active Members' }</div>
+              <div className="ui-text-main ui-fs-2xl ui-fw-heavy">{auditStats.members}</div>
             </div>
           </div>
 
           {/* RECENT EVENTS LIST */}
           {isLoadingEvents ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('loyalty.loading')}</div>
+            <div className="ui-text-muted" style={{ padding: '40px', textAlign: 'center' }}>{t('loyalty.loading')}</div>
           ) : loyaltyEvents.length === 0 ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('loyalty.auditEmpty') || 'No loyalty activity in this range.'}</div>
+            <div className="ui-text-muted" style={{ padding: '40px', textAlign: 'center' }}>{t('loyalty.auditEmpty') || 'No loyalty activity in this range.'}</div>
           ) : (
             <div style={{ overflowX: 'auto', maxHeight: '400px', overflowY: 'auto' }}>
               <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                 <thead style={{ position: 'sticky', top: 0, background: 'var(--bg-surface)', zIndex: 1 }}>
                   <tr>
-                    <th style={{ padding: '12px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '1px' }}>{t('loyalty.thWhen') || 'When'}</th>
-                    <th style={{ padding: '12px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '1px' }}>{t('loyalty.thPhone')}</th>
-                    <th style={{ padding: '12px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '1px' }}>{t('loyalty.thChange') || 'Change'}</th>
-                    <th style={{ padding: '12px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '1px' }}>{t('loyalty.thSaleTotal') || 'Sale'}</th>
-                    <th style={{ padding: '12px', borderBottom: '1px solid var(--border)', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '1px' }}>{t('loyalty.thCashier') || 'Cashier'}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '12px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thWhen') || 'When'}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '12px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thPhone')}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '12px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thChange') || 'Change'}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '12px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thSaleTotal') || 'Sale'}</th>
+                    <th className="ui-text-muted ui-fs-sm" style={{ padding: '12px', borderBottom: '1px solid var(--border)', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.thCashier') || 'Cashier'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -436,22 +430,22 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
                     const redeemed = ev.loyalty_stars_redeemed || 0;
                     return (
                       <tr key={ev.id} className="ui-sep-b">
-                        <td data-label={t('loyalty.thWhen') || 'When'} style={{ padding: '12px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{formatDate(ev.created_at)}</td>
-                        <td data-label={t('loyalty.thPhone')} style={{ padding: '12px', color: 'var(--text-main)', fontWeight: 'bold' }}>{formatPhone(ev.loyalty_phone)}</td>
+                        <td data-label={t('loyalty.thWhen') || 'When'} className="ui-text-muted ui-fs-sm" style={{ padding: '12px' }}>{formatDate(ev.created_at)}</td>
+                        <td data-label={t('loyalty.thPhone')} className="ui-text-main ui-fw-bold" style={{ padding: '12px' }}>{formatPhone(ev.loyalty_phone)}</td>
                         <td data-label={t('loyalty.thChange') || 'Change'} style={{ padding: '12px' }}>
                           {awarded > 0 && (
-                            <span style={{ color: '#f1c40f', fontWeight: 'bold', marginRight: '8px' }}>
+                            <span className="ui-fw-bold" style={{ color: '#f1c40f', marginRight: '8px' }}>
                               <Icon icon="lucide:star" /> +{awarded}
                             </span>
                           )}
                           {redeemed > 0 && (
-                            <span style={{ color: '#ff1493', fontWeight: 'bold' }}>
+                            <span className="ui-fw-bold" style={{ color: '#ff1493' }}>
                               <Icon icon="lucide:gift" /> −{redeemed}
                             </span>
                           )}
                         </td>
-                        <td data-label={t('loyalty.thSaleTotal') || 'Sale'} style={{ padding: '12px', color: 'var(--text-main)' }}>{formatForDisplay(ev.total_amount || 0)}</td>
-                        <td data-label={t('loyalty.thCashier') || 'Cashier'} style={{ padding: '12px', color: 'var(--text-muted)' }}>{ev.cashier_name || '—'}</td>
+                        <td data-label={t('loyalty.thSaleTotal') || 'Sale'} className="ui-text-main" style={{ padding: '12px' }}>{formatForDisplay(ev.total_amount || 0)}</td>
+                        <td data-label={t('loyalty.thCashier') || 'Cashier'} className="ui-text-muted" style={{ padding: '12px' }}>{ev.cashier_name || '—'}</td>
                       </tr>
                     );
                   })}
@@ -462,15 +456,15 @@ function LoyaltyTab({ loyaltyForm, setLoyaltyForm, menuData, saveSettingsToCloud
         </div>
 
         {/* DANGER ZONE (full width, bottom) */}
-        <div className="ui-r-card" style={{ background: 'rgba(231, 76, 60, 0.05)', padding: 'var(--admin-padding)', border: '1px dashed rgba(231, 76, 60, 0.3)', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '24px', minWidth: 0, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#e74c3c', flexShrink: 0 }}>
+        <div className="ui-r-card ui-flex ui-wrap ui-gap-7" style={{ background: 'rgba(231, 76, 60, 0.05)', padding: 'var(--admin-padding)', border: '1px dashed rgba(231, 76, 60, 0.3)', flexDirection: 'row', alignItems: 'center', minWidth: 0 }}>
+          <div className="ui-row ui-gap-4 ui-shrink-0" style={{ color: '#e74c3c' }}>
             <Icon icon="lucide:alert-triangle" style={{ fontSize: '2rem' }} />
-            <h3 style={{ margin: 0, fontWeight: '900', textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.dangerZone')}</h3>
+            <h3 className="ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '1px' }}>{t('loyalty.dangerZone')}</h3>
           </div>
-          <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem', lineHeight: '1.5', flex: 1, minWidth: '240px' }}>
+          <p className="ui-flex-1 ui-text-muted ui-fs-md" style={{ margin: 0, lineHeight: '1.5', minWidth: '240px' }}>
             {t('loyalty.resetDesc')}
           </p>
-          <button onClick={handleResetLoyaltyData} className="ui-r-md" style={{ padding: '14px 24px', background: 'white', color: '#e74c3c', border: '1px solid #e74c3c', cursor: 'pointer', fontWeight: '900', fontSize: '0.95rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', transition: 'all 0.2s', flexShrink: 0 }}>
+          <button onClick={handleResetLoyaltyData} className="ui-r-md ui-center ui-gap-4 ui-shrink-0 ui-fs-md ui-fw-heavy ui-clickable" style={{ padding: '14px 24px', background: 'white', color: '#e74c3c', border: '1px solid #e74c3c', transition: 'all 0.2s' }}>
             <Icon icon="lucide:trash-2" />
             {t('loyalty.resetButton')}
           </button>

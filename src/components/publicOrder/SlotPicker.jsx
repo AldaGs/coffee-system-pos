@@ -43,8 +43,8 @@ export default function SlotPicker({ label, value, onChange, date, onDateChange,
 
   return (
     <div style={{ position: 'relative' }}>
-      <div style={{ fontSize: '0.85rem', color: '#555', marginBottom: 4 }}>{label}</div>
-      <div style={{ display: 'flex', gap: 6 }}>
+      <div className="ui-fs-sm" style={{ color: '#555', marginBottom: 4 }}>{label}</div>
+      <div className="ui-flex ui-gap-2">
         <button type="button" onClick={open} style={{ ...inputStyle, flex: 1, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', textAlign: 'left', background: 'white' }}>
           <Icon icon="lucide:calendar" />{date ? `${fmtDate(date)}${time ? `, ${fmtTime(time)}` : ''}` : s.chooseSlot}
         </button>

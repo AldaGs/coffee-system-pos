@@ -79,7 +79,13 @@ For a one-off colour, set `style={{ '--tone': '#16a085' }}`.
 <span className="ui-pill ui-pill--outline ui-pill--tag tone-success">PAGADO</span>
 ```
 
-**Utilities.**
+**Utilities.** All `!important`: they stand in for inline styles, so they
+must beat class rules the way inline did.
+- Layout: `ui-flex`, `ui-stack` (column), `ui-row` (centered row),
+  `ui-center`, `ui-spread` (space-between), `ui-wrap`, `ui-flex-1`, `ui-grow`
+  (flex 1 + min-width 0), `ui-shrink-0`, `ui-gap-1` … `ui-gap-8` (`--sp-*`).
+- Text: `ui-text-main/muted/brand`, `ui-fs-xs` … `ui-fs-3xl`,
+  `ui-fw-regular/bold/heavy`. Interaction: `ui-clickable`.
 - `ui-r-xxs` … `ui-r-2xl`, `ui-r-pill`, `ui-r-round`, `ui-r-card`: fixed radius.
   These are `!important`, because they replaced inline styles that used to beat
   class rules.

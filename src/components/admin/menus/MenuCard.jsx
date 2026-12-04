@@ -17,24 +17,24 @@ export function MenuCard({ menu, expanded, onExpand, onRename, onToggleActive, o
     <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', overflow: 'hidden', opacity: menu.is_active ? 1 : 0.55 }}>
       {/* Header reflows on narrow screens: the name group keeps a full row and
           the control cluster wraps beneath it instead of overflowing. */}
-      <div style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 200px', minWidth: 0 }}>
+      <div className="ui-row ui-wrap ui-gap-4" style={{ padding: 16 }}>
+        <div className="ui-row ui-gap-4" style={{ flex: '1 1 200px', minWidth: 0 }}>
           <Icon icon={kindIcon(menu.kind)} style={{ fontSize: '1.4rem', color: 'var(--brand-color)', flexShrink: 0 }} />
           <input
             value={name}
             onChange={e => setName(e.target.value)}
             onBlur={() => { if (name !== menu.name && name.trim()) onRename(name.trim()); }}
-            className="ui-r-sm" style={{ flex: 1, minWidth: 0, padding: '8px 12px', border: '1px solid transparent', background: 'transparent', color: 'var(--text-main)', fontWeight: 800, fontSize: '1.05rem', outline: 'none' }}
+            className="ui-r-sm ui-grow ui-text-main ui-fs-md ui-fw-heavy" style={{ padding: '8px 12px', border: '1px solid transparent', background: 'transparent', outline: 'none' }}
           />
           <span style={{ ...kindBadge, flexShrink: 0 }}>{kindLabel(menu.kind, t)}</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginLeft: 'auto' }}>
-          <div className="ui-r-sm" style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'var(--bg-main)' }}>
+        <div className="ui-row ui-wrap ui-gap-3" style={{ marginLeft: 'auto' }}>
+          <div className="ui-r-sm ui-row ui-gap-1" style={{ padding: '4px 8px', background: 'var(--bg-main)' }}>
             <button onClick={() => onPriority(-1)} disabled={isLive || menu.priority <= 0} style={priBtn} title={t('menusTab.priorityDown')}>
               <Icon icon="lucide:chevron-down" />
             </button>
-            <span style={{ fontWeight: 800, minWidth: 18, textAlign: 'center', color: 'var(--text-main)' }}>{menu.priority}</span>
+            <span className="ui-text-main ui-fw-heavy" style={{ minWidth: 18, textAlign: 'center' }}>{menu.priority}</span>
             <button onClick={() => onPriority(+1)} disabled={isLive} style={priBtn} title={t('menusTab.priorityUp')}>
               <Icon icon="lucide:chevron-up" />
             </button>
@@ -47,7 +47,7 @@ export function MenuCard({ menu, expanded, onExpand, onRename, onToggleActive, o
 
           <button onClick={onExpand} style={iconBtn} title={t('menusTab.schedules')}>
             <Icon icon="lucide:calendar-clock" />
-            <span style={{ fontWeight: 700 }}>{t(menu.schedules.length === 1 ? 'menusTab.scheduleCountOne' : 'menusTab.scheduleCountMany').replace('{n}', menu.schedules.length)}</span>
+            <span className="ui-fw-bold">{t(menu.schedules.length === 1 ? 'menusTab.scheduleCountOne' : 'menusTab.scheduleCountMany').replace('{n}', menu.schedules.length)}</span>
           </button>
 
           <button onClick={onExpand} style={iconBtn} title={expanded ? t('menusTab.close') : (menu.kind === 'designed' ? t('menusTab.designAndSchedules') : t('menusTab.schedules'))}>
@@ -86,21 +86,21 @@ export function ConflictBanner({ conflicts }) {
   const { t } = useTranslation();
   if (!conflicts || conflicts.length === 0) return null;
   return (
-    <div className="ui-r-md" style={{ marginTop: 16, padding: 16, border: '1px solid #e0a800', background: 'rgba(224, 168, 0, 0.08)', color: 'var(--text-main)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+    <div className="ui-r-md ui-text-main" style={{ marginTop: 16, padding: 16, border: '1px solid #e0a800', background: 'rgba(224, 168, 0, 0.08)' }}>
+      <div className="ui-row ui-gap-4" style={{ marginBottom: 8 }}>
         <Icon icon="lucide:triangle-alert" style={{ color: '#e0a800', fontSize: '1.2rem' }} />
         <strong>{t('menusTab.conflictTitle')}</strong>
       </div>
-      <p style={{ margin: '0 0 10px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+      <p className="ui-text-muted ui-fs-sm" style={{ margin: '0 0 10px' }}>
         {t('menusTab.conflictDesc')}
       </p>
-      <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.9rem', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <ul className="ui-stack ui-gap-1 ui-fs-sm" style={{ margin: 0, paddingLeft: 18 }}>
         {conflicts.map((c, i) => (
           <li key={i}>
             <strong>{c.a.name}</strong> (prio {c.a.priority}) ↔ <strong>{c.b.name}</strong> (prio {c.b.priority})
             {' — '}
             {c.sharedPriority
-              ? <span style={{ color: '#d9534f', fontWeight: 700 }}>{t('menusTab.samePriority').replace('{name}', c.winner?.name || '')}</span>
+              ? <span className="ui-fw-bold" style={{ color: '#d9534f' }}>{t('menusTab.samePriority').replace('{name}', c.winner?.name || '')}</span>
               : <span>{t('menusTab.wins')} <strong>{c.winner?.name}</strong></span>}
           </li>
         ))}

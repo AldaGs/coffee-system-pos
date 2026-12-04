@@ -11,10 +11,10 @@ export default function AuthorizeStep({ initialMode, isConnecting, onShowGuide }
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-      <div className="ui-border ui-r-lg" style={{ background: 'var(--bg-main)', padding: '14px 16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+    <div className="ui-stack ui-gap-6">
+      <div className="ui-border ui-r-lg ui-flex ui-gap-4" style={{ background: 'var(--bg-main)', padding: '14px 16px', alignItems: 'flex-start' }}>
         <Icon icon="lucide:shield-check" style={{ color: 'var(--color-success)', fontSize: '1.3rem', marginTop: '2px', flexShrink: 0 }} />
-        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.5 }}>
+        <p className="ui-text-muted ui-fs-sm" style={{ margin: 0, lineHeight: 1.5 }}>
           {isConnecting
             ? 'Conexión segura. tinypos sólo leerá las llaves del proyecto que elijas — no modificará tu base de datos.'
             : 'Conexión segura. tinypos sólo solicitará los permisos mínimos para crear las tablas necesarias.'}
@@ -24,15 +24,15 @@ export default function AuthorizeStep({ initialMode, isConnecting, onShowGuide }
       <button
         type="button"
         onClick={startOAuth}
-        className="setup-cta-supabase ui-r-lg"
-        style={{ padding: '18px', background: 'var(--brand-color)', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '1.05rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(242, 139, 5, 0.4)', transition: 'box-shadow 0.2s ease' }}
+        className="setup-cta-supabase ui-r-lg ui-center ui-gap-4 ui-fs-md ui-fw-bold ui-clickable"
+        style={{ padding: '18px', background: 'var(--brand-color)', color: '#fff', border: 'none', boxShadow: '0 10px 28px rgba(242, 139, 5, 0.4)', transition: 'box-shadow 0.2s ease' }}
       >
         <Icon icon="mdi:database-sync" width="22" />
         Conectar con Supabase
       </button>
 
       {onShowGuide && (
-        <button type="button" onClick={onShowGuide} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.88rem', textDecoration: 'underline', padding: '4px' }}>
+        <button type="button" onClick={onShowGuide} className="ui-text-muted ui-fs-sm ui-clickable" style={{ background: 'transparent', border: 'none', textDecoration: 'underline', padding: '4px' }}>
           ¿No tienes una cuenta de Supabase?
         </button>
       )}

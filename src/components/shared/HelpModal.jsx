@@ -16,11 +16,11 @@ function HelpModal({ isOpen, onClose }) {
         style={{ maxWidth: '900px', width: '100%', maxHeight: '90vh', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '4px' }}>
+        <div className="ui-flex" style={{ justifyContent: 'flex-end', marginBottom: '4px' }}>
           <button
             onClick={onClose}
             aria-label={t('common.close')}
-            style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-main)' }}
+            className="ui-text-main ui-fs-xl ui-clickable" style={{ background: 'none', border: 'none' }}
           >
             ✕
           </button>

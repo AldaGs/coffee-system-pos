@@ -127,7 +127,7 @@ export function TvMode({ data, brand, lang }) {
           />
         )}
         {slide?.kind === 'placeholder' && (
-          <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1.5rem' }}>
+          <div className="ui-fs-xl" style={{ color: 'rgba(255,255,255,0.6)' }}>
             {menu.name || 'Menú'} — formato no disponible aún
           </div>
         )}
@@ -140,22 +140,21 @@ export function TvMode({ data, brand, lang }) {
 function TvCategorySlide({ category, groupsById, lang, brand, showModifiers = true }) {
   const items = category?.items || [];
   return (
-    <div style={{ width: '100%', height: '100%', padding: '40px 80px 60px', display: 'flex', flexDirection: 'column', gap: 40, color: 'white' }}>
-      <h2 style={{ margin: 0, fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, letterSpacing: '-0.02em', color: brand }}>
+    <div className="ui-stack" style={{ width: '100%', height: '100%', padding: '40px 80px 60px', gap: 40, color: 'white' }}>
+      <h2 className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', letterSpacing: '-0.02em', color: brand }}>
         {category?.name || ''}
       </h2>
-      <div style={{
+      <div className="ui-flex-1" style={{
         display: 'grid',
         gridTemplateColumns: items.length > 6 ? '1fr 1fr' : '1fr',
         gap: '18px 60px',
-        flex: 1,
         overflow: 'hidden',
         alignContent: 'start'
       }}>
         {items.map(item => (
-          <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 24, borderBottom: '1px solid rgba(255,255,255,0.12)', paddingBottom: 14 }}>
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', fontWeight: 800, lineHeight: 1.2 }}>
+          <div key={item.id} className="ui-flex ui-spread ui-gap-7" style={{ alignItems: 'baseline', borderBottom: '1px solid rgba(255,255,255,0.12)', paddingBottom: 14 }}>
+            <div className="ui-grow">
+              <div className="ui-fw-heavy" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', lineHeight: 1.2 }}>
                 {item.emoji ? `${item.emoji} ` : ''}{item.name}
               </div>
               {showModifiers && item.modifier_group_ids?.length > 0 && (
@@ -164,7 +163,7 @@ function TvCategorySlide({ category, groupsById, lang, brand, showModifiers = tr
                 </div>
               )}
             </div>
-            <div style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', fontWeight: 900, whiteSpace: 'nowrap' }}>
+            <div className="ui-fw-heavy" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', whiteSpace: 'nowrap' }}>
               {item.price_type === 'open' ? '—' : formatForDisplay(item.price_cents, lang)}
             </div>
           </div>

@@ -138,7 +138,7 @@ export default function AuthorizeHub() {
   };
 
   const shell = (children) => (
-    <div style={{ display: 'flex', height: '100dvh', backgroundColor: 'var(--bg-app)', justifyContent: 'center', alignItems: 'center', fontFamily: 'var(--font-main, system-ui)', padding: 20 }}>
+    <div className="ui-center" style={{ height: '100dvh', backgroundColor: 'var(--bg-app)', fontFamily: 'var(--font-main, system-ui)', padding: 20 }}>
       <div className="fade-in ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: 40, width: '100%', maxWidth: 400, boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }}>
         {children}
       </div>
@@ -148,9 +148,9 @@ export default function AuthorizeHub() {
   if (status === 'denied') {
     return shell(
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '2.5rem', marginBottom: 12 }}>🚫</div>
-        <h2 style={{ margin: '0 0 8px', color: 'var(--text-main)', fontSize: '1.4rem', fontWeight: 800 }}>Solicitud no válida</h2>
-        <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem' }}>
+        <div className="ui-fs-3xl" style={{ marginBottom: 12 }}>🚫</div>
+        <h2 className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ margin: '0 0 8px' }}>Solicitud no válida</h2>
+        <p className="ui-text-muted ui-fs-md" style={{ margin: 0 }}>
           El destino de acceso no está autorizado.
         </p>
       </div>
@@ -161,7 +161,7 @@ export default function AuthorizeHub() {
     return shell(
       <div style={{ textAlign: 'center' }}>
         <div className="spinner" />
-        <p style={{ color: 'var(--text-muted)', marginTop: 16, fontSize: '0.95rem' }}>
+        <p className="ui-text-muted ui-fs-md" style={{ marginTop: 16 }}>
           {status === 'redirecting' ? 'Redirigiendo…' : 'Comprobando sesión…'}
         </p>
       </div>
@@ -172,30 +172,30 @@ export default function AuthorizeHub() {
   return shell(
     <>
       <div style={{ textAlign: 'center', marginBottom: 30 }}>
-        <div className="ui-r-xl" style={{ width: 80, height: 80, background: 'rgba(52,152,219,0.1)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', margin: '0 auto 15px' }}>
+        <div className="ui-r-xl ui-center ui-text-brand ui-fs-3xl" style={{ width: 80, height: 80, background: 'rgba(52,152,219,0.1)', margin: '0 auto 15px' }}>
           <Icon icon="lucide:log-in" />
         </div>
-        <h2 style={{ margin: '0 0 8px', color: 'var(--text-main)', fontSize: '1.8rem', fontWeight: 800 }}>Iniciar sesión</h2>
-        <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem' }}>
+        <h2 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: '0 0 8px' }}>Iniciar sesión</h2>
+        <p className="ui-text-muted ui-fs-md" style={{ margin: 0 }}>
           Accede una vez para toda la suite.
         </p>
       </div>
 
-      <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Correo</label>
+      <form onSubmit={submit} className="ui-stack ui-gap-6">
+        <div className="ui-stack ui-gap-3">
+          <label className="ui-text-main ui-fs-sm ui-fw-bold">Correo</label>
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus style={inputStyle} />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Contraseña</label>
+        <div className="ui-stack ui-gap-3">
+          <label className="ui-text-main ui-fs-sm ui-fw-bold">Contraseña</label>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={inputStyle} />
         </div>
-        <button type="submit" disabled={busy} className="ui-r-md" style={{ padding: 18, background: '#f28b05', color: 'white', border: 'none', cursor: busy ? 'wait' : 'pointer', fontWeight: 'bold', marginTop: 10, fontSize: '1.1rem', opacity: busy ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+        <button type="submit" disabled={busy} className="ui-r-md ui-center ui-gap-4 ui-fs-lg ui-fw-bold" style={{ padding: 18, background: '#f28b05', color: 'white', border: 'none', cursor: busy ? 'wait' : 'pointer', marginTop: 10, opacity: busy ? 0.7 : 1 }}>
           <Icon icon="lucide:shield-check" />
           <span>{busy ? 'Autenticando…' : 'Entrar'}</span>
         </button>
         {error && (
-          <div className="ui-r-md" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', fontSize: '0.9rem', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+          <div className="ui-r-md ui-flex ui-gap-4 ui-fs-sm" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', alignItems: 'flex-start' }}>
             <Icon icon="lucide:alert-circle" style={{ flexShrink: 0, marginTop: 2 }} />
             <span>{error}</span>
           </div>

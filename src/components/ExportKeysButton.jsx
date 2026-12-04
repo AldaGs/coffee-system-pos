@@ -31,22 +31,17 @@ export default function ExportKeysButton() {
   return (
     <div className="ui-r-md" style={{ padding: '20px', border: '1px solid #eee', backgroundColor: '#f8f9fa', marginBottom: '20px' }}>
       <h3 style={{ margin: '0 0 8px 0', color: '#2c3e50' }}>{t('settings.deviceProvisioning')}</h3>
-      <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: '16px' }}>
+      <p className="ui-fs-sm" style={{ color: '#666', marginBottom: '16px' }}>
         {t('settings.deviceProvisioningDesc')}
       </p>
 
       <button
         onClick={handleExport}
-        className="ui-r-sm" style={{
+        className="ui-r-sm ui-row ui-gap-3 ui-fw-bold ui-clickable" style={{
           padding: '12px 24px',
           backgroundColor: '#3498db',
           color: 'white',
-          border: 'none',
-          cursor: 'pointer',
-          fontWeight: 'bold',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px'
+          border: 'none'
         }}
       >
         <span>⬇️</span> {t('settings.btnDownloadKeys')}

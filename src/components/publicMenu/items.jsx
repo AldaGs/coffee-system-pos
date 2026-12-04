@@ -38,7 +38,7 @@ export function ItemList({ items, groupsById, lang, brand, showModifiers = true 
           </div>
           <div style={priceStyle}>
             {item.price_type === 'open'
-              ? <span style={{ color: '#888', fontWeight: 600 }}>—</span>
+              ? <span className="ui-fw-bold" style={{ color: '#888' }}>—</span>
               : formatForDisplay(item.price_cents, lang)}
           </div>
         </li>
@@ -55,7 +55,7 @@ export function RoastLine({ roastDate, lang }) {
   const label = formatRoastDate(roastDate, lang);
   if (!label) return null;
   return (
-    <div style={{ fontSize: '0.78rem', color: '#8a6d3b', fontWeight: 600, marginTop: 3 }}>
+    <div className="ui-fs-xs ui-fw-bold" style={{ color: '#8a6d3b', marginTop: 3 }}>
       🔥 {label}
     </div>
   );
@@ -84,16 +84,13 @@ export function WhatsAppButton({ url, lang, itemId }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={e => { e.stopPropagation(); trackMenu('whatsapp_click', { itemId }); }}
-      className="ui-r-pill" style={{
+      className="ui-r-pill ui-gap-2 ui-fs-sm ui-fw-heavy" style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 6,
         marginTop: 8,
         padding: '7px 12px',
         background: '#25D366',
         color: 'white',
-        fontWeight: 800,
-        fontSize: '0.8rem',
         textDecoration: 'none'
       }}
     >
@@ -112,10 +109,10 @@ export function ItemModifiers({ groupIds, groupsById, lang, brand }) {
     <div style={modifiersWrapStyle}>
       {groups.map(g => (
         <div key={g.id} style={{ marginTop: 6 }}>
-          <div style={{ fontSize: '0.75rem', color: brand, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <div className="ui-fs-xs ui-fw-bold" style={{ color: brand, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             {g.name}
           </div>
-          <div style={{ fontSize: '0.85rem', color: '#666', marginTop: 2 }}>
+          <div className="ui-fs-sm" style={{ color: '#666', marginTop: 2 }}>
             {g.options.map((o, idx) => {
               const delta = o.price_delta_cents;
               const label = delta ? `${o.name} ${delta > 0 ? '+' : ''}${formatForDisplay(delta, lang)}` : o.name;

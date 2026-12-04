@@ -22,8 +22,8 @@ export function ScheduleEditor({ menu, onChange, showAlert }) {
 
   return (
     <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+      <div className="ui-row ui-spread" style={{ marginBottom: 12 }}>
+        <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
           {menu.schedules.length === 0
             ? t('menusTab.noSchedules')
             : t('menusTab.anySchedule')}
@@ -32,7 +32,7 @@ export function ScheduleEditor({ menu, onChange, showAlert }) {
           <Icon icon="lucide:plus" /> {t('menusTab.addSchedule')}
         </button>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="ui-stack ui-gap-4">
         {menu.schedules.map(s => (
           <ScheduleRow key={s.id} schedule={s} onPatch={p => patch(s.id, p)} onRemove={() => remove(s.id)} />
         ))}
@@ -66,33 +66,30 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
   }
 
   return (
-    <div className="ui-r-md ui-border" style={{ background: 'var(--bg-surface)', padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+    <div className="ui-r-md ui-border ui-stack ui-gap-4" style={{ background: 'var(--bg-surface)', padding: 14 }}>
+      <div className="ui-flex ui-wrap ui-gap-2">
         {DAY_ORDER.map(d => {
           const on = days.includes(d);
           return (
             <button
               key={d}
               onClick={() => toggleDay(d)}
-              className="ui-r-pill ui-border" style={{
+              className="ui-r-pill ui-border ui-fs-xs ui-fw-heavy ui-clickable" style={{
                 padding: '8px 14px',
                 background: on ? 'var(--brand-color)' : 'var(--bg-main)',
                 color: on ? 'white' : 'var(--text-main)',
-                fontWeight: 800,
-                cursor: 'pointer',
                 textTransform: 'uppercase',
-                fontSize: '0.75rem',
                 letterSpacing: '0.05em'
               }}
             >{dayLabel(d, t)}</button>
           );
         })}
-        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', alignSelf: 'center', marginLeft: 8 }}>
+        <span className="ui-text-muted ui-fs-xs" style={{ alignSelf: 'center', marginLeft: 8 }}>
           {days.length === 0 ? t('menusTab.everyDay') : ''}
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
+      <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))' }}>
         <Field label={t('menusTab.fromTime')}>
           <input type="time" value={startTime}
             onChange={e => setStartTime(e.target.value)}
@@ -119,7 +116,7 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
         </Field>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+      <div className="ui-flex" style={{ justifyContent: 'flex-end' }}>
         <button onClick={onRemove} style={dangerBtn}>
           <Icon icon="lucide:trash-2" /> {t('menusTab.deleteSchedule')}
         </button>

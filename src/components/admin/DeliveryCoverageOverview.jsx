@@ -68,15 +68,15 @@ export default function DeliveryCoverageOverview({ areas, lang = 'es' }) {
     return () => { disposed = true; ready.current = false; observer.disconnect(); instance?.remove(); map.current = null; };
   }, []);
 
-  return <section style={{ display: 'grid', gap: 8 }} aria-label={en ? 'Delivery zones overview' : 'Vista general de zonas de entrega'}>
+  return <section className="ui-gap-3" style={{ display: 'grid' }} aria-label={en ? 'Delivery zones overview' : 'Vista general de zonas de entrega'}>
     <strong>{en ? 'Zones overview' : 'Vista general de zonas'}</strong>
     {error ? <small>{en ? 'The map could not load.' : 'No se pudo cargar el mapa.'}</small>
       : <div ref={el} className="ui-border ui-r-md" style={{ height: 280, overflow: 'hidden' }} />}
-    {coverage.length ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {coverage.map((area, index) => <span key={area.id || index} className="ui-border ui-r-xs" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 7px', fontSize: '0.82rem' }}>
+    {coverage.length ? <div className="ui-flex ui-wrap ui-gap-3">
+      {coverage.map((area, index) => <span key={area.id || index} className="ui-border ui-r-xs ui-gap-2 ui-fs-sm" style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 7px' }}>
         <span aria-hidden="true" className="ui-r-xxs" style={{ width: 11, height: 11, border: `1px ${area.enabled ? 'solid' : 'dashed'} ${area.color}`, background: area.enabled ? area.color : 'transparent' }} />
         {area.name}: {formatForDisplay(area.feeCents, lang)}{area.enabled ? '' : ` · ${en ? 'Inactive' : 'Inactiva'}`}
       </span>)}
-    </div> : <small style={{ color: 'var(--text-muted)' }}>{en ? 'Add and complete a zone to see it here.' : 'Agrega y completa una zona para verla aquí.'}</small>}
+    </div> : <small className="ui-text-muted">{en ? 'Add and complete a zone to see it here.' : 'Agrega y completa una zona para verla aquí.'}</small>}
   </section>;
 }

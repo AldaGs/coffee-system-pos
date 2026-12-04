@@ -9,15 +9,11 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
   return (
     <div
       role="status"
-      className="ui-r-md" style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px',
+      className="ui-r-md ui-row ui-gap-4 ui-text-main" style={{
         padding: '12px 16px',
         marginBottom: '20px',
         background: 'rgba(230,126,34,0.12)',
-        border: '1px solid rgba(230,126,34,0.35)',
-        color: 'var(--text-main)'
+        border: '1px solid rgba(230,126,34,0.35)'
       }}
     >
       <Icon
@@ -25,10 +21,10 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
         className={checking ? 'spin' : ''}
         style={{ fontSize: '1.4rem', color: '#e67e22', flexShrink: 0 }}
       />
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontWeight: 800 }}>{checking ? t('admin.staleChecking') : t('admin.staleTitle')}</div>
+      <div className="ui-grow">
+        <div className="ui-fw-heavy">{checking ? t('admin.staleChecking') : t('admin.staleTitle')}</div>
         {!checking && (
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <div className="ui-text-muted ui-fs-sm">
             {t('admin.staleDesc').replace('{time}', lastSyncedAt ? new Date(lastSyncedAt).toLocaleString() : t('admin.staleNever'))}
           </div>
         )}
@@ -36,13 +32,11 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
       <button
         onClick={onRetry}
         disabled={checking}
-        className="ui-r-pill" style={{
-          flexShrink: 0,
+        className="ui-r-pill ui-shrink-0 ui-fw-bold" style={{
           padding: '8px 14px',
           border: '1px solid rgba(230,126,34,0.5)',
           background: 'transparent',
           color: '#e67e22',
-          fontWeight: 700,
           cursor: checking ? 'default' : 'pointer',
           opacity: checking ? 0.6 : 1
         }}

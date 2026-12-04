@@ -15,7 +15,7 @@ export default function DeliveryAreaMap({ area, onChange, lang = 'es' }) {
   const en = lang === 'en';
   const input = { padding: '8px 10px', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
   return <Dialog.Root open={expanded} onOpenChange={setExpanded}>
-    <div style={{ display: 'grid', gap: 8 }}>
+    <div className="ui-gap-3" style={{ display: 'grid' }}>
       <Dialog.Trigger asChild><button type="button" style={{ ...input, justifySelf: 'start', cursor: 'pointer' }}>
         {en ? 'Expand map' : 'Ampliar mapa'}
       </button></Dialog.Trigger>
@@ -24,7 +24,7 @@ export default function DeliveryAreaMap({ area, onChange, lang = 'es' }) {
     <Dialog.Portal>
       <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-editor)', background: 'rgba(0,0,0,0.7)' }} />
       <Dialog.Content style={{ position: 'fixed', inset: '2vh 2vw', zIndex: 'calc(var(--z-editor) + 1)', background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 16px 48px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', padding: 12, gap: 10, minWidth: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <div className="ui-row ui-wrap ui-gap-4">
           <Dialog.Title style={{ margin: 0, fontSize: '1.1rem', flex: 1 }}>{area.name || (en ? 'Delivery area' : 'Zona de entrega')}</Dialog.Title>
           {area.kind === 'radius' && <label>{en ? 'Radius (km)' : 'Radio (km)'} <input style={{ ...input, width: 80 }} type="number" min="0.01" step="0.1" value={area.radiusKm || ''} onChange={(e) => onChange({ ...area, radiusKm: Number(e.target.value) })} /></label>}
           <Dialog.Close asChild><button type="button" style={{ ...input, cursor: 'pointer', fontWeight: 700 }}>{en ? 'Done' : 'Listo'}</button></Dialog.Close>
@@ -33,7 +33,7 @@ export default function DeliveryAreaMap({ area, onChange, lang = 'es' }) {
           {en ? 'Done keeps these edits in the zone draft. Save zone to publish them.' : 'Listo conserva los cambios en el borrador. Guarda la zona para publicarlos.'}
         </Dialog.Description>
         <MapCanvas area={area} onChange={onChange} lang={lang} expanded />
-        {area.kind === 'polygon' && (area.points || []).length > 0 && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', maxHeight: '12vh', overflowY: 'auto' }}>
+        {area.kind === 'polygon' && (area.points || []).length > 0 && <div className="ui-flex ui-wrap ui-gap-2" style={{ maxHeight: '12vh', overflowY: 'auto' }}>
           {area.points.map((_, index) => <button key={index} type="button" aria-label={`${en ? 'Remove corner' : 'Quitar esquina'} ${index + 1}`} style={{ ...input, cursor: 'pointer', padding: '6px 8px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
             onClick={() => onChange({ ...area, points: area.points.filter((__, i) => i !== index) })}><Icon icon="lucide:x" aria-hidden="true" style={{ color: '#c0392b' }} />{en ? 'Corner' : 'Esquina'} {index + 1}</button>)}
         </div>}

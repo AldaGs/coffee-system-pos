@@ -270,7 +270,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           </div>
 
           {open && <>
-          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+          <div className="ui-flex ui-gap-3" style={{ marginTop: 12 }}>
             <button
               type="button"
               onClick={handleDownload}
@@ -309,7 +309,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               <Icon icon="lucide:globe" style={{ color: brand }} />
               Dominio Personalizado
             </label>
-            <p style={{ margin: '0 0 12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+            <p className="ui-text-muted ui-fs-sm" style={{ margin: '0 0 12px' }}>
               Usa tu propio dominio (ej. {isOrder ? 'pedidos' : 'menu'}.micafe.com).
             </p>
             <div style={urlRowStyle}>
@@ -352,7 +352,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               )}
             </div>
             {domainStatus && (
-              <p style={{ marginTop: 8, fontSize: '0.85rem', color: domainStatus.success ? '#27ae60' : '#e74c3c' }}>
+              <p className="ui-fs-sm" style={{ marginTop: 8, color: domainStatus.success ? '#27ae60' : '#e74c3c' }}>
                 {domainStatus.message}
               </p>
             )}
@@ -360,7 +360,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
             <button 
                type="button" 
                onClick={() => setIsHelpOpen(!isHelpOpen)}
-               style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, padding: 0, marginTop: 16, fontSize: '0.9rem' }}
+               className="ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-clickable" style={{ background: 'none', border: 'none', padding: 0, marginTop: 16 }}
             >
               <Icon icon={isHelpOpen ? "lucide:chevron-up" : "lucide:chevron-down"} />
               {isHelpOpen ? "Ocultar instrucciones DNS" : "Mostrar instrucciones DNS"}
@@ -368,17 +368,17 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
 
             {isHelpOpen && (
               <div className="ui-r-md ui-border" style={{ marginTop: 12, padding: 16, background: 'var(--bg-main)' }}>
-              <p style={{ margin: '0 0 8px', fontWeight: 'bold', fontSize: '0.9rem', color: 'var(--text-main)' }}>Ayuda: Registros DNS</p>
-              <p style={{ margin: '0 0 12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+              <p className="ui-text-main ui-fs-sm ui-fw-bold" style={{ margin: '0 0 8px' }}>Ayuda: Registros DNS</p>
+              <p className="ui-text-muted ui-fs-sm" style={{ margin: '0 0 12px' }}>
                 Configura tu DNS en tu proveedor (Hostinger, GoDaddy, etc.) según lo que quieras usar:
               </p>
 
               <div style={{ marginBottom: 16 }}>
-                <strong style={{ fontSize: '0.85rem', color: 'var(--text-main)', display: 'block', marginBottom: 6 }}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
-                <div className="ui-r-sm ui-border" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', fontSize: '0.8rem', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
-                  <strong style={{ color: 'var(--text-muted)' }}>Tipo</strong>
-                  <strong style={{ color: 'var(--text-muted)' }}>Nombre</strong>
-                  <strong style={{ color: 'var(--text-muted)' }}>Valor / Objetivo</strong>
+                <strong className="ui-text-main ui-fs-sm" style={{ display: 'block', marginBottom: 6 }}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
+                <div className="ui-r-sm ui-border ui-fs-sm" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
+                  <strong className="ui-text-muted">Tipo</strong>
+                  <strong className="ui-text-muted">Nombre</strong>
+                  <strong className="ui-text-muted">Valor / Objetivo</strong>
                   
                   <code style={codeStyle}>CNAME</code>
                   <code style={codeStyle}>{isOrder ? 'pedidos' : 'menu'}</code>
@@ -391,11 +391,11 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               </div>
 
               <div>
-                <strong style={{ fontSize: '0.85rem', color: 'var(--text-main)', display: 'block', marginBottom: 6 }}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
-                <div className="ui-r-sm ui-border" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', fontSize: '0.8rem', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
-                  <strong style={{ color: 'var(--text-muted)' }}>Tipo</strong>
-                  <strong style={{ color: 'var(--text-muted)' }}>Nombre</strong>
-                  <strong style={{ color: 'var(--text-muted)' }}>Valor / Objetivo</strong>
+                <strong className="ui-text-main ui-fs-sm" style={{ display: 'block', marginBottom: 6 }}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
+                <div className="ui-r-sm ui-border ui-fs-sm" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
+                  <strong className="ui-text-muted">Tipo</strong>
+                  <strong className="ui-text-muted">Nombre</strong>
+                  <strong className="ui-text-muted">Valor / Objetivo</strong>
                   
                   <code style={codeStyle}>A</code>
                   <code style={codeStyle}>@</code>

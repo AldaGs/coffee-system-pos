@@ -9,29 +9,29 @@ function LockScreen({ posSettings, cashiers, selectedProfile, setSelectedProfile
   const navigate = useNavigate();
 
   return (
-    <div style={{ position: 'relative', height: '100dvh', width: '100vw', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-main)', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
-      <h1 style={{ color: 'var(--brand-color)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '2px', fontSize: '1rem' }}>{posSettings?.name || "Register"}</h1>
-      <h2 style={{ color: 'var(--text-main)', marginBottom: '40px', marginTop: 0 }}>{t('lock.who')}</h2>
+    <div className="ui-stack" style={{ position: 'relative', height: '100dvh', width: '100vw', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-main)', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
+      <h1 className="ui-text-brand ui-fs-md" style={{ marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '2px' }}>{posSettings?.name || "Register"}</h1>
+      <h2 className="ui-text-main" style={{ marginBottom: '40px', marginTop: 0 }}>{t('lock.who')}</h2>
 
       {!selectedProfile ? (
-        <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <div className="ui-flex ui-wrap ui-gap-6" style={{ justifyContent: 'center' }}>
           {cashiers.map(cashier => (
-            <button key={cashier.id} onClick={() => setSelectedProfile(cashier)} className="ui-btn ui-r-lg" style={{ height: '120px', width: '120px', borderColor: 'transparent', background: 'var(--bg-surface)', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', flexDirection: 'column', gap: '10px', transition: 'transform 0.1s' }} onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.95)'} onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}>
-              <div className="ui-r-pill" style={{ height: '50px', width: '50px', background: 'var(--brand-color)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold' }}>
+            <button key={cashier.id} onClick={() => setSelectedProfile(cashier)} className="ui-btn ui-r-lg ui-gap-4" style={{ height: '120px', width: '120px', borderColor: 'transparent', background: 'var(--bg-surface)', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', flexDirection: 'column', transition: 'transform 0.1s' }} onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.95)'} onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}>
+              <div className="ui-r-pill ui-center ui-fs-xl ui-fw-bold" style={{ height: '50px', width: '50px', background: 'var(--brand-color)', color: 'white' }}>
                 {cashier.name.charAt(0)}
               </div>
-              <span style={{ fontSize: '1.1rem', fontWeight: 'bold', color: 'var(--text-main)' }}>{cashier.name}</span>
+              <span className="ui-text-main ui-fs-lg ui-fw-bold">{cashier.name}</span>
             </button>
           ))}
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
-          <h2 style={{ color: 'var(--text-main)', margin: 0 }}>{t('lock.welcome')} {selectedProfile.name}</h2>
-          <p style={{ color: 'var(--text-muted)', margin: 0 }}>{t('lock.enterPin')}</p>
-          <input type="password" maxLength="4" autoFocus value={pinAttempt} onChange={(e) => setPinAttempt(e.target.value)} onKeyDown={handlePinKeyDown} className={`ui-input ui-r-sm${phoneError ? ' input-error-shake' : ''}`} style={{ padding: '15px', fontSize: '2rem', width: '150px', textAlign: 'center', letterSpacing: '8px', background: 'var(--bg-surface)' }} />
-          <div style={{ display: 'flex', gap: '10px', width: '100%' }}>
-            <button onClick={() => { setSelectedProfile(null); setPinAttempt(''); }} className="ui-btn ui-btn--outline" style={{ flex: 1, padding: '15px', fontSize: '1rem', color: 'var(--text-muted)' }}>{t('lock.btnBack')}</button>
-            <button onClick={handleUnlockSubmit} className="ui-btn ui-btn--solid" style={{ flex: 2, padding: '15px', fontSize: '1rem' }}>{t('lock.btnUnlock')}</button>
+        <div className="ui-stack ui-gap-6" style={{ alignItems: 'center' }}>
+          <h2 className="ui-text-main" style={{ margin: 0 }}>{t('lock.welcome')} {selectedProfile.name}</h2>
+          <p className="ui-text-muted" style={{ margin: 0 }}>{t('lock.enterPin')}</p>
+          <input type="password" maxLength="4" autoFocus value={pinAttempt} onChange={(e) => setPinAttempt(e.target.value)} onKeyDown={handlePinKeyDown} className={`ui-input ui-r-sm${phoneError ? ' input-error-shake' : ''} ui-fs-2xl`} style={{ padding: '15px', width: '150px', textAlign: 'center', letterSpacing: '8px', background: 'var(--bg-surface)' }} />
+          <div className="ui-flex ui-gap-4" style={{ width: '100%' }}>
+            <button onClick={() => { setSelectedProfile(null); setPinAttempt(''); }} className="ui-btn ui-btn--outline ui-flex-1 ui-text-muted ui-fs-md" style={{ padding: '15px' }}>{t('lock.btnBack')}</button>
+            <button onClick={handleUnlockSubmit} className="ui-btn ui-btn--solid ui-fs-md" style={{ flex: 2, padding: '15px' }}>{t('lock.btnUnlock')}</button>
           </div>
         </div>
       )}

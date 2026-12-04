@@ -49,9 +49,9 @@ export default function SetupScreen({ initialMode, onBack, onComplete, onShowGui
               {!p.authorized && <AuthorizeStep initialMode={initialMode} isConnecting={isConnecting} onShowGuide={onShowGuide} />}
 
               {p.authorized && (
-                <form onSubmit={isConnecting ? p.handleConnect : p.handleInstall} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <form onSubmit={isConnecting ? p.handleConnect : p.handleInstall} className="ui-stack ui-gap-5">
                   {!isConnecting && (
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <div className="ui-flex ui-gap-3" style={{ justifyContent: 'center', marginBottom: '4px' }}>
                       {[1, 2].map((s) => (
                         <span key={s} className="ui-r-xxs" style={{ width: '32px', height: '5px', background: installStep >= s ? 'var(--brand-color)' : 'var(--border)' }} />
                       ))}
@@ -78,7 +78,7 @@ export default function SetupScreen({ initialMode, onBack, onComplete, onShowGui
                         <span>Instalar tinypos</span>
                       </button>
                       {!p.loading && (
-                        <button type="button" onClick={() => setInstallStep(1)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.9rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '6px' }}>
+                        <button type="button" onClick={() => setInstallStep(1)} className="ui-center ui-gap-2 ui-text-muted ui-fs-sm ui-clickable" style={{ background: 'transparent', border: 'none', padding: '6px' }}>
                           <Icon icon="lucide:arrow-left" /> Volver
                         </button>
                       )}
@@ -98,7 +98,7 @@ function Toast({ alert }) {
   const isError = alert.type === 'error';
   return (
     <div
-      className="setup-toast ui-r-md"
+      className="setup-toast ui-r-md ui-row ui-gap-4 ui-fs-sm ui-fw-bold"
       style={{
         position: 'absolute',
         top: '-14px',
@@ -110,27 +110,22 @@ function Toast({ alert }) {
         background: isError ? 'var(--color-danger)' : 'var(--color-success)',
         color: '#fff',
         boxShadow: '0 12px 28px rgba(0,0,0,0.18)',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '10px',
-        fontSize: '0.9rem',
-        fontWeight: 600,
         zIndex: 10
       }}
     >
       <Icon icon={isError ? 'lucide:alert-triangle' : 'lucide:check-circle-2'} width="18" />
-      <span style={{ flex: 1 }}>{alert.message}</span>
+      <span className="ui-flex-1">{alert.message}</span>
     </div>
   );
 }
 
 function LoadingView({ step }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '24px', padding: '40px 8px 16px', textAlign: 'center' }}>
+    <div className="ui-stack ui-gap-7" style={{ alignItems: 'center', justifyContent: 'center', padding: '40px 8px 16px', textAlign: 'center' }}>
       <div className="spinner" />
       <div>
-        <h3 style={{ margin: '0 0 6px 0', color: 'var(--text-main)', fontSize: '1.15rem', fontWeight: 700 }}>Trabajando…</h3>
-        <p className="setup-loading-text" style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem', minHeight: '1.2em' }}>
+        <h3 className="ui-text-main ui-fs-lg ui-fw-bold" style={{ margin: '0 0 6px 0' }}>Trabajando…</h3>
+        <p className="setup-loading-text ui-text-muted ui-fs-md" style={{ margin: 0, minHeight: '1.2em' }}>
           {step || 'Un momento…'}
         </p>
       </div>

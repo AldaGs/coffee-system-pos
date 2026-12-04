@@ -64,10 +64,16 @@ function InfoTip({ text, section, label }) {
         aria-expanded={open}
         aria-controls={open ? popId : undefined}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen((o) => !o); }}
-        style={{
-          background: 'none', border: 'none', padding: '2px', margin: 0, cursor: 'pointer',
-          color: open ? 'var(--brand-color)' : 'var(--text-muted)', display: 'inline-flex',
-          alignItems: 'center', verticalAlign: 'middle', lineHeight: 1, flexShrink: 0,
+        className="ui-shrink-0 ui-clickable" style={{
+          background: 'none',
+          border: 'none',
+          padding: '2px',
+          margin: 0,
+          color: open ? 'var(--brand-color)' : 'var(--text-muted)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          verticalAlign: 'middle',
+          lineHeight: 1
         }}
       >
         <Icon icon="lucide:info" style={{ fontSize: '1rem' }} />
@@ -77,18 +83,15 @@ function InfoTip({ text, section, label }) {
           ref={popRef}
           id={popId}
           role="dialog"
-          className="ui-border ui-r-md" style={{
+          className="ui-border ui-r-md ui-text-main ui-fs-sm ui-fw-regular" style={{
             position: 'fixed',
             top: pos.top,
             left: pos.left,
             width: pos.width,
             zIndex: 'var(--z-overlay)',
             background: 'var(--bg-surface)',
-            color: 'var(--text-main)',
             boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
             padding: '12px 14px',
-            fontSize: '0.88rem',
-            fontWeight: 400,
             lineHeight: 1.5,
             textTransform: 'none',
             letterSpacing: 'normal',
@@ -100,9 +103,11 @@ function InfoTip({ text, section, label }) {
             <button
               type="button"
               onClick={() => { setOpen(false); onLearnMore(); }}
-              style={{
-                background: 'none', border: 'none', padding: 0, marginTop: '8px', cursor: 'pointer',
-                color: 'var(--brand-color)', fontWeight: 700, fontSize: '0.85rem',
+              className="ui-text-brand ui-fs-sm ui-fw-bold ui-clickable" style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                marginTop: '8px'
               }}
             >
               {t('common.learnMore')} →

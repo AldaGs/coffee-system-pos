@@ -14,7 +14,7 @@ export default function AdminStep({ p }) {
       </div>
       <p style={styles.helperText}>Esta será tu llave maestra (RLS) para entrar al sistema.</p>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div className="ui-stack ui-gap-4">
         <div style={styles.inputWrap}>
           <Icon icon="lucide:mail" style={styles.inputIcon} />
           <input className="setup-input" type="email" placeholder="Correo electrónico" value={p.adminEmail} onChange={(e) => p.setAdminEmail(e.target.value)} required style={styles.input} />
@@ -40,7 +40,7 @@ export default function AdminStep({ p }) {
             type="button"
             onClick={() => setShowPin((v) => !v)}
             aria-label={showPin ? 'Ocultar PIN' : 'Mostrar PIN'}
-            style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px', display: 'flex' }}
+            className="ui-flex ui-text-muted ui-clickable" style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'transparent', border: 'none', padding: '6px' }}
           >
             <Icon icon={showPin ? 'lucide:eye-off' : 'lucide:eye'} />
           </button>

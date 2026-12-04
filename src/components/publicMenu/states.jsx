@@ -12,8 +12,8 @@ export function ErrorState({ message }) {
   return (
     <div style={centerStyle}>
       <div>
-        <p style={{ margin: 0, fontWeight: 700 }}>No se pudo cargar el menú.</p>
-        <p style={{ marginTop: 8, fontSize: '0.85rem', color: '#888' }}>{message}</p>
+        <p className="ui-fw-bold" style={{ margin: 0 }}>No se pudo cargar el menú.</p>
+        <p className="ui-fs-sm" style={{ marginTop: 8, color: '#888' }}>{message}</p>
       </div>
     </div>
   );
@@ -23,8 +23,8 @@ export function ConfigMissing() {
   return (
     <div style={centerStyle}>
       <div>
-        <p style={{ margin: 0, fontWeight: 700 }}>Enlace inválido.</p>
-        <p style={{ marginTop: 8, fontSize: '0.85rem', color: '#888' }}>
+        <p className="ui-fw-bold" style={{ margin: 0 }}>Enlace inválido.</p>
+        <p className="ui-fs-sm" style={{ marginTop: 8, color: '#888' }}>
           Faltan los parámetros del menú. Pide al negocio un enlace o QR actualizado.
         </p>
       </div>

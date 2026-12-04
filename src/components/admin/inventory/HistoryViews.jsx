@@ -7,13 +7,13 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
   const deletedItemNames = [...new Set(historyLogs.map(l => l.item_name))].filter(name => !inventoryItems.find(i => i.name === name));
   return (
   <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', marginBottom: '24px', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }}>
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-      <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px', color: '#e74c3c' }}>
+    <div className="ui-row ui-spread ui-wrap ui-gap-4" style={{ marginBottom: '20px' }}>
+      <h3 className="ui-row ui-gap-3" style={{ margin: 0, color: '#e74c3c' }}>
         <Icon icon="lucide:trash-2" />
         {t('inv.deletedTitle')}
       </h3>
       <div style={{ width: '250px' }}>
-        <select value={historyFilterItem} onChange={e => setHistoryFilterItem(e.target.value)} className="ui-r-sm ui-border" style={{ width: '100%', padding: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
+        <select value={historyFilterItem} onChange={e => setHistoryFilterItem(e.target.value)} className="ui-r-sm ui-border ui-text-main ui-clickable" style={{ width: '100%', padding: '10px', background: 'var(--bg-main)', outline: 'none' }}>
           <option value="">{t('inv.filterAll')}</option>
           {deletedItemNames.sort().map(name => (
             <option key={name} value={name}>{name}</option>
@@ -58,24 +58,24 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
 
             return (
               <tr key={log.id || log.local_id || idx} className="ui-sep-b">
-                <td style={{ padding: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>{dateStr}</td>
-                <td style={{ padding: '12px', fontWeight: 'bold' }}>{log.item_name}</td>
+                <td className="ui-text-muted ui-fs-sm" style={{ padding: '12px' }}>{dateStr}</td>
+                <td className="ui-fw-bold" style={{ padding: '12px' }}>{log.item_name}</td>
                 <td style={{ padding: '12px' }}>
-                  <span className="ui-r-xxs" style={{ background: 'var(--bg-main)', padding: '4px 8px', fontSize: '0.85rem' }}>{actionLabel}</span>
+                  <span className="ui-r-xxs ui-fs-sm" style={{ background: 'var(--bg-main)', padding: '4px 8px' }}>{actionLabel}</span>
                 </td>
-                <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', color }}>
+                <td className="ui-fw-bold" style={{ padding: '12px', textAlign: 'right', color }}>
                   {isPositive ? '+' : ''}{qty}
                 </td>
-                <td style={{ padding: '12px', textAlign: 'right', color: 'var(--text-muted)' }}>
+                <td className="ui-text-muted" style={{ padding: '12px', textAlign: 'right' }}>
                   {impactInCents > 0 ? formatForDisplay(impactInCents) : '-'}
                 </td>
-                <td style={{ padding: '12px', textAlign: 'right', fontSize: '0.85rem', color: 'var(--text-muted)' }}>{log.ticket_id}</td>
+                <td className="ui-text-muted ui-fs-sm" style={{ padding: '12px', textAlign: 'right' }}>{log.ticket_id}</td>
               </tr>
             );
           })}
           {historyLogs.length === 0 && (
             <tr>
-              <td colSpan="6" style={{ padding: '24px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('inv.noHistory')}</td>
+              <td colSpan="6" className="ui-text-muted" style={{ padding: '24px', textAlign: 'center' }}>{t('inv.noHistory')}</td>
             </tr>
           )}
         </tbody>
@@ -88,19 +88,19 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
 export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalItem }) {
   const { t } = useTranslation();
   return (
-    <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
-      <div className="ui-r-lg" style={{ background: 'var(--bg-surface)', padding: '24px', width: '100%', maxWidth: '800px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3 style={{ margin: 0, color: '#8e44ad', display: 'flex', alignItems: 'center', gap: '8px' }}>
+    <div className="ui-center" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', padding: '20px' }}>
+      <div className="ui-r-lg ui-stack" style={{ background: 'var(--bg-surface)', padding: '24px', width: '100%', maxWidth: '800px', maxHeight: '90vh', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
+        <div className="ui-row ui-spread" style={{ marginBottom: '20px' }}>
+          <h3 className="ui-row ui-gap-3" style={{ margin: 0, color: '#8e44ad' }}>
             <Icon icon="lucide:history" />
             {t('inv.historyTitle')} - {historyModalItem}
           </h3>
-          <button onClick={() => setHistoryModalItem(null)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1.2rem', display: 'flex' }}>
+          <button onClick={() => setHistoryModalItem(null)} className="ui-flex ui-text-muted ui-fs-lg ui-clickable" style={{ background: 'transparent', border: 'none' }}>
             <Icon icon="lucide:x" />
           </button>
         </div>
         
-        <div style={{ overflowY: 'auto', flex: 1 }}>
+        <div className="ui-flex-1" style={{ overflowY: 'auto' }}>
           <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '600px' }}>
             <thead>
               <tr>
@@ -134,14 +134,14 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
 
                 return (
                   <tr key={log.id || log.local_id || idx} className="ui-sep-b">
-                    <td style={{ padding: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>{dateStr}</td>
+                    <td className="ui-text-muted ui-fs-sm" style={{ padding: '12px' }}>{dateStr}</td>
                     <td style={{ padding: '12px' }}>
-                      <span className="ui-r-xxs" style={{ background: 'var(--bg-main)', padding: '4px 8px', fontSize: '0.85rem' }}>{actionLabel}</span>
+                      <span className="ui-r-xxs ui-fs-sm" style={{ background: 'var(--bg-main)', padding: '4px 8px' }}>{actionLabel}</span>
                     </td>
-                    <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', color }}>
+                    <td className="ui-fw-bold" style={{ padding: '12px', textAlign: 'right', color }}>
                       {isPositive ? '+' : ''}{qty}
                     </td>
-                    <td style={{ padding: '12px', textAlign: 'right', color: 'var(--text-muted)' }}>
+                    <td className="ui-text-muted" style={{ padding: '12px', textAlign: 'right' }}>
                       {impactInCents > 0 ? formatForDisplay(impactInCents) : '-'}
                     </td>
                   </tr>
@@ -149,7 +149,7 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
               })}
               {historyLogs.filter(l => l.item_name === historyModalItem).length === 0 && (
                 <tr>
-                  <td colSpan="4" style={{ padding: '24px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('inv.noHistory')}</td>
+                  <td colSpan="4" className="ui-text-muted" style={{ padding: '24px', textAlign: 'center' }}>{t('inv.noHistory')}</td>
                 </tr>
               )}
             </tbody>

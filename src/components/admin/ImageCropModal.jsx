@@ -57,7 +57,7 @@ function ImageCropModal({ imageSrc, onConfirm, onCancel }) {
     <div style={overlayStyle} onClick={onCancel}>
       <div style={modalStyle} onClick={e => e.stopPropagation()}>
         <header style={headerStyle}>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800 }}>Recortar imagen</h3>
+          <h3 className="ui-fs-lg ui-fw-heavy" style={{ margin: 0 }}>Recortar imagen</h3>
           <button onClick={onCancel} style={closeBtnStyle} aria-label="Cerrar">
             <Icon icon="lucide:x" />
           </button>
@@ -103,7 +103,7 @@ function ImageCropModal({ imageSrc, onConfirm, onCancel }) {
               step={0.05}
               value={zoom}
               onChange={e => setZoom(Number(e.target.value))}
-              style={{ flex: 1 }}
+ className="ui-flex-1"
             />
           </label>
 

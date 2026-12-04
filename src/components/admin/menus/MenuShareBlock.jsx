@@ -57,29 +57,29 @@ export function MenuShareBlock({ menu }) {
 
   if (!link) {
     return (
-      <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <div className="ui-sep-t ui-text-muted ui-fs-sm" style={{ padding: 18, background: 'var(--bg-main)' }}>
         {t('menusTab.noCredentials')}
       </div>
     );
   }
 
   return (
-    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+    <div className="ui-sep-t ui-row ui-wrap ui-gap-5" style={{ padding: 18, background: 'var(--bg-main)' }}>
       <canvas ref={canvasRef} className="ui-r-sm" style={{ background: 'white', padding: 4 }} />
-      <div style={{ flex: 1, minWidth: 220, display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+      <div className="ui-stack ui-gap-3 ui-flex-1" style={{ minWidth: 220 }}>
+        <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           {t('menusTab.directLink')}
         </p>
-        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+        <p className="ui-text-muted ui-fs-xs" style={{ margin: 0 }}>
           {t('menusTab.directLinkDesc').split('{name}').map((part, i) => i === 0 ? part : <span key={i}><strong>{menu.name}</strong>{part}</span>)}
         </p>
-        <div className="ui-r-sm ui-border" style={{ display: 'flex', gap: 8, alignItems: 'center', background: 'var(--bg-surface)', padding: '8px 10px' }}>
-          <code style={{ flex: 1, fontSize: '0.7rem', color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{link}</code>
+        <div className="ui-r-sm ui-border ui-row ui-gap-3" style={{ background: 'var(--bg-surface)', padding: '8px 10px' }}>
+          <code className="ui-flex-1 ui-text-main ui-fs-xs" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{link}</code>
           <button onClick={copy} style={{ ...btnSecondary, padding: '6px 10px', fontSize: '0.78rem' }}>
             <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} /> {copied ? t('menusTab.copied') : t('menusTab.copy')}
           </button>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="ui-flex ui-gap-3">
           <button onClick={downloadQr} style={{ ...btnSecondary, alignSelf: 'flex-start' }}>
             <Icon icon="lucide:image" /> PNG
           </button>

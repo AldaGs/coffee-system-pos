@@ -3,7 +3,7 @@ import { Icon } from '@iconify/react';
 // Search box, time filter and the custom date range.
 export default function OrdersFilters({ search, setSearch, timeFilter, setTimeFilter, dateRange, setDateRange, t, lang }) {
   return (
-    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+    <div className="ui-row ui-wrap ui-gap-4">
       <div style={{ position: 'relative' }}>
         <Icon icon="lucide:search" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
         <input
@@ -12,12 +12,12 @@ export default function OrdersFilters({ search, setSearch, timeFilter, setTimeFi
           onChange={(e) => setSearch(e.target.value)}
           placeholder={lang === 'es' ? 'Buscar ticket, nombre o #id' : 'Search ticket, name or #id'}
           aria-label={lang === 'es' ? 'Buscar ticket' : 'Search ticket'}
-          className="ui-r-md ui-border" style={{ padding: '12px 16px 12px 38px', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', minWidth: '240px' }}
+          className="ui-r-md ui-border ui-text-main ui-fw-bold" style={{ padding: '12px 16px 12px 38px', background: 'var(--bg-surface)', outline: 'none', minWidth: '240px' }}
         />
       </div>
       <div style={{ position: 'relative' }}>
         <Icon icon="lucide:calendar" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
-        <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="ui-r-md ui-border" style={{ padding: '12px 16px 12px 38px', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer', appearance: 'none' }}>
+        <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '12px 16px 12px 38px', background: 'var(--bg-surface)', outline: 'none', appearance: 'none' }}>
           <option value="today">{t('analytics.filterToday') || 'Hoy'}</option>
           <option value="week">{t('analytics.filterWeek') || 'Semana'}</option>
           <option value="month">{t('analytics.filterMonth') || 'Mes'}</option>
@@ -29,9 +29,9 @@ export default function OrdersFilters({ search, setSearch, timeFilter, setTimeFi
       </div>
 
       {timeFilter === 'custom' && (
-        <div className="fade-in ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg-main)', padding: '6px 12px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            <label style={{ fontSize: '0.70rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('analytics.dateStart')}</label>
+        <div className="fade-in ui-r-md ui-border ui-row ui-gap-4" style={{ background: 'var(--bg-main)', padding: '6px 12px' }}>
+          <div className="ui-stack ui-gap-1">
+            <label className="ui-text-muted ui-fs-xs ui-fw-bold">{t('analytics.dateStart')}</label>
             <input
               type="date"
               value={dateRange?.start || ''}
@@ -45,19 +45,19 @@ export default function OrdersFilters({ search, setSearch, timeFilter, setTimeFi
                 }
                 setDateRange({ start: newStart, end: newEnd });
               }}
-              className="ui-r-sm ui-border" style={{ padding: '6px 10px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+              className="ui-r-sm ui-border ui-text-main" style={{ padding: '6px 10px', background: 'var(--bg-surface)', outline: 'none' }}
             />
           </div>
-          <span style={{ fontWeight: 'bold', color: 'var(--text-muted)', marginTop: '14px' }}>—</span>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            <label style={{ fontSize: '0.70rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('analytics.dateEnd')}</label>
+          <span className="ui-text-muted ui-fw-bold" style={{ marginTop: '14px' }}>—</span>
+          <div className="ui-stack ui-gap-1">
+            <label className="ui-text-muted ui-fs-xs ui-fw-bold">{t('analytics.dateEnd')}</label>
             <input
               type="date"
               value={dateRange?.end || ''}
               min={dateRange?.start || ''} // BULLETPROOF: Native browser lock
               max={new Date().toISOString().split('T')[0]}
               onChange={(e) => setDateRange({ ...dateRange, end: e.target.value })}
-              className="ui-r-sm ui-border" style={{ padding: '6px 10px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+              className="ui-r-sm ui-border ui-text-main" style={{ padding: '6px 10px', background: 'var(--bg-surface)', outline: 'none' }}
             />
           </div>
         </div>

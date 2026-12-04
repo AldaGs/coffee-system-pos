@@ -11,10 +11,10 @@ export default function GateBanner({ s, gate, shop }) {
   }
   return (
     <div role="status" className="ui-r-md" style={{ margin: '12px 16px 0', padding: '14px 16px', background: '#fff4e5', border: '1px solid #f5d9a8', color: '#5a3b00' }}>
-      <div style={{ fontWeight: 800 }}>{text}</div>
+      <div className="ui-fw-heavy">{text}</div>
       {lines.length > 0 && (
         <details open style={{ marginTop: 6 }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 700 }}>{s.hoursTitle}</summary>
+          <summary className="ui-fw-bold ui-clickable">{s.hoursTitle}</summary>
           <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{lines.map((l) => <li key={l}>{l}</li>)}</ul>
         </details>
       )}

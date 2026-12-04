@@ -30,7 +30,7 @@ function ProjectBody({ isConnecting, p }) {
   if (p.createdProject) return <CreatedProject createdProject={p.createdProject} ready={p.provisionStatus === 'ready'} />;
   if (p.createMode) return <CreateProjectForm p={p} />;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+    <div className="ui-stack ui-gap-4">
       <ProjectSelect p={p} />
       <button type="button" onClick={() => p.setCreateMode(true)} style={{ ...linkBtn, color: 'var(--brand-color)', fontWeight: 700, alignSelf: 'flex-start' }}>
         + Crear un nuevo proyecto
@@ -61,16 +61,16 @@ function ProjectSelect({ p }) {
 function CreatedProject({ createdProject, ready }) {
   const [copied, flashCopied] = useFlash(1500);
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div className="ui-stack ui-gap-4">
       <div className="ui-r-md" style={{ background: 'rgba(241, 196, 15, 0.1)', border: '1px solid rgba(241, 196, 15, 0.35)', padding: '14px' }}>
-        <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#b8860b', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>Contraseña de la base de datos</div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <code style={{ flex: 1, fontFamily: 'ui-monospace, monospace', fontSize: '0.95rem', color: 'var(--text-main)', wordBreak: 'break-all' }}>{createdProject.dbPass}</code>
-          <button type="button" onClick={() => { navigator.clipboard?.writeText(createdProject.dbPass); flashCopied(); }} className="ui-border ui-r-sm" style={{ background: 'var(--bg-surface)', padding: '6px 10px', cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
+        <div className="ui-fs-xs ui-fw-bold" style={{ color: '#b8860b', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>Contraseña de la base de datos</div>
+        <div className="ui-row ui-gap-3">
+          <code className="ui-flex-1 ui-text-main ui-fs-md" style={{ fontFamily: 'ui-monospace, monospace', wordBreak: 'break-all' }}>{createdProject.dbPass}</code>
+          <button type="button" onClick={() => { navigator.clipboard?.writeText(createdProject.dbPass); flashCopied(); }} className="ui-border ui-r-sm ui-row ui-gap-2 ui-text-main ui-fs-sm ui-fw-bold ui-clickable" style={{ background: 'var(--bg-surface)', padding: '6px 10px' }}>
             <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} /> {copied ? 'Copiado' : 'Copiar'}
           </button>
         </div>
-        <div style={{ fontSize: '0.8rem', color: '#b8860b', marginTop: '8px' }}>Guárdala en un lugar seguro. No la mostraremos de nuevo y la necesitarías para acceso directo a la base de datos.</div>
+        <div className="ui-fs-sm" style={{ color: '#b8860b', marginTop: '8px' }}>Guárdala en un lugar seguro. No la mostraremos de nuevo y la necesitarías para acceso directo a la base de datos.</div>
       </div>
       {ready ? (
         <div style={{ ...styles.warnBox, background: 'rgba(39, 174, 96, 0.08)', border: '1px solid rgba(39, 174, 96, 0.3)', color: 'var(--color-success)' }}>
@@ -89,7 +89,7 @@ function CreatedProject({ createdProject, ready }) {
 
 function CreateProjectForm({ p }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+    <div className="ui-stack ui-gap-4">
       {p.orgs.length > 1 && (
         <div style={styles.inputWrap}>
           <Icon icon="lucide:building" style={styles.inputIcon} />

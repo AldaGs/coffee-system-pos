@@ -137,13 +137,13 @@ export default function Track({ client, token, lang, setLang }) {
       <style>{'.tp-marquee{scrollbar-width:none}.tp-marquee::-webkit-scrollbar{display:none}'}</style>
       <ShopHeader shop={{ ...shop, brand_color: brand, home_url: colors?.homeUrl, logo: colors?.logoUrl || shop?.logo, hide_title: colors?.hideTitle }} lang={lang} setLang={setLang} />
       <div style={{ maxWidth: 480, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: 24 }}>
-        <h2 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <h2 className="ui-row ui-gap-3" style={{ marginTop: 0 }}>
           {s.track}
           {polling && <Icon icon="lucide:refresh-cw" width="14" aria-label={s.updating} title={s.updating} style={{ color: '#999' }} />}
         </h2>
-        {order.order_num != null && <div style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: 8 }}>{s.orderNo} #{order.order_num}</div>}
+        {order.order_num != null && <div className="ui-fs-xl ui-fw-heavy" style={{ marginBottom: 8 }}>{s.orderNo} #{order.order_num}</div>}
         {rejected ? (
-          <div className="ui-r-md" style={{ background: '#fdecea', color: '#c0392b', padding: 16, fontWeight: 700, display: 'flex', gap: 10, alignItems: 'center' }}>
+          <div className="ui-r-md ui-row ui-gap-4 ui-fw-bold" style={{ background: '#fdecea', color: '#c0392b', padding: 16 }}>
             <Icon icon="lucide:circle-x" width="24" />
             <span>{s.st_rejected}{order.reject_reason ? ` — ${s.rejectedWhy}: ${order.reject_reason}` : ''}</span>
           </div>
@@ -155,11 +155,11 @@ export default function Track({ client, token, lang, setLang }) {
               const done = i < idx || (finished && i <= idx);
               const icon = (isDelivery && STEP_ICON_DELIVERY[st]) || STEP_ICON[st];
               return (
-                <li key={st} aria-current={current ? 'step' : undefined} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', opacity: i <= idx ? 1 : 0.35, fontWeight: current ? 800 : 500 }}>
-                  <span className="ui-r-pill" style={{ width: 36, height: 36, background: done ? '#27ae60' : current ? brand : '#ddd', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <li key={st} aria-current={current ? 'step' : undefined} className="ui-row ui-gap-4" style={{ padding: '10px 0', opacity: i <= idx ? 1 : 0.35, fontWeight: current ? 800 : 500 }}>
+                  <span className="ui-r-pill ui-center" style={{ width: 36, height: 36, background: done ? '#27ae60' : current ? brand : '#ddd', color: 'white' }}>
                     <Icon icon={icon} width="20" />
                   </span>
-                  <span style={{ flex: 1 }}>{label(st)}</span>
+                  <span className="ui-flex-1">{label(st)}</span>
                   {done && <Icon icon="lucide:check" width="20" style={{ color: '#27ae60' }} />}
                   {current && <Icon className="tp-spin" icon="lucide:loader-2" width="20" style={{ color: brand, animation: 'tp-spin 1s linear infinite' }} />}
                 </li>
@@ -167,40 +167,40 @@ export default function Track({ client, token, lang, setLang }) {
             })}
           </ol>
         )}
-        {!rejected && <button type="button" onClick={() => setAllSteps((v) => !v)} style={{ background: 'none', border: 'none', padding: 0, color: brand, fontWeight: 600, cursor: 'pointer' }}>{allSteps ? s.hideSteps : s.showSteps}</button>}
+        {!rejected && <button type="button" onClick={() => setAllSteps((v) => !v)} className="ui-fw-bold ui-clickable" style={{ background: 'none', border: 'none', padding: 0, color: brand }}>{allSteps ? s.hideSteps : s.showSteps}</button>}
         {order.tracking_token && (<>
-          <p style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#666', marginBottom: 8 }}><Icon icon="lucide:arrow-down" width="18" style={{ color: brand }} />{s.shipTrackHint}</p>
+          <p className="ui-row ui-gap-3" style={{ color: '#666', marginBottom: 8 }}><Icon icon="lucide:arrow-down" width="18" style={{ color: brand }} />{s.shipTrackHint}</p>
           <a href={`${TRACKING_BASE}/tracking?p=${ref}&id=${encodeURIComponent(order.tracking_token)}`} target="_blank" rel="noopener noreferrer" style={linkBtn}><Icon icon="lucide:truck" width="20" />{s.shipTrack}</a>
         </>)}
         {order.status === 'requested' && <p style={{ color: '#666' }}>{s.waiting}</p>}
         {order.status === 'quote_pending' && <p style={{ color: '#666' }}>{s.shippingPending}</p>}
         {order.payment_method && (
           <div className="ui-r-md" style={{ marginTop: 16, padding: 12, background: '#f5f5f5', color: '#222' }}>
-            <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}><Icon icon={PAY_ICON[order.payment_method]} width="20" />{s.payLabel}: {s[`pay_${order.payment_method}`]}</div>
-            {order.payment_method === 'cash' && order.cash_amount_cents != null && <div style={{ marginTop: 6, fontSize: '0.9rem' }}>{s.cashPaysWith}: {formatForDisplay(order.cash_amount_cents, lang)} · {s.cashChange}: {formatForDisplay(order.cash_amount_cents - order.total_cents, lang)}</div>}
+            <div className="ui-row ui-gap-3 ui-fw-bold"><Icon icon={PAY_ICON[order.payment_method]} width="20" />{s.payLabel}: {s[`pay_${order.payment_method}`]}</div>
+            {order.payment_method === 'cash' && order.cash_amount_cents != null && <div className="ui-fs-sm" style={{ marginTop: 6 }}>{s.cashPaysWith}: {formatForDisplay(order.cash_amount_cents, lang)} · {s.cashChange}: {formatForDisplay(order.cash_amount_cents - order.total_cents, lang)}</div>}
             {order.payment_method === 'transfer' && order.status !== 'completed' && order.payment_status !== 'paid' && !(isShipping && order.shipping_quote_cents == null) && <TransferDetails payments={shop?.payments} lang={lang} />}
             {order.payment_method === 'clip' && !rejected && order.payment_status !== 'paid' && (['requested', 'quote_pending'].includes(order.status)
-                ? <div style={{ marginTop: 6, fontSize: '0.9rem' }}>{s.clipWait}</div>
+                ? <div className="ui-fs-sm" style={{ marginTop: 6 }}>{s.clipWait}</div>
                 : order.pay_by && Date.parse(order.pay_by) <= now
                   ? <div style={{ marginTop: 6, color: '#c0392b' }}>{s.clipExpired}</div>
                   : (
                     <div style={{ marginTop: 8 }}>
                       <button type="button" disabled={paying} onClick={payClip}
-                        className="ui-r-md" style={{ width: '100%', padding: 14, border: 'none', background: brand, color: 'white', fontWeight: 800, fontSize: '1.1rem', cursor: 'pointer' }}>
+                        className="ui-r-md ui-fs-lg ui-fw-heavy ui-clickable" style={{ width: '100%', padding: 14, border: 'none', background: brand, color: 'white' }}>
                         {paying ? '…' : `${s.payNow} · ${formatForDisplay(order.total_cents, lang)}`}
                       </button>
                       {order.pay_by && (() => {
                         const left = Math.max(0, Math.ceil((Date.parse(order.pay_by) - now) / 1000));
                         return (
                           <div role="timer" aria-live="off" style={{ marginTop: 10, textAlign: 'center' }}>
-                            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: left < 120 ? '#c0392b' : 'inherit' }}>
+                            <div className="ui-fs-lg ui-fw-heavy" style={{ color: left < 120 ? '#c0392b' : 'inherit' }}>
                               {s.payIn} {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
                             </div>
-                            <div style={{ fontSize: '0.85rem', color: '#666' }}>{s.payBy} {new Date(order.pay_by).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}</div>
+                            <div className="ui-fs-sm" style={{ color: '#666' }}>{s.payBy} {new Date(order.pay_by).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}</div>
                           </div>
                         );
                       })()}
-                      <div style={{ marginTop: 4, fontSize: '0.85rem', color: '#666' }}>{s.clipHeld}</div>
+                      <div className="ui-fs-sm" style={{ marginTop: 4, color: '#666' }}>{s.clipHeld}</div>
                       {payErr && <div style={{ marginTop: 6, color: '#c0392b' }}>{payErr}</div>}
                     </div>
                   ))}
@@ -209,7 +209,7 @@ export default function Track({ client, token, lang, setLang }) {
         <OrderTicket style={{ marginTop: 16 }} items={order.items} deliveryFeeCents={order.delivery_fee_cents} pendingShipping={isShipping && order.shipping_quote_cents == null}
           totalCents={order.total_cents} showIva={!!order.show_iva} taxRate={order.tax_rate || 16} lang={lang} />
         {order.cfdi_ref && (
-          <div style={{ marginTop: 16, display: 'grid', gap: 8 }}>
+          <div className="ui-gap-3" style={{ marginTop: 16, display: 'grid' }}>
             {order.cfdi_ref && <a href={`/cfdi/${encodeURIComponent(order.cfdi_ref)}?p=${ref}`} style={linkBtn}><Icon icon="lucide:file-text" width="20" />{s.cfdiRequest}</a>}
           </div>
         )}
@@ -219,13 +219,13 @@ export default function Track({ client, token, lang, setLang }) {
             {/* Infinite marquee: a real scroll row (swipeable) rendered twice; JS nudges scrollLeft and wraps by one copy.
                 Short lists repeat to fill the strip; reduced-motion users get a static, scrollable row. */}
             <div className="tp-marquee" ref={marqueeRef} style={{ overflowX: 'auto', paddingBottom: 6 }}>
-              <div style={{ display: 'flex', width: 'max-content' }}>
+              <div className="ui-flex" style={{ width: 'max-content' }}>
                 {[...loop, ...loop].map((it, i) => (
                   <button key={i} type="button" onClick={() => addFromShowcase(it.id)} aria-hidden={i >= loop.length || undefined} tabIndex={i >= loop.length ? -1 : 0}
-                    className="ui-r-md" style={{ flex: '0 0 120px', marginRight: 10, border: '1px solid #ddd', background: 'white', padding: 8, cursor: 'pointer', textAlign: 'center' }}>
-                    {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 80, height: 80, objectFit: 'cover' }} /> : <div style={{ fontSize: '2rem', height: 80, lineHeight: '80px' }}>{it.emoji}</div>}
-                    <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{it.name}</div>
-                    <div style={{ color: '#666', fontSize: '0.85rem' }}>{formatForDisplay(it.price_cents, lang)}</div>
+                    className="ui-r-md ui-clickable" style={{ flex: '0 0 120px', marginRight: 10, border: '1px solid #ddd', background: 'white', padding: 8, textAlign: 'center' }}>
+                    {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 80, height: 80, objectFit: 'cover' }} /> : <div className="ui-fs-2xl" style={{ height: 80, lineHeight: '80px' }}>{it.emoji}</div>}
+                    <div className="ui-fs-sm ui-fw-bold">{it.name}</div>
+                    <div className="ui-fs-sm" style={{ color: '#666' }}>{formatForDisplay(it.price_cents, lang)}</div>
                   </button>
                 ))}
               </div>

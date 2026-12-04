@@ -75,8 +75,8 @@ function CustomerStrip() {
     return (
       <button
         onClick={openModal}
-        className="ui-btn ui-btn--block ui-btn--dashed ui-r-md"
-        style={{ margin: '0 0 12px 0', padding: '12px 16px', background: 'var(--bg-main)', color: 'var(--text-main)', gap: '8px', fontSize: '1rem' }}
+        className="ui-btn ui-btn--block ui-btn--dashed ui-r-md ui-gap-3 ui-text-main ui-fs-md"
+        style={{ margin: '0 0 12px 0', padding: '12px 16px', background: 'var(--bg-main)' }}
       >
         <Icon icon="lucide:user-plus" style={{ color: 'var(--brand-color)', fontSize: '1.2rem' }} />
         {t('cust.addCustomer') || '+ Customer'}
@@ -95,21 +95,21 @@ function CustomerStrip() {
   const netAfter = Math.max(0, baseVisits + projectedStars - pending);
 
   return (
-    <div style={{ margin: '0 0 12px 0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div className="ui-stack ui-gap-3" style={{ margin: '0 0 12px 0' }}>
       <div
         onClick={openModal}
-        className="ui-tile"
-        style={{ padding: '12px 14px', background: 'var(--bg-main)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px' }}
+        className="ui-tile ui-row ui-gap-4 ui-clickable"
+        style={{ padding: '12px 14px', background: 'var(--bg-main)' }}
       >
         <Icon icon="lucide:star" style={{ color: '#f1c40f', fontSize: '1.3rem', flexShrink: 0 }} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1rem' }}>
+        <div className="ui-grow">
+          <div className="ui-text-main ui-fs-md ui-fw-bold">
             {currentVisits === null
               ? formatPhone(phone)
               : `${baseVisits}/${target} · ${formatPhone(phone)}`}
           </div>
           {currentVisits !== null && (
-            <div style={{ fontSize: '0.8rem', color: isCompleted ? '#27ae60' : 'var(--text-muted)' }}>
+            <div className="ui-fs-sm" style={{ color: isCompleted ? '#27ae60' : 'var(--text-muted)' }}>
               {isCompleted
                 ? `✓ ${t('cust.programCompleted') || 'Program completed'}`
                 : pending > 0
@@ -130,15 +130,15 @@ function CustomerStrip() {
       {canRedeem && (
         <button
           onClick={onRedeem}
-          className="ui-btn ui-btn--solid tone-pink ui-r-md"
-          style={{ padding: '10px 14px', fontSize: '0.95rem', gap: '8px' }}
+          className="ui-btn ui-btn--solid tone-pink ui-r-md ui-gap-3 ui-fs-md"
+          style={{ padding: '10px 14px' }}
         >
           <Icon icon="lucide:gift" />
           {t('cust.redeemHere') || 'Apply free reward'}
         </button>
       )}
       {pending > 0 && (
-        <div className="ui-note tone-success" style={{ padding: '8px 12px', fontSize: '0.85rem', gap: '6px', borderColor: 'transparent' }}>
+        <div className="ui-note tone-success ui-gap-2 ui-fs-sm" style={{ padding: '8px 12px', borderColor: 'transparent' }}>
           <Icon icon="lucide:check-circle" />
           {t('cust.pendingApplied') || 'Reward applied — will burn on payment'}
         </div>

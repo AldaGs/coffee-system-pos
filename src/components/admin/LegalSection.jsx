@@ -18,29 +18,29 @@ function LegalSection({ menuData, saveSettingsToCloud, showAlert }) {
     showAlert(t('common.success'), t('oo.saved'));
   };
   return (
-    <div className="ui-card" style={{ marginTop: 32, display: 'grid', gap: 12 }}>
-      <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8 }}>
+    <div className="ui-card ui-gap-4" style={{ marginTop: 32, display: 'grid' }}>
+      <h3 className="ui-row ui-gap-3 ui-text-main" style={{ margin: 0 }}>
         <Icon icon="lucide:scale" style={{ color: 'var(--brand-color)' }} />{t('legal.title')}
       </h3>
-      <small style={{ color: 'var(--text-muted)' }}>{t('legal.note')}</small>
+      <small className="ui-text-muted">{t('legal.note')}</small>
       <input style={input} placeholder={t('legal.businessName')} value={f.businessName} onChange={e => setF({ ...f, businessName: e.target.value })} />
       <input style={input} placeholder={t('legal.address')} value={f.address} onChange={e => setF({ ...f, address: e.target.value })} />
       <input style={input} placeholder={t('legal.contact')} value={f.contact} onChange={e => setF({ ...f, contact: e.target.value })} />
       {['privacy', 'terms'].map((k) => (
         // Long texts: collapsed by default so the card stays scannable.
         <details key={k} className="ui-border ui-r-md" style={{ padding: '10px 14px' }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <summary className="ui-row ui-gap-3 ui-fw-heavy ui-clickable">
             <Icon icon="lucide:chevron-right" />{t(`legal.${k}`)}
-            <small style={{ marginLeft: 'auto', fontWeight: 600, color: f[k]?.trim() ? '#27ae60' : 'var(--text-muted)' }}>{f[k]?.trim() ? '✓' : '—'}</small>
+            <small className="ui-fw-bold" style={{ marginLeft: 'auto', color: f[k]?.trim() ? '#27ae60' : 'var(--text-muted)' }}>{f[k]?.trim() ? '✓' : '—'}</small>
           </summary>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '10px 0 6px' }}>
-            <button type="button" onClick={() => fillTemplate(k)} className="ui-r-sm ui-border" style={{ padding: '6px 12px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 700 }}>{t('legal.useTemplate')}</button>
+          <div className="ui-flex" style={{ justifyContent: 'flex-end', margin: '10px 0 6px' }}>
+            <button type="button" onClick={() => fillTemplate(k)} className="ui-r-sm ui-border ui-text-main ui-fw-bold ui-clickable" style={{ padding: '6px 12px', background: 'var(--bg-main)' }}>{t('legal.useTemplate')}</button>
           </div>
           <textarea rows={14} style={{ ...input, width: '100%', boxSizing: 'border-box' }} value={f[k]} onChange={e => setF({ ...f, [k]: e.target.value })} />
         </details>
       ))}
       <button type="button" onClick={save}
-        className="ui-r-md" style={{ padding: '12px 22px', border: 'none', background: 'var(--brand-color)', color: 'white', fontWeight: 800, cursor: 'pointer', justifySelf: 'start' }}>
+        className="ui-r-md ui-fw-heavy ui-clickable" style={{ padding: '12px 22px', border: 'none', background: 'var(--brand-color)', color: 'white', justifySelf: 'start' }}>
         {t('common.save')}
       </button>
     </div>

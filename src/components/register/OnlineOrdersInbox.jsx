@@ -233,7 +233,7 @@ export default function OnlineOrdersInbox({
     const st = o.active_ticket_id != null ? fulStatus[String(o.active_ticket_id)] : null;
     if (!st || !['delivery', 'shipping'].includes(o.order_type)) return null;
     return (
-      <span className="ui-pill ui-pill--outline" style={{ gap: 6, fontSize: 'inherit', background: 'transparent' }}>
+      <span className="ui-pill ui-pill--outline ui-gap-2" style={{ fontSize: 'inherit', background: 'transparent' }}>
         <Icon icon="lucide:truck" /> {t('oo.delivery_stage')}: {stageLabels[st] || st}
       </span>
     );
@@ -241,9 +241,9 @@ export default function OnlineOrdersInbox({
 
   // Status/step buttons, shared by the inbox list and the open ticket's footer.
   const actions = (o) => (<>
-                  {o.order_type === 'shipping' && o.status !== 'quote_pending' && <span style={{ fontWeight: 700 }}>{t('oo.shippingQuoted')}: {formatForDisplay(o.shipping_quote_cents || 0)}</span>}
+                  {o.order_type === 'shipping' && o.status !== 'quote_pending' && <span className="ui-fw-bold">{t('oo.shippingQuoted')}: {formatForDisplay(o.shipping_quote_cents || 0)}</span>}
                   {o.order_type === 'shipping' && canQuote && (
-                    <div className="ui-tile ui-tile--sm" style={{ width: '100%', display: 'grid', gap: 6 }}>
+                    <div className="ui-tile ui-tile--sm ui-gap-2" style={{ width: '100%', display: 'grid' }}>
                       <strong>{o.status === 'quote_pending' ? t('oo.quotePending') : t('oo.reviseShipping')}</strong>
                       <small>{t('oo.quoteContact')}</small>
                       <label>{t('oo.shippingPrice')} <input type="number" min="0" step="0.5" value={quoteInput(o)}
@@ -266,10 +266,10 @@ export default function OnlineOrdersInbox({
                     <button type="button" disabled={busy === o.id} onClick={() => run(o, () => setOnlineOrderStatus(o.id, 'ready'))} className="ui-btn ui-btn--solid" style={{ '--tone': '#16a085' }}>{t('oo.markReady')}</button>
                   )}
                   {['accepted', 'preparing', 'ready'].includes(o.status) && (contactDrafts[o.id] ? (
-                    <div className="ui-tile ui-tile--sm" style={{ width: '100%', display: 'grid', gap: 6 }}>
+                    <div className="ui-tile ui-tile--sm ui-gap-2" style={{ width: '100%', display: 'grid' }}>
                       <label>{t('oo.phone')} <input type="tel" value={contactDrafts[o.id].phone} onChange={(e) => setContact(o, 'phone', e.target.value)} style={{ width: '100%', padding: 6 }} /></label>
                       {o.order_type !== 'pickup' && <label>{t('oo.address')} <textarea rows={2} value={contactDrafts[o.id].address} onChange={(e) => setContact(o, 'address', e.target.value)} style={{ width: '100%', padding: 6 }} /></label>}
-                      <div style={{ display: 'flex', gap: 6 }}>
+                      <div className="ui-flex ui-gap-2">
                         <button type="button" disabled={busy === o.id} onClick={() => saveContact(o)} className="ui-btn ui-btn--solid" style={{ '--tone': '#2763a6' }}>{t('oo.saveContact')}</button>
                         <button type="button" onClick={() => setContactDrafts(({ [o.id]: _, ...rest }) => rest)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>{t('reg.btnCancel')}</button>
                       </div>
@@ -298,8 +298,8 @@ export default function OnlineOrdersInbox({
     <>
       {current && slot && createPortal(
         <div className="ui-tile" style={{ '--pad': '10px', marginBottom: 12 }}>
-          <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('oo.inboxTitle')} · {t(`oo.st_${current.status}`)}</div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div className="ui-fw-bold" style={{ marginBottom: 6 }}>{t('oo.inboxTitle')} · {t(`oo.st_${current.status}`)}</div>
+          <div className="ui-flex ui-wrap ui-gap-3">
             {stageChip(current)}
             {current.notes && <button type="button" onClick={() => setNotesOpen(true)} className="ui-btn ui-btn--solid tone-purple"><Icon icon="lucide:sticky-note" /> {t('oo.viewNotes')}</button>}
             {actions(current)}
@@ -309,13 +309,13 @@ export default function OnlineOrdersInbox({
               className="ui-overlay" style={{ zIndex: 'var(--z-overlay-raised)' }}>
               <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ '--pad': '20px', width: 'min(480px, 100%)', maxHeight: '80dvh' }}>
                 <h3 style={{ marginTop: 0 }}><Icon icon="lucide:sticky-note" style={{ verticalAlign: '-2px' }} /> {t('oo.notes')} · {current.customer_name}</h3>
-                <p style={{ whiteSpace: 'pre-wrap', fontSize: '1.05rem', lineHeight: 1.5 }}>{current.notes}</p>
+                <p className="ui-fs-md" style={{ whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{current.notes}</p>
                 <button type="button" onClick={() => setNotesOpen(false)} className="ui-btn ui-btn--solid ui-btn--block" style={{ '--tone': '#7f8c8d' }}>{t('oo.closeNotes')}</button>
               </div>
             </div>, document.body)}
           {/* Contact the customer: copy the number or open a WhatsApp chat. */}
-          <div className="ui-sep-t ui-sep--dashed" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 10, paddingTop: 10 }}>
-            <span style={{ fontWeight: 700, marginRight: 'auto' }}>{current.customer_name} · {showPhone(current.phone)}</span>
+          <div className="ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-3" style={{ marginTop: 10, paddingTop: 10 }}>
+            <span className="ui-fw-bold" style={{ marginRight: 'auto' }}>{current.customer_name} · {showPhone(current.phone)}</span>
             <button type="button" onClick={() => copyPhone(current.phone)} className="ui-btn ui-btn--solid" style={{ '--tone': '#7f8c8d' }}>
               <Icon icon={copiedPhone === current.phone ? 'lucide:check' : 'lucide:copy'} /> {copiedPhone === current.phone ? t('oo.copied') : t('oo.copyPhone')}
             </button>
@@ -336,28 +336,28 @@ export default function OnlineOrdersInbox({
         <div onClick={() => setOpen(false)} className="ui-overlay" style={{ zIndex: 'var(--z-fullscreen)' }}>
           <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ width: 'min(560px, 100%)', maxHeight: '85dvh', '--pad': '20px' }}>
             <h3 style={{ marginTop: 0 }}>{t('oo.inboxTitle')}</h3>
-            {orders.length === 0 && <p style={{ color: 'var(--text-muted)' }}>{t('oo.noOrders')}</p>}
+            {orders.length === 0 && <p className="ui-text-muted">{t('oo.noOrders')}</p>}
             {orders.map((o) => (
               <div key={o.id} className="ui-tile" style={{ '--pad': '14px', marginBottom: 12 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                <div className="ui-flex ui-spread ui-gap-3">
                   <strong>{o.customer_name} · {showPhone(o.phone)}</strong>
-                  <span style={{ fontWeight: 700 }}>{t(`oo.st_${o.status}`)}</span>
+                  <span className="ui-fw-bold">{t(`oo.st_${o.status}`)}</span>
                 </div>
                 {['delivery', 'shipping'].includes(o.order_type) && (
-                  <div style={{ fontWeight: 700 }}>{o.order_type === 'shipping' ? t('oo.shippingAddress') : t('oo.delivery')}: {o.delivery_address}
+                  <div className="ui-fw-bold">{o.order_type === 'shipping' ? t('oo.shippingAddress') : t('oo.delivery')}: {o.delivery_address}
                     {o.delivery_lat != null && <> · <a href={`https://www.google.com/maps?q=${o.delivery_lat},${o.delivery_lng}`} target="_blank" rel="noreferrer">{t('oo.map')}</a></>}
                   </div>
                 )}
-                {o.pickup_at && <div style={{ color: 'var(--text-muted)' }}>{t('oo.pickupAt')}: {new Date(o.pickup_at).toLocaleString()}</div>}
-                {o.payment_method && <div style={{ fontWeight: 700 }}><Icon icon={PAY_ICON[o.payment_method]} style={{ verticalAlign: '-2px' }} /> {o.payment_method === 'clip' ? `Clip · ${o.payment_status === 'paid' ? 'PAGADO ✓' : 'pendiente de pago'}` : t(`check.${o.payment_method}`)}{o.cash_amount_cents != null && ` · ${t('oo.paysWith')} ${formatForDisplay(o.cash_amount_cents)} · ${t('oo.change')} ${formatForDisplay(o.cash_amount_cents - o.total_cents)}`}</div>}
-                {o.notes && <div style={{ color: 'var(--text-muted)' }}>{o.notes}</div>}
+                {o.pickup_at && <div className="ui-text-muted">{t('oo.pickupAt')}: {new Date(o.pickup_at).toLocaleString()}</div>}
+                {o.payment_method && <div className="ui-fw-bold"><Icon icon={PAY_ICON[o.payment_method]} style={{ verticalAlign: '-2px' }} /> {o.payment_method === 'clip' ? `Clip · ${o.payment_status === 'paid' ? 'PAGADO ✓' : 'pendiente de pago'}` : t(`check.${o.payment_method}`)}{o.cash_amount_cents != null && ` · ${t('oo.paysWith')} ${formatForDisplay(o.cash_amount_cents)} · ${t('oo.change')} ${formatForDisplay(o.cash_amount_cents - o.total_cents)}`}</div>}
+                {o.notes && <div className="ui-text-muted">{o.notes}</div>}
                 <ul style={{ margin: '8px 0', paddingLeft: 18 }}>
                   {(o.items || []).map((l, i) => (
                     <li key={i}>{l.qty}x {l.name}{l.modifiers?.length ? ` (${l.modifiers.map((m) => m.name).join(', ')})` : ''}</li>
                   ))}
                 </ul>
-                <div style={{ fontWeight: 800, marginBottom: 8 }}>{o.status === 'quote_pending' ? `${t('oo.subtotal')}: ` : ''}{formatForDisplay(o.total_cents)}{o.status === 'quote_pending' && ` · ${t('oo.shippingPrice')}: ${t('oo.quotePending')}`}</div>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <div className="ui-fw-heavy" style={{ marginBottom: 8 }}>{o.status === 'quote_pending' ? `${t('oo.subtotal')}: ` : ''}{formatForDisplay(o.total_cents)}{o.status === 'quote_pending' && ` · ${t('oo.shippingPrice')}: ${t('oo.quotePending')}`}</div>
+                <div className="ui-flex ui-wrap ui-gap-3">
                   {stageChip(o)}
                   {actions(o)}
                   {o.active_ticket_id != null && (

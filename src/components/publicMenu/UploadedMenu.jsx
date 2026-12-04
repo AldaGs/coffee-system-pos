@@ -32,12 +32,9 @@ export function UploadedMenu({ menu, brand }) {
   return (
     <div style={{ padding: '12px 0 32px' }}>
       <div
-        style={{
+        className="ui-center" style={{
           position: 'relative',
           background: '#000',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
           minHeight: 'min(80vh, 720px)',
           overflow: 'hidden'
         }}
@@ -62,19 +59,18 @@ export function UploadedMenu({ menu, brand }) {
       </div>
 
       {pages.length > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 6, padding: '14px 16px 0' }}>
+        <div className="ui-flex ui-gap-2" style={{ justifyContent: 'center', padding: '14px 16px 0' }}>
           {pages.map((_, i) => (
             <button
               key={i}
               onClick={() => setIdx(i)}
               aria-label={`Página ${i + 1}`}
-              className="ui-r-pill" style={{
+              className="ui-r-pill ui-clickable" style={{
                 width: 10,
                 height: 10,
                 border: 'none',
                 padding: 0,
-                background: i === idx ? brand : '#ccc',
-                cursor: 'pointer'
+                background: i === idx ? brand : '#ccc'
               }}
             />
           ))}
@@ -87,7 +83,7 @@ export function UploadedMenu({ menu, brand }) {
             href={originalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: brand, fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}
+            className="ui-fs-sm ui-fw-bold" style={{ color: brand, textDecoration: 'none' }}
           >
             Descargar PDF original ↓
           </a>

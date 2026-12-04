@@ -35,8 +35,8 @@ export function ClipCard({ input, showAlert }) {
   };
   return (
     <Card icon="lucide:credit-card" title={t('oo.clip')}>
-      <small style={{ color: 'var(--text-muted)' }}>{t('oo.clipHint')}</small>
-      {status?.configured && <strong style={{ color: 'var(--brand-color)' }}>{t('oo.clipConfigured')} ✓</strong>}
+      <small className="ui-text-muted">{t('oo.clipHint')}</small>
+      {status?.configured && <strong className="ui-text-brand">{t('oo.clipConfigured')} ✓</strong>}
       {status?.configured && !editKeys
         ? <button type="button" onClick={() => setEditKeys(true)} style={{ ...input, cursor: 'pointer', alignSelf: 'flex-start' }}><Icon icon="lucide:key-round" /> {t('oo.clipChangeKeys')}</button>
         : <>
@@ -44,7 +44,7 @@ export function ClipCard({ input, showAlert }) {
             <input style={input} type="password" autoComplete="new-password" placeholder={t('oo.clipSecret')} value={secret} onChange={e => setSecret(e.target.value)} />
             {status?.configured && <button type="button" onClick={() => { setKey(''); setSecret(''); setEditKeys(false); }} style={{ ...input, cursor: 'pointer', alignSelf: 'flex-start' }}>{t('common.cancel')}</button>}
           </>}
-      <label style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer' }}>
+      <label className="ui-row ui-gap-4 ui-clickable">
         <input type="checkbox" className="switch" checked={enabled} onChange={e => setEnabled(e.target.checked)} />
         <span>{t('oo.clipEnabled')}</span>
       </label>
@@ -76,20 +76,20 @@ export function AlertsCard({ input, showAlert }) {
   if (!status) return null;
   return (
     <Card icon="lucide:bell-ring" title={t('alerts.title')} info={t('alerts.info')} section="settings">
-      <small style={{ color: 'var(--text-muted)' }}>{t('alerts.hint')}</small>
+      <small className="ui-text-muted">{t('alerts.hint')}</small>
       {!status.pg_net && <small style={{ color: '#e74c3c' }}>{t('alerts.noPgNet')}</small>}
-      <label style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer' }}>
+      <label className="ui-row ui-gap-4 ui-clickable">
         <input type="checkbox" className="switch" checked={!!status.enabled} disabled={!!busy} onChange={e => run('toggle', () => save(e.target.checked))} />
         <span>{t('alerts.enabled')}</span>
       </label>
 
       <strong style={{ marginTop: 8 }}><Icon icon="logos:telegram" /> Telegram</strong>
-      {status.telegram && <strong style={{ color: 'var(--brand-color)' }}>{t('alerts.telegramLinked').replace('{n}', status.chats)}</strong>}
+      {status.telegram && <strong className="ui-text-brand">{t('alerts.telegramLinked').replace('{n}', status.chats)}</strong>}
       {(!status.telegram || editToken) && <>
-        <small style={{ color: 'var(--text-muted)', whiteSpace: 'pre-line' }}>{t('alerts.telegramSteps')}</small>
+        <small className="ui-text-muted" style={{ whiteSpace: 'pre-line' }}>{t('alerts.telegramSteps')}</small>
         <input style={input} type="password" autoComplete="new-password" placeholder={t('alerts.botToken')} value={token} onChange={e => setToken(e.target.value)} />
       </>}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+      <div className="ui-flex ui-wrap ui-gap-3">
         {token && <button type="button" style={btn} disabled={!!busy} onClick={() => run('token', async () => { await save(true, { telegramToken: token }); setToken(''); setEditToken(false); })}>{t('common.save')}</button>}
         {status.telegram && !editToken && <button type="button" style={btn} disabled={!!busy} onClick={() => setEditToken(true)}><Icon icon="lucide:key-round" /> {t('alerts.changeToken')}</button>}
         {status.telegram && editToken && <button type="button" style={btn} disabled={!!busy} onClick={() => { setToken(''); setEditToken(false); }}>{t('common.cancel')}</button>}
@@ -101,9 +101,9 @@ export function AlertsCard({ input, showAlert }) {
       </div>
 
       <strong style={{ marginTop: 8 }}><Icon icon="lucide:smartphone" /> {t('alerts.push')}</strong>
-      <small style={{ color: 'var(--text-muted)' }}>{t('alerts.pushHint').replace('{n}', status.devices)}</small>
+      <small className="ui-text-muted">{t('alerts.pushHint').replace('{n}', status.devices)}</small>
       {!alerts.pushSupported()
-        ? <small style={{ color: 'var(--text-muted)' }}>{t('alerts.pushUnsupported')}</small>
+        ? <small className="ui-text-muted">{t('alerts.pushUnsupported')}</small>
         : <button type="button" style={btn} disabled={!!busy} onClick={() => run('push', async () => {
             if (pushHere) { await alerts.disablePushHere(); setPushHere(false); }
             else { await alerts.enablePushHere(status); setPushHere(true); if (!status.enabled) await save(true); }
@@ -141,10 +141,10 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
     setSaving(false);
   };
   const section = (key, icon, title) => (
-    <fieldset className="ui-border ui-r-md" style={{ padding: 12, display: 'grid', gap: 8, margin: 0 }}>
-      <legend style={{ fontWeight: 800, padding: '0 6px' }}><Icon icon={icon} /> {title}</legend>
+    <fieldset className="ui-border ui-r-md ui-gap-3" style={{ padding: 12, display: 'grid', margin: 0 }}>
+      <legend className="ui-fw-heavy" style={{ padding: '0 6px' }}><Icon icon={icon} /> {title}</legend>
       {alerts.ALERT_EVENTS.map((ev) => (
-        <label key={ev} style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer' }}>
+        <label key={ev} className="ui-row ui-gap-4 ui-clickable">
           <input type="checkbox" checked={draft[key].includes(ev)} onChange={() => toggle(key, ev)} />
           <span>{t(`alerts.ev_${ev}`)}</span>
         </label>
@@ -161,10 +161,10 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
             {!draft ? <span>…</span> : <>
               {draft.endpoint
                 ? section('device', 'lucide:smartphone', t('alerts.prefsDevice'))
-                : <small style={{ color: 'var(--text-muted)' }}>{t('alerts.prefsNoPush')}</small>}
+                : <small className="ui-text-muted">{t('alerts.prefsNoPush')}</small>}
               {telegram && section('telegram', 'logos:telegram', t('alerts.prefsTelegram'))}
             </>}
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+            <div className="ui-flex ui-gap-3" style={{ justifyContent: 'flex-end' }}>
               <button type="button" style={btn} onClick={onClose}>{t('common.cancel')}</button>
               <button type="button" style={{ ...btn, background: 'var(--brand-color)', color: '#fff' }} disabled={!draft || saving} onClick={save}>{saving ? '…' : t('common.save')}</button>
             </div>
@@ -178,8 +178,8 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
 // Same card look as General Settings.
 export function Card({ icon, title, info, section, children }) {
   return (
-    <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: 12, breakInside: 'avoid', marginBottom: 32 }}>
-      <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8 }}>
+    <div className="ui-card ui-stack ui-gap-4" style={{ breakInside: 'avoid', marginBottom: 32 }}>
+      <h3 className="ui-row ui-gap-3 ui-text-main" style={{ margin: 0 }}>
         <Icon icon={icon} style={{ color: 'var(--brand-color)' }} />{title}
         {info && <InfoTip text={info} section={section} />}
       </h3>

@@ -376,7 +376,7 @@ function MainApp() {
     return (
       <div className="loader-container">
         <div className="spinner"></div>
-        <h2 style={{ marginTop: '20px', color: 'var(--text-main)', fontSize: '1.2rem', fontWeight: '600' }}>
+        <h2 className="ui-text-main ui-fs-lg ui-fw-bold" style={{ marginTop: '20px' }}>
           Checking device authorization...
         </h2>
       </div>
@@ -385,32 +385,32 @@ function MainApp() {
 
   if (!session) {
     return (
-      <div style={{ display: 'flex', height: '100dvh', backgroundColor: "var(--bg-app)", justifyContent: 'center', alignItems: 'center', fontFamily: 'var(--font-main, system-ui)', padding: '20px' }}>
+      <div className="ui-center" style={{ height: '100dvh', backgroundColor: "var(--bg-app)", fontFamily: 'var(--font-main, system-ui)', padding: '20px' }}>
         <div className="fade-in ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '40px', width: '100%', maxWidth: '400px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }}>
           <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-            <div className="ui-r-xl" style={{ width: '80px', height: '80px', background: 'rgba(52, 152, 219, 0.1)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem', margin: '0 auto 15px' }}>
+            <div className="ui-r-xl ui-center ui-text-brand ui-fs-3xl" style={{ width: '80px', height: '80px', background: 'rgba(52, 152, 219, 0.1)', margin: '0 auto 15px' }}>
               <Icon icon="lucide:lock" />
             </div>
-            <h2 style={{ margin: '0 0 8px 0', color: 'var(--text-main)', fontSize: '1.8rem', fontWeight: '800' }}>Dispositivo Bloqueado</h2>
-            <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem' }}>Autoriza este dispositivo para conectarlo a la red de la tienda.</p>
+            <h2 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: '0 0 8px 0' }}>Dispositivo Bloqueado</h2>
+            <p className="ui-text-muted ui-fs-md" style={{ margin: 0 }}>Autoriza este dispositivo para conectarlo a la red de la tienda.</p>
           </div>
 
-          <form onSubmit={handleDeviceLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Correo del Hardware</label>
+          <form onSubmit={handleDeviceLogin} className="ui-stack ui-gap-6">
+            <div className="ui-stack ui-gap-3">
+              <label className="ui-text-main ui-fs-sm ui-fw-bold">Correo del Hardware</label>
               <div style={{ position: 'relative' }}>
                 <Icon icon="lucide:mail" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input type="email" placeholder="register@tinycoffee.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
+                <input type="email" placeholder="register@tinycoffee.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="ui-r-md ui-border ui-text-main ui-fs-md" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', boxSizing: 'border-box' }} />
               </div>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '0.9rem' }}>Contraseña del Hardware</label>
+            <div className="ui-stack ui-gap-3">
+              <label className="ui-text-main ui-fs-sm ui-fw-bold">Contraseña del Hardware</label>
               <div style={{ position: 'relative' }}>
                 <Icon icon="lucide:key" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required className="ui-r-md ui-border" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' }} />
+                <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required className="ui-r-md ui-border ui-text-main ui-fs-md" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', boxSizing: 'border-box' }} />
               </div>
             </div>
-            <button type="submit" disabled={isLoggingIn} className="ui-r-md" style={{ padding: '18px', background: '#f28b05', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', marginTop: '10px', fontSize: '1.1rem', opacity: isLoggingIn ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 4px 15px rgba(52, 152, 219, 0.3)' }}>
+            <button type="submit" disabled={isLoggingIn} className="ui-r-md ui-center ui-gap-4 ui-fs-lg ui-fw-bold ui-clickable" style={{ padding: '18px', background: '#f28b05', color: 'white', border: 'none', marginTop: '10px', opacity: isLoggingIn ? 0.7 : 1, boxShadow: '0 4px 15px rgba(52, 152, 219, 0.3)' }}>
               {isLoggingIn ? (
                 <>
                   <span>Autenticando...</span>
@@ -424,7 +424,7 @@ function MainApp() {
             </button>
 
             {authError && (
-              <div className="ui-r-md" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', fontSize: '0.9rem', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+              <div className="ui-r-md ui-flex ui-gap-4 ui-fs-sm" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', alignItems: 'flex-start' }}>
                 <Icon icon="lucide:alert-circle" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>{authError}</span>
               </div>

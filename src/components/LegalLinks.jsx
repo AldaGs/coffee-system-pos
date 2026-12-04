@@ -18,17 +18,17 @@ export default function LegalLinks({ client, lang = 'es', only, style }) {
     <span style={style}>
       {links.map((k, i) => (
         <span key={k}>{i > 0 && ' · '}
-          <button type="button" onClick={() => setOpen(k)} style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>{s[k]}</button>
+          <button type="button" onClick={() => setOpen(k)} className="ui-clickable" style={{ background: 'none', border: 'none', padding: 0, color: 'inherit', textDecoration: 'underline', font: 'inherit' }}>{s[k]}</button>
         </span>
       ))}
       {/* Portaled to <body>: opened from inside a sticky panel it would otherwise be trapped
           in that panel's stacking context and sit under the sticky category bar. */}
       {open && createPortal(
         <div role="dialog" aria-modal="true" aria-label={s[open]} onClick={() => setOpen(null)}
-          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-          <div onClick={(e) => e.stopPropagation()} className="ui-r-lg" style={{ background: 'white', color: '#222', maxWidth: 640, width: '100%', maxHeight: '85dvh', display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-            <div style={{ overflowY: 'auto', padding: 20, whiteSpace: 'pre-wrap', fontSize: '0.92rem', lineHeight: 1.5 }}>{legal[open]}</div>
-            <button type="button" onClick={() => setOpen(null)} className="ui-r-md" style={{ margin: 12, padding: 12, border: 'none', background: '#222', color: 'white', fontWeight: 800, cursor: 'pointer' }}>{s.close}</button>
+          className="ui-center" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 'var(--z-overlay)', padding: 16 }}>
+          <div onClick={(e) => e.stopPropagation()} className="ui-r-lg ui-stack" style={{ background: 'white', color: '#222', maxWidth: 640, width: '100%', maxHeight: '85dvh', textAlign: 'left' }}>
+            <div className="ui-fs-sm" style={{ overflowY: 'auto', padding: 20, whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{legal[open]}</div>
+            <button type="button" onClick={() => setOpen(null)} className="ui-r-md ui-fw-heavy ui-clickable" style={{ margin: 12, padding: 12, border: 'none', background: '#222', color: 'white' }}>{s.close}</button>
           </div>
         </div>,
         document.body

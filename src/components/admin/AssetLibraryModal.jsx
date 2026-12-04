@@ -33,8 +33,8 @@ function AssetLibraryModal({
       <div style={modalStyle} onClick={e => e.stopPropagation()}>
         <header style={headerStyle}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>Biblioteca de imágenes</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+            <h3 className="ui-fs-lg ui-fw-heavy" style={{ margin: 0 }}>Biblioteca de imágenes</h3>
+            <p className="ui-text-muted ui-fs-sm" style={{ margin: '4px 0 0' }}>
               {onSelect ? 'Elige una imagen existente o sube una nueva.' : 'Imágenes en uso y disponibles para reutilizar.'}
             </p>
           </div>
@@ -42,7 +42,7 @@ function AssetLibraryModal({
         </header>
 
         <div style={toolbarStyle}>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+          <span className="ui-text-muted ui-fs-sm ui-fw-bold">
             {assets.length} {assets.length === 1 ? 'imagen' : 'imágenes'}
           </span>
           <button onClick={onUploadNew} disabled={busy} style={uploadBtnStyle}>
@@ -75,8 +75,8 @@ function AssetLibraryModal({
                       )}
                     </div>
                     <div style={cardMetaStyle}>
-                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{formatSize(asset.size)}</span>
-                      <div style={{ display: 'flex', gap: 6 }}>
+                      <span className="ui-text-muted ui-fs-xs">{formatSize(asset.size)}</span>
+                      <div className="ui-flex ui-gap-2">
                         {onSelect && (
                           <button
                             onClick={() => onSelect(asset.url)}

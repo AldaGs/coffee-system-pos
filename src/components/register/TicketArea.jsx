@@ -116,8 +116,8 @@ function TicketArea({
       <aside className={`ticket-area ${isMobileCartOpen ? 'open' : ''} ${orderFlowMode ? 'order-flow-cart' : ''}`}>
 
         {/* 3. Mobile Close Button / Header */}
-        <div className="mobile-ticket-header desktop-hidden ui-sep-b" style={{ display: 'flex', justifyContent: 'space-between', padding: '16px' }}>
-          <h2 style={{ margin: 0, fontSize: '1.2rem' }}>{activeTicket?.name || t('ticket.currentOrder')}</h2>
+        <div className="mobile-ticket-header desktop-hidden ui-sep-b ui-flex ui-spread" style={{ padding: '16px' }}>
+          <h2 className="ui-fs-lg" style={{ margin: 0 }}>{activeTicket?.name || t('ticket.currentOrder')}</h2>
           <button
             onClick={() => setIsMobileCartOpen(false)}
             className="ui-icon-btn"
@@ -136,10 +136,10 @@ function TicketArea({
         </div>
 
         {!activeTicket ? (
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', padding: '20px', textAlign: 'center' }}>
+          <div className="ui-stack ui-flex-1 ui-text-muted" style={{ alignItems: 'center', justifyContent: 'center', padding: '20px', textAlign: 'center' }}>
             <h3 style={{ marginBottom: '10px' }}>{t('ticket.noOrders')}</h3>
             <p style={{ marginBottom: '20px' }}>{t('ticket.noOrdersDesc')}</p>
-            <button onClick={handleNewTicket} className="ui-btn ui-btn--solid" style={{ padding: '12px 24px', fontSize: '1rem' }}>
+            <button onClick={handleNewTicket} className="ui-btn ui-btn--solid ui-fs-md" style={{ padding: '12px 24px' }}>
               {t('ticket.btnStart')}
             </button>
           </div>
@@ -160,7 +160,7 @@ function TicketArea({
                   <li className="order-flow-empty-ticket">
                     <Icon icon="lucide:coffee" style={{ fontSize: '2.4rem', opacity: 0.25 }} />
                     <h3 style={{ margin: '6px 0 2px' }}>{t('register.emptyTicketTitle')}</h3>
-                    <p style={{ margin: '0 0 16px', color: 'var(--text-muted)' }}>{t('register.emptyTicketDesc')}</p>
+                    <p className="ui-text-muted" style={{ margin: '0 0 16px' }}>{t('register.emptyTicketDesc')}</p>
                     <button type="button" className="order-flow-add-product order-flow-add-product--cta" onClick={onAddProduct}>
                       <Icon icon="lucide:plus" />
                       {t('register.addProduct')}
@@ -187,14 +187,14 @@ function TicketArea({
                         leading={isPaidLine ? [] : [{ label: t('ticket.editQty'), icon: <Icon icon="lucide:hash" />, tone: 'accent', keepRow: true, onSelect: () => setQtyEditItem(item) }]}
                         trailing={isPaidLine ? [] : [{ label: t('ticket.removeLine'), icon: <Icon icon="lucide:trash-2" />, tone: 'danger', onSelect: () => handleRemoveItem(item.uniqueId) }]}
                       >
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width: '100%', opacity: isPaidLine ? 0.6 : 1 }}>
+                        <div className="ui-stack" style={{ alignItems: 'flex-start', width: '100%', opacity: isPaidLine ? 0.6 : 1 }}>
                     <div className="item-row">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1 }}>
+                      <div className="ui-row ui-gap-3 ui-flex-1">
                         <button
                           onClick={() => { if (!isPaidLine) setQtyEditItem(item); }}
                           disabled={isPaidLine}
                           title="Editar cantidad"
-                          className="ui-btn ui-btn--outline tone-brand" style={{ padding: '2px 8px', fontSize: '0.85rem', color: 'var(--text-main)', minWidth: '36px', flexShrink: 0, opacity: 1 }}
+                          className="ui-btn ui-btn--outline tone-brand ui-shrink-0 ui-text-main ui-fs-sm" style={{ padding: '2px 8px', minWidth: '36px', opacity: 1 }}
                         >
                           {item.qty || 1} x
                         </button>
@@ -205,10 +205,10 @@ function TicketArea({
                           )}
                           {item.loyaltyOriginalPrice ? (
                             <span style={{ marginLeft: '10px' }}>
-                              <span style={{ textDecoration: 'line-through', color: 'var(--text-muted)', marginRight: '6px' }}>
+                              <span className="ui-text-muted" style={{ textDecoration: 'line-through', marginRight: '6px' }}>
                                 {formatForDisplay(normalizeMenuPrice(item.loyaltyOriginalPrice) * (item.qty || 1))}
                               </span>
-                              <span style={{ color: '#ff1493', fontWeight: 'bold' }}>★ {t('ticket.freeLoyalty') || 'FREE — Loyalty'}</span>
+                              <span className="ui-fw-bold" style={{ color: '#ff1493' }}>★ {t('ticket.freeLoyalty') || 'FREE — Loyalty'}</span>
                             </span>
                           ) : (
                             <span style={{ marginLeft: '10px' }}>{formatForDisplay(normalizeMenuPrice(item.basePrice) * (item.qty || 1))}</span>
@@ -217,8 +217,8 @@ function TicketArea({
                       </div>
                     </div>
                     {item.selectedModifiers.map(mod => (
-                      <div key={mod.id} style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', width: '100%', paddingLeft: '10px', paddingRight: '30px' }}>
-                        <span>+ {mod.name}{mod.textValue && (<strong style={{ color: 'var(--text-main)', marginLeft: '4px' }}>: "{mod.textValue}"</strong>)}</span>
+                      <div key={mod.id} className="ui-flex ui-spread ui-text-muted ui-fs-sm" style={{ width: '100%', paddingLeft: '10px', paddingRight: '30px' }}>
+                        <span>+ {mod.name}{mod.textValue && (<strong className="ui-text-main" style={{ marginLeft: '4px' }}>: "{mod.textValue}"</strong>)}</span>
                         <span>{mod.price > 0 ? formatForDisplay(normalizeMenuPrice(mod.price)) : ''}</span>
                       </div>
                     ))}
@@ -238,19 +238,19 @@ function TicketArea({
                 <MoneyCounter cents={cartSubtotal} />
               </div>
               {autoDiscountAmount > 0 && (
-                <div className="total-row" style={{ marginBottom: '4px', fontSize: '1.1rem', color: '#27ae60' }}>
+                <div className="total-row ui-fs-lg" style={{ marginBottom: '4px', color: '#27ae60' }}>
                   <span>{t('ticket.auto')} {(activeTicket.autoDiscountRuleNames || [activeAutoRuleName]).filter(Boolean).join(', ')}</span>
                   <span>-{formatForDisplay(autoDiscountAmount)}</span>
                 </div>
               )}
               {activeTicket.discount && (
-                <div className="total-row" style={{ marginBottom: '4px', fontSize: '1.1rem', color: '#e74c3c' }}>
+                <div className="total-row ui-fs-lg" style={{ marginBottom: '4px', color: '#e74c3c' }}>
                   <span>{t('ticket.discount')} ({activeTicket.discount.type === 'percentage' ? `${activeTicket.discount.value}%` : formatForDisplay(activeTicket.discount.value)})</span>
                   <span>-{formatForDisplay(manualDiscountAmount)}</span>
                 </div>
               )}
               {(activeTicket.discount || autoDiscountAmount > 0) && (
-                <div className="total-row" style={{ marginBottom: '16px', fontSize: '1.5rem', color: 'var(--text-main)' }}>
+                <div className="total-row ui-text-main ui-fs-xl" style={{ marginBottom: '16px' }}>
                   <span>{t('ticket.total')}</span>
                   <MoneyCounter cents={cartTotal} />
                 </div>
@@ -262,15 +262,15 @@ function TicketArea({
                 </div>
               )}
               <div className="checkout-actions">
-                <button className="options-btn ui-btn" onClick={() => setIsActionSheetOpen(true)} disabled={activeTicket.items.length === 0} style={{ flex: '0 0 auto', width: '60px', padding: '16px 0', fontSize: '1.2rem' }}>
+                <button className="options-btn ui-btn ui-fs-lg" onClick={() => setIsActionSheetOpen(true)} disabled={activeTicket.items.length === 0} style={{ flex: '0 0 auto', width: '60px', padding: '16px 0' }}>
                   <Icon icon="lucide:more-vertical" />
                 </button>
                 {posSettings?.kdsEnabled && posSettings?.kdsMode === 'manual' && (
                   <button 
-                    className={`kds-btn ui-btn${activeTicket.kds_sent ? '' : ' ui-btn--solid tone-warning'}`} 
+                    className={`kds-btn ui-btn${activeTicket.kds_sent ? '' : ' ui-btn--solid tone-warning'} ui-fs-lg`} 
                     onClick={() => handleSendToKds(activeTicket)} 
                     disabled={activeTicket.items.length === 0 || activeTicket.kds_sent} 
-                    style={{ flex: '0 0 auto', padding: '16px', fontSize: '1.2rem' }}
+                    style={{ flex: '0 0 auto', padding: '16px' }}
                     title={activeTicket.kds_sent ? "Ya enviado a cocina" : "Enviar a Cocina"}
                   >
                     <Icon icon="lucide:flame" />
@@ -295,12 +295,12 @@ function TicketArea({
         <>
           <div className={`bottom-sheet-overlay ${isActionSheetOpen ? 'open' : ''}`} onClick={() => setIsActionSheetOpen(false)}></div>
           <div className={`bottom-sheet ${isActionSheetOpen ? 'open' : ''}`}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h3 style={{ margin: 0, color: 'var(--text-main)' }}>{t('ticket.options')}</h3>
+              <div className="ui-row ui-spread" style={{ marginBottom: '20px' }}>
+                <h3 className="ui-text-main" style={{ margin: 0 }}>{t('ticket.options')}</h3>
                 <button onClick={() => setIsActionSheetOpen(false)} className="ui-icon-btn">×</button>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ display: 'flex', gap: '12px' }}>
+              <div className="ui-stack ui-gap-4">
+                <div className="ui-flex ui-gap-4">
                   <HoldToConfirm
                     key={isActionSheetOpen ? 'open' : 'closed'}
                     className="arc"
@@ -318,7 +318,7 @@ function TicketArea({
                     }}
                     style={{ flex: 1, minHeight: 56, fontSize: '1.1rem' }}
                   />
-                  <button onClick={() => { setIsActionSheetOpen(false); handleRenameTicket(); }} className="ui-btn ui-btn--lg ui-btn--outline tone-info" style={{ flex: 1 }}>
+                  <button onClick={() => { setIsActionSheetOpen(false); handleRenameTicket(); }} className="ui-btn ui-btn--lg ui-btn--outline tone-info ui-flex-1">
                     {t('ticket.btnRename')}
                   </button>
                 </div>
@@ -332,27 +332,27 @@ function TicketArea({
                     });
                   }}
                   aria-label={lockHint ? t('settings.lockBadgeAria') : undefined}
-                  className="ui-btn ui-btn--lg ui-btn--outline tone-purple" style={{ flex: 1, gap: 8 }}
+                  className="ui-btn ui-btn--lg ui-btn--outline tone-purple ui-gap-3 ui-flex-1"
                 >
                   {lockHint && <Icon icon="lucide:lock" style={{ fontSize: '0.95rem' }} />}
                   {t('ticket.btnDiscount')}
                 </button>
-                <div style={{ display: 'flex', gap: '12px' }}>
-                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-sky" style={{ flex: 1 }} onClick={() => { setIsActionSheetOpen(false); printRawReceipt(activeTicket, cartTotal); }}>
+                <div className="ui-flex ui-gap-4">
+                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-sky ui-flex-1" onClick={() => { setIsActionSheetOpen(false); printRawReceipt(activeTicket, cartTotal); }}>
                     {t('ticket.btnPrint')}
                   </button>
-                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-warning" style={{ flex: 1, gap: 8 }} onClick={() => { setIsActionSheetOpen(false); handleSaveAsPNG(activeTicket); }}>
+                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-warning ui-gap-3 ui-flex-1" onClick={() => { setIsActionSheetOpen(false); handleSaveAsPNG(activeTicket); }}>
                     <Icon icon="lucide:share-2" />
                     {t('ticket.btnShare')}
                   </button>
-                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-whatsapp" style={{ flex: 1 }} onClick={() => { setIsActionSheetOpen(false); setLoyaltyModal({ isOpen: true, step: 'phone', phone: '', data: null }); }}>
+                  <button className="ui-btn ui-btn--lg ui-btn--solid tone-whatsapp ui-flex-1" onClick={() => { setIsActionSheetOpen(false); setLoyaltyModal({ isOpen: true, step: 'phone', phone: '', data: null }); }}>
                     {t('ticket.btnWA')}
                   </button>
                 </div>
-                <button className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-slate" style={{ gap: '8px' }} onClick={() => { setIsActionSheetOpen(false); handleShareCFDI(activeTicket); }}>
+                <button className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-slate ui-gap-3" onClick={() => { setIsActionSheetOpen(false); handleShareCFDI(activeTicket); }}>
                   <Icon icon="lucide:file-text" /> Factura / CFDI
                 </button>
-                <button className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-warning" style={{ gap: '8px' }} onClick={() => { setIsActionSheetOpen(false); handleClipLink(activeTicket); }}>
+                <button className="ui-btn ui-btn--lg ui-btn--block ui-btn--outline tone-warning ui-gap-3" onClick={() => { setIsActionSheetOpen(false); handleClipLink(activeTicket); }}>
                   <Icon icon="lucide:link" /> Link de pago Clip
                 </button>
               </div>

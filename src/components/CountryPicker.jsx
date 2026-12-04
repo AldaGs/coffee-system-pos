@@ -27,21 +27,20 @@ export default function CountryPicker({ value = 'MX', onChange, lang = 'es', lab
   return (
     <>
       <button type="button" aria-label={label} onClick={() => setOpen(true)}
-        className="ui-r-md" style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0, padding: '0 10px', border: '1px solid #ddd', background: 'white', cursor: 'pointer', fontSize: '1rem' }}>
+        className="ui-r-md ui-row ui-gap-2 ui-shrink-0 ui-fs-md ui-clickable" style={{ padding: '0 10px', border: '1px solid #ddd', background: 'white' }}>
         {flag(value)}<span>+{CALLING_CODES[value]}</span><Icon icon="lucide:chevron-down" />
       </button>
       {open && createPortal(
-        <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 'var(--z-overlay)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+        <div onClick={() => setOpen(false)} className="ui-center" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 'var(--z-overlay)', padding: 16 }}>
           <div role="dialog" aria-label={label} onClick={(e) => e.stopPropagation()}
-            className="ui-r-lg" style={{ background: 'white', color: '#222', width: '100%', maxWidth: 420, maxHeight: '80dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            className="ui-r-lg ui-stack" style={{ background: 'white', color: '#222', width: '100%', maxWidth: 420, maxHeight: '80dvh', overflow: 'hidden' }}>
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={lang === 'en' ? 'Search country or code' : 'Buscar país o código'}
-              className="ui-r-md" style={{ margin: 12, padding: '12px 14px', border: '1px solid #ddd', fontSize: '1rem' }} />
+              className="ui-r-md ui-fs-md" style={{ margin: 12, padding: '12px 14px', border: '1px solid #ddd' }} />
             <div style={{ overflowY: 'auto' }}>
               {shown.map((c) => (
                 <button key={c.iso} type="button" onClick={() => pick(c.iso)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '10px 16px', border: 'none', borderTop: '1px solid #f0f0f0', cursor: 'pointer', textAlign: 'left', fontSize: '0.95rem',
-                    background: c.iso === value ? '#f5f5f5' : 'white', fontWeight: c.iso === value ? 800 : 400 }}>
-                  {flag(c.iso)}<span style={{ flex: 1 }}>{c.name}</span><span style={{ color: '#777' }}>+{c.code}</span>
+                  className="ui-row ui-gap-4 ui-fs-md ui-clickable" style={{ width: '100%', padding: '10px 16px', border: 'none', borderTop: '1px solid #f0f0f0', textAlign: 'left', background: c.iso === value ? '#f5f5f5' : 'white', fontWeight: c.iso === value ? 800 : 400 }}>
+                  {flag(c.iso)}<span className="ui-flex-1">{c.name}</span><span style={{ color: '#777' }}>+{c.code}</span>
                 </button>
               ))}
             </div>

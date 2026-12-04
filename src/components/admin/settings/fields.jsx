@@ -4,21 +4,20 @@ import { Icon } from '@iconify/react';
 // group; lifting it to a shared component is fine if other tabs need it.
 export function SettingToggle({ icon, label, desc, checked, onChange }) {
   return (
-    <div className="ui-border ui-r-md" style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '12px 14px', background: 'var(--bg-main)', marginBottom: '10px' }}>
-      <div className="ui-r-md" style={{ width: '36px', height: '36px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+    <div className="ui-border ui-r-md ui-flex ui-gap-5" style={{ alignItems: 'flex-start', padding: '12px 14px', background: 'var(--bg-main)', marginBottom: '10px' }}>
+      <div className="ui-r-md ui-center ui-shrink-0 ui-text-brand" style={{ width: '36px', height: '36px', background: 'var(--bg-surface)' }}>
         <Icon icon={icon} />
       </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontWeight: 800, color: 'var(--text-main)', fontSize: '0.95rem' }}>{label}</div>
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: '2px', lineHeight: 1.4 }}>{desc}</div>
+      <div className="ui-grow">
+        <div className="ui-text-main ui-fs-md ui-fw-heavy">{label}</div>
+        <div className="ui-text-muted ui-fs-sm" style={{ marginTop: '2px', lineHeight: 1.4 }}>{desc}</div>
       </div>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className="ui-r-pill" style={{
-          flexShrink: 0,
+        className="ui-r-pill ui-shrink-0 ui-clickable" style={{
           width: '44px',
           height: '26px',
           background: checked
@@ -27,7 +26,6 @@ export function SettingToggle({ icon, label, desc, checked, onChange }) {
           border: 'none',
           position: 'relative',
           padding: 0,
-          cursor: 'pointer',
           transition: 'background 0.2s ease',
           marginTop: '4px',
           boxSizing: 'border-box'
@@ -66,7 +64,7 @@ export function TimezonePicker({ value, onChange }) {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder="America/Mexico_City"
-        className="ui-r-md ui-border" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', outline: 'none' }}
+        className="ui-r-md ui-border ui-text-main ui-fs-md" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', background: 'var(--bg-main)', outline: 'none' }}
       />
       <datalist id="tinypos-tz-list">
         {zones.map(z => <option key={z} value={z} />)}

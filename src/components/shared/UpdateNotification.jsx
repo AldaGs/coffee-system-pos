@@ -18,7 +18,7 @@ export default function UpdateNotification() {
   if (!needRefresh) return null;
 
   return (
-    <div className="fade-in ui-r-xl" style={{
+    <div className="fade-in ui-r-xl ui-stack ui-gap-4" style={{
       position: 'fixed',
       bottom: '30px',
       left: '50%',
@@ -28,33 +28,30 @@ export default function UpdateNotification() {
       boxShadow: '0 10px 40px rgba(0,0,0,0.2)',
       padding: '24px',
       zIndex: 'var(--z-update)',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '12px',
       width: '90%',
       maxWidth: '380px',
       textAlign: 'center'
     }}>
       
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--text-main)' }}>
+      <div className="ui-center ui-gap-3 ui-text-main">
         <Icon icon="lucide:download-cloud" style={{ color: 'var(--brand-color)', fontSize: '1.8rem' }} />
-        <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: '900' }}>¡Nueva Actualización!</h3>
+        <h3 className="ui-fs-lg ui-fw-heavy" style={{ margin: 0 }}>¡Nueva Actualización!</h3>
       </div>
       
-      <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.4' }}>
+      <p className="ui-text-muted ui-fs-md" style={{ margin: 0, lineHeight: '1.4' }}>
         Se ha descargado una nueva versión de tinypos. Reinicia para aplicar los cambios y las nuevas funciones.
       </p>
 
-      <div style={{ display: 'flex', gap: '12px', marginTop: '12px' }}>
+      <div className="ui-flex ui-gap-4" style={{ marginTop: '12px' }}>
         <button 
           onClick={() => setNeedRefresh(false)}
-          className="ui-border ui-r-md" style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', fontWeight: 'bold', cursor: 'pointer' }}
+          className="ui-border ui-r-md ui-flex-1 ui-text-main ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'transparent' }}
         >
           Ignorar
         </button>
         <button 
           onClick={() => updateServiceWorker(true)}
-          className="ui-r-md" style={{ flex: 1, padding: '14px', background: 'var(--brand-color)', border: 'none', color: 'white', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.3)' }}
+          className="ui-r-md ui-flex-1 ui-fw-bold ui-clickable" style={{ padding: '14px', background: 'var(--brand-color)', border: 'none', color: 'white', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.3)' }}
         >
           Reiniciar Ahora
         </button>

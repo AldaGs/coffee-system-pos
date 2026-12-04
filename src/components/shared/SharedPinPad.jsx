@@ -116,55 +116,50 @@ export default function SharedPinPad({
 
       {/* Dynamic Header: Avatar OR Icon */}
       {avatarText ? (
-        <div className="ui-r-xl" style={{ width: 'clamp(44px, 7vh, 64px)', height: 'clamp(44px, 7vh, 64px)', background: 'var(--brand-color)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'clamp(1.3rem, 3.5vh, 1.8rem)', fontWeight: '900', margin: '0 auto clamp(12px, 2.5vh, 24px) auto', flexShrink: 0, boxShadow: '0 8px 20px rgba(0,0,0,0.1)' }}>
+        <div className="ui-r-xl ui-center ui-shrink-0 ui-fw-heavy" style={{ width: 'clamp(44px, 7vh, 64px)', height: 'clamp(44px, 7vh, 64px)', background: 'var(--brand-color)', color: 'white', fontSize: 'clamp(1.3rem, 3.5vh, 1.8rem)', margin: '0 auto clamp(12px, 2.5vh, 24px) auto', boxShadow: '0 8px 20px rgba(0,0,0,0.1)' }}>
           {avatarText}
         </div>
       ) : (
-        <div className="ui-r-lg" style={{ width: 'clamp(44px, 7vh, 64px)', height: 'clamp(44px, 7vh, 64px)', background: 'rgba(52, 152, 219, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto clamp(12px, 2.5vh, 24px) auto', flexShrink: 0 }}>
+        <div className="ui-r-lg ui-center ui-shrink-0" style={{ width: 'clamp(44px, 7vh, 64px)', height: 'clamp(44px, 7vh, 64px)', background: 'rgba(52, 152, 219, 0.1)', margin: '0 auto clamp(12px, 2.5vh, 24px) auto' }}>
           <Icon icon={icon || "lucide:shield-alert"} style={{ fontSize: '2.2rem', color: 'var(--brand-color)' }} />
         </div>
       )}
 
-      <h2 style={{ margin: '0 0 8px 0', fontSize: 'clamp(1.3rem, 3.2vh, 1.8rem)', fontWeight: '900' }}>{title}</h2>
-      <p style={{ color: 'var(--text-muted)', marginBottom: 'clamp(14px, 3vh, 32px)', fontSize: 'clamp(0.85rem, 1.9vh, 1rem)' }}>{subtitle}</p>
+      <h2 className="ui-fw-heavy" style={{ margin: '0 0 8px 0', fontSize: 'clamp(1.3rem, 3.2vh, 1.8rem)' }}>{title}</h2>
+      <p className="ui-text-muted" style={{ marginBottom: 'clamp(14px, 3vh, 32px)', fontSize: 'clamp(0.85rem, 1.9vh, 1rem)' }}>{subtitle}</p>
 
       {cooling && (
         <div
           role="status"
-          className="ui-r-md" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'rgba(231, 76, 60, 0.1)', color: '#c0392b', border: '1px solid rgba(231, 76, 60, 0.35)', padding: '10px 14px', marginBottom: 'clamp(12px, 2.5vh, 20px)', fontSize: 'clamp(0.8rem, 1.8vh, 0.95rem)', fontWeight: 700 }}
+          className="ui-r-md ui-center ui-gap-3 ui-fw-bold" style={{ background: 'rgba(231, 76, 60, 0.1)', color: '#c0392b', border: '1px solid rgba(231, 76, 60, 0.35)', padding: '10px 14px', marginBottom: 'clamp(12px, 2.5vh, 20px)', fontSize: 'clamp(0.8rem, 1.8vh, 0.95rem)' }}
         >
           <Icon icon="lucide:timer" style={{ fontSize: '1.1rem', flexShrink: 0 }} />
           <span>{lockoutText} {secondsLeft}s</span>
         </div>
       )}
 
-      <div className="ui-r-xl" style={{
+      <div className="ui-r-xl ui-center ui-shrink-0 ui-fw-bold" style={{
         fontSize: 'clamp(1.7rem, 4vh, 2.5rem)',
         letterSpacing: '16px',
         marginBottom: 'clamp(14px, 3vh, 32px)',
-        fontWeight: 'bold',
         minHeight: 'clamp(54px, 8vh, 80px)',
-        flexShrink: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         background: 'var(--bg-main)',
         border: `1px solid ${error ? '#e74c3c' : 'var(--border)'}`,
         color: error ? '#e74c3c' : 'var(--text-main)',
         boxShadow: 'inset 0 4px 12px rgba(0,0,0,0.05)'
       }}>
-        {pin.replace(/./g, '●') || <span style={{opacity: 0.15, letterSpacing: 'normal', fontSize: '1.2rem'}}>••••</span>}
+        {pin.replace(/./g, '●') || <span className="ui-fs-lg" style={{ opacity: 0.15, letterSpacing: 'normal' }}>••••</span>}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridAutoRows: 'clamp(46px, 7.5vh, 72px)', gap: 'clamp(6px, 1.2vh, 10px)', marginBottom: 'clamp(12px, 2.5vh, 24px)' }}>
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
-          <button key={num} disabled={lockedOut} onClick={() => pushDigit(num)} className="ui-border ui-r-md" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-surface)', cursor: lockedOut ? 'not-allowed' : 'pointer', color: 'var(--text-main)', fontWeight: 'bold', transition: 'all 0.2s' }} onMouseDown={(e) => { e.currentTarget.style.transform = 'translateY(2px)'; e.currentTarget.style.boxShadow = 'none'; }} onMouseUp={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 0 var(--border)'; }}>{num}</button>
+          <button key={num} disabled={lockedOut} onClick={() => pushDigit(num)} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-surface)', cursor: lockedOut ? 'not-allowed' : 'pointer', transition: 'all 0.2s' }} onMouseDown={(e) => { e.currentTarget.style.transform = 'translateY(2px)'; e.currentTarget.style.boxShadow = 'none'; }} onMouseUp={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 0 var(--border)'; }}>{num}</button>
         ))}
-        <button disabled={lockedOut} onClick={cancel} className="ui-border ui-r-md" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-surface)', cursor: lockedOut ? 'not-allowed' : 'pointer', color: '#e74c3c', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button disabled={lockedOut} onClick={cancel} className="ui-border ui-r-md ui-center ui-fw-bold" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-surface)', cursor: lockedOut ? 'not-allowed' : 'pointer', color: '#e74c3c' }}>
           <Icon icon="lucide:x" />
         </button>
-        <button disabled={lockedOut} onClick={() => pushDigit(0)} className="ui-border ui-r-md" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-main)', cursor: lockedOut ? 'not-allowed' : 'pointer', color: 'var(--text-main)', fontWeight: 'bold' }}>0</button>
-        <button disabled={lockedOut} onClick={backspace} className="ui-border ui-r-md" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-surface)', cursor: lockedOut ? 'not-allowed' : 'pointer', color: 'var(--text-main)', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button disabled={lockedOut} onClick={() => pushDigit(0)} className="ui-border ui-r-md ui-text-main ui-fw-bold" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-main)', cursor: lockedOut ? 'not-allowed' : 'pointer' }}>0</button>
+        <button disabled={lockedOut} onClick={backspace} className="ui-border ui-r-md ui-center ui-text-main ui-fw-bold" style={{ padding: 0, fontSize: 'clamp(1.1rem, 2.6vh, 1.5rem)', background: 'var(--bg-surface)', cursor: lockedOut ? 'not-allowed' : 'pointer' }}>
           <Icon icon="lucide:delete" />
         </button>
       </div>
@@ -172,7 +167,7 @@ export default function SharedPinPad({
       <button
         onClick={handleSubmit}
         disabled={pin.length !== 4 || isVerifying || cooling}
-        className="ui-r-xl" style={{ width: '100%', padding: 'clamp(12px, 2.2vh, 20px)', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: (pin.length !== 4 || isVerifying || cooling) ? 'not-allowed' : 'pointer', fontWeight: '900', fontSize: 'clamp(1rem, 2.4vh, 1.3rem)', boxShadow: pin.length === 4 ? '0 10px 25px rgba(52, 152, 219, 0.3)' : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', opacity: pin.length === 4 ? 1 : 0.5, transition: 'all 0.3s' }}
+        className="ui-r-xl ui-center ui-gap-4 ui-fw-heavy" style={{ width: '100%', padding: 'clamp(12px, 2.2vh, 20px)', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: (pin.length !== 4 || isVerifying || cooling) ? 'not-allowed' : 'pointer', fontSize: 'clamp(1rem, 2.4vh, 1.3rem)', boxShadow: pin.length === 4 ? '0 10px 25px rgba(52, 152, 219, 0.3)' : 'none', opacity: pin.length === 4 ? 1 : 0.5, transition: 'all 0.3s' }}
       >
         {isVerifying ? (
           <div className="spinner" style={{ width: '24px', height: '24px', borderWidth: '3px', borderColor: 'white', borderBottomColor: 'transparent' }} />
@@ -194,7 +189,7 @@ export default function SharedPinPad({
   }
 
   return (
-    <div style={{ height:'100dvh', width: '100vw', display: 'flex', backgroundColor: 'var(--bg-surface)', justifyContent: 'center', alignItems: 'safe center', overflowY: 'auto', fontFamily: 'system-ui', color: 'var(--text-main)', textAlign: 'center', padding: 'clamp(12px, 2vh, 32px)'}}>
+    <div className="ui-flex ui-text-main" style={{ height:'100dvh', width: '100vw', backgroundColor: 'var(--bg-surface)', justifyContent: 'center', alignItems: 'safe center', overflowY: 'auto', fontFamily: 'system-ui', textAlign: 'center', padding: 'clamp(12px, 2vh, 32px)' }}>
       {content}
     </div>
   );

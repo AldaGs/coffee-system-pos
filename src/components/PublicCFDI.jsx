@@ -324,7 +324,7 @@ function PublicCFDI({ ticketId }) {
 
   if (error && !sale) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: '#f5f6fa', fontFamily: 'system-ui' }}>
+      <div className="ui-center" style={{ minHeight: '100vh', background: '#f5f6fa', fontFamily: 'system-ui' }}>
         <div className="ui-r-lg" style={{ background: 'white', padding: '40px', boxShadow: 'var(--shadow-card)', textAlign: 'center' }}>
           <Icon
             icon={retryIn > 0 ? 'lucide:timer' : 'lucide:alert-circle'}
@@ -335,7 +335,7 @@ function PublicCFDI({ ticketId }) {
           </h2>
           <p style={{ color: '#7f8c8d' }}>{error}</p>
           {retryIn > 0 && (
-            <p style={{ color: '#2c3e50', fontWeight: 700, margin: '12px 0 0 0' }}>
+            <p className="ui-fw-bold" style={{ color: '#2c3e50', margin: '12px 0 0 0' }}>
               Reintentando en {retryIn}s…
             </p>
           )}
@@ -346,7 +346,7 @@ function PublicCFDI({ ticketId }) {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: '#f5f6fa' }}>
+      <div className="ui-center" style={{ minHeight: '100vh', background: '#f5f6fa' }}>
         <div className="spinner ui-r-round" style={{ width: '40px', height: '40px', border: '2px solid #3498db', borderTopColor: 'transparent', animation: 'spin 1s linear infinite' }}></div>
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
@@ -399,12 +399,12 @@ function PublicCFDI({ ticketId }) {
         }
       `}</style>
       {/* Fills the viewport so the legal links always sit at the very bottom. */}
-      <div style={{ minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
+      <div className="ui-stack" style={{ minHeight: '100%' }}>
       <div className="cfdi-page ui-r-lg" style={{ maxWidth: '600px', width: '100%', margin: '0 auto', background: 'white', boxShadow: 'var(--shadow-card)', overflow: 'hidden' }}>
         
         <div style={{ background: 'linear-gradient(135deg, #3498db, #2980b9)', padding: '30px', color: 'white', textAlign: 'center' }}>
           <Icon icon="lucide:file-text" style={{ fontSize: '3rem', marginBottom: '10px' }} />
-          <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: '800' }}>Solicitud de Factura</h1>
+          <h1 className="ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>Solicitud de Factura</h1>
           <p style={{ margin: '5px 0 0 0', opacity: 0.9 }}>Ticket: {sale?.order_name || sale?.ticket_id?.slice(-6) || ticketId.slice(-6)}</p>
         </div>
 
@@ -416,13 +416,13 @@ function PublicCFDI({ ticketId }) {
                 type="button"
                 onClick={() => setSummaryOpen(o => !o)}
                 aria-expanded={summaryOpen}
-                style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', gap: '10px', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit', color: 'inherit' }}
+                className="ui-row ui-spread ui-gap-4 ui-clickable" style={{ width: '100%', background: 'none', border: 'none', padding: 0, textAlign: 'left', font: 'inherit', color: 'inherit' }}
               >
-                <span style={{ fontWeight: 'bold', color: '#2c3e50', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span className="ui-row ui-gap-2 ui-fw-bold" style={{ color: '#2c3e50' }}>
                   <Icon icon="lucide:shopping-bag" /> Tu compra
                 </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                  <span style={{ color: '#7f8c8d', fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+                <span className="ui-row ui-gap-4" style={{ minWidth: 0 }}>
+                  <span className="ui-fs-sm" style={{ color: '#7f8c8d', whiteSpace: 'nowrap' }}>
                     {itemCount} {itemCount === 1 ? 'artículo' : 'artículos'} · <strong style={{ color: '#2c3e50' }}>{formatMoney(summaryTotalCents)}</strong>
                   </span>
                   <Icon icon={summaryOpen ? 'lucide:chevron-up' : 'lucide:chevron-down'} style={{ fontSize: '1.2rem', color: '#7f8c8d', flexShrink: 0 }} />
@@ -431,21 +431,21 @@ function PublicCFDI({ ticketId }) {
 
               {summaryOpen && (
                 <>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', maxHeight: '160px', overflowY: 'auto', marginTop: '12px' }}>
+                  <div className="ui-stack ui-gap-1" style={{ maxHeight: '160px', overflowY: 'auto', marginTop: '12px' }}>
                     {summaryItems.map((line, i) => (
-                      <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', fontSize: '0.9rem', color: '#34495e' }}>
+                      <div key={i} className="ui-flex ui-spread ui-gap-4 ui-fs-sm" style={{ color: '#34495e' }}>
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {(Number(line?.qty) || 1)}× {line?.emoji ? `${line.emoji} ` : ''}{line?.name || 'Artículo'}
                         </span>
-                        <span style={{ flexShrink: 0, color: '#7f8c8d' }}>
+                        <span className="ui-shrink-0" style={{ color: '#7f8c8d' }}>
                           {formatMoney(((Number(line?.basePrice) || 0) + (line?.selectedModifiers || []).reduce((m, mod) => m + (Number(mod?.price) || 0), 0)) * (Number(line?.qty) || 1))}
                         </span>
                       </div>
                     ))}
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #e5e8ec' }}>
-                    <span style={{ fontWeight: 'bold', color: '#2c3e50' }}>Total</span>
-                    <span style={{ fontWeight: '800', color: '#2c3e50', fontSize: '1.15rem' }}>{formatMoney(summaryTotalCents)}</span>
+                  <div className="ui-row ui-spread" style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #e5e8ec' }}>
+                    <span className="ui-fw-bold" style={{ color: '#2c3e50' }}>Total</span>
+                    <span className="ui-fs-lg ui-fw-heavy" style={{ color: '#2c3e50' }}>{formatMoney(summaryTotalCents)}</span>
                   </div>
                 </>
               )}
@@ -454,7 +454,7 @@ function PublicCFDI({ ticketId }) {
 
           {/* Status Banners */}
           {!isPaid && (
-            <div className="ui-r-sm" style={{ background: 'rgba(243, 156, 18, 0.1)', border: '1px solid #f39c12', color: '#d68910', padding: '15px', marginBottom: '20px', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div className="ui-r-sm ui-flex ui-gap-4" style={{ background: 'rgba(243, 156, 18, 0.1)', border: '1px solid #f39c12', color: '#d68910', padding: '15px', marginBottom: '20px', alignItems: 'flex-start' }}>
               <Icon icon="lucide:alert-triangle" style={{ fontSize: '1.5rem', flexShrink: 0 }} />
               <div>
                 <strong style={{ display: 'block', marginBottom: '5px' }}>Ticket pendiente de pago</strong>
@@ -479,7 +479,7 @@ function PublicCFDI({ ticketId }) {
             const crossMonth = warn?.crossMonth;
             const accent = crossMonth ? '#f39c12' : '#27ae60';
             return (
-             <div className="ui-r-sm" style={{ background: crossMonth ? 'rgba(243, 156, 18, 0.1)' : 'rgba(46, 204, 113, 0.1)', border: `1px solid ${accent}`, color: crossMonth ? '#d68910' : '#27ae60', padding: '15px', marginBottom: '20px', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+             <div className="ui-r-sm ui-flex ui-gap-4" style={{ background: crossMonth ? 'rgba(243, 156, 18, 0.1)' : 'rgba(46, 204, 113, 0.1)', border: `1px solid ${accent}`, color: crossMonth ? '#d68910' : '#27ae60', padding: '15px', marginBottom: '20px', alignItems: 'flex-start' }}>
               <Icon icon={crossMonth ? 'lucide:alert-triangle' : 'lucide:check-circle'} style={{ fontSize: '1.5rem', flexShrink: 0 }} />
               <div>
                 <strong style={{ display: 'block', marginBottom: '5px' }}>Ticket pagado el {warn?.paidStr || new Date(sale.created_at).toLocaleDateString('es-MX')}</strong>
@@ -494,7 +494,7 @@ function PublicCFDI({ ticketId }) {
           })()}
 
           {isReopened && !success && (
-            <div className="ui-r-sm" style={{ background: 'rgba(243, 156, 18, 0.1)', border: '1px solid #f39c12', color: '#d68910', padding: '15px', marginBottom: '20px', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div className="ui-r-sm ui-flex ui-gap-4" style={{ background: 'rgba(243, 156, 18, 0.1)', border: '1px solid #f39c12', color: '#d68910', padding: '15px', marginBottom: '20px', alignItems: 'flex-start' }}>
               <Icon icon="lucide:alert-circle" style={{ fontSize: '1.5rem', flexShrink: 0 }} />
               <div>
                 <strong style={{ display: 'block', marginBottom: '5px' }}>Información Incompleta / Incorrecta</strong>
@@ -508,7 +508,7 @@ function PublicCFDI({ ticketId }) {
           )}
 
           {isRequested && !success && (
-            <div className="ui-r-sm" style={{ background: 'rgba(52, 152, 219, 0.1)', border: '1px solid #3498db', color: '#2980b9', padding: '15px', marginBottom: '20px', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div className="ui-r-sm ui-flex ui-gap-4" style={{ background: 'rgba(52, 152, 219, 0.1)', border: '1px solid #3498db', color: '#2980b9', padding: '15px', marginBottom: '20px', alignItems: 'flex-start' }}>
               <Icon icon="lucide:clock" style={{ fontSize: '1.5rem', flexShrink: 0 }} />
               <div>
                 <strong style={{ display: 'block', marginBottom: '5px' }}>Solicitud en proceso</strong>
@@ -535,7 +535,7 @@ function PublicCFDI({ ticketId }) {
                   <button
                     type="button"
                     onClick={handleCopyFolio}
-                    className="ui-r-md" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', background: folioCopied ? '#27ae60' : '#3498db', color: 'white', border: 'none', fontSize: '0.95rem', fontWeight: 'bold', cursor: 'pointer', transition: 'background 0.2s' }}
+                    className="ui-r-md ui-gap-3 ui-fs-md ui-fw-bold ui-clickable" style={{ display: 'inline-flex', alignItems: 'center', padding: '10px 18px', background: folioCopied ? '#27ae60' : '#3498db', color: 'white', border: 'none', transition: 'background 0.2s' }}
                   >
                     <Icon icon={folioCopied ? 'lucide:check' : 'lucide:copy'} style={{ fontSize: '1.1rem' }} />
                     {folioCopied ? '¡Folio copiado!' : 'Copiar folio'}
@@ -544,12 +544,12 @@ function PublicCFDI({ ticketId }) {
                     <div style={{ marginTop: '14px' }}>
                       <a
                         href={supabase.storage.from('cfdi').getPublicUrl(sale.cfdi_zip_path, { download: `factura-${sale.cfdi_folio}.zip` }).data.publicUrl}
-                        className="ui-r-md" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', background: '#2980b9', color: 'white', fontSize: '0.95rem', fontWeight: 'bold', textDecoration: 'none' }}
+                        className="ui-r-md ui-gap-3 ui-fs-md ui-fw-bold" style={{ display: 'inline-flex', alignItems: 'center', padding: '10px 18px', background: '#2980b9', color: 'white', textDecoration: 'none' }}
                       >
                         <Icon icon="lucide:download" style={{ fontSize: '1.1rem' }} />
                         Descargar factura (XML + PDF)
                       </a>
-                      <p style={{ margin: '10px 0 0', fontSize: '0.85rem' }}>
+                      <p className="ui-fs-sm" style={{ margin: '10px 0 0' }}>
                         Disponible hasta el {new Date(sale.cfdi_zip_expires).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}. Después puedes descargarla gratis en el portal del SAT con tu folio.
                       </p>
                     </div>
@@ -578,60 +578,60 @@ function PublicCFDI({ ticketId }) {
           )}
 
           {/* Form */}          {(!success && !isIssued && !isCanceled && !isDeclined && !blockedByGlobal) && (
-            <form noValidate onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+            <form noValidate onSubmit={handleSubmit} className="ui-stack ui-gap-5">
 
               {/* Constancia upload — prefills RFC, razón social, CP y régimen. */}
               {isEditable && (
                 <div className="ui-r-md" style={{ background: '#f0f7ff', border: '1px dashed #3498db', padding: '16px', textAlign: 'center' }}>
-                  <label className="ui-r-md" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', background: constanciaState.status === 'loading' ? '#bdc3c7' : '#3498db', color: 'white', fontSize: '0.95rem', fontWeight: 'bold', cursor: constanciaState.status === 'loading' ? 'wait' : 'pointer' }}>
+                  <label className="ui-r-md ui-gap-3 ui-fs-md ui-fw-bold" style={{ display: 'inline-flex', alignItems: 'center', padding: '10px 18px', background: constanciaState.status === 'loading' ? '#bdc3c7' : '#3498db', color: 'white', cursor: constanciaState.status === 'loading' ? 'wait' : 'pointer' }}>
                     <Icon icon={constanciaState.status === 'loading' ? 'lucide:loader' : 'lucide:upload'} style={{ fontSize: '1.1rem' }} className={constanciaState.status === 'loading' ? 'spin' : undefined} />
                     {constanciaState.status === 'loading' ? 'Leyendo…' : 'Subir Constancia de Situación Fiscal'}
                     <input type="file" accept="application/pdf,.pdf" onChange={handleConstanciaUpload} disabled={constanciaState.status === 'loading'} style={{ display: 'none' }} />
                   </label>
-                  <p style={{ margin: '10px 0 0 0', fontSize: '0.8rem', color: '#5d6d7e' }}>
+                  <p className="ui-fs-sm" style={{ margin: '10px 0 0 0', color: '#5d6d7e' }}>
                     Sube tu PDF del SAT y llenamos tus datos automáticamente. Tu archivo se procesa en tu dispositivo y no se guarda.
                   </p>
                   {constanciaState.status === 'success' && (
-                    <p style={{ margin: '10px 0 0 0', fontSize: '0.85rem', color: '#27ae60', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <p className="ui-center ui-gap-2 ui-fs-sm ui-fw-bold" style={{ margin: '10px 0 0 0', color: '#27ae60' }}>
                       <Icon icon="lucide:check-circle" /> {constanciaState.message}
                     </p>
                   )}
                   {constanciaState.status === 'error' && (
-                    <p style={{ margin: '10px 0 0 0', fontSize: '0.85rem', color: '#c0392b', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <p className="ui-center ui-gap-2 ui-fs-sm ui-fw-bold" style={{ margin: '10px 0 0 0', color: '#c0392b' }}>
                       <Icon icon="lucide:alert-circle" /> {constanciaState.message}
                     </p>
                   )}
                 </div>
               )}
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <label style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '0.9rem' }}>RFC</label>
-                <input required disabled={!isEditable} type="text" name="rfc" value={formData.rfc} onChange={handleChange} maxLength={13} autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder="XAXX010101000" className="ui-r-sm" style={{ padding: '12px', border: `1px solid ${fieldErrors.rfc ? '#e74c3c' : '#bdc3c7'}`, fontSize: '1rem', outline: 'none', textTransform: 'uppercase' }} />
+              <div className="ui-stack ui-gap-2">
+                <label className="ui-fs-sm ui-fw-bold" style={{ color: '#2c3e50' }}>RFC</label>
+                <input required disabled={!isEditable} type="text" name="rfc" value={formData.rfc} onChange={handleChange} maxLength={13} autoCapitalize="characters" autoCorrect="off" spellCheck={false} placeholder="XAXX010101000" className="ui-r-sm ui-fs-md" style={{ padding: '12px', border: `1px solid ${fieldErrors.rfc ? '#e74c3c' : '#bdc3c7'}`, outline: 'none', textTransform: 'uppercase' }} />
                 {fieldErrors.rfc && <span data-field-error="true" style={fieldErrorStyle}>{fieldErrors.rfc}</span>}
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <label style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '0.9rem' }}>Razón Social</label>
-                <input required disabled={!isEditable} type="text" name="razon_social" value={formData.razon_social} onChange={handleChange} placeholder="Empresa S.A. de C.V." className="ui-r-sm" style={{ padding: '12px', border: `1px solid ${fieldErrors.razon_social ? '#e74c3c' : '#bdc3c7'}`, fontSize: '1rem', outline: 'none', textTransform: 'uppercase' }} />
+              <div className="ui-stack ui-gap-2">
+                <label className="ui-fs-sm ui-fw-bold" style={{ color: '#2c3e50' }}>Razón Social</label>
+                <input required disabled={!isEditable} type="text" name="razon_social" value={formData.razon_social} onChange={handleChange} placeholder="Empresa S.A. de C.V." className="ui-r-sm ui-fs-md" style={{ padding: '12px', border: `1px solid ${fieldErrors.razon_social ? '#e74c3c' : '#bdc3c7'}`, outline: 'none', textTransform: 'uppercase' }} />
                 {fieldErrors.razon_social && <span data-field-error="true" style={fieldErrorStyle}>{fieldErrors.razon_social}</span>}
               </div>
 
-              <div className="cfdi-row" style={{ display: 'flex', gap: '15px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', flex: 1 }}>
-                  <label style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '0.9rem' }}>Código Postal</label>
-                  <input required disabled={!isEditable} type="text" inputMode="numeric" name="cp" value={formData.cp} onChange={handleChange} maxLength={5} placeholder="12345" className="ui-r-sm" style={{ padding: '12px', border: `1px solid ${fieldErrors.cp ? '#e74c3c' : '#bdc3c7'}`, fontSize: '1rem', outline: 'none' }} />
+              <div className="cfdi-row ui-flex ui-gap-5">
+                <div className="ui-stack ui-gap-2 ui-flex-1">
+                  <label className="ui-fs-sm ui-fw-bold" style={{ color: '#2c3e50' }}>Código Postal</label>
+                  <input required disabled={!isEditable} type="text" inputMode="numeric" name="cp" value={formData.cp} onChange={handleChange} maxLength={5} placeholder="12345" className="ui-r-sm ui-fs-md" style={{ padding: '12px', border: `1px solid ${fieldErrors.cp ? '#e74c3c' : '#bdc3c7'}`, outline: 'none' }} />
                   {fieldErrors.cp && <span data-field-error="true" style={fieldErrorStyle}>{fieldErrors.cp}</span>}
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', flex: 2 }}>
-                  <label style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '0.9rem' }}>Email para Factura</label>
-                  <input required disabled={!isEditable} type="email" autoCapitalize="none" name="email" value={formData.email} onChange={(e) => { const v = e.target.value; setFormData(prev => ({ ...prev, email: v })); if (fieldErrors.email) setFieldErrors(prev => ({ ...prev, email: undefined })); }} placeholder="correo@ejemplo.com" className="ui-r-sm" style={{ padding: '12px', border: `1px solid ${fieldErrors.email ? '#e74c3c' : '#bdc3c7'}`, fontSize: '1rem', outline: 'none' }} />
+                <div className="ui-stack ui-gap-2" style={{ flex: 2 }}>
+                  <label className="ui-fs-sm ui-fw-bold" style={{ color: '#2c3e50' }}>Email para Factura</label>
+                  <input required disabled={!isEditable} type="email" autoCapitalize="none" name="email" value={formData.email} onChange={(e) => { const v = e.target.value; setFormData(prev => ({ ...prev, email: v })); if (fieldErrors.email) setFieldErrors(prev => ({ ...prev, email: undefined })); }} placeholder="correo@ejemplo.com" className="ui-r-sm ui-fs-md" style={{ padding: '12px', border: `1px solid ${fieldErrors.email ? '#e74c3c' : '#bdc3c7'}`, outline: 'none' }} />
                   {fieldErrors.email && <span data-field-error="true" style={fieldErrorStyle}>{fieldErrors.email}</span>}
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <label style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '0.9rem' }}>Régimen Fiscal</label>
-                <select required disabled={!isEditable} name="regimen_fiscal" value={formData.regimen_fiscal} onChange={handleChange} className="ui-r-sm" style={{ padding: '12px', border: '1px solid #bdc3c7', fontSize: '1rem', outline: 'none', background: 'white' }}>
+              <div className="ui-stack ui-gap-2">
+                <label className="ui-fs-sm ui-fw-bold" style={{ color: '#2c3e50' }}>Régimen Fiscal</label>
+                <select required disabled={!isEditable} name="regimen_fiscal" value={formData.regimen_fiscal} onChange={handleChange} className="ui-r-sm ui-fs-md" style={{ padding: '12px', border: '1px solid #bdc3c7', outline: 'none', background: 'white' }}>
                   <option value="601">601 - General de Ley Personas Morales</option>
                   <option value="603">603 - Personas Morales con Fines no Lucrativos</option>
                   <option value="605">605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
@@ -644,9 +644,9 @@ function PublicCFDI({ ticketId }) {
                 </select>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <label style={{ fontWeight: 'bold', color: '#2c3e50', fontSize: '0.9rem' }}>Uso de CFDI</label>
-                <select required disabled={!isEditable} name="uso_cfdi" value={formData.uso_cfdi} onChange={handleChange} className="ui-r-sm" style={{ padding: '12px', border: '1px solid #bdc3c7', fontSize: '1rem', outline: 'none', background: 'white' }}>
+              <div className="ui-stack ui-gap-2">
+                <label className="ui-fs-sm ui-fw-bold" style={{ color: '#2c3e50' }}>Uso de CFDI</label>
+                <select required disabled={!isEditable} name="uso_cfdi" value={formData.uso_cfdi} onChange={handleChange} className="ui-r-sm ui-fs-md" style={{ padding: '12px', border: '1px solid #bdc3c7', outline: 'none', background: 'white' }}>
                   <option value="G01">G01 - Adquisición de mercancías</option>
                   <option value="G03">G03 - Gastos en general</option>
                   <option value="I08">I08 - Equipo de computo y accesorios</option>
@@ -655,7 +655,7 @@ function PublicCFDI({ ticketId }) {
               </div>
 
               {error && (
-                <div className="ui-r-sm" style={{ background: '#fdedec', color: '#c0392b', padding: '10px', fontSize: '0.9rem' }}>
+                <div className="ui-r-sm ui-fs-sm" style={{ background: '#fdedec', color: '#c0392b', padding: '10px' }}>
                   {error}
                 </div>
               )}
@@ -663,14 +663,12 @@ function PublicCFDI({ ticketId }) {
               <button 
                 type="submit" 
                 disabled={!isEditable || isSubmitting}
-                className="ui-r-md" style={{
+                className="ui-r-md ui-fs-lg ui-fw-bold" style={{
                   marginTop: '10px',
                   padding: '16px',
                   background: (!isEditable || !formComplete) ? '#bdc3c7' : '#3498db',
                   color: 'white',
                   border: 'none',
-                  fontSize: '1.1rem',
-                  fontWeight: 'bold',
                   cursor: (!isEditable || !formComplete || isSubmitting) ? 'not-allowed' : 'pointer',
                   transition: 'background 0.2s'
                 }}
@@ -678,7 +676,7 @@ function PublicCFDI({ ticketId }) {
                 {isSubmitting ? 'Enviando...' : isRequested ? 'Factura solicitada' : !isPaid ? 'Esperando Pago' : isReopened ? 'Reenviar Datos' : 'Solicitar Factura'}
               </button>
               {(hasSaved || forgotMsg) && (
-                <button type="button" onClick={handleForget} disabled={!hasSaved} style={{ background: 'none', border: 'none', padding: 0, color: forgotMsg ? '#27ae60' : '#7f8c8d', fontSize: '0.85rem', textDecoration: forgotMsg ? 'none' : 'underline', cursor: hasSaved ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <button type="button" onClick={handleForget} disabled={!hasSaved} className="ui-center ui-gap-2 ui-fs-sm" style={{ background: 'none', border: 'none', padding: 0, color: forgotMsg ? '#27ae60' : '#7f8c8d', textDecoration: forgotMsg ? 'none' : 'underline', cursor: hasSaved ? 'pointer' : 'default' }}>
                   <Icon icon={forgotMsg ? 'lucide:check' : 'lucide:trash-2'} />
                   {forgotMsg ? 'Datos borrados de este dispositivo.' : 'Olvidar mis datos'}
                 </button>
@@ -689,7 +687,7 @@ function PublicCFDI({ ticketId }) {
 
         </div>
       </div>
-      <footer style={{ marginTop: 'auto', paddingTop: 24, textAlign: 'center', color: '#888', fontSize: '0.8rem' }}>
+      <footer className="ui-fs-sm" style={{ marginTop: 'auto', paddingTop: 24, textAlign: 'center', color: '#888' }}>
         <LegalLinks client={supabase} />
       </footer>
       </div>

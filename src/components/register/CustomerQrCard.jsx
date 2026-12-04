@@ -34,7 +34,7 @@ function CustomerQrCard({ phone, compact = false }) {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+    <div className="ui-stack ui-gap-4" style={{ alignItems: 'center' }}>
       <img
         src={dataUrl}
         alt={t('card.alt') || 'Loyalty QR card'}
@@ -43,7 +43,7 @@ function CustomerQrCard({ phone, compact = false }) {
       {!compact && (
         <button
           onClick={download}
-          className="ui-btn" style={{ gap: '8px', padding: '10px 16px', fontSize: '0.95rem' }}
+          className="ui-btn ui-gap-3 ui-fs-md" style={{ padding: '10px 16px' }}
         >
           <Icon icon="lucide:download" /> {t('card.save') || 'Save card'}
         </button>

@@ -68,15 +68,15 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
     });
   }, [allSales]);
 
-  const empty = <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noSales')}</p>;
+  const empty = <p className="ui-text-muted" style={{ fontStyle: 'italic' }}>{t('analytics.noSales')}</p>;
 
   return (
     <>
-      <h3 style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', fontSize: '1.2rem' }}>
+      <h3 className="ui-row ui-gap-4 ui-text-main ui-fs-lg" style={{ marginBottom: '20px' }}>
         <Icon icon="lucide:trending-up" style={{ color: 'var(--brand-color)' }} />
         {t('analytics.trends')}
       </h3>
-      <div className="arc admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px', marginBottom: '24px' }}>
+      <div className="arc admin-grid-responsive ui-gap-7" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', marginBottom: '24px' }}>
         <div style={card}>
           <h3 style={cardTitle}><Icon icon="lucide:clock" style={{ color: 'var(--brand-color)' }} />{t('analytics.busyHours')}</h3>
           {byHour.length === 0 ? empty : (

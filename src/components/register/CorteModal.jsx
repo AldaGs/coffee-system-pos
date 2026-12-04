@@ -9,37 +9,37 @@ function CorteModal({ isCorteModalOpen, setIsCorteModalOpen, shiftCashSales, shi
   return (
     <div className="modal-overlay" style={{ zIndex: 100 }}>
       <div className="modal-content fade-in" style={{ maxWidth: '450px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h2 style={{ margin: 0, color: 'var(--text-main)' }}>{t('corte.modalTitle')}</h2>
-          <button onClick={() => setIsCorteModalOpen(false)} aria-label={t('common.close')} className="ui-icon-btn" style={{ color: 'var(--text-main)' }}>✕</button>
+        <div className="ui-row ui-spread" style={{ marginBottom: '20px' }}>
+          <h2 className="ui-text-main" style={{ margin: 0 }}>{t('corte.modalTitle')}</h2>
+          <button onClick={() => setIsCorteModalOpen(false)} aria-label={t('common.close')} className="ui-icon-btn ui-text-main">✕</button>
         </div>
 
         <div className="ui-inset ui-inset--bordered" style={{ '--pad': '16px', marginBottom: '20px' }}>
-          <h4 style={{ margin: '0 0 10px 0', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('corte.breakdown')}</h4>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', color: 'var(--text-main)' }}>
+          <h4 className="ui-text-muted" style={{ margin: '0 0 10px 0', textTransform: 'uppercase' }}>{t('corte.breakdown')}</h4>
+          <div className="ui-flex ui-spread ui-text-main" style={{ marginBottom: '6px' }}>
             <span>{t('corte.cashSales')}</span> <span>{formatForDisplay(shiftCashSales)}</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', color: 'var(--text-main)' }}>
+          <div className="ui-flex ui-spread ui-text-main" style={{ marginBottom: '6px' }}>
             <span>{t('corte.cardSales')}</span> <span>{formatForDisplay(shiftCardSales)}</span>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', color: 'var(--text-main)' }}>
+          <div className="ui-flex ui-spread ui-text-main" style={{ marginBottom: '6px' }}>
             <span>{t('corte.transferSales')}</span> <span>{formatForDisplay(shiftTransferSales)}</span>
           </div>
           {shiftClipSales > 0 && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', color: 'var(--text-main)' }}>
+            <div className="ui-flex ui-spread ui-text-main" style={{ marginBottom: '6px' }}>
               <span>Clip:</span> <span>{formatForDisplay(shiftClipSales)}</span>
             </div>
           )}
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', color: '#e74c3c' }}>
+          <div className="ui-flex ui-spread" style={{ marginBottom: '12px', color: '#e74c3c' }}>
             <span>{t('corte.cashExpenses')}</span> <span style={{color: '#e74c3c'}}>-{formatForDisplay(shiftTotalExpenses)}</span>
           </div>
-          <div className="ui-sep-t ui-sep--dashed" style={{ borderTopWidth: 'var(--stroke-strong)', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--text-main)' }}>
+          <div className="ui-sep-t ui-sep--dashed ui-flex ui-spread ui-text-main ui-fs-lg ui-fw-bold" style={{ borderTopWidth: 'var(--stroke-strong)', paddingTop: '10px' }}>
             <span>{t('corte.expectedInDrawer')}</span><span style={{ color: '#27ae60' }}>{formatForDisplay(expectedCash)}</span>
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1.1rem' }}>{t('corte.actualLabel')}</label>
+        <div className="ui-stack ui-gap-3">
+          <label className="ui-text-main ui-fs-lg ui-fw-bold">{t('corte.actualLabel')}</label>
           <input 
             type="number" 
             step="0.01" 

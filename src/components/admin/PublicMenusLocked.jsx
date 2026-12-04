@@ -10,19 +10,19 @@ export default function PublicMenusLocked() {
   return (
     <div className="admin-section fade-in">
       <div className="admin-section-header" style={{ marginBottom: '32px' }}>
-        <h1 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: '800' }}>{t('admin.publicMenus')}</h1>
+        <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('admin.publicMenus')}</h1>
       </div>
       <div className="ui-r-xl" style={{ maxWidth: '560px', border: '1px solid rgba(52, 152, 219, 0.25)', padding: '28px', backgroundColor: 'rgba(52, 152, 219, 0.06)' }}>
-        <h3 style={{ marginTop: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <h3 className="ui-row ui-gap-3 ui-text-main" style={{ marginTop: 0 }}>
           <Icon icon="lucide:lock" style={{ color: '#3498db' }} />
           {t('publicMenusLocked.title')}
         </h3>
-        <p style={{ color: 'var(--text-muted)', lineHeight: '1.5', marginBottom: '20px' }}>
+        <p className="ui-text-muted" style={{ lineHeight: '1.5', marginBottom: '20px' }}>
           {t('publicMenusLocked.body')}
         </p>
         <button
           onClick={beginCloudUpgrade}
-          className="ui-r-md" style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+          className="ui-r-md ui-center ui-gap-3 ui-fw-heavy ui-clickable" style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none' }}
         >
           <Icon icon="lucide:globe" />
           {t('publicMenusLocked.cta')}

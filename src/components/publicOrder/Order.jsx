@@ -17,18 +17,18 @@ function ModifierSheet({ picking, groups, brand, fmt, s, onToggle, onConfirm, on
       <h3 style={{ marginTop: 0 }}>{picking.item.name}</h3>
       {(picking.item.modifier_group_ids || []).map((gid) => groups.get(gid)).filter(Boolean).map((g) => (
         <div key={g.id} style={{ marginBottom: 12 }}>
-          <div style={{ fontWeight: 700, color: brand, textTransform: 'uppercase', fontSize: '0.8rem' }}>{g.name}</div>
+          <div className="ui-fs-sm ui-fw-bold" style={{ color: brand, textTransform: 'uppercase' }}>{g.name}</div>
           {g.options.map((o) => (
-            <label key={o.id} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0' }}>
+            <label key={o.id} className="ui-row ui-gap-4" style={{ padding: '8px 0' }}>
               <input type={g.allow_multiple ? 'checkbox' : 'radio'} name={g.id} checked={picking.mods.includes(o.id)} onChange={() => onToggle(g, o.id)} />
-              <span style={{ flex: 1 }}>{o.name}</span>
+              <span className="ui-flex-1">{o.name}</span>
               {!!o.price_delta_cents && <span style={{ color: '#666' }}>+{fmt(o.price_delta_cents)}</span>}
             </label>
           ))}
         </div>
       ))}
       <button type="button" onClick={onConfirm}
-        className="ui-r-md" style={{ width: '100%', background: brand, color: 'white', border: 'none', padding: 14, fontWeight: 800, cursor: 'pointer' }}>{s.addToCart}</button>
+        className="ui-r-md ui-fw-heavy ui-clickable" style={{ width: '100%', background: brand, color: 'white', border: 'none', padding: 14 }}>{s.addToCart}</button>
     </Sheet>
   );
 }
@@ -43,12 +43,12 @@ function ItemList({ items, wide, gate, brand, fmt, s, onAdd }) {
         return (
           <li key={it.id} style={{ display: 'flex', gap: 12, alignItems: 'center', opacity: out ? 0.5 : 1,
             ...(wide ? { background: 'white', color: '#222', borderRadius: 'var(--r-lg)', padding: 14, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : { padding: '14px 0', borderBottom: '1px solid #eee' }) }}>
-            {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 64, height: 64, objectFit: 'cover' }} /> : <span style={{ fontSize: '1.6rem' }}>{it.emoji}</span>}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700 }}>{it.name}</div>
+            {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 64, height: 64, objectFit: 'cover' }} /> : <span className="ui-fs-xl">{it.emoji}</span>}
+            <div className="ui-grow">
+              <div className="ui-fw-bold">{it.name}</div>
               <div style={{ color: '#666' }}>{out && it.available === false ? s.soldOut : fmt(it.price_cents)}</div>
             </div>
-            {!out && !gate && <button type="button" onClick={() => onAdd(it)} className="ui-r-md" style={{ background: brand, color: 'white', border: 'none', padding: '10px 16px', fontWeight: 800, cursor: 'pointer' }}>{s.add}</button>}
+            {!out && !gate && <button type="button" onClick={() => onAdd(it)} className="ui-r-md ui-fw-heavy ui-clickable" style={{ background: brand, color: 'white', border: 'none', padding: '10px 16px' }}>{s.add}</button>}
           </li>
         );
       })}
@@ -127,16 +127,16 @@ export default function Order({ client, lang, setLang }) {
       {/* Not taking orders (closed / paused / disabled): same menu, read-only, with a banner on top. */}
       {gate && <GateBanner s={s} gate={gate} shop={data.shop} />}
       {last && !gate && !checkingOut && (
-        <div style={{ padding: '12px 16px', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <div className="ui-flex ui-wrap ui-gap-3" style={{ padding: '12px 16px' }}>
           <button type="button" onClick={repeatLast} style={{ ...inputStyle, width: 'auto', cursor: 'pointer', fontWeight: 700, color: brand, border: `1px solid ${brand}` }}>{s.repeat}</button>
-          <a href={`/order/track/${last.token}${window.location.search}`} style={{ alignSelf: 'center', color: brand, fontWeight: 700 }}>{s.pastOrders}</a>
+          <a href={`/order/track/${last.token}${window.location.search}`} className="ui-fw-bold" style={{ alignSelf: 'center', color: brand }}>{s.pastOrders}</a>
         </div>
       )}
 
-      <nav style={{ display: 'flex', overflowX: 'auto', gap: 12, padding: wide ? '12px 4px' : '12px 16px', background: wide ? colors.background : 'white', color: wide ? colors.text : '#222', borderBottom: '1px solid #eee', position: 'sticky', top: 0, zIndex: 5 }}>
+      <nav className="ui-flex ui-gap-4" style={{ overflowX: 'auto', padding: wide ? '12px 4px' : '12px 16px', background: wide ? colors.background : 'white', color: wide ? colors.text : '#222', borderBottom: '1px solid #eee', position: 'sticky', top: 0, zIndex: 5 }}>
         {categories.map((c) => (
           <button key={c.id} type="button" onClick={() => { setActiveCat(c.id); track('category_view', { categoryId: c.id }); }}
-            style={{ background: 'none', border: 'none', borderBottom: `1px solid ${c.id === active.id ? brand : 'transparent'}`, color: c.id === active.id ? brand : '#555', fontWeight: 700, padding: '8px 4px', whiteSpace: 'nowrap', cursor: 'pointer' }}>
+            className="ui-fw-bold ui-clickable" style={{ background: 'none', border: 'none', borderBottom: `1px solid ${c.id === active.id ? brand : 'transparent'}`, color: c.id === active.id ? brand : '#555', padding: '8px 4px', whiteSpace: 'nowrap' }}>
             {c.name}
           </button>
         ))}
@@ -150,7 +150,7 @@ export default function Order({ client, lang, setLang }) {
     <Page client={client} lang={lang} colors={colors} bottomPad={!wide && !gate && count > 0 && !checkingOut ? 96 : 16}>
       {header}
       {wide && !gate ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', gap: 24, maxWidth: 1200, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 24px', alignItems: 'start' }}>
+        <div className="ui-gap-7" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', maxWidth: 1200, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 24px', alignItems: 'start' }}>
           {menuCol}
           <aside ref={asideRef} className="ui-r-lg" style={{ position: 'sticky', top: 16, marginTop: 16, maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto', background: 'white', color: '#222', padding: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
             {cartBody}
@@ -159,8 +159,8 @@ export default function Order({ client, lang, setLang }) {
       ) : menuCol}
 
       {!wide && !gate && count > 0 && !checkingOut && (
-        <button type="button" className="tp-up ui-r-lg" onClick={() => setCheckingOut(true)}
-          style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 10, background: brand, color: 'white', border: 'none', padding: 16, fontWeight: 800, fontSize: '1.05rem', cursor: 'pointer', boxShadow: '0 6px 20px rgba(0,0,0,0.25)' }}>
+        <button type="button" className="tp-up ui-r-lg ui-fs-md ui-fw-heavy ui-clickable" onClick={() => setCheckingOut(true)}
+          style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 10, background: brand, color: 'white', border: 'none', padding: 16, boxShadow: '0 6px 20px rgba(0,0,0,0.25)' }}>
           {s.cart} ({count}) · {fmt(total)}
         </button>
       )}

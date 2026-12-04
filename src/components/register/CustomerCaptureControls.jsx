@@ -39,10 +39,10 @@ function CustomerCaptureControls({ onCapture }) {
 
   return (
     <div style={{ marginBottom: '16px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '4px 0 12px' }}>
-        <div className="ui-sep-t" style={{ flex: 1 }} />
-        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('cap.or') || 'or'}</span>
-        <div className="ui-sep-t" style={{ flex: 1 }} />
+      <div className="ui-row ui-gap-4" style={{ margin: '4px 0 12px' }}>
+        <div className="ui-sep-t ui-flex-1" />
+        <span className="ui-text-muted ui-fs-sm">{t('cap.or') || 'or'}</span>
+        <div className="ui-sep-t ui-flex-1" />
       </div>
 
       {scanning ? (
@@ -56,7 +56,7 @@ function CustomerCaptureControls({ onCapture }) {
           </button>
         </div>
       ) : (
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div className="ui-flex ui-gap-4">
           {qrSupported && (
             <button onClick={qrStart} {...chip}>
               <Icon icon="lucide:scan-line" style={{ fontSize: '1.2rem', color: 'var(--brand-color)' }} />
@@ -73,7 +73,7 @@ function CustomerCaptureControls({ onCapture }) {
       )}
 
       {(scanError || qrError === 'denied' || nfcError === 'denied') && (
-        <p style={{ fontSize: '0.8rem', color: '#e74c3c', margin: '8px 0 0', textAlign: 'center' }}>
+        <p className="ui-fs-sm" style={{ color: '#e74c3c', margin: '8px 0 0', textAlign: 'center' }}>
           {qrError === 'denied' || nfcError === 'denied'
             ? (t('cap.permDenied') || 'Camera/NFC permission was denied.')
             : (t('cap.noPhone') || 'Couldn’t read a valid number from that code.')}

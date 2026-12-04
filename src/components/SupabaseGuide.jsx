@@ -201,23 +201,27 @@ function FAQItem({ q, a }) {
     <div style={{ borderBottom: `1px solid ${C.border}`, padding: '16px 0' }}>
       <button
         onClick={() => setOpen(o => !o)}
-        style={{
-          width: '100%', background: 'none', border: 'none',
-          display: 'flex', justifyContent: 'space-between',
-          alignItems: 'center', gap: 16, cursor: 'pointer',
-          textAlign: 'left', padding: 0, color: C.text,
+        className="ui-row ui-spread ui-gap-5 ui-clickable" style={{
+          width: '100%',
+          background: 'none',
+          border: 'none',
+          textAlign: 'left',
+          padding: 0,
+          color: C.text
         }}
       >
-        <span style={{ fontWeight: 800, fontSize: '0.95rem' }}>{q}</span>
+        <span className="ui-fs-md ui-fw-heavy">{q}</span>
         <Icon
           icon={open ? 'lucide:minus' : 'lucide:plus'}
           style={{ color: C.muted, flexShrink: 0, fontSize: '1rem' }}
         />
       </button>
       {open && (
-        <p style={{
-          fontSize: '0.88rem', color: C.muted,
-          lineHeight: 1.75, marginTop: 12, paddingRight: 24,
+        <p className="ui-fs-sm" style={{
+          color: C.muted,
+          lineHeight: 1.75,
+          marginTop: 12,
+          paddingRight: 24
         }}>
           {a}
         </p>
@@ -234,8 +238,8 @@ export default function SupabaseGuide({ onBack }) {
       {/* Nav */}
       <nav style={styles.nav}>
         <a href="/" style={styles.navLogo}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div className="ui-r-pill" style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+          <div className="ui-row ui-gap-4">
+            <div className="ui-r-pill ui-center ui-fs-xl" style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white' }}>
               <img
                 src="/icon.svg"
                 alt="tinypos"
@@ -287,7 +291,7 @@ export default function SupabaseGuide({ onBack }) {
             Si algún día quieres irte, te llevas todo contigo.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
+          <div className="ui-gap-5" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
             <FeatureCard icon="lucide:database" color={C.blue} title="Tu base de datos">
               Las ventas, el inventario y los clientes viven en una cuenta gratuita de Supabase a tu nombre.
             </FeatureCard>
@@ -317,11 +321,11 @@ export default function SupabaseGuide({ onBack }) {
             border: `1px solid #bbf7d0`,
             padding: '22px 26px'
           }}>
-            <div style={{ fontWeight: 800, marginBottom: 12, color: C.green, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="ui-row ui-gap-3 ui-fw-heavy" style={{ marginBottom: 12, color: C.green }}>
               <Icon icon="lucide:sparkles" />
               Lo que hacemos por ti, en automático
             </div>
-            <ul style={{ paddingLeft: 20, fontSize: '0.9rem', lineHeight: 2, color: C.text, margin: 0 }}>
+            <ul className="ui-fs-sm" style={{ paddingLeft: 20, lineHeight: 2, color: C.text, margin: 0 }}>
               <li>Construimos todas las tablas (ventas, menú, inventario, clientes…)</li>
               <li>Configuramos las reglas de seguridad de tu base de datos</li>
               <li>Cargamos los datos iniciales de tu tienda</li>
@@ -342,7 +346,7 @@ export default function SupabaseGuide({ onBack }) {
             y solo accede a tu proyecto durante los segundos que tarda la instalación.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14, marginBottom: 14 }}>
+          <div className="ui-gap-5" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginBottom: 14 }}>
             <FeatureCard icon="lucide:key-round" color={C.blue} title="Sin contraseñas guardadas">
               Usamos OAuth oficial de Supabase. Tu contraseña maestra nunca pasa por nuestros servidores.
             </FeatureCard>
@@ -372,33 +376,24 @@ export default function SupabaseGuide({ onBack }) {
             no hay cargos sorpresa.
           </p>
 
-          <div className="ui-r-lg" style={{
+          <div className="ui-r-lg ui-row ui-wrap ui-gap-7" style={{
             background: C.surface,
             border: `1px solid ${C.border}`,
-            padding: '28px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 24,
-            flexWrap: 'wrap'
+            padding: '28px'
           }}>
-            <div className="ui-r-lg" style={{
+            <div className="ui-r-lg ui-center ui-shrink-0 ui-fs-2xl" style={{
               width: 64,
               height: 64,
               background: `${C.green}15`,
-              color: C.green,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '1.8rem',
-              flexShrink: 0
+              color: C.green
             }}>
               <Icon icon="lucide:gift" />
             </div>
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div style={{ fontWeight: 900, fontSize: '1.1rem', marginBottom: 6, color: C.text }}>
+            <div className="ui-flex-1" style={{ minWidth: 220 }}>
+              <div className="ui-fs-lg ui-fw-heavy" style={{ marginBottom: 6, color: C.text }}>
                 Tier gratuito de Supabase
               </div>
-              <div style={{ fontSize: '0.88rem', color: C.muted, lineHeight: 1.7 }}>
+              <div className="ui-fs-sm" style={{ color: C.muted, lineHeight: 1.7 }}>
                 500 MB de base de datos, 5 GB de transferencia mensual y respaldos automáticos —
                 suficiente para años de operación de un negocio típico.
               </div>
@@ -440,8 +435,8 @@ export default function SupabaseGuide({ onBack }) {
 
         {/* CTA */}
         <div style={styles.ctaBox}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-            <div className="ui-r-pill" style={{ width: '68px', height: '68px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
+          <div className="ui-flex" style={{ justifyContent: 'center', marginBottom: 12 }}>
+            <div className="ui-r-pill ui-center ui-fs-xl" style={{ width: '68px', height: '68px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white' }}>
               <img
                 src="/icon.svg"
                 alt="tinypos"

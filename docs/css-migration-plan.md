@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04). Phases 0–1 done; Phase 2 next. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). Phases 0–2 done; Phase 3 (register) next. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -179,6 +179,33 @@ reviewed with before/after screenshots from the demo store.
 Expected: roughly 40–50% of static properties gone, with no hand edits.
 
 Done when: the ratchet baseline is lowered and the screenshots are reviewed.
+
+**Done (2026-12-04).** An AST codemod moved 6,175 static properties (44% of
+13,882) into 5,239 primitive classes across 123 files. 639 style blocks
+disappeared entirely: 3,614 → 2,975. It skipped the canvas editors, the
+receipt-image components, non-DOM elements, and style objects that spread in
+a caller's style.
+
+- **Classes used:** `ui-flex`, `ui-stack`, `ui-row`, `ui-center`,
+  `ui-spread`, `ui-wrap`, `ui-flex-1`, `ui-grow`, `ui-shrink-0`,
+  `ui-gap-1…8`, `ui-text-main/muted/brand`, `ui-fs-xs…3xl`,
+  `ui-fw-regular/bold/heavy`, `ui-clickable`.
+- **`!important`:** like the radius utilities, these replace inline styles,
+  so they must beat class rules the way inline did. `!important` rules in
+  `App.css` load later and still win, as before.
+- **Snapping:**
+  - gaps snap to the nearest step, ties going up (10 → 12, 14 → 16);
+  - font sizes snap to the nearest step (.8/.9 → .85, 1.1 → 1.2, 1.3 → 1.2,
+    1.8 → 2); sizes above 2.5rem stay inline;
+  - weight 600 → bold, 900 → heavy (800), 500 → regular.
+- **Not done here:** the composite text classes from the table above
+  (`ui-label`, `ui-title`, `ui-section-title`, `ui-stat`, `ui-code`) and
+  `ui-grid`. Those combinations now show up as primitive class sets, and
+  Phases 3–5 turn them into named classes per screen where they repeat.
+- **Checked:** before/after on the demo store (register, checkout modal, lock
+  screen, admin Analytics, Menu, Modifiers). The only visible differences are
+  the snapping ones: small button text slightly larger, a few gaps 2px wider.
+- **Ratchet:** admin 1,741, public 393, register 333, shared 276, canvas 232.
 
 ### Phase 3: Register
 

@@ -21,26 +21,26 @@ export function PublicMenuContent({ menuData, onSet }) {
 
   return (
     <div className="ui-border ui-r-card" style={{ background: 'var(--bg-surface)', marginTop: 24, overflow: 'hidden' }}>
-      <button onClick={() => setExpanded(e => !e)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 20, background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-main)' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 800, fontSize: '1.05rem' }}>
+      <button onClick={() => setExpanded(e => !e)} className="ui-row ui-spread ui-gap-4 ui-text-main ui-clickable" style={{ width: '100%', padding: 20, background: 'transparent', border: 'none' }}>
+        <span className="ui-row ui-gap-4 ui-fs-md ui-fw-heavy">
           <Icon icon="lucide:calendar-clock" style={{ color: 'var(--brand-color)' }} />
           {t('menusTab.contentTitle')}
         </span>
         <Icon icon={expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'} />
       </button>
       {expanded && (
-        <div className="ui-sep-t" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <div className="ui-sep-t ui-stack ui-gap-6" style={{ padding: 20 }}>
+          <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
             {t('menusTab.contentDesc')}{' '}
             <InfoTip text={t('menusTab.contentInfo')} section="menus" />
           </p>
-          {!hasItems && <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t('menusTab.noItems')}</p>}
+          {!hasItems && <p className="ui-text-muted" style={{ margin: 0 }}>{t('menusTab.noItems')}</p>}
           {categoryOrder.map(cat => {
             const items = categories[cat] || [];
             if (items.length === 0) return null;
             return (
-              <div key={cat} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{cat}</div>
+              <div key={cat} className="ui-stack ui-gap-4">
+                <div className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>{cat}</div>
                 {items.map(item => <PublicItemRow key={item.id} item={item} onSet={onSet} />)}
               </div>
             );
@@ -65,17 +65,17 @@ function PublicItemRow({ item, onSet }) {
   };
 
   return (
-    <div className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 12px', background: 'var(--bg-main)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 160, flex: '1 1 160px' }}>
-        <span style={{ fontSize: '1.2rem' }} aria-hidden>{item.emoji || '•'}</span>
-        <span style={{ fontWeight: 700, color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
+    <div className="ui-r-md ui-border ui-row ui-wrap ui-gap-4" style={{ padding: '10px 12px', background: 'var(--bg-main)' }}>
+      <div className="ui-row ui-gap-3" style={{ minWidth: 160, flex: '1 1 160px' }}>
+        <span className="ui-fs-lg" aria-hidden>{item.emoji || '•'}</span>
+        <span className="ui-text-main ui-fw-bold" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
       </div>
       <input
         type="date"
         value={item.roastDate || ''}
         onChange={(e) => onSet(item.id, { roastDate: e.target.value })}
         title={t('menusTab.dateTitle')}
-        className="ui-r-md ui-border" style={{ padding: '10px 12px', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' }}
+        className="ui-r-md ui-border ui-text-main ui-fw-bold" style={{ padding: '10px 12px', background: 'var(--bg-surface)', outline: 'none' }}
       />
       <input
         type="url"
@@ -85,7 +85,7 @@ function PublicItemRow({ item, onSet }) {
         onBlur={commitWa}
         placeholder="https://wa.me/52..."
         title={t('menusTab.waTitle')}
-        className="ui-r-md ui-border" style={{ flex: '2 1 220px', minWidth: 180, padding: '10px 12px', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 600, outline: 'none' }}
+        className="ui-r-md ui-border ui-text-main ui-fw-bold" style={{ flex: '2 1 220px', minWidth: 180, padding: '10px 12px', background: 'var(--bg-surface)', outline: 'none' }}
       />
     </div>
   );

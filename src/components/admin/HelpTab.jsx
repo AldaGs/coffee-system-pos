@@ -19,12 +19,9 @@ function Badge({ kind, label }) {
   const s = BADGE_STYLES[kind] || BADGE_STYLES.advanced;
   return (
     <span
-      className="ui-r-pill" style={{
+      className="ui-r-pill ui-gap-1 ui-fs-xs ui-fw-bold" style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '4px',
-        fontSize: '0.68rem',
-        fontWeight: 700,
         textTransform: 'uppercase',
         letterSpacing: '0.04em',
         padding: '2px 8px',
@@ -50,14 +47,16 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
     >
       <button
         onClick={onToggle}
-        style={{
-          width: '100%', display: 'flex', alignItems: 'center', gap: '12px',
-          padding: '14px 16px', background: 'transparent', border: 'none',
-          cursor: 'pointer', textAlign: 'left', color: 'var(--text-main)',
+        className="ui-row ui-gap-4 ui-text-main ui-clickable" style={{
+          width: '100%',
+          padding: '14px 16px',
+          background: 'transparent',
+          border: 'none',
+          textAlign: 'left'
         }}
       >
         <Icon icon={section.icon} style={{ fontSize: '1.25rem', color: 'var(--brand-color)', flexShrink: 0 }} />
-        <span style={{ fontWeight: 700, fontSize: '1rem', flex: 1 }}>{section.title}</span>
+        <span className="ui-flex-1 ui-fs-md ui-fw-bold">{section.title}</span>
         {(section.badges || []).map((b) => (
           <Badge key={b} kind={b} label={badgeLabels[b]} />
         ))}
@@ -68,20 +67,20 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
       </button>
 
       {isOpen && (
-        <div style={{ padding: '0 16px 18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <p style={{ margin: 0, color: 'var(--text-main)', lineHeight: 1.55 }}>{section.what}</p>
-          <p style={{ margin: 0, color: 'var(--text-muted)', lineHeight: 1.55, fontSize: '0.92rem' }}>{section.how}</p>
+        <div className="ui-stack ui-gap-5" style={{ padding: '0 16px 18px' }}>
+          <p className="ui-text-main" style={{ margin: 0, lineHeight: 1.55 }}>{section.what}</p>
+          <p className="ui-text-muted ui-fs-sm" style={{ margin: 0, lineHeight: 1.55 }}>{section.how}</p>
 
           {section.fields && section.fields.length > 0 && (
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '8px' }}>
+              <div className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>
                 {fieldsLabel}
               </div>
-              <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <dl className="ui-stack ui-gap-4" style={{ margin: 0 }}>
                 {section.fields.map((f, i) => (
                   <div key={i} style={{ borderLeft: '1.5px solid var(--brand-color)', paddingLeft: '12px' }}>
-                    <dt style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.95rem' }}>{f.name}</dt>
-                    <dd style={{ margin: '2px 0 0', color: 'var(--text-muted)', lineHeight: 1.5, fontSize: '0.9rem' }}>{f.desc}</dd>
+                    <dt className="ui-text-main ui-fs-md ui-fw-bold">{f.name}</dt>
+                    <dd className="ui-text-muted ui-fs-sm" style={{ margin: '2px 0 0', lineHeight: 1.5 }}>{f.desc}</dd>
                   </div>
                 ))}
               </dl>
@@ -89,16 +88,16 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
           )}
 
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '8px' }}>
+            <div className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '8px' }}>
               {doLabel}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div className="ui-stack ui-gap-3">
               {section.do.map((step, i) => (
-                <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                <div key={i} className="ui-flex ui-gap-4" style={{ alignItems: 'flex-start' }}>
                   <Icon icon="lucide:check-circle-2" style={{ fontSize: '1rem', color: 'var(--brand-color)', marginTop: '3px', flexShrink: 0 }} />
                   <div style={{ lineHeight: 1.5 }}>
-                    <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{step.action}. </span>
-                    <span style={{ color: 'var(--text-muted)' }}>{step.steps}</span>
+                    <span className="ui-text-main ui-fw-bold">{step.action}. </span>
+                    <span className="ui-text-muted">{step.steps}</span>
                   </div>
                 </div>
               ))}
@@ -150,11 +149,11 @@ function HelpTab({ initialSection = null }) {
 
   return (
     <div style={{ maxWidth: '860px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
+      <div className="ui-row ui-gap-4" style={{ marginBottom: '6px' }}>
         <Icon icon="lucide:life-buoy" style={{ fontSize: '1.8rem', color: 'var(--brand-color)' }} />
-        <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)' }}>{t('help.title')}</h2>
+        <h2 className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ margin: 0 }}>{t('help.title')}</h2>
       </div>
-      <p style={{ marginTop: 0, marginBottom: '18px', color: 'var(--text-muted)', lineHeight: 1.55 }}>{t('help.intro')}</p>
+      <p className="ui-text-muted" style={{ marginTop: 0, marginBottom: '18px', lineHeight: 1.55 }}>{t('help.intro')}</p>
 
       <div style={{ position: 'relative', marginBottom: '20px' }}>
         <Icon
@@ -166,27 +165,25 @@ function HelpTab({ initialSection = null }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('help.searchPlaceholder')}
-          className="ui-r-md ui-border" style={{
+          className="ui-r-md ui-border ui-text-main ui-fs-md" style={{
             width: '100%',
             padding: '12px 14px 12px 42px',
             background: 'var(--bg-surface)',
-            color: 'var(--text-main)',
-            fontSize: '1rem',
             boxSizing: 'border-box'
           }}
         />
       </div>
 
       {groups.length === 0 && (
-        <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: '32px 0' }}>{t('help.noResults')}</p>
+        <p className="ui-text-muted" style={{ textAlign: 'center', padding: '32px 0' }}>{t('help.noResults')}</p>
       )}
 
       {groups.map(({ group, items }) => (
         <div key={group} style={{ marginBottom: '26px' }}>
-          <h3 style={{ margin: '0 0 12px', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)' }}>
+          <h3 className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: '0 0 12px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
             {groupLabels[group]}
           </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div className="ui-stack ui-gap-4">
             {items.map((section) => (
               <HelpSection
                 key={section.id}

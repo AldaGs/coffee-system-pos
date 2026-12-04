@@ -69,9 +69,9 @@ export default function PublicEnroll() {
   return (
     <div style={wrap}>
       <div style={card}>
-        <div style={{ fontSize: '2.4rem', marginBottom: '6px' }}>☕️</div>
-        <h1 style={{ margin: '0 0 6px', fontSize: '1.4rem' }}>{t('enroll.title')}</h1>
-        <p style={{ margin: '0 0 22px', color: '#9aa0aa', fontSize: '0.95rem', lineHeight: 1.4 }}>
+        <div className="ui-fs-3xl" style={{ marginBottom: '6px' }}>☕️</div>
+        <h1 className="ui-fs-xl" style={{ margin: '0 0 6px' }}>{t('enroll.title')}</h1>
+        <p className="ui-fs-md" style={{ margin: '0 0 22px', color: '#9aa0aa', lineHeight: 1.4 }}>
           {submitted ? t('enroll.savedSub') : t('enroll.sub')}
         </p>
 
@@ -85,10 +85,9 @@ export default function PublicEnroll() {
               value={phone}
               onChange={(e) => setPhone(cleanPhone(e.target.value))}
               onKeyDown={(e) => e.key === 'Enter' && generate()}
-              className="ui-r-md" style={{
+              className="ui-r-md ui-fs-xl" style={{
                 width: '100%',
                 padding: '15px',
-                fontSize: '1.5rem',
                 letterSpacing: '2px',
                 textAlign: 'center',
                 border: `1px solid ${error ? '#e74c3c' : '#3b82f6'}`,
@@ -99,19 +98,17 @@ export default function PublicEnroll() {
                 marginBottom: '8px'
               }}
             />
-            {error && <p style={{ color: '#e74c3c', fontSize: '0.85rem', margin: '0 0 8px' }}>{t('enroll.invalid')}</p>}
+            {error && <p className="ui-fs-sm" style={{ color: '#e74c3c', margin: '0 0 8px' }}>{t('enroll.invalid')}</p>}
             <button
               onClick={generate}
               disabled={!valid}
-              className="ui-r-md" style={{
+              className="ui-r-md ui-fs-md ui-fw-bold" style={{
                 width: '100%',
                 marginTop: '10px',
                 padding: '15px',
                 border: 'none',
                 background: valid ? '#3b82f6' : '#2a2f3a',
                 color: '#fff',
-                fontWeight: 'bold',
-                fontSize: '1.05rem',
                 cursor: valid ? 'pointer' : 'not-allowed'
               }}
             >
@@ -127,18 +124,15 @@ export default function PublicEnroll() {
                 className="ui-r-lg" style={{ width: 240, height: 240, background: '#fff', padding: '10px' }}
               />
             )}
-            <p style={{ color: '#9aa0aa', fontSize: '0.85rem', margin: '14px 0 18px' }}>{t('enroll.showCashier')}</p>
+            <p className="ui-fs-sm" style={{ color: '#9aa0aa', margin: '14px 0 18px' }}>{t('enroll.showCashier')}</p>
             <button
               onClick={download}
-              className="ui-r-md" style={{
+              className="ui-r-md ui-fs-md ui-fw-bold ui-clickable" style={{
                 width: '100%',
                 padding: '14px',
                 border: 'none',
                 background: '#3b82f6',
-                color: '#fff',
-                fontWeight: 'bold',
-                fontSize: '1rem',
-                cursor: 'pointer'
+                color: '#fff'
               }}
             >
               {t('card.save')}

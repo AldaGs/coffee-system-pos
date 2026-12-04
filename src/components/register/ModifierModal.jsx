@@ -39,7 +39,7 @@ function ModifierModal({
               if (option.isTextInput) {
                 return (
                   <div key={option.id} style={{ marginBottom: '10px' }}>
-                    <label style={{ fontSize: '0.9rem', color: 'var(--text-muted)', display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>
+                    <label className="ui-text-muted ui-fs-sm ui-fw-bold" style={{ display: 'block', marginBottom: '4px' }}>
                       {option.name}
                     </label>
                     <input 

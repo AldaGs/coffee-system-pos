@@ -70,47 +70,47 @@ function TablesTab({ showAlert, showConfirm }) {
   return (
     <div style={{ maxWidth: 760, margin: '0 auto' }}>
       <div style={{ marginBottom: 20 }}>
-        <h2 style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '0 0 4px' }}>
+        <h2 className="ui-row ui-gap-3" style={{ margin: '0 0 4px' }}>
           <Icon icon="lucide:armchair" style={{ color: 'var(--brand-color)' }} />
           {t('floors.title')}
           <InfoTip text={t('pageInfo.tables')} section="tables" />
         </h2>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: 0 }}>
+        <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
           {t('floors.subtitle')}
         </p>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+      <div className="ui-flex ui-gap-3" style={{ marginBottom: 20 }}>
         <input
           value={newName}
           onChange={e => setNewName(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
           placeholder={t('floors.namePlaceholder')}
-          className="ui-r-sm ui-border" style={{ flex: 1, padding: '10px 12px', background: 'var(--bg-main)', color: 'var(--text-main)' }}
+          className="ui-r-sm ui-border ui-flex-1 ui-text-main" style={{ padding: '10px 12px', background: 'var(--bg-main)' }}
         />
         <button onClick={handleCreate} disabled={!newName.trim()}
-          className="ui-r-sm" style={{ padding: '10px 16px', border: 'none', background: 'var(--brand-color, #3498db)', color: '#fff', fontWeight: 700, cursor: 'pointer', opacity: newName.trim() ? 1 : 0.5 }}>
+          className="ui-r-sm ui-fw-bold ui-clickable" style={{ padding: '10px 16px', border: 'none', background: 'var(--brand-color, #3498db)', color: '#fff', opacity: newName.trim() ? 1 : 0.5 }}>
           {t('floors.btnCreate')}
         </button>
       </div>
 
       {loading ? (
-        <p style={{ color: 'var(--text-muted)' }}>{t('floors.loading')}</p>
+        <p className="ui-text-muted">{t('floors.loading')}</p>
       ) : floors.length === 0 ? (
-        <div className="ui-border ui-sep--dashed ui-r-md" style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)' }}>
+        <div className="ui-border ui-sep--dashed ui-r-md ui-text-muted" style={{ textAlign: 'center', padding: '40px 20px' }}>
           <Icon icon="lucide:armchair" style={{ fontSize: '2rem', opacity: 0.5 }} />
           <p style={{ margin: '8px 0 0' }}>{t('floors.empty')}</p>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="ui-stack ui-gap-4">
           {floors.map(floor => {
             const count = tablesOf(floor.document).length;
             return (
-              <div key={floor.id} className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', background: 'var(--bg-card)' }}>
+              <div key={floor.id} className="ui-r-md ui-border ui-row ui-gap-4" style={{ padding: '14px 16px', background: 'var(--bg-card)' }}>
                 <Icon icon="lucide:map" style={{ color: 'var(--brand-color)', fontSize: '1.3rem' }} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 700 }}>{floor.name}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                <div className="ui-grow">
+                  <div className="ui-fw-bold">{floor.name}</div>
+                  <div className="ui-text-muted ui-fs-sm">
                     {count} {count === 1 ? t('floors.table') : t('floors.tables')}{floor.zone ? ` · ${floor.zone}` : ''}
                   </div>
                 </div>

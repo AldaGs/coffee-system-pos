@@ -58,10 +58,10 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
 
   return (
     <div className="admin-section fade-in">
-      <div className="admin-section-header" style={{ marginBottom: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
+      <div className="admin-section-header ui-flex ui-spread ui-wrap ui-gap-5" style={{ marginBottom: 32, alignItems: 'flex-start' }}>
         <div>
-          <h1 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: 800 }}>{t('menusTab.title')}{' '}<InfoTip text={t('pageInfo.menus')} section="menus" /></h1>
-          <p style={{ color: 'var(--text-muted)', margin: '4px 0 0', fontSize: '1.05rem' }}>
+          <h1 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: 0 }}>{t('menusTab.title')}{' '}<InfoTip text={t('pageInfo.menus')} section="menus" /></h1>
+          <p className="ui-text-muted ui-fs-md" style={{ margin: '4px 0 0' }}>
             {t('menusTab.subtitle')}
           </p>
         </div>
@@ -70,15 +70,15 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
         </button>
       </div>
 
-      <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', padding: 20, marginBottom: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+      <div className="ui-r-card ui-border ui-stack ui-gap-5" style={{ background: 'var(--bg-surface)', padding: 20, marginBottom: 24 }}>
+        <div className="ui-flex ui-wrap ui-gap-4">
           <input
             type="text"
             placeholder={t('menusTab.newNamePlaceholder')}
             value={newName}
             onChange={e => setNewName(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
-            className="ui-r-md ui-border" style={{ flex: 1, padding: 14, background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' }}
+            className="ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold" style={{ padding: 14, background: 'var(--bg-main)', outline: 'none' }}
           />
           <button onClick={handleCreate} style={btnPrimary}>
             <Icon icon="lucide:plus" /> {t('menusTab.btnCreate')}
@@ -99,12 +99,12 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
           />
         </div>
         {uploadProgress && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+          <div className="ui-row ui-gap-4 ui-text-muted ui-fs-sm">
             <Icon icon="lucide:loader" style={{ animation: 'spin 1s linear infinite' }} />
             {progressLabel(uploadProgress, t)}
           </div>
         )}
-        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+        <p className="ui-text-muted ui-fs-sm" style={{ margin: 0 }}>
           {t('menusTab.uploadHint').replace('{pdf}', Math.round(MAX_PDF_BYTES / 1024 / 1024)).replace('{img}', Math.round(MAX_IMAGE_BYTES / 1024 / 1024))}
         </p>
       </div>
@@ -115,7 +115,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
 
       <ConflictBanner conflicts={findScheduleConflicts(menus)} />
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 24 }}>
+      <div className="ui-stack ui-gap-5" style={{ marginTop: 24 }}>
         {menus.map(menu => (
           <MenuCard
             key={menu.id}

@@ -25,17 +25,17 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
   }
 
   return (
-    <div className="ui-sep-t ui-sep--dashed" style={{ paddingTop: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.style')}</p>
+    <div className="ui-sep-t ui-sep--dashed ui-stack ui-gap-5" style={{ paddingTop: 14 }}>
+      <p className="ui-text-muted ui-fs-sm ui-fw-heavy" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.style')}</p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
+      <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
         <Field label={t('menusTab.font')}>
           <select value={theme.font_preset || 'system'} onChange={e => patchTheme({ font_preset: e.target.value })} style={inputStyle}>
             {Object.entries(FONT_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
         </Field>
         <Field label={t('menusTab.density')}>
-          <div style={{ display: 'flex', gap: 4 }}>
+          <div className="ui-flex ui-gap-1">
             {[
               { id: 'compact', label: t('menusTab.densityCompact') },
               { id: 'cozy',    label: t('menusTab.densityCozy') },
@@ -43,14 +43,10 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
             ].map(d => {
               const on = (theme.density || 'cozy') === d.id;
               return (
-                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className="ui-r-sm ui-border" style={{
-                  flex: 1,
+                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className="ui-r-sm ui-border ui-flex-1 ui-fs-xs ui-fw-bold ui-clickable" style={{
                   padding: '10px 6px',
                   background: on ? 'var(--brand-color)' : 'var(--bg-surface)',
-                  color: on ? 'white' : 'var(--text-main)',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  fontSize: '0.78rem'
+                  color: on ? 'white' : 'var(--text-main)'
                 }}>{d.label}</button>
               );
             })}
@@ -58,7 +54,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
         </Field>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 12 }}>
+      <div className="ui-gap-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))' }}>
         <ColorField label={t('menusTab.colorBackground')} value={theme.background} onClear={() => patchTheme({ background: '' })} onChange={v => patchTheme({ background: v })} />
         <ColorField label={t('menusTab.colorText')} value={theme.text}       onClear={() => patchTheme({ text: '' })}       onChange={v => patchTheme({ text: v })} />
         <ColorField label={t('menusTab.colorAccent')} value={theme.accent}     onClear={() => patchTheme({ accent: '' })}     onChange={v => patchTheme({ accent: v })} />
@@ -74,7 +70,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
         />
       </Field>
 
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, cursor: 'pointer' }}>
+      <label className="ui-row ui-gap-3 ui-clickable" style={{ marginBottom: 12 }}>
         <input type="checkbox" className="switch" checked={!!theme.hide_title} onChange={e => patchTheme({ hide_title: e.target.checked })} />
         {t('menusTab.hideTitle')}
       </label>
@@ -116,16 +112,16 @@ function ColorField({ label, value, onChange, onClear }) {
   const { t } = useTranslation();
   return (
     <Field label={label}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      <div className="ui-row ui-gap-2">
         <input
           type="color"
           value={value || '#000000'}
           onChange={e => onChange(e.target.value)}
-          className="ui-border ui-r-xs" style={{ width: 36, height: 32, background: 'transparent', cursor: 'pointer', padding: 0 }}
+          className="ui-border ui-r-xs ui-clickable" style={{ width: 36, height: 32, background: 'transparent', padding: 0 }}
         />
-        <code style={{ flex: 1, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{value || 'auto'}</code>
+        <code className="ui-flex-1 ui-text-muted ui-fs-xs">{value || 'auto'}</code>
         {value && (
-          <button onClick={onClear} title={t('menusTab.clear')} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
+          <button onClick={onClear} title={t('menusTab.clear')} className="ui-text-muted ui-clickable" style={{ background: 'transparent', border: 'none', padding: 4 }}>
             <Icon icon="lucide:x" />
           </button>
         )}
