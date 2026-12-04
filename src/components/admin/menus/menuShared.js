@@ -46,12 +46,12 @@ export function progressLabel(p, t) {
   return t('menusTab.progProcessing');
 }
 
-export const inputStyle = { padding: 10, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' };
-export const btnPrimary = { padding: '12px 18px', borderRadius: 12, border: 'none', background: 'var(--brand-color)', color: 'white', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 };
-export const btnSecondary = { padding: '8px 14px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 };
-export const iconBtn = { padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem' };
-export const dangerBtn = { padding: '8px 12px', borderRadius: 8, border: '1px solid #d9534f', background: 'transparent', color: '#d9534f', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 };
-export const activeBtn = { padding: '8px 12px', borderRadius: 8, border: '1px solid #27ae60', background: 'rgba(39,174,96,0.1)', color: '#27ae60', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 };
-export const inactiveBtn = { padding: '8px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 };
-export const kindBadge = { padding: '4px 10px', borderRadius: 999, background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' };
+export const inputStyle = { padding: 10, borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' };
+export const btnPrimary = { padding: '12px 18px', borderRadius: 'var(--r-md)', border: 'none', background: 'var(--brand-color)', color: 'white', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 };
+export const btnSecondary = { padding: '8px 14px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 };
+export const iconBtn = { padding: '8px 12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.85rem' };
+export const dangerBtn = { padding: '8px 12px', borderRadius: 'var(--r-sm)', border: '1px solid #d9534f', background: 'transparent', color: '#d9534f', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 };
+export const activeBtn = { padding: '8px 12px', borderRadius: 'var(--r-sm)', border: '1px solid #27ae60', background: 'rgba(39,174,96,0.1)', color: '#27ae60', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 };
+export const inactiveBtn = { padding: '8px 12px', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 };
+export const kindBadge = { padding: '4px 10px', borderRadius: 'var(--r-pill)', background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' };
 export const priBtn = { background: 'transparent', border: 'none', color: 'var(--text-main)', cursor: 'pointer', display: 'flex', padding: 4 };

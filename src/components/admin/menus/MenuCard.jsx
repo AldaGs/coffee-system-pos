@@ -14,7 +14,7 @@ export function MenuCard({ menu, expanded, onExpand, onRename, onToggleActive, o
   const isLive = menu.kind === 'live';
 
   return (
-    <div style={{ background: 'var(--bg-surface)', borderRadius: 'var(--admin-card-radius)', border: '1px solid var(--border)', overflow: 'hidden', opacity: menu.is_active ? 1 : 0.55 }}>
+    <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', overflow: 'hidden', opacity: menu.is_active ? 1 : 0.55 }}>
       {/* Header reflows on narrow screens: the name group keeps a full row and
           the control cluster wraps beneath it instead of overflowing. */}
       <div style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -24,13 +24,13 @@ export function MenuCard({ menu, expanded, onExpand, onRename, onToggleActive, o
             value={name}
             onChange={e => setName(e.target.value)}
             onBlur={() => { if (name !== menu.name && name.trim()) onRename(name.trim()); }}
-            style={{ flex: 1, minWidth: 0, padding: '8px 12px', borderRadius: 8, border: '1px solid transparent', background: 'transparent', color: 'var(--text-main)', fontWeight: 800, fontSize: '1.05rem', outline: 'none' }}
+            className="ui-r-sm" style={{ flex: 1, minWidth: 0, padding: '8px 12px', border: '1px solid transparent', background: 'transparent', color: 'var(--text-main)', fontWeight: 800, fontSize: '1.05rem', outline: 'none' }}
           />
           <span style={{ ...kindBadge, flexShrink: 0 }}>{kindLabel(menu.kind, t)}</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginLeft: 'auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', borderRadius: 8, background: 'var(--bg-main)' }}>
+          <div className="ui-r-sm" style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'var(--bg-main)' }}>
             <button onClick={() => onPriority(-1)} disabled={isLive || menu.priority <= 0} style={priBtn} title={t('menusTab.priorityDown')}>
               <Icon icon="lucide:chevron-down" />
             </button>
@@ -86,7 +86,7 @@ export function ConflictBanner({ conflicts }) {
   const { t } = useTranslation();
   if (!conflicts || conflicts.length === 0) return null;
   return (
-    <div style={{ marginTop: 16, padding: 16, borderRadius: 12, border: '1px solid #e0a800', background: 'rgba(224, 168, 0, 0.08)', color: 'var(--text-main)' }}>
+    <div className="ui-r-md" style={{ marginTop: 16, padding: 16, border: '1px solid #e0a800', background: 'rgba(224, 168, 0, 0.08)', color: 'var(--text-main)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
         <Icon icon="lucide:triangle-alert" style={{ color: '#e0a800', fontSize: '1.2rem' }} />
         <strong>{t('menusTab.conflictTitle')}</strong>

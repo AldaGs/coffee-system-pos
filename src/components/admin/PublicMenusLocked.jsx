@@ -12,7 +12,7 @@ export default function PublicMenusLocked() {
       <div className="admin-section-header" style={{ marginBottom: '32px' }}>
         <h1 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: '800' }}>{t('admin.publicMenus')}</h1>
       </div>
-      <div style={{ maxWidth: '560px', border: '2px solid rgba(52, 152, 219, 0.25)', padding: '28px', borderRadius: '24px', backgroundColor: 'rgba(52, 152, 219, 0.06)' }}>
+      <div className="ui-r-xl" style={{ maxWidth: '560px', border: '1px solid rgba(52, 152, 219, 0.25)', padding: '28px', backgroundColor: 'rgba(52, 152, 219, 0.06)' }}>
         <h3 style={{ marginTop: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Icon icon="lucide:lock" style={{ color: '#3498db' }} />
           {t('publicMenusLocked.title')}
@@ -22,7 +22,7 @@ export default function PublicMenusLocked() {
         </p>
         <button
           onClick={beginCloudUpgrade}
-          style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+          className="ui-r-md" style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
         >
           <Icon icon="lucide:globe" />
           {t('publicMenusLocked.cta')}

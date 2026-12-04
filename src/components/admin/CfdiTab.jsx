@@ -39,21 +39,21 @@ function CfdiTab({ showAlert, showConfirm }) {
           <p style={{ color: 'var(--text-muted)', margin: 0 }}>{t('cfdiTab.subtitle')}</p>
         </div>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', flex: '0 1 auto', justifyContent: 'flex-end' }}>
-          <button onClick={() => setShowGlobalConfig(!showGlobalConfig)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
+          <button onClick={() => setShowGlobalConfig(!showGlobalConfig)} className="ui-border ui-r-sm" style={{ background: 'transparent', color: 'var(--text-main)', padding: '10px 16px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
             <Icon icon="lucide:calendar-check" />
             {t('cfdiTab.btnGlobal')}
           </button>
           {emailStatus && (
-            <button onClick={() => setShowEmailConfig(!showEmailConfig)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
+            <button onClick={() => setShowEmailConfig(!showEmailConfig)} className="ui-border ui-r-sm" style={{ background: 'transparent', color: 'var(--text-main)', padding: '10px 16px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
               <Icon icon="lucide:mail" />
               {t('cfdiTab.btnEmail')}
             </button>
           )}
-          <button onClick={() => setShowDomainConfig(!showDomainConfig)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
+          <button onClick={() => setShowDomainConfig(!showDomainConfig)} className="ui-border ui-r-sm" style={{ background: 'transparent', color: 'var(--text-main)', padding: '10px 16px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', whiteSpace: 'nowrap', flex: '1 1 auto' }}>
             <Icon icon="lucide:globe" />
             {t('cfdiTab.btnDomain')}
           </button>
-          <button onClick={fetchRequests} disabled={loading} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '10px 16px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexShrink: 0 }}>
+          <button onClick={fetchRequests} disabled={loading} className="ui-border ui-r-sm" style={{ background: 'var(--bg-surface)', color: 'var(--text-main)', padding: '10px 16px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexShrink: 0 }}>
             <Icon icon="lucide:refresh-cw" className={loading ? 'spin' : ''} />
           </button>
         </div>
@@ -66,13 +66,13 @@ function CfdiTab({ showAlert, showConfirm }) {
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
         <button 
           onClick={() => setFilter('pending')}
-          style={{ padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', background: filter === 'pending' ? 'var(--brand-color)' : 'var(--bg-surface)', color: filter === 'pending' ? 'white' : 'var(--text-muted)', border: filter === 'pending' ? 'none' : '1px solid var(--border)' }}
+          className="ui-r-sm" style={{ padding: '10px 20px', cursor: 'pointer', fontWeight: 'bold', background: filter === 'pending' ? 'var(--brand-color)' : 'var(--bg-surface)', color: filter === 'pending' ? 'white' : 'var(--text-muted)', border: filter === 'pending' ? 'none' : '1px solid var(--border)' }}
         >
           {t('cfdiTab.tabPending')}
         </button>
         <button 
           onClick={() => setFilter('issued')}
-          style={{ padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', background: filter === 'issued' ? 'var(--brand-color)' : 'var(--bg-surface)', color: filter === 'issued' ? 'white' : 'var(--text-muted)', border: filter === 'issued' ? 'none' : '1px solid var(--border)' }}
+          className="ui-r-sm" style={{ padding: '10px 20px', cursor: 'pointer', fontWeight: 'bold', background: filter === 'issued' ? 'var(--brand-color)' : 'var(--bg-surface)', color: filter === 'issued' ? 'white' : 'var(--text-muted)', border: filter === 'issued' ? 'none' : '1px solid var(--border)' }}
         >
           {t('cfdiTab.tabIssued')}
         </button>
@@ -81,7 +81,7 @@ function CfdiTab({ showAlert, showConfirm }) {
       {loading && requests.length === 0 ? (
         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('cfdiTab.loading')}</div>
       ) : filteredRequests.length === 0 ? (
-        <div style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-surface)', borderRadius: '12px', color: 'var(--text-muted)' }}>
+        <div className="ui-r-md" style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>
           <Icon icon="lucide:inbox" style={{ fontSize: '3rem', marginBottom: '10px', opacity: 0.5 }} />
           <p>{t('cfdiTab.empty')}</p>
         </div>

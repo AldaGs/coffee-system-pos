@@ -22,7 +22,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
     } catch (err) { showAlert?.('Error', err.message); }
   }
   return (
-    <div style={{ borderTop: '1px solid var(--border)', padding: 18, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column', gap: 16 }}>
       <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
         <input
           type="checkbox" className="switch"
@@ -80,7 +80,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
   }
 
   return (
-    <div style={{ borderTop: '1px solid var(--border)', padding: 18, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div>
         <p style={{ margin: '0 0 8px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.template')}</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -89,11 +89,15 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
             { id: 'cards',      label: t('menusTab.tplCards'),      icon: 'lucide:layout-grid' },
             { id: 'chalkboard', label: t('menusTab.tplChalkboard'), icon: 'lucide:square-pen' }
           ].map(tpl => (
-            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} style={{
-              padding: '10px 14px', borderRadius: 10, border: '1px solid var(--border)',
+            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className="ui-r-md ui-border" style={{
+              padding: '10px 14px',
               background: template === tpl.id ? 'var(--brand-color)' : 'var(--bg-surface)',
               color: template === tpl.id ? 'white' : 'var(--text-main)',
-              cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 6
+              cursor: 'pointer',
+              fontWeight: 800,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6
             }}>
               <Icon icon={tpl.icon} />{tpl.label}
             </button>
@@ -104,20 +108,24 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
       <div>
         <p style={{ margin: '0 0 8px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.categories')}</p>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <button onClick={toggleAll} style={{
-            padding: '6px 12px', borderRadius: 999, border: '1px solid var(--border)',
+          <button onClick={toggleAll} className="ui-r-pill ui-border" style={{
+            padding: '6px 12px',
             background: all ? 'var(--brand-color)' : 'var(--bg-surface)',
             color: all ? 'white' : 'var(--text-main)',
-            cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem'
+            cursor: 'pointer',
+            fontWeight: 700,
+            fontSize: '0.8rem'
           }}>{t('menusTab.allCategories')}</button>
           {categoryNames.map(name => {
             const on = !all && selected.includes(name);
             return (
-              <button key={name} onClick={() => toggleCategory(name)} style={{
-                padding: '6px 12px', borderRadius: 999, border: '1px solid var(--border)',
+              <button key={name} onClick={() => toggleCategory(name)} className="ui-r-pill ui-border" style={{
+                padding: '6px 12px',
                 background: on ? 'var(--brand-color)' : 'var(--bg-surface)',
                 color: on ? 'white' : 'var(--text-main)',
-                cursor: 'pointer', fontWeight: 700, fontSize: '0.8rem'
+                cursor: 'pointer',
+                fontWeight: 700,
+                fontSize: '0.8rem'
               }}>{name}</button>
             );
           })}
@@ -126,7 +134,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.accentColor')}</p>
-        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} style={{ width: 40, height: 32, border: '1px solid var(--border)', borderRadius: 8, background: 'transparent', cursor: 'pointer' }} />
+        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className="ui-border ui-r-sm" style={{ width: 40, height: 32, background: 'transparent', cursor: 'pointer' }} />
         {accent && (
           <button onClick={() => applyAccent('')} style={{ ...btnSecondary, padding: '6px 12px', fontSize: '0.8rem' }}>
             {t('menusTab.useBrandDefault')}
@@ -239,7 +247,7 @@ function CanvasBetaToggle({ menu, data, onChange, showAlert, onOpenCanvas, templ
   const templateLabel = TEMPLATE_LABEL[template] || TEMPLATE_LABEL.list;
 
   return (
-    <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 14, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+    <div className="ui-sep-t ui-sep--dashed" style={{ paddingTop: 14, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
       <div style={{ flex: 1, minWidth: 220 }}>
         <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.canvasTitle')}</p>
         <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: 'var(--text-muted)' }}>

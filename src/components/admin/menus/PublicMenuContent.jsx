@@ -20,7 +20,7 @@ export function PublicMenuContent({ menuData, onSet }) {
   const hasItems = categoryOrder.some(c => (categories[c] || []).length > 0);
 
   return (
-    <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--admin-card-radius)', marginTop: 24, overflow: 'hidden' }}>
+    <div className="ui-border ui-r-card" style={{ background: 'var(--bg-surface)', marginTop: 24, overflow: 'hidden' }}>
       <button onClick={() => setExpanded(e => !e)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 20, background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-main)' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 800, fontSize: '1.05rem' }}>
           <Icon icon="lucide:calendar-clock" style={{ color: 'var(--brand-color)' }} />
@@ -29,7 +29,7 @@ export function PublicMenuContent({ menuData, onSet }) {
         <Icon icon={expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'} />
       </button>
       {expanded && (
-        <div style={{ borderTop: '1px solid var(--border)', padding: 20, display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div className="ui-sep-t" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 20 }}>
           <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>
             {t('menusTab.contentDesc')}{' '}
             <InfoTip text={t('menusTab.contentInfo')} section="menus" />
@@ -65,7 +65,7 @@ function PublicItemRow({ item, onSet }) {
   };
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 12px', background: 'var(--bg-main)', borderRadius: 12, border: '1px solid var(--border)' }}>
+    <div className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 12px', background: 'var(--bg-main)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 160, flex: '1 1 160px' }}>
         <span style={{ fontSize: '1.2rem' }} aria-hidden>{item.emoji || '•'}</span>
         <span style={{ fontWeight: 700, color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
@@ -75,7 +75,7 @@ function PublicItemRow({ item, onSet }) {
         value={item.roastDate || ''}
         onChange={(e) => onSet(item.id, { roastDate: e.target.value })}
         title={t('menusTab.dateTitle')}
-        style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' }}
+        className="ui-r-md ui-border" style={{ padding: '10px 12px', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' }}
       />
       <input
         type="url"
@@ -85,7 +85,7 @@ function PublicItemRow({ item, onSet }) {
         onBlur={commitWa}
         placeholder="https://wa.me/52..."
         title={t('menusTab.waTitle')}
-        style={{ flex: '2 1 220px', minWidth: 180, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 600, outline: 'none' }}
+        className="ui-r-md ui-border" style={{ flex: '2 1 220px', minWidth: 180, padding: '10px 12px', background: 'var(--bg-surface)', color: 'var(--text-main)', fontWeight: 600, outline: 'none' }}
       />
     </div>
   );

@@ -17,11 +17,10 @@ export function RefundModal({ refund, t }) {
           <div style={{ display: 'flex', gap: '12px' }}>
             <button
               onClick={() => setRefundMode('all')}
-              style={{
+              className="ui-r-md" style={{
                 flex: 1,
                 padding: '16px',
-                borderRadius: '12px',
-                border: `2px solid ${refundMode === 'all' ? 'var(--brand-color)' : 'var(--border)'}`,
+                border: `1px solid ${refundMode === 'all' ? 'var(--brand-color)' : 'var(--border)'}`,
                 background: refundMode === 'all' ? 'rgba(52, 152, 219, 0.05)' : 'transparent',
                 color: refundMode === 'all' ? 'var(--brand-color)' : 'var(--text-muted)',
                 fontWeight: 'bold',
@@ -32,11 +31,10 @@ export function RefundModal({ refund, t }) {
             </button>
             <button
               onClick={() => setRefundMode('custom')}
-              style={{
+              className="ui-r-md" style={{
                 flex: 1,
                 padding: '16px',
-                borderRadius: '12px',
-                border: `2px solid ${refundMode === 'custom' ? 'var(--brand-color)' : 'var(--border)'}`,
+                border: `1px solid ${refundMode === 'custom' ? 'var(--brand-color)' : 'var(--border)'}`,
                 background: refundMode === 'custom' ? 'rgba(52, 152, 219, 0.05)' : 'transparent',
                 color: refundMode === 'custom' ? 'var(--brand-color)' : 'var(--text-muted)',
                 fontWeight: 'bold',
@@ -48,11 +46,10 @@ export function RefundModal({ refund, t }) {
             {Array.isArray(refundModal.order.items) && refundModal.order.items.length > 0 && (
               <button
                 onClick={() => setRefundMode('items')}
-                style={{
+                className="ui-r-md" style={{
                   flex: 1,
                   padding: '16px',
-                  borderRadius: '12px',
-                  border: `2px solid ${refundMode === 'items' ? 'var(--brand-color)' : 'var(--border)'}`,
+                  border: `1px solid ${refundMode === 'items' ? 'var(--brand-color)' : 'var(--border)'}`,
                   background: refundMode === 'items' ? 'rgba(52, 152, 219, 0.05)' : 'transparent',
                   color: refundMode === 'items' ? 'var(--brand-color)' : 'var(--text-muted)',
                   fontWeight: 'bold',
@@ -80,7 +77,7 @@ export function RefundModal({ refund, t }) {
                   const disabled = maxQty <= 0;
                   const setQty = (q) => setRefundItems({ ...refundItems, [idx]: Math.max(0, Math.min(maxQty, q)) });
                   return (
-                    <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border)', background: disabled ? 'transparent' : 'var(--bg-main)', opacity: disabled ? 0.5 : 1 }}>
+                    <div key={idx} className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: disabled ? 'transparent' : 'var(--bg-main)', opacity: disabled ? 0.5 : 1 }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 'bold', color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{line.emoji ? `${line.emoji} ` : ''}{line.name}</div>
                         <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -88,9 +85,9 @@ export function RefundModal({ refund, t }) {
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <button disabled={disabled || sel <= 0} onClick={() => setQty(sel - 1)} style={{ width: 32, height: 32, borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}>−</button>
+                        <button disabled={disabled || sel <= 0} onClick={() => setQty(sel - 1)} className="ui-r-sm ui-border" style={{ width: 32, height: 32, background: 'var(--bg-surface)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}>−</button>
                         <span style={{ minWidth: 20, textAlign: 'center', fontWeight: 'bold', color: 'var(--text-main)' }}>{sel}</span>
-                        <button disabled={disabled || sel >= maxQty} onClick={() => setQty(sel + 1)} style={{ width: 32, height: 32, borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}>+</button>
+                        <button disabled={disabled || sel >= maxQty} onClick={() => setQty(sel + 1)} className="ui-r-sm ui-border" style={{ width: 32, height: 32, background: 'var(--bg-surface)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}>+</button>
                       </div>
                     </div>
                   );
@@ -110,13 +107,12 @@ export function RefundModal({ refund, t }) {
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
                 placeholder="0.00"
-                style={{
+                className="ui-r-md" style={{
                   width: '100%',
                   padding: '16px 16px 16px 32px',
                   fontSize: '1.5rem',
                   fontWeight: 'bold',
-                  borderRadius: '12px',
-                  border: '2px solid var(--border)',
+                  border: '1px solid var(--border)',
                   background: 'var(--bg-main)',
                   color: 'var(--text-main)',
                   outline: 'none'
@@ -144,10 +140,14 @@ export function RefundModal({ refund, t }) {
                   <button
                     key={idx}
                     onClick={() => setRestockItems({ ...restockItems, [idx]: !checked })}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: '12px', width: '100%',
-                      padding: '10px 12px', borderRadius: '10px', textAlign: 'left',
-                      border: `2px solid ${checked ? 'var(--brand-color)' : 'var(--border)'}`,
+                    className="ui-r-md" style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      width: '100%',
+                      padding: '10px 12px',
+                      textAlign: 'left',
+                      border: `1px solid ${checked ? 'var(--brand-color)' : 'var(--border)'}`,
                       background: checked ? 'rgba(52, 152, 219, 0.05)' : 'transparent',
                       cursor: 'pointer'
                     }}
@@ -189,12 +189,11 @@ export function RefundModal({ refund, t }) {
                 <button
                   key={opt.key}
                   onClick={() => setTipRefundMode(opt.key)}
-                  style={{
+                  className="ui-r-md" style={{
                     flex: 1,
                     minWidth: 100,
                     padding: '12px',
-                    borderRadius: '10px',
-                    border: `2px solid ${tipRefundMode === opt.key ? 'var(--brand-color)' : 'var(--border)'}`,
+                    border: `1px solid ${tipRefundMode === opt.key ? 'var(--brand-color)' : 'var(--border)'}`,
                     background: tipRefundMode === opt.key ? 'rgba(52, 152, 219, 0.05)' : 'transparent',
                     color: tipRefundMode === opt.key ? 'var(--brand-color)' : 'var(--text-muted)',
                     fontWeight: 'bold',
@@ -237,11 +236,10 @@ export function CfdiFolioModal({ actions, t }) {
             value={cfdiFolio}
             onChange={(e) => setCfdiFolio(e.target.value)}
             placeholder="Ej. AAA123..."
-            style={{
+            className="ui-r-md" style={{
               width: '100%',
               padding: '12px',
-              borderRadius: '10px',
-              border: '2px solid var(--border)',
+              border: '1px solid var(--border)',
               background: 'var(--bg-main)',
               color: 'var(--text-main)',
               fontSize: '1.1rem',

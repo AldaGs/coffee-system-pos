@@ -130,7 +130,7 @@ function MenuHistoryPanel({ onAfterRestore }) {
                 <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
                   <button
                     onClick={() => handlePreview(v)}
-                    style={{ ...btnStyle, background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)' }}
+                    className="ui-border" style={{ ...btnStyle, background: 'var(--bg-main)', color: 'var(--text-main)' }}
                     title={t('menuHistory.titlePreview')}
                   >
                     <Icon icon="lucide:eye" />
@@ -179,16 +179,16 @@ const descStyle = { margin: '8px 0 16px', color: 'var(--text-muted)', fontSize: 
 const listStyle = { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 480, overflowY: 'auto' };
 const rowStyle = {
   display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12,
-  padding: 12, background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 12
+  padding: 12, background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)'
 };
-const badgeStyle = { color: 'white', padding: '2px 10px', borderRadius: 999, fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' };
+const badgeStyle = { color: 'white', padding: '2px 10px', borderRadius: 'var(--r-pill)', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' };
 const timeStyle = { color: 'var(--text-muted)', fontSize: '0.85rem' };
 const triggerStyle = { color: 'var(--text-muted)', fontSize: '0.75rem', fontFamily: 'ui-monospace, monospace', marginTop: 4 };
-const btnStyle = { padding: '8px 12px', borderRadius: 10, border: 'none', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.85rem' };
+const btnStyle = { padding: '8px 12px', borderRadius: 'var(--r-md)', border: 'none', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.85rem' };
 const emptyStyle = { color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', padding: 16 };
 const previewOverlay = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16 };
-const previewBox = { background: 'var(--bg-surface)', borderRadius: 12, padding: 20, maxWidth: 720, width: '100%', maxHeight: '80vh', display: 'flex', flexDirection: 'column' };
-const preStyle = { background: '#111', color: '#0f0', padding: 12, borderRadius: 8, overflow: 'auto', fontSize: '0.7rem', whiteSpace: 'pre-wrap', flex: 1 };
+const previewBox = { background: 'var(--bg-surface)', borderRadius: 'var(--r-md)', padding: 20, maxWidth: 720, width: '100%', maxHeight: '80vh', display: 'flex', flexDirection: 'column' };
+const preStyle = { background: '#111', color: '#0f0', padding: 12, borderRadius: 'var(--r-sm)', overflow: 'auto', fontSize: '0.7rem', whiteSpace: 'pre-wrap', flex: 1 };
 const closeBtn = { background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '1.1rem' };
 
 export default MenuHistoryPanel;

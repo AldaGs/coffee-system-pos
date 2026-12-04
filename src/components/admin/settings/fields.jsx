@@ -4,8 +4,8 @@ import { Icon } from '@iconify/react';
 // group; lifting it to a shared component is fine if other tabs need it.
 export function SettingToggle({ icon, label, desc, checked, onChange }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '12px 14px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '12px', marginBottom: '10px' }}>
-      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+    <div className="ui-border ui-r-md" style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '12px 14px', background: 'var(--bg-main)', marginBottom: '10px' }}>
+      <div className="ui-r-md" style={{ width: '36px', height: '36px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         <Icon icon={icon} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -17,40 +17,34 @@ export function SettingToggle({ icon, label, desc, checked, onChange }) {
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        style={{
+        className="ui-r-pill" style={{
           flexShrink: 0,
           width: '44px',
           height: '26px',
-          // Off-state is a softened var(--text-muted) so the track adapts to
-          // light/dark mode automatically. color-mix at 55% gives a clearly
-          // gray-but-not-harsh track in both themes; brand color stays solid
-          // when on.
           background: checked
             ? 'var(--brand-color)'
             : 'color-mix(in srgb, var(--text-muted) 55%, transparent)',
-          borderRadius: '999px',
           border: 'none',
-          position: 'relative',     // ← critical: anchor for the thumb
-          padding: 0,                // some browsers add default button padding
+          position: 'relative',
+          padding: 0,
           cursor: 'pointer',
           transition: 'background 0.2s ease',
           marginTop: '4px',
-          boxSizing: 'border-box',
+          boxSizing: 'border-box'
         }}
       >
         <span
           aria-hidden="true"
-          style={{
+          className="ui-r-round" style={{
             position: 'absolute',
             top: '2px',
             left: checked ? '20px' : '2px',
             width: '20px',
             height: '20px',
-            borderRadius: '50%',
             background: 'white',
             transition: 'left 0.2s ease',
             boxShadow: '0 2px 4px rgba(0,0,0,0.25)',
-            display: 'block',
+            display: 'block'
           }}
         />
       </button>
@@ -72,7 +66,7 @@ export function TimezonePicker({ value, onChange }) {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder="America/Mexico_City"
-        style={{ width: '100%', boxSizing: 'border-box', padding: '12px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', outline: 'none' }}
+        className="ui-r-md ui-border" style={{ width: '100%', boxSizing: 'border-box', padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', outline: 'none' }}
       />
       <datalist id="tinypos-tz-list">
         {zones.map(z => <option key={z} value={z} />)}

@@ -70,7 +70,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
         </button>
       </div>
 
-      <div style={{ background: 'var(--bg-surface)', padding: 20, borderRadius: 'var(--admin-card-radius)', border: '1px solid var(--border)', marginBottom: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', padding: 20, marginBottom: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <input
             type="text"
@@ -78,7 +78,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
             value={newName}
             onChange={e => setNewName(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
-            style={{ flex: 1, padding: 14, borderRadius: 12, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' }}
+            className="ui-r-md ui-border" style={{ flex: 1, padding: 14, background: 'var(--bg-main)', color: 'var(--text-main)', fontWeight: 700, outline: 'none' }}
           />
           <button onClick={handleCreate} style={btnPrimary}>
             <Icon icon="lucide:plus" /> {t('menusTab.btnCreate')}

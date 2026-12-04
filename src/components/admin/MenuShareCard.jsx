@@ -275,7 +275,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               type="button"
               onClick={handleDownload}
               disabled={uploading || !menuUrl}
-              style={{ ...buttonStyle, background: 'transparent', color: brand, border: `2px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
+              style={{ ...buttonStyle, background: 'transparent', color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
             >
               <Icon icon="lucide:image" />
               {t('share.download')} (PNG)
@@ -284,7 +284,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               type="button"
               onClick={handleDownloadSvg}
               disabled={uploading || !menuUrl}
-              style={{ ...buttonStyle, background: 'transparent', color: brand, border: `2px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
+              style={{ ...buttonStyle, background: 'transparent', color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
             >
               <Icon icon="lucide:move-diagonal" />
               SVG
@@ -304,7 +304,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           )}
 
           {/* Custom Domain Section */}
-          <div style={{ marginTop: 24, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
+          <div className="ui-sep-t" style={{ marginTop: 24, paddingTop: 24 }}>
             <label style={{ ...labelStyle, display: 'flex', alignItems: 'center', gap: 6 }}>
               <Icon icon="lucide:globe" style={{ color: brand }} />
               Dominio Personalizado
@@ -367,7 +367,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
             </button>
 
             {isHelpOpen && (
-              <div style={{ marginTop: 12, padding: 16, background: 'var(--bg-main)', borderRadius: 12, border: '1px solid var(--border)' }}>
+              <div className="ui-r-md ui-border" style={{ marginTop: 12, padding: 16, background: 'var(--bg-main)' }}>
               <p style={{ margin: '0 0 8px', fontWeight: 'bold', fontSize: '0.9rem', color: 'var(--text-main)' }}>Ayuda: Registros DNS</p>
               <p style={{ margin: '0 0 12px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                 Configura tu DNS en tu proveedor (Hostinger, GoDaddy, etc.) según lo que quieras usar:
@@ -375,7 +375,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
 
               <div style={{ marginBottom: 16 }}>
                 <strong style={{ fontSize: '0.85rem', color: 'var(--text-main)', display: 'block', marginBottom: 6 }}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
-                <div style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', fontSize: '0.8rem', alignItems: 'center', background: 'var(--bg-surface)', padding: 8, borderRadius: 8, border: '1px solid var(--border)' }}>
+                <div className="ui-r-sm ui-border" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', fontSize: '0.8rem', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
                   <strong style={{ color: 'var(--text-muted)' }}>Tipo</strong>
                   <strong style={{ color: 'var(--text-muted)' }}>Nombre</strong>
                   <strong style={{ color: 'var(--text-muted)' }}>Valor / Objetivo</strong>
@@ -392,7 +392,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
 
               <div>
                 <strong style={{ fontSize: '0.85rem', color: 'var(--text-main)', display: 'block', marginBottom: 6 }}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
-                <div style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', fontSize: '0.8rem', alignItems: 'center', background: 'var(--bg-surface)', padding: 8, borderRadius: 8, border: '1px solid var(--border)' }}>
+                <div className="ui-r-sm ui-border" style={{ display: 'grid', gridTemplateColumns: 'auto auto 1fr', gap: '6px 12px', fontSize: '0.8rem', alignItems: 'center', background: 'var(--bg-surface)', padding: 8 }}>
                   <strong style={{ color: 'var(--text-muted)' }}>Tipo</strong>
                   <strong style={{ color: 'var(--text-muted)' }}>Nombre</strong>
                   <strong style={{ color: 'var(--text-muted)' }}>Valor / Objetivo</strong>
@@ -448,7 +448,7 @@ const uploadingBarStyle = {
   gap: 10,
   padding: '10px 16px',
   marginBottom: 16,
-  borderRadius: 12,
+  borderRadius: 'var(--r-md)',
   background: 'var(--bg-main)',
   border: '1px solid var(--border)',
   color: 'var(--text-muted)',
@@ -466,7 +466,7 @@ const rowStyle = {
 const qrStyle = {
   width: QR_SIZE,
   height: QR_SIZE,
-  borderRadius: 12,
+  borderRadius: 'var(--r-md)',
   background: 'white',
   padding: 8,
   border: '1px solid var(--border)',
@@ -497,7 +497,7 @@ const urlInputStyle = {
   flex: 1,
   minWidth: 0,
   padding: '12px 14px',
-  borderRadius: 12,
+  borderRadius: 'var(--r-md)',
   border: '1px solid var(--border)',
   background: 'var(--bg-main)',
   color: 'var(--text-main)',
@@ -510,7 +510,7 @@ const urlInputStyle = {
 const buttonStyle = {
   padding: '12px 16px',
   border: 'none',
-  borderRadius: 12,
+  borderRadius: 'var(--r-md)',
   color: 'white',
   fontWeight: 800,
   cursor: 'pointer',
@@ -531,7 +531,7 @@ const errorTextStyle = {
 const codeStyle = {
   background: 'var(--bg-surface)',
   padding: '4px 8px',
-  borderRadius: 6,
+  borderRadius: 'var(--r-xs)',
   border: '1px solid var(--border)',
   color: 'var(--text-main)',
   fontFamily: 'ui-monospace, SFMono-Regular, monospace',

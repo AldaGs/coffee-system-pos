@@ -240,7 +240,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative' }}>
             <Icon icon="lucide:calendar" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
-            <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} style={{ padding: '12px 16px 12px 38px', borderRadius: '12px', border: '1px solid var(--border)', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer', appearance: 'none' }}>
+            <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className="ui-r-md ui-border" style={{ padding: '12px 16px 12px 38px', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer', appearance: 'none' }}>
               <option value="today">{t('analytics.filterToday')}</option>
               <option value="week">{t('analytics.filterWeek')}</option>
               <option value="month">{t('analytics.filterMonth')}</option>
@@ -252,7 +252,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           </div>
 
           {timeFilter === 'custom' && (
-            <div className="fade-in" style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg-main)', padding: '6px 12px', borderRadius: '12px', border: '1px solid var(--border)' }}>
+            <div className="fade-in ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--bg-main)', padding: '6px 12px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                 <label style={{ fontSize: '0.70rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('analytics.dateStart')}</label>
                 <input
@@ -268,7 +268,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                     }
                     setDateRange({ start: newStart, end: newEnd });
                   }}
-                  style={{ padding: '6px 10px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+                  className="ui-r-sm ui-border" style={{ padding: '6px 10px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
                 />
               </div>
               <span style={{ fontWeight: 'bold', color: 'var(--text-muted)', marginTop: '14px' }}>—</span>
@@ -280,13 +280,13 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                   min={dateRange?.start || ''} // BULLETPROOF: Native browser lock
                   max={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setDateRange({ ...dateRange, end: e.target.value })}
-                  style={{ padding: '6px 10px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
+                  className="ui-r-sm ui-border" style={{ padding: '6px 10px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none' }}
                 />
               </div>
             </div>
           )}
 
-          <button onClick={handleDownloadCSV} style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
+          <button onClick={handleDownloadCSV} className="ui-r-md" style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
             <Icon icon="lucide:download" />
             {t('analytics.exportCSV')}
           </button>
@@ -302,7 +302,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         {t('analytics.menuHealth')}
       </h3>
       <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '40px' }}>
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #3498db' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#3498db' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.grossRevenue')} {tip('grossRevenue')}</h3>
             <Icon icon="lucide:trending-up" style={{ color: '#3498db', fontSize: '1.5rem' }} />
@@ -310,21 +310,21 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: 'var(--text-main)', letterSpacing: '-1px' }}>{formatForDisplay(totalRevenue)}</p>
         </div>
 
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #e67e22' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#e67e22' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.cogs')} {tip('cogs')}</h3>
             <Icon icon="lucide:shopping-bag" style={{ color: '#e67e22', fontSize: '1.5rem' }} />
           </div>
           <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#e67e22', letterSpacing: '-1px' }}>-{formatForDisplay(totalCOGS)}</p>
           {untrackedItemCount > 0 && (
-            <div style={{ marginTop: '12px', padding: '8px 12px', background: 'rgba(243, 156, 18, 0.1)', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', color: '#b9770e' }}>
+            <div className="ui-r-sm" style={{ marginTop: '12px', padding: '8px 12px', background: 'rgba(243, 156, 18, 0.1)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem', color: '#b9770e' }}>
               <Icon icon="lucide:alert-triangle" style={{ flexShrink: 0 }} />
               <span>{t('analytics.untrackedWarning').replace('{count}', untrackedItemCount)}</span>
             </div>
           )}
         </div>
 
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #2ecc71' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#2ecc71' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.grossProfit')} {tip('grossProfit')}</h3>
             <Icon icon="lucide:badge-dollar-sign" style={{ color: '#2ecc71', fontSize: '1.5rem' }} />
@@ -339,7 +339,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         {t('analytics.bizHealth')}
       </h3>
       <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '40px' }}>
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #e74c3c' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#e74c3c' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.wastage')} {tip('wastage')}</h3>
             <Icon icon="lucide:trash-2" style={{ color: '#e74c3c', fontSize: '1.5rem' }} />
@@ -347,7 +347,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#e74c3c', letterSpacing: '-1px' }}>-{formatForDisplay(totalWastage)}</p>
         </div>
 
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #f39c12' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#f39c12' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.expenses')} {tip('expenses')}</h3>
             <Icon icon="lucide:receipt" style={{ color: '#f39c12', fontSize: '1.5rem' }} />
@@ -355,7 +355,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           <p style={{ margin: 0, fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', fontWeight: '900', color: '#f39c12', letterSpacing: '-1px' }}>-{formatForDisplay(totalExpenses)}</p>
         </div>
 
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #27ae60' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#27ae60' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.netProfit')} {tip('netProfit')}</h3>
             <Icon icon="lucide:rocket" style={{ color: '#27ae60', fontSize: '1.5rem' }} />
@@ -364,7 +364,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* --- TIPS CARD --- */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #8e44ad' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#8e44ad' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.tips')} {tip('tips')}</h3>
             <Icon icon="lucide:heart-handshake" style={{ color: '#8e44ad', fontSize: '1.5rem' }} />
@@ -373,7 +373,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* --- TIPS PAYABLE (LIABILITY) CARD --- */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #16a085' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#16a085' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <h3 style={{ margin: '0 0 4px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.tipsPayable')} {tip('tipsPayable')}</h3>
@@ -389,7 +389,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* --- INVENTORY ASSET VALUE CARD --- */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #9b59b6' }}>
+        <div className="ui-card ui-card--accent" style={{ '--accent': '#9b59b6' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <h3 style={{ margin: '0 0 4px 0', color: 'var(--text-muted)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '800' }}>{t('analytics.invValue')} {tip('invValue')}</h3>
@@ -403,7 +403,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
       <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '32px' }}>
         {/* TOP ITEMS */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
             <Icon icon="lucide:award" style={{ color: 'var(--brand-color)' }} />
             {t('analytics.topItems')}
@@ -411,14 +411,14 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           {topItemsArray.length === 0 ? (<p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noSales')}</p>) : (
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {topItemsArray.map(([itemName, count], index) => (
-                <li key={itemName} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)' }}>
+                <li key={itemName} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ height: '32px', width: '32px', background: index === 0 ? '#f1c40f' : 'var(--border)', color: index === 0 ? 'white' : 'var(--text-muted)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.9rem' }}>
+                    <span className="ui-r-md" style={{ height: '32px', width: '32px', background: index === 0 ? '#f1c40f' : 'var(--border)', color: index === 0 ? 'white' : 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.9rem' }}>
                       {index + 1}
                     </span>
                     <span style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1.1rem' }}>{itemName}</span>
                   </div>
-                  <span style={{ fontWeight: '800', background: 'var(--brand-color)', padding: '6px 14px', borderRadius: '12px', color: 'white', fontSize: '0.9rem' }}>
+                  <span className="ui-r-md" style={{ fontWeight: '800', background: 'var(--brand-color)', padding: '6px 14px', color: 'white', fontSize: '0.9rem' }}>
                     {count} {t('analytics.sold')}
                   </span>
                 </li>
@@ -428,7 +428,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* TEAM PERFORMANCE */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
             <Icon icon="lucide:users-2" style={{ color: 'var(--brand-color)' }} />
             {t('analytics.teamPerf')}
@@ -436,9 +436,9 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           {filteredSales.length === 0 ? (<p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noCashier')}</p>) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {teamPerformance.map(([name, data]) => (
-                <div key={name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)' }}>
+                <div key={name} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <div style={{ height: '48px', width: '48px', borderRadius: '14px', background: 'var(--brand-color)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.2rem', boxShadow: '0 4px 10px rgba(52, 152, 219, 0.2)' }}>
+                    <div className="ui-r-lg" style={{ height: '48px', width: '48px', background: 'var(--brand-color)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.2rem', boxShadow: '0 4px 10px rgba(52, 152, 219, 0.2)' }}>
                       {name.charAt(0).toUpperCase()}
                     </div>
                     <div>
@@ -456,7 +456,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* SALES BY PAYMENT METHOD — reconciliation aid */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
             <Icon icon="lucide:wallet-cards" style={{ color: '#16a085' }} />
             {t('analytics.salesByMethod')}
@@ -480,10 +480,10 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                   const count = salesByMethod[r.key]?.count || 0;
                   const pct = total > 0 ? (amount / total) * 100 : 0;
                   return (
-                    <div key={r.key} style={{ padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)' }}>
+                    <div key={r.key} className="ui-r-lg ui-border" style={{ padding: '16px', background: 'var(--bg-main)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                          <div style={{ height: '40px', width: '40px', borderRadius: '12px', background: r.color, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div className="ui-r-md" style={{ height: '40px', width: '40px', background: r.color, color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <Icon icon={r.icon} style={{ fontSize: '1.2rem' }} />
                           </div>
                           <div>
@@ -496,7 +496,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                           <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{pct.toFixed(1)}%</div>
                         </div>
                       </div>
-                      <div style={{ height: '6px', borderRadius: '999px', background: 'var(--border)', overflow: 'hidden' }}>
+                      <div className="ui-r-pill" style={{ height: '6px', background: 'var(--border)', overflow: 'hidden' }}>
                         <div style={{ height: '100%', width: `${pct}%`, background: r.color, transition: 'width 0.3s ease' }} />
                       </div>
                     </div>
@@ -508,7 +508,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* COGS BY PRODUCT */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
             <Icon icon="lucide:shopping-bag" style={{ color: '#e67e22' }} />
             {t('analytics.cogsByProduct')}
@@ -519,7 +519,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {cogsByProduct.map(([productName, data]) => (
-                <div key={productName} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)' }}>
+                <div key={productName} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                     <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{productName}</span>
                     <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{data.qty} {t('analytics.sold')}</span>
@@ -532,7 +532,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* EXPENSES BY CATEGORY */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
             <Icon icon="lucide:layers" style={{ color: '#9b59b6' }} />
             {t('analytics.expensesByCategory')}
@@ -542,7 +542,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {Object.entries(expensesByCategory).sort((a, b) => b[1] - a[1]).map(([category, amount]) => (
-                <div key={category} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)' }}>
+                <div key={category} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
                   <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{category}</span>
                   <span style={{ fontWeight: '800', color: '#f39c12' }}>{formatForDisplay(amount)}</span>
                 </div>
@@ -552,7 +552,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
         </div>
 
         {/* PROMO PERFORMANCE */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.3rem', fontWeight: '800' }}>
             <Icon icon="lucide:badge-percent" style={{ color: '#8e44ad' }} />
             {t('analytics.promoTitle')}
@@ -562,13 +562,13 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
             <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('analytics.noPromoData')}</p>
           ) : (
             <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', marginBottom: '16px', background: 'rgba(142, 68, 173, 0.06)', borderRadius: '16px', border: '1px solid rgba(142, 68, 173, 0.2)' }}>
+              <div className="ui-r-lg" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', marginBottom: '16px', background: 'rgba(142, 68, 173, 0.06)', border: '1px solid rgba(142, 68, 173, 0.2)' }}>
                 <span style={{ fontWeight: '800', color: 'var(--text-main)' }}>{t('analytics.promoTotalGiven')}</span>
                 <span style={{ fontSize: '1.3rem', fontWeight: '900', color: '#8e44ad' }}>-{formatForDisplay(promoPerformance.totalGiven)}</span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {promoPerformance.rules.map((r) => (
-                  <div key={r.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)' }}>
+                  <div key={r.name} className="ui-r-lg ui-border" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{r.name}</span>
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{r.count} {t('analytics.promoRedemptions')}</span>
@@ -577,7 +577,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                   </div>
                 ))}
                 {promoPerformance.manualTotal > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px dashed var(--border)' }}>
+                  <div className="ui-r-lg ui-border ui-sep--dashed" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px', background: 'var(--bg-main)' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('analytics.promoManual')}</span>
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{promoPerformance.manualCount} {t('analytics.promoRedemptions')}</span>

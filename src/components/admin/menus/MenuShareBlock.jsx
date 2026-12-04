@@ -57,15 +57,15 @@ export function MenuShareBlock({ menu }) {
 
   if (!link) {
     return (
-      <div style={{ borderTop: '1px solid var(--border)', padding: 18, background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
         {t('menusTab.noCredentials')}
       </div>
     );
   }
 
   return (
-    <div style={{ borderTop: '1px solid var(--border)', padding: 18, background: 'var(--bg-main)', display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-      <canvas ref={canvasRef} style={{ borderRadius: 8, background: 'white', padding: 4 }} />
+    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)', display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+      <canvas ref={canvasRef} className="ui-r-sm" style={{ background: 'white', padding: 4 }} />
       <div style={{ flex: 1, minWidth: 220, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           {t('menusTab.directLink')}
@@ -73,7 +73,7 @@ export function MenuShareBlock({ menu }) {
         <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
           {t('menusTab.directLinkDesc').split('{name}').map((part, i) => i === 0 ? part : <span key={i}><strong>{menu.name}</strong>{part}</span>)}
         </p>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', background: 'var(--bg-surface)', borderRadius: 8, padding: '8px 10px', border: '1px solid var(--border)' }}>
+        <div className="ui-r-sm ui-border" style={{ display: 'flex', gap: 8, alignItems: 'center', background: 'var(--bg-surface)', padding: '8px 10px' }}>
           <code style={{ flex: 1, fontSize: '0.7rem', color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{link}</code>
           <button onClick={copy} style={{ ...btnSecondary, padding: '6px 10px', fontSize: '0.78rem' }}>
             <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} /> {copied ? t('menusTab.copied') : t('menusTab.copy')}

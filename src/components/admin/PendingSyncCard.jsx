@@ -72,10 +72,15 @@ function QueueSection({ icon, title, items, summarize, onDiscardOne, onDiscardAl
         <button
           onClick={onDiscardAll}
           disabled={disabled}
-          style={{
-            padding: '8px 12px', borderRadius: '8px', border: '1px solid #e74c3c',
-            background: 'transparent', color: '#e74c3c', cursor: disabled ? 'not-allowed' : 'pointer',
-            opacity: disabled ? 0.5 : 1, fontWeight: 700, fontSize: '0.85rem'
+          className="ui-r-sm" style={{
+            padding: '8px 12px',
+            border: '1px solid #e74c3c',
+            background: 'transparent',
+            color: '#e74c3c',
+            cursor: disabled ? 'not-allowed' : 'pointer',
+            opacity: disabled ? 0.5 : 1,
+            fontWeight: 700,
+            fontSize: '0.85rem'
           }}
         >
           {t('pendingSync.clearAll')}
@@ -83,9 +88,12 @@ function QueueSection({ icon, title, items, summarize, onDiscardOne, onDiscardAl
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {items.map((it, idx) => (
-          <div key={it.id ?? it.local_id ?? idx} style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            padding: '12px 14px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '10px',
+          <div key={it.id ?? it.local_id ?? idx} className="ui-border ui-r-md" style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '12px 14px',
+            background: 'var(--bg-main)',
             gap: '12px'
           }}>
             <span style={{ flex: 1, fontSize: '0.88rem', color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={summarize(it)}>
@@ -94,11 +102,17 @@ function QueueSection({ icon, title, items, summarize, onDiscardOne, onDiscardAl
             <button
               onClick={() => onDiscardOne(it, idx)}
               disabled={disabled}
-              style={{
-                padding: '6px 10px', borderRadius: '8px', border: '1px solid var(--border)',
-                background: 'transparent', color: '#e74c3c', cursor: disabled ? 'not-allowed' : 'pointer',
-                opacity: disabled ? 0.5 : 1, fontWeight: 700, fontSize: '0.8rem',
-                display: 'flex', alignItems: 'center', gap: '6px'
+              className="ui-r-sm ui-border" style={{
+                padding: '6px 10px',
+                background: 'transparent',
+                color: '#e74c3c',
+                cursor: disabled ? 'not-allowed' : 'pointer',
+                opacity: disabled ? 0.5 : 1,
+                fontWeight: 700,
+                fontSize: '0.8rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
               }}
               aria-label={t('pendingSync.discard')}
             >
@@ -274,7 +288,7 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
 
   // --- Card chrome ---
   return (
-    <div style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: 'var(--admin-card-radius, 18px)', border: '1px solid var(--border)', marginTop: '32px' }}>
+    <div className="ui-border" style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: 'var(--admin-card-radius, 18px)', marginTop: '32px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap', marginBottom: '16px' }}>
         <div>
           <h2 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.4rem' }}>
@@ -285,16 +299,18 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
             {t('pendingSync.subtitle')}
           </p>
         </div>
-        <div style={{ background: totalCount === 0 ? 'rgba(39,174,96,0.10)' : 'rgba(231,76,60,0.10)', color: totalCount === 0 ? '#27ae60' : '#e74c3c', padding: '10px 14px', borderRadius: '10px', fontWeight: 800 }}>
+        <div className="ui-r-md" style={{ background: totalCount === 0 ? 'rgba(39,174,96,0.10)' : 'rgba(231,76,60,0.10)', color: totalCount === 0 ? '#27ae60' : '#e74c3c', padding: '10px 14px', fontWeight: 800 }}>
           {totalCount} {t('pendingSync.queued')}
         </div>
       </div>
 
-      <div style={{
-        padding: '12px 14px', borderRadius: '10px',
+      <div className="ui-r-md" style={{
+        padding: '12px 14px',
         background: isOnline && hasSession ? 'rgba(39,174,96,0.08)' : 'rgba(231,76,60,0.08)',
         border: `1px solid ${isOnline && hasSession ? '#27ae60' : '#e74c3c'}`,
-        marginBottom: '20px', fontSize: '0.9rem', color: 'var(--text-main)'
+        marginBottom: '20px',
+        fontSize: '0.9rem',
+        color: 'var(--text-main)'
       }}>
         {isOnline && hasSession
           ? t('pendingSync.statusReady')
@@ -302,12 +318,12 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
       </div>
 
       {!isUnlocked ? (
-        <div style={{ textAlign: 'center', padding: '24px 16px', background: 'var(--bg-main)', borderRadius: '12px', border: '1px dashed var(--border)' }}>
+        <div className="ui-r-md ui-border ui-sep--dashed" style={{ textAlign: 'center', padding: '24px 16px', background: 'var(--bg-main)' }}>
           <Icon icon="lucide:lock" style={{ fontSize: '2rem', color: 'var(--text-muted)' }} />
           <p style={{ color: 'var(--text-muted)', margin: '12px 0 16px 0' }}>{t('pendingSync.lockedDesc')}</p>
           <button
             onClick={() => { setPinInput(''); setPinError(false); setPinModalOpen(true); }}
-            style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 700 }}
+            className="ui-r-md" style={{ padding: '12px 20px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 700 }}
           >
             <Icon icon="lucide:unlock" /> {t('pendingSync.unlock')}
           </button>
@@ -318,12 +334,17 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
             <button
               onClick={handleTrySync}
               disabled={busy || !isOnline || !hasSession || totalCount === 0}
-              style={{
-                padding: '12px 16px', borderRadius: '10px', border: 'none',
-                background: '#2980b9', color: 'white',
+              className="ui-r-md" style={{
+                padding: '12px 16px',
+                border: 'none',
+                background: '#2980b9',
+                color: 'white',
                 cursor: (busy || !isOnline || !hasSession || totalCount === 0) ? 'not-allowed' : 'pointer',
                 opacity: (busy || !isOnline || !hasSession || totalCount === 0) ? 0.55 : 1,
-                fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px'
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
               }}
             >
               <Icon icon={busy ? 'lucide:loader-2' : 'lucide:refresh-cw'} className={busy ? 'spin' : ''} />
@@ -331,7 +352,7 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
             </button>
             <button
               onClick={() => setIsUnlocked(false)}
-              style={{ padding: '12px 14px', borderRadius: '10px', border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 700 }}
+              className="ui-r-md ui-border" style={{ padding: '12px 14px', background: 'transparent', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 700 }}
             >
               <Icon icon="lucide:lock" /> {t('pendingSync.relock')}
             </button>

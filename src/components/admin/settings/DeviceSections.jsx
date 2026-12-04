@@ -8,7 +8,7 @@ export function DeviceCard({ handleLayoutModeChange, layoutMode }) {
   return (
     <>
     {/* --- DEVICE SETTINGS (LOCAL-ONLY, NOT SYNCED) --- */}
-    <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       <div>
         <h3 style={{ margin: '0 0 6px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <Icon icon="lucide:smartphone" style={{ color: 'var(--brand-color)' }} />
@@ -33,13 +33,16 @@ export function DeviceCard({ handleLayoutModeChange, layoutMode }) {
             return (
               <label
                 key={opt.value}
-                style={{
-                  display: 'flex', alignItems: 'flex-start', gap: '14px',
-                  padding: '14px', borderRadius: '12px', cursor: 'pointer',
+                className="ui-r-md" style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '14px',
+                  padding: '14px',
+                  cursor: 'pointer',
                   background: 'var(--bg-main)',
-                  border: selected ? '2px solid var(--brand-color)' : '1px solid var(--border)',
+                  border: selected ? '1px solid var(--brand-color)' : '1px solid var(--border)',
                   boxShadow: selected ? '0 0 0 1px var(--brand-color)' : 'none',
-                  transition: 'border 0.15s ease',
+                  transition: 'border 0.15s ease'
                 }}
               >
                 <input
@@ -81,10 +84,9 @@ export function AccountCard() {
       {isLocalMode() ? (
         /* Local mode: no cloud connection to disconnect. Offer the upgrade
            to a free cloud backup instead. */
-        <div style={{
-          border: '2px solid rgba(52, 152, 219, 0.25)',
+        <div className="ui-r-xl" style={{
+          border: '1px solid rgba(52, 152, 219, 0.25)',
           padding: '24px',
-          borderRadius: '24px',
           backgroundColor: 'rgba(52, 152, 219, 0.06)'
         }}>
           <h3 style={{ marginTop: 0, color: 'var(--text-main)', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -96,7 +98,7 @@ export function AccountCard() {
           </p>
           <button
             onClick={beginCloudUpgrade}
-            style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+            className="ui-r-md" style={{ width: '100%', padding: '14px', background: '#099b46', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
           >
             <Icon icon="lucide:cloud-upload" />
             {t('settings.cloudBackupBtn')}
@@ -109,10 +111,9 @@ export function AccountCard() {
           </button>
         </div>
       ) : (
-        <div style={{
-          border: '2px solid rgba(231, 76, 60, 0.2)',
+        <div className="ui-r-xl" style={{
+          border: '1px solid rgba(231, 76, 60, 0.2)',
           padding: '24px',
-          borderRadius: '24px',
           backgroundColor: 'rgba(231, 76, 60, 0.05)'
         }}>
           <h3 style={{ marginTop: 0, color: '#d63031', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>

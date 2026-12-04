@@ -13,7 +13,7 @@ const FALLBACK = [-98.2063, 19.0414];
 export default function DeliveryAreaMap({ area, onChange, lang = 'es' }) {
   const [expanded, setExpanded] = useState(false);
   const en = lang === 'en';
-  const input = { padding: '8px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
+  const input = { padding: '8px 10px', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
   return <Dialog.Root open={expanded} onOpenChange={setExpanded}>
     <div style={{ display: 'grid', gap: 8 }}>
       <Dialog.Trigger asChild><button type="button" style={{ ...input, justifySelf: 'start', cursor: 'pointer' }}>
@@ -23,7 +23,7 @@ export default function DeliveryAreaMap({ area, onChange, lang = 'es' }) {
     </div>
     <Dialog.Portal>
       <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 3000, background: 'rgba(0,0,0,0.7)' }} />
-      <Dialog.Content style={{ position: 'fixed', inset: '2vh 2vw', zIndex: 3001, background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 14, boxShadow: '0 16px 48px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', padding: 12, gap: 10, minWidth: 0 }}>
+      <Dialog.Content style={{ position: 'fixed', inset: '2vh 2vw', zIndex: 3001, background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 16px 48px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', padding: 12, gap: 10, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <Dialog.Title style={{ margin: 0, fontSize: '1.1rem', flex: 1 }}>{area.name || (en ? 'Delivery area' : 'Zona de entrega')}</Dialog.Title>
           {area.kind === 'radius' && <label>{en ? 'Radius (km)' : 'Radio (km)'} <input style={{ ...input, width: 80 }} type="number" min="0.01" step="0.1" value={area.radiusKm || ''} onChange={(e) => onChange({ ...area, radiusKm: Number(e.target.value) })} /></label>}
@@ -68,7 +68,7 @@ function MapCanvas({ area, onChange, lang, expanded = false }) {
       label.textContent = current.name ? `${current.name} · ${pointName}` : pointName;
       Object.assign(label.style, {
         position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)',
-        marginBottom: '4px', padding: '3px 6px', borderRadius: '4px',
+        marginBottom: '4px', padding: '3px 6px', borderRadius: 'var(--r-xxs)',
         background: 'var(--bg-surface, white)', color: 'var(--text-main, #222)',
         border: '1px solid var(--border, #ddd)', fontSize: '12px', fontWeight: '600',
         whiteSpace: 'nowrap', pointerEvents: 'none',
@@ -158,7 +158,7 @@ function MapCanvas({ area, onChange, lang, expanded = false }) {
   useEffect(draw, [area, lang, draw]);
 
   return <div style={expanded ? { display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 } : undefined}>
-    <div ref={el} style={{ height: expanded ? '100%' : 280, flex: expanded ? 1 : undefined, minHeight: expanded ? 0 : undefined, borderRadius: 10, border: '1px solid var(--border)' }} />
+    <div ref={el} className="ui-r-md ui-border" style={{ height: expanded ? '100%' : 280, flex: expanded ? 1 : undefined, minHeight: expanded ? 0 : undefined }} />
     {error && <small>{lang === 'en' ? 'Map could not load. Check your connection.' : 'No se pudo cargar el mapa. Revisa tu conexión.'}</small>}
     <small style={{ display: 'block', marginTop: 4 }}>{lang === 'en'
       ? `Click the map to ${area.kind === 'radius' ? 'set the center' : 'add a corner'}. Drag a marker to adjust it.`

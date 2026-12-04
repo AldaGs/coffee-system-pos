@@ -6,14 +6,14 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
   const { t } = useTranslation();
   const deletedItemNames = [...new Set(historyLogs.map(l => l.item_name))].filter(name => !inventoryItems.find(i => i.name === name));
   return (
-  <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', marginBottom: '24px', border: '1px solid var(--border)', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }}>
+  <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', marginBottom: '24px', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
       <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px', color: '#e74c3c' }}>
         <Icon icon="lucide:trash-2" />
         {t('inv.deletedTitle')}
       </h3>
       <div style={{ width: '250px' }}>
-        <select value={historyFilterItem} onChange={e => setHistoryFilterItem(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
+        <select value={historyFilterItem} onChange={e => setHistoryFilterItem(e.target.value)} className="ui-r-sm ui-border" style={{ width: '100%', padding: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
           <option value="">{t('inv.filterAll')}</option>
           {deletedItemNames.sort().map(name => (
             <option key={name} value={name}>{name}</option>
@@ -26,12 +26,12 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
       <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '800px' }}>
         <thead>
           <tr>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thDate')}</th>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.itemName')}</th>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thType')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thQty')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thImpact')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thTicket')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thDate')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.itemName')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thType')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thQty')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thImpact')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thTicket')}</th>
           </tr>
         </thead>
         <tbody>
@@ -57,11 +57,11 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
             }
 
             return (
-              <tr key={log.id || log.local_id || idx} style={{ borderBottom: '1px solid var(--border)' }}>
+              <tr key={log.id || log.local_id || idx} className="ui-sep-b">
                 <td style={{ padding: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>{dateStr}</td>
                 <td style={{ padding: '12px', fontWeight: 'bold' }}>{log.item_name}</td>
                 <td style={{ padding: '12px' }}>
-                  <span style={{ background: 'var(--bg-main)', padding: '4px 8px', borderRadius: '4px', fontSize: '0.85rem' }}>{actionLabel}</span>
+                  <span className="ui-r-xxs" style={{ background: 'var(--bg-main)', padding: '4px 8px', fontSize: '0.85rem' }}>{actionLabel}</span>
                 </td>
                 <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', color }}>
                   {isPositive ? '+' : ''}{qty}
@@ -89,7 +89,7 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
   const { t } = useTranslation();
   return (
     <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px' }}>
-      <div style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: '16px', width: '100%', maxWidth: '800px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
+      <div className="ui-r-lg" style={{ background: 'var(--bg-surface)', padding: '24px', width: '100%', maxWidth: '800px', maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h3 style={{ margin: 0, color: '#8e44ad', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Icon icon="lucide:history" />
@@ -104,10 +104,10 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
           <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '600px' }}>
             <thead>
               <tr>
-                <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thDate')}</th>
-                <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thType')}</th>
-                <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thQty')}</th>
-                <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thImpact')}</th>
+                <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thDate')}</th>
+                <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thType')}</th>
+                <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thQty')}</th>
+                <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thImpact')}</th>
               </tr>
             </thead>
             <tbody>
@@ -133,10 +133,10 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
                 }
 
                 return (
-                  <tr key={log.id || log.local_id || idx} style={{ borderBottom: '1px solid var(--border)' }}>
+                  <tr key={log.id || log.local_id || idx} className="ui-sep-b">
                     <td style={{ padding: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>{dateStr}</td>
                     <td style={{ padding: '12px' }}>
-                      <span style={{ background: 'var(--bg-main)', padding: '4px 8px', borderRadius: '4px', fontSize: '0.85rem' }}>{actionLabel}</span>
+                      <span className="ui-r-xxs" style={{ background: 'var(--bg-main)', padding: '4px 8px', fontSize: '0.85rem' }}>{actionLabel}</span>
                     </td>
                     <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', color }}>
                       {isPositive ? '+' : ''}{qty}

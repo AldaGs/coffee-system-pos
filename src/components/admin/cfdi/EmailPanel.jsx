@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react';
 export default function EmailPanel({ email, t }) {
   const { emailStatus, emailForm, setEmailForm, emailBusy, emailPreview, handleSaveEmail, handlePreviewEmail, handleTestEmail } = email;
   return (
-    <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '24px', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <div className="ui-border ui-r-md" style={{ background: 'var(--bg-surface)', padding: '24px', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
         <Icon icon="lucide:mail" style={{ color: 'var(--brand-color)' }} />
         {t('cfdiTab.emailTitle')}
@@ -19,21 +19,21 @@ export default function EmailPanel({ email, t }) {
         placeholder={emailStatus.configured ? t('cfdiTab.apiKeyNew') : t('cfdiTab.apiKeyPlaceholder')}
         value={emailForm.apiKey}
         onChange={e => setEmailForm(prev => ({ ...prev, apiKey: e.target.value }))}
-        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }}
+        className="ui-r-sm ui-border" style={{ padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--text-main)' }}
       />
       <input
         type="text"
         placeholder={t('cfdiTab.fromPlaceholder')}
         value={emailForm.from}
         onChange={e => setEmailForm(prev => ({ ...prev, from: e.target.value }))}
-        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }}
+        className="ui-r-sm ui-border" style={{ padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--text-main)' }}
       />
       <input
         type="email"
         placeholder={t('cfdiTab.replyToPlaceholder')}
         value={emailForm.replyTo}
         onChange={e => setEmailForm(prev => ({ ...prev, replyTo: e.target.value }))}
-        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }}
+        className="ui-r-sm ui-border" style={{ padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--text-main)' }}
       />
       <input
         type="email"
@@ -41,12 +41,12 @@ export default function EmailPanel({ email, t }) {
         placeholder={t('cfdiTab.bccPlaceholder')}
         value={emailForm.bcc}
         onChange={e => setEmailForm(prev => ({ ...prev, bcc: e.target.value }))}
-        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }}
+        className="ui-r-sm ui-border" style={{ padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--text-main)' }}
       />
       <strong style={{ color: 'var(--text-main)', marginTop: '4px' }}>{t('cfdiTab.messageTitle')}</strong>
       <small style={{ color: 'var(--text-muted)' }}>
         {t('cfdiTab.use')} {['{cliente}', '{negocio}', '{folio}', '{rfc}', '{ticket}'].map((p, i) => (
-          <span key={p}>{i > 0 && ', '}<code style={{ background: 'var(--bg-main)', padding: '1px 5px', borderRadius: 4 }}>{p}</code></span>
+          <span key={p}>{i > 0 && ', '}<code className="ui-r-xxs" style={{ background: 'var(--bg-main)', padding: '1px 5px' }}>{p}</code></span>
         ))}. {t('cfdiTab.messageHint')}
       </small>
       <textarea
@@ -55,7 +55,7 @@ export default function EmailPanel({ email, t }) {
         placeholder={t('cfdiTab.messagePlaceholder')}
         maxLength={2000}
         rows={4}
-        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', resize: 'vertical', fontFamily: 'inherit' }}
+        className="ui-r-sm ui-border" style={{ padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--text-main)', resize: 'vertical', fontFamily: 'inherit' }}
       />
       <textarea
         value={emailForm.footer}
@@ -63,7 +63,7 @@ export default function EmailPanel({ email, t }) {
         placeholder={t('cfdiTab.footerPlaceholder')}
         maxLength={500}
         rows={2}
-        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', resize: 'vertical', fontFamily: 'inherit' }}
+        className="ui-r-sm ui-border" style={{ padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--text-main)', resize: 'vertical', fontFamily: 'inherit' }}
       />
       {emailPreview && (
         <iframe
@@ -71,7 +71,7 @@ export default function EmailPanel({ email, t }) {
           sandbox=""
           // Links would navigate the iframe itself, wiping the preview.
           srcDoc={`<style>a{pointer-events:none}</style>${emailPreview}`}
-          style={{ width: '100%', height: '360px', border: '1px solid var(--border)', borderRadius: '8px', background: 'white' }}
+          className="ui-border ui-r-sm" style={{ width: '100%', height: '360px', background: 'white' }}
         />
       )}
       <label style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer', color: 'var(--text-main)' }}>
@@ -83,7 +83,7 @@ export default function EmailPanel({ email, t }) {
           type="button"
           onClick={handleSaveEmail}
           disabled={!!emailBusy || !emailForm.from.trim() || (!emailStatus.configured && !emailForm.apiKey.trim())}
-          style={{ background: 'var(--brand-color)', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', opacity: emailBusy ? 0.5 : 1 }}
+          className="ui-r-sm" style={{ background: 'var(--brand-color)', color: 'white', border: 'none', padding: '10px 20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', opacity: emailBusy ? 0.5 : 1 }}
         >
           <Icon icon="lucide:save" /> {t('common.save')}
         </button>
@@ -92,7 +92,7 @@ export default function EmailPanel({ email, t }) {
             type="button"
             onClick={handlePreviewEmail}
             disabled={!!emailBusy}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+            className="ui-border ui-r-sm" style={{ background: 'transparent', color: 'var(--text-main)', padding: '10px 20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
           >
             <Icon icon={emailBusy === 'preview' ? 'lucide:loader' : 'lucide:eye'} className={emailBusy === 'preview' ? 'spin' : ''} /> {t('cfdiTab.preview')}
           </button>
@@ -102,7 +102,7 @@ export default function EmailPanel({ email, t }) {
             type="button"
             onClick={handleTestEmail}
             disabled={!!emailBusy}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
+            className="ui-border ui-r-sm" style={{ background: 'transparent', color: 'var(--text-main)', padding: '10px 20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
           >
             <Icon icon={emailBusy === 'test' ? 'lucide:loader' : 'lucide:send'} className={emailBusy === 'test' ? 'spin' : ''} /> {t('cfdiTab.sendTest')}
           </button>

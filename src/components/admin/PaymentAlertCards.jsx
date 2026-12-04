@@ -141,7 +141,7 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
     setSaving(false);
   };
   const section = (key, icon, title) => (
-    <fieldset style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 12, display: 'grid', gap: 8, margin: 0 }}>
+    <fieldset className="ui-border ui-r-md" style={{ padding: 12, display: 'grid', gap: 8, margin: 0 }}>
       <legend style={{ fontWeight: 800, padding: '0 6px' }}><Icon icon={icon} /> {title}</legend>
       {alerts.ALERT_EVENTS.map((ev) => (
         <label key={ev} style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer' }}>
@@ -178,7 +178,7 @@ function AlertPrefsDialog({ btn, telegram, onClose, showAlert }) {
 // Same card look as General Settings.
 export function Card({ icon, title, info, section, children }) {
   return (
-    <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 12, breakInside: 'avoid', marginBottom: 32 }}>
+    <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: 12, breakInside: 'avoid', marginBottom: 32 }}>
       <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8 }}>
         <Icon icon={icon} style={{ color: 'var(--brand-color)' }} />{title}
         {info && <InfoTip text={info} section={section} />}

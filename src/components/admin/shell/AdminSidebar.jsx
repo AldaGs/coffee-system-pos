@@ -63,7 +63,7 @@ export default function AdminSidebar({
         </div>
         <button
           onClick={() => setIsPaletteOpen(true)}
-          style={{ margin: '12px 16px 0', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.08)', color: 'inherit', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', cursor: 'pointer', fontSize: '0.95rem', flexShrink: 0 }}
+          className="ui-r-sm" style={{ margin: '12px 16px 0', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.08)', color: 'inherit', border: '1px solid rgba(255,255,255,0.15)', cursor: 'pointer', fontSize: '0.95rem', flexShrink: 0 }}
         >
           <Icon icon="lucide:search" />
           <span>{t('admin.paletteOpen')}</span>
@@ -81,14 +81,14 @@ export default function AdminSidebar({
                   border: 'none', color: 'white', cursor: 'pointer', fontSize: '1rem',
                   display: 'flex', alignItems: 'center', gap: '12px',
                   opacity: isLocked(tab) ? 0.45 : 1,
-                  borderLeft: active ? '4px solid var(--brand-color)' : '4px solid transparent',
+                  borderLeft: active ? '2px solid var(--brand-color)' : '2px solid transparent',
                   transition: 'all 0.2s',
                 }}
               >
                 <Icon icon={tab.icon} style={{ fontSize: '1.2rem', opacity: active ? 1 : 0.7 }} />
                 <span style={{ flex: 1 }}>{tab.label}</span>
                 {isLocked(tab) && (
-                  <span style={{ fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.65)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span className="ui-r-pill" style={{ fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.65)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <Icon icon="lucide:lock" style={{ fontSize: '0.7rem' }} />
                     {t('settings.advancedBadge')}
                   </span>
@@ -101,18 +101,18 @@ export default function AdminSidebar({
           {!isAdvanced && (
             <div
               onClick={onGoToSettings}
-              style={{ padding: '10px 14px', background: 'rgba(255,255,255,0.08)', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)', border: '1px dashed rgba(255,255,255,0.2)' }}
+              className="ui-r-md" style={{ padding: '10px 14px', background: 'rgba(255,255,255,0.08)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)', border: '1px dashed rgba(255,255,255,0.2)' }}
               title={t('settings.advancedMode')}
             >
               <Icon icon="lucide:lock" style={{ fontSize: '1rem' }} />
               <span>{t('settings.liteMode')}{t('settings.advancedMode')}</span>
             </div>
           )}
-          <button onClick={onLogout} style={{ width: '100%', padding: '12px', background: 'transparent', color: '#ccc', border: '1px solid rgba(255,255,255,0.3)', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <button onClick={onLogout} className="ui-r-sm" style={{ width: '100%', padding: '12px', background: 'transparent', color: '#ccc', border: '1px solid rgba(255,255,255,0.3)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
             <Icon icon="lucide:log-out" />
             <span>{t('admin.signOut')}</span>
           </button>
-          <button onClick={onBackToRegister} style={{ width: '100%', padding: '12px', background: '#bd301e', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(41, 128, 185, 0.3)' }}>
+          <button onClick={onBackToRegister} className="ui-r-sm" style={{ width: '100%', padding: '12px', background: '#bd301e', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(41, 128, 185, 0.3)' }}>
             <Icon icon="lucide:layout-dashboard" />
             <span>{t('admin.backToReg')}</span>
           </button>

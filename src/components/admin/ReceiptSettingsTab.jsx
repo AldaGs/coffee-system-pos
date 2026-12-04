@@ -47,14 +47,14 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
 
       <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '32px', alignItems: 'flex-start' }}>
 
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Icon icon="lucide:image" style={{ color: 'var(--brand-color)' }} />
               {t('receipt.logoLabel')}
             </label>
-            <div style={{ padding: '20px', border: '2px dashed var(--border)', borderRadius: '16px', textAlign: 'center', background: 'var(--bg-main)' }}>
+            <div className="ui-r-lg" style={{ padding: '20px', border: '1px dashed var(--border)', textAlign: 'center', background: 'var(--bg-main)' }}>
               <input type="file" accept="image/png" id="receipt-logo" onChange={handleLogoUpload} style={{ display: 'none' }} />
               <label htmlFor="receipt-logo" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                 <Icon icon="lucide:upload-cloud" style={{ fontSize: '2rem', color: 'var(--brand-color)', opacity: 0.5 }} />
@@ -62,7 +62,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               </label>
             </div>
             {receiptForm.logo && (
-              <button onClick={() => setReceiptForm({ ...receiptForm, logo: null })} style={{ alignSelf: 'flex-start', background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 'bold', padding: '6px 12px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <button onClick={() => setReceiptForm({ ...receiptForm, logo: null })} className="ui-r-sm" style={{ alignSelf: 'flex-start', background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 'bold', padding: '6px 12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Icon icon="lucide:trash-2" />
                 {t('receipt.removeLogo')}
               </button>
@@ -74,7 +74,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               <Icon icon="lucide:type" style={{ color: 'var(--brand-color)' }} />
               {t('receipt.headerLabel')}
             </label>
-            <input type="text" value={receiptForm.header} onChange={(e) => setReceiptForm({ ...receiptForm, header: e.target.value })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
+            <input type="text" value={receiptForm.header} onChange={(e) => setReceiptForm({ ...receiptForm, header: e.target.value })} className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -82,7 +82,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               <Icon icon="lucide:map-pin" style={{ color: 'var(--brand-color)' }} />
               {t('receipt.subheaderLabel')}
             </label>
-            <input type="text" value={receiptForm.subheader} onChange={(e) => setReceiptForm({ ...receiptForm, subheader: e.target.value })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
+            <input type="text" value={receiptForm.subheader} onChange={(e) => setReceiptForm({ ...receiptForm, subheader: e.target.value })} className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -90,10 +90,10 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               <Icon icon="lucide:message-square-text" style={{ color: 'var(--brand-color)' }} />
               {t('receipt.footerLabel')}
             </label>
-            <textarea rows="3" value={receiptForm.footer} onChange={(e) => setReceiptForm({ ...receiptForm, footer: e.target.value })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', fontFamily: 'inherit', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', resize: 'vertical' }} />
+            <textarea rows="3" value={receiptForm.footer} onChange={(e) => setReceiptForm({ ...receiptForm, footer: e.target.value })} className="ui-border ui-r-md" style={{ padding: '14px', fontFamily: 'inherit', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', resize: 'vertical' }} />
           </div>
 
-          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '24px', marginTop: '8px' }}>
+          <div className="ui-sep-t" style={{ paddingTop: '24px', marginTop: '8px' }}>
             <h3 style={{ marginTop: 0, marginBottom: '20px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
               <Icon icon="lucide:percent" style={{ color: 'var(--brand-color)' }} />
               {t('receipt.taxSection')}
@@ -102,7 +102,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('receipt.enableTaxLabel')}</label>
-                <select value={receiptForm.enableTaxBreakdown || false} onChange={(e) => setReceiptForm({ ...receiptForm, enableTaxBreakdown: e.target.value === 'true' })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+                <select value={receiptForm.enableTaxBreakdown || false} onChange={(e) => setReceiptForm({ ...receiptForm, enableTaxBreakdown: e.target.value === 'true' })} className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
                   <option value={false}>{t('receipt.taxNo')}</option>
                   <option value={true}>{t('receipt.taxYes')}</option>
                 </select>
@@ -113,7 +113,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="fade-in">
                   <label style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('receipt.taxRateLabel')}</label>
                   <div style={{ position: 'relative' }}>
-                    <input type="number" value={receiptForm.taxRate || 16} onChange={(e) => setReceiptForm({ ...receiptForm, taxRate: parseFloat(e.target.value) || 0 })} style={{ width: '100%', padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
+                    <input type="number" value={receiptForm.taxRate || 16} onChange={(e) => setReceiptForm({ ...receiptForm, taxRate: parseFloat(e.target.value) || 0 })} className="ui-border ui-r-md" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
                     <span style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)', fontWeight: 'bold', color: 'var(--text-muted)' }}>%</span>
                   </div>
                 </div>
@@ -121,7 +121,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '24px', marginTop: '8px' }}>
+          <div className="ui-sep-t" style={{ paddingTop: '24px', marginTop: '8px' }}>
             <h3 style={{ marginTop: 0, marginBottom: '20px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
               <Icon icon="lucide:file-text" style={{ color: 'var(--brand-color)' }} />
               {t('receipt.cfdiSection')}
@@ -131,7 +131,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               {/* Toggle: CFDI QR */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('receipt.showCfdiQr')}</label>
-                <select value={receiptForm.showCfdiQr || false} onChange={(e) => setReceiptForm({ ...receiptForm, showCfdiQr: e.target.value === 'true' })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+                <select value={receiptForm.showCfdiQr || false} onChange={(e) => setReceiptForm({ ...receiptForm, showCfdiQr: e.target.value === 'true' })} className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
                   <option value={false}>{t('receipt.cfdiQrNo')}</option>
                   <option value={true}>{t('receipt.cfdiQrYes')}</option>
                 </select>
@@ -141,7 +141,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               {/* Toggle: Fiscal Disclaimer */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('receipt.showDisclaimer')}</label>
-                <select value={receiptForm.showFiscalDisclaimer || false} onChange={(e) => setReceiptForm({ ...receiptForm, showFiscalDisclaimer: e.target.value === 'true' })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
+                <select value={receiptForm.showFiscalDisclaimer || false} onChange={(e) => setReceiptForm({ ...receiptForm, showFiscalDisclaimer: e.target.value === 'true' })} className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
                   <option value={false}>{t('receipt.disclaimerNo')}</option>
                   <option value={true}>{t('receipt.disclaimerYes')}</option>
                 </select>
@@ -152,25 +152,25 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               {receiptForm.showFiscalDisclaimer && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="fade-in">
                   <label style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('receipt.disclaimerLabel')}</label>
-                  <input type="text" value={receiptForm.fiscalDisclaimer || ''} onChange={(e) => setReceiptForm({ ...receiptForm, fiscalDisclaimer: e.target.value })} style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
+                  <input type="text" value={receiptForm.fiscalDisclaimer || ''} onChange={(e) => setReceiptForm({ ...receiptForm, fiscalDisclaimer: e.target.value })} className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} />
                 </div>
               )}
             </div>
           </div>
 
-          <button onClick={handleSaveReceipt} style={{ padding: '16px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '16px', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', marginTop: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+          <button onClick={handleSaveReceipt} className="ui-r-lg" style={{ padding: '16px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', marginTop: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
             <Icon icon="lucide:save" />
             {t('receipt.btnSave')}
           </button>
         </div>
 
         {/* LIVE PREVIEW SECTION */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', alignItems: 'center', height: 'fit-content' }}>
-          <h3 style={{ marginTop: 0, alignSelf: 'flex-start', width: '100%', borderBottom: '1px solid var(--border)', paddingBottom: '16px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800', marginBottom: '24px' }}>
+        <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: 'fit-content' }}>
+          <h3 className="ui-sep-b" style={{ marginTop: 0, alignSelf: 'flex-start', width: '100%', paddingBottom: '16px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800', marginBottom: '24px' }}>
             <Icon icon="lucide:eye" style={{ color: 'var(--brand-color)' }} />
             {t('receipt.previewTitle')}
           </h3>
-          <div style={{ width: '300px', background: 'white', padding: '20px', color: 'black', fontFamily: 'Courier New, Courier, monospace', fontSize: '14px', lineHeight: '1.2', border: '1px solid #ddd', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', borderRadius: '4px' }}>
+          <div className="ui-r-xxs" style={{ width: '300px', background: 'white', padding: '20px', color: 'black', fontFamily: 'Courier New, Courier, monospace', fontSize: '14px', lineHeight: '1.2', border: '1px solid #ddd', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
             <div style={{ textAlign: 'center', marginBottom: '10px' }}>
               {receiptForm.logo && (
                 <img src={receiptForm.logo} alt={t('receipt.logoAlt')} style={{ maxWidth: '150px', maxHeight: '80px', marginBottom: '10px' }} />
@@ -229,7 +229,7 @@ function ReceiptSettingsTab({ receiptForm, setReceiptForm, handleLogoUpload, han
               </>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '22px', fontWeight: 'bold', marginTop: '15px', borderTop: '2px solid black', paddingTop: '10px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', fontSize: '22px', fontWeight: 'bold', marginTop: '15px', borderTop: '1px solid black', paddingTop: '10px' }}>
               <span>TOTAL</span>
               <span>{formatForDisplay(previewTotal)}</span>
             </div>

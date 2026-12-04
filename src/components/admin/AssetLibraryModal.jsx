@@ -113,7 +113,7 @@ const overlayStyle = {
   display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16,
 };
 const modalStyle = {
-  background: 'var(--bg-surface)', borderRadius: 16, width: '100%', maxWidth: 720,
+  background: 'var(--bg-surface)', borderRadius: 'var(--r-lg)', width: '100%', maxWidth: 720,
   maxHeight: '85vh', display: 'flex', flexDirection: 'column', overflow: 'hidden',
   boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
 };
@@ -128,7 +128,7 @@ const toolbarStyle = {
 };
 const uploadBtnStyle = {
   display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px',
-  borderRadius: 10, background: 'var(--brand-color)', color: 'white', border: 'none',
+  borderRadius: 'var(--r-md)', background: 'var(--brand-color)', color: 'white', border: 'none',
   fontWeight: 800, cursor: 'pointer',
 };
 const bodyStyle = { padding: 20, overflowY: 'auto' };
@@ -140,25 +140,25 @@ const gridStyle = {
   display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 14,
 };
 const cardStyle = {
-  border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden', background: 'var(--bg-main)',
+  border: '1px solid var(--border)', borderRadius: 'var(--r-md)', overflow: 'hidden', background: 'var(--bg-main)',
 };
 const thumbWrapStyle = { position: 'relative', width: '100%', aspectRatio: '1 / 1', background: 'var(--bg-surface)' };
 const thumbImgStyle = { width: '100%', height: '100%', objectFit: 'cover', display: 'block' };
 const usageBadgeStyle = {
   position: 'absolute', top: 6, right: 6, display: 'inline-flex', alignItems: 'center', gap: 3,
-  padding: '2px 7px', borderRadius: 999, background: 'rgba(39,174,96,0.95)', color: 'white',
+  padding: '2px 7px', borderRadius: 'var(--r-pill)', background: 'rgba(39,174,96,0.95)', color: 'white',
   fontSize: '0.7rem', fontWeight: 800,
 };
 const cardMetaStyle = {
   display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', gap: 6,
 };
 const useBtnStyle = {
-  display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 8,
+  display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 'var(--r-sm)',
   background: 'var(--brand-color)', color: 'white', border: 'none', fontWeight: 700,
   fontSize: '0.8rem', cursor: 'pointer',
 };
 const delBtnStyle = {
-  display: 'inline-flex', alignItems: 'center', padding: '6px 8px', borderRadius: 8,
+  display: 'inline-flex', alignItems: 'center', padding: '6px 8px', borderRadius: 'var(--r-sm)',
   background: 'transparent', color: '#e74c3c', border: '1px solid rgba(231,76,60,0.25)',
   fontSize: '0.85rem',
 };

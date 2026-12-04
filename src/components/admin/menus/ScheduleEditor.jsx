@@ -21,7 +21,7 @@ export function ScheduleEditor({ menu, onChange, showAlert }) {
   }
 
   return (
-    <div style={{ borderTop: '1px solid var(--border)', padding: 18, background: 'var(--bg-main)' }}>
+    <div className="ui-sep-t" style={{ padding: 18, background: 'var(--bg-main)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
         <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
           {menu.schedules.length === 0
@@ -66,7 +66,7 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
   }
 
   return (
-    <div style={{ background: 'var(--bg-surface)', borderRadius: 12, padding: 14, border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div className="ui-r-md ui-border" style={{ background: 'var(--bg-surface)', padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {DAY_ORDER.map(d => {
           const on = days.includes(d);
@@ -74,10 +74,8 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
             <button
               key={d}
               onClick={() => toggleDay(d)}
-              style={{
+              className="ui-r-pill ui-border" style={{
                 padding: '8px 14px',
-                borderRadius: 999,
-                border: '1px solid var(--border)',
                 background: on ? 'var(--brand-color)' : 'var(--bg-main)',
                 color: on ? 'white' : 'var(--text-main)',
                 fontWeight: 800,

@@ -8,7 +8,7 @@ export function LotsView({ addingLot, expandedLotId, handleAddBatch, inventoryIt
   const lotItemNames = [...new Set(lots.map(l => l.item_name))].sort();
   const shown = lots.filter(l => !lotFilterItem || l.item_name === lotFilterItem);
   return (
-  <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', marginBottom: '24px', border: '1px solid var(--border)', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }}>
+  <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', marginBottom: '24px', boxShadow: '0 10px 20px rgba(0,0,0,0.05)' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '12px' }}>
       <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px', color: '#16a085' }}>
         <Icon icon="lucide:layers" />
@@ -16,12 +16,12 @@ export function LotsView({ addingLot, expandedLotId, handleAddBatch, inventoryIt
       </h3>
       <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ width: '220px' }}>
-          <select value={lotFilterItem} onChange={e => setLotFilterItem(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
+          <select value={lotFilterItem} onChange={e => setLotFilterItem(e.target.value)} className="ui-r-sm ui-border" style={{ width: '100%', padding: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
             <option value="">{t('inv.filterAll')}</option>
             {lotItemNames.map(name => <option key={name} value={name}>{name}</option>)}
           </select>
         </div>
-        <button onClick={() => setAddingLot(v => !v)} style={{ padding: '10px 16px', background: addingLot ? '#95a5a6' : '#16a085', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <button onClick={() => setAddingLot(v => !v)} className="ui-r-sm" style={{ padding: '10px 16px', background: addingLot ? '#95a5a6' : '#16a085', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <Icon icon={addingLot ? 'lucide:x' : 'lucide:plus'} />{addingLot ? t('inv.btnCancel') : t('inv.btnAddBatch')}
         </button>
       </div>
@@ -32,7 +32,7 @@ export function LotsView({ addingLot, expandedLotId, handleAddBatch, inventoryIt
       const selected = inventoryItems.find(i => String(i.id) === String(lotForm.itemId));
       const gap = selected ? Math.max(0, (Number(selected.current_stock) || 0) - lottedRemaining(selected.name)) : 0;
       return (
-      <div style={{ background: 'rgba(22, 160, 133, 0.05)', border: '1px solid rgba(22, 160, 133, 0.25)', borderRadius: '12px', padding: '16px', marginBottom: '20px' }}>
+      <div className="ui-r-md" style={{ background: 'rgba(22, 160, 133, 0.05)', border: '1px solid rgba(22, 160, 133, 0.25)', padding: '16px', marginBottom: '20px' }}>
         <div style={{ fontSize: '0.82rem', fontWeight: 'bold', color: '#16a085', textTransform: 'uppercase', marginBottom: '12px' }}>{t('inv.addBatchTitle')}</div>
         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div style={{ flex: '2 1 200px' }}>
@@ -41,24 +41,24 @@ export function LotsView({ addingLot, expandedLotId, handleAddBatch, inventoryIt
                 const it = inventoryItems.find(i => String(i.id) === String(e.target.value));
                 const prefill = it ? Math.max(0, (Number(it.current_stock) || 0) - lottedRemaining(it.name)) : '';
                 setLotForm({ ...lotForm, itemId: e.target.value, qty: prefill ? String(prefill) : '' });
-              }} style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
+              }} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}>
               <option value="">{t('inv.selectOption')}</option>
               {sortedItems.map(i => <option key={i.id} value={i.id}>{i.name}</option>)}
             </select>
           </div>
           <div style={{ flex: '1 1 120px' }}>
             <label style={{ display: 'block', fontSize: '0.82rem', marginBottom: '6px', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('inv.thReceivedQty')}{selected ? ` (${selected.unit})` : ''}</label>
-            <input type="number" value={lotForm.qty} onChange={e => setLotForm({ ...lotForm, qty: e.target.value })} style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }} />
+            <input type="number" value={lotForm.qty} onChange={e => setLotForm({ ...lotForm, qty: e.target.value })} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }} />
           </div>
           <div style={{ flex: '1 1 150px' }}>
             <label style={{ display: 'block', fontSize: '0.82rem', marginBottom: '6px', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('inv.madeDate')}</label>
-            <input type="date" value={lotForm.madeDate} onChange={e => setLotForm({ ...lotForm, madeDate: e.target.value })} style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }} />
+            <input type="date" value={lotForm.madeDate} onChange={e => setLotForm({ ...lotForm, madeDate: e.target.value })} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }} />
           </div>
           <div style={{ flex: '1 1 150px' }}>
             <label style={{ display: 'block', fontSize: '0.82rem', marginBottom: '6px', fontWeight: 'bold', color: 'var(--text-muted)' }}>{t('inv.receivedDate')}</label>
-            <input type="date" value={lotForm.receivedDate} onChange={e => setLotForm({ ...lotForm, receivedDate: e.target.value })} style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }} />
+            <input type="date" value={lotForm.receivedDate} onChange={e => setLotForm({ ...lotForm, receivedDate: e.target.value })} className="ui-r-md ui-border" style={{ width: '100%', padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }} />
           </div>
-          <button onClick={handleAddBatch} style={{ padding: '12px 22px', background: '#16a085', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer' }}>{t('inv.btnSave')}</button>
+          <button onClick={handleAddBatch} className="ui-r-md" style={{ padding: '12px 22px', background: '#16a085', color: 'white', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>{t('inv.btnSave')}</button>
         </div>
         <p style={{ margin: '12px 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
           {t('inv.addBatchHint')}{selected ? ` ${t('inv.addBatchUntracked')}: ${gap}${selected.unit}.` : ''}
@@ -71,14 +71,14 @@ export function LotsView({ addingLot, expandedLotId, handleAddBatch, inventoryIt
       <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '820px' }}>
         <thead>
           <tr>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thLotCode')}</th>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.itemName')}</th>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thMadeDate')}</th>
-            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thReceivedDate')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thReceivedQty')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thSold')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thRemaining')}</th>
-            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '2px solid var(--border)' }}>{t('inv.thUnitCost')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thLotCode')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.itemName')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thMadeDate')}</th>
+            <th style={{ textAlign: 'left', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thReceivedDate')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thReceivedQty')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thSold')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thRemaining')}</th>
+            <th style={{ textAlign: 'right', padding: '12px', borderBottom: '1px solid var(--border)' }}>{t('inv.thUnitCost')}</th>
           </tr>
         </thead>
         <tbody>
@@ -101,7 +101,7 @@ export function LotsView({ addingLot, expandedLotId, handleAddBatch, inventoryIt
               <td style={{ padding: '12px', textAlign: 'right' }}>{formatMillicentsForDisplay(lot.unit_cost || 0)}/{lot.unit}</td>
             </tr>
             {isOpen && (
-              <tr style={{ borderBottom: '1px solid var(--border)' }}>
+              <tr className="ui-sep-b">
                 <td colSpan={8} style={{ padding: '0 12px 16px 34px', background: 'rgba(22, 160, 133, 0.04)' }}>
                   <div style={{ fontSize: '0.82rem', fontWeight: 'bold', color: 'var(--text-muted)', textTransform: 'uppercase', padding: '12px 0 6px' }}>{t('inv.drawdownTitle')}</div>
                   {lotConsumptions.length === 0 ? (

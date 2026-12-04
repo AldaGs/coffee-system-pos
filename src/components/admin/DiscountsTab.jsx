@@ -6,9 +6,9 @@ import InfoTip from '../shared/InfoTip';
 const DOW = [0, 1, 2, 3, 4, 5, 6];
 
 // Shared inline styles kept terse so the JSX below stays readable.
-const inputStyle = { padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' };
+const inputStyle = { padding: '14px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' };
 const labelStyle = { fontSize: '0.85rem', fontWeight: 'bold', color: 'var(--text-muted)' };
-const sectionStyle = { display: 'flex', flexDirection: 'column', gap: '14px', padding: '18px', borderRadius: '16px', background: 'var(--bg-main)', border: '1px solid var(--border)' };
+const sectionStyle = { display: 'flex', flexDirection: 'column', gap: '14px', padding: '18px', borderRadius: 'var(--r-lg)', background: 'var(--bg-main)', border: '1px solid var(--border)' };
 const sectionTitleStyle = { margin: 0, fontSize: '0.8rem', fontWeight: '900', letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' };
 
 // Collapsible optional section; shows how many options inside are set so nothing hides silently.
@@ -17,7 +17,7 @@ function Section({ icon, title, count, children }) {
     <details style={{ ...sectionStyle, gap: 0 }}>
       <summary style={{ ...sectionTitleStyle, cursor: 'pointer', listStyle: 'none' }}>
         <Icon icon={icon} /> {title}
-        {count > 0 && <span style={{ background: 'var(--brand-color)', color: 'white', borderRadius: '999px', padding: '1px 8px', fontSize: '0.7rem' }}>{count}</span>}
+        {count > 0 && <span className="ui-r-pill" style={{ background: 'var(--brand-color)', color: 'white', padding: '1px 8px', fontSize: '0.7rem' }}>{count}</span>}
         <Icon icon="lucide:chevron-down" style={{ marginLeft: 'auto' }} />
       </summary>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '14px' }}>{children}</div>
@@ -137,7 +137,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
       <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '32px', alignItems: 'flex-start' }}>
 
         {/* CREATE RULE SECTION */}
-        <div style={{ minWidth: 0, background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
             <Icon icon="lucide:ticket-plus" style={{ color: 'var(--brand-color)' }} />
             {t('disc.createTitle')}
@@ -157,7 +157,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 {[{ v: 'auto', label: t('disc.triggerAuto'), icon: 'lucide:zap' }, { v: 'manual', label: t('disc.triggerManual'), icon: 'lucide:hand' }].map(opt => (
                   <button key={opt.v} onClick={() => patch({ trigger: opt.v })}
-                    style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', borderRadius: '12px', fontWeight: 'bold', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', border: `2px solid ${(newRule.trigger || 'auto') === opt.v ? 'var(--brand-color)' : 'var(--border)'}`, background: (newRule.trigger || 'auto') === opt.v ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: (newRule.trigger || 'auto') === opt.v ? 'var(--brand-color)' : 'var(--text-main)' }}>
+                    className="ui-r-md" style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', fontWeight: 'bold', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', border: `1px solid ${(newRule.trigger || 'auto') === opt.v ? 'var(--brand-color)' : 'var(--border)'}`, background: (newRule.trigger || 'auto') === opt.v ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: (newRule.trigger || 'auto') === opt.v ? 'var(--brand-color)' : 'var(--text-main)' }}>
                     <Icon icon={opt.icon} /> {opt.label}
                   </button>
                 ))}
@@ -178,7 +178,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 {[{ k: 'standard', label: t('disc.kindStandard'), icon: 'lucide:percent' }, { k: 'buyXgetY', label: t('disc.kindBogo'), icon: 'lucide:gift' }, { k: 'comboPrice', label: t('disc.kindCombo'), icon: 'lucide:package' }].map(opt => (
                   <button key={opt.k} onClick={() => patch({ kind: opt.k })}
-                    style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', borderRadius: '12px', fontWeight: 'bold', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', border: `2px solid ${newRule.kind === opt.k ? 'var(--brand-color)' : 'var(--border)'}`, background: newRule.kind === opt.k ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: newRule.kind === opt.k ? 'var(--brand-color)' : 'var(--text-main)' }}>
+                    className="ui-r-md" style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', fontWeight: 'bold', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', border: `1px solid ${newRule.kind === opt.k ? 'var(--brand-color)' : 'var(--border)'}`, background: newRule.kind === opt.k ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: newRule.kind === opt.k ? 'var(--brand-color)' : 'var(--text-main)' }}>
                     <Icon icon={opt.icon} /> {opt.label}
                   </button>
                 ))}
@@ -247,7 +247,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                     {[{ b: 2, p: 1, l: '2x1' }, { b: 3, p: 2, l: '3x2' }].map(preset => (
                       <button key={preset.l} onClick={() => patch({ buyQty: preset.b, payQty: preset.p })}
-                        style={{ flex: '1 1 45%', minWidth: 0, padding: '10px', borderRadius: '10px', fontWeight: '900', cursor: 'pointer', border: `2px solid ${newRule.buyQty == preset.b && newRule.payQty == preset.p ? 'var(--brand-color)' : 'var(--border)'}`, background: newRule.buyQty == preset.b && newRule.payQty == preset.p ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: 'var(--text-main)' }}>
+                        className="ui-r-md" style={{ flex: '1 1 45%', minWidth: 0, padding: '10px', fontWeight: '900', cursor: 'pointer', border: `1px solid ${newRule.buyQty == preset.b && newRule.payQty == preset.p ? 'var(--brand-color)' : 'var(--border)'}`, background: newRule.buyQty == preset.b && newRule.payQty == preset.p ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: 'var(--text-main)' }}>
                         {preset.l}
                       </button>
                     ))}
@@ -281,12 +281,12 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
                         {allItems.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}
                       </select>
                       <input type="number" min="1" title={t('disc.minQtyShort')} value={c.qty} onChange={(e) => updateComboItem(idx, 'qty', e.target.value)} style={{ ...inputStyle, width: '64px', padding: '10px', textAlign: 'center' }} />
-                      <button onClick={() => removeComboItem(idx)} style={{ background: 'rgba(231, 76, 60, 0.08)', color: '#e74c3c', border: 'none', borderRadius: '10px', width: '38px', height: '38px', cursor: 'pointer', flexShrink: 0 }}>
+                      <button onClick={() => removeComboItem(idx)} className="ui-r-md" style={{ background: 'rgba(231, 76, 60, 0.08)', color: '#e74c3c', border: 'none', width: '38px', height: '38px', cursor: 'pointer', flexShrink: 0 }}>
                         <Icon icon="lucide:x" />
                       </button>
                     </div>
                   ))}
-                  <button onClick={addComboItem} style={{ padding: '10px', borderRadius: '10px', border: '1px dashed var(--border)', background: 'transparent', color: 'var(--brand-color)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  <button onClick={addComboItem} className="ui-r-md ui-border ui-sep--dashed" style={{ padding: '10px', background: 'transparent', color: 'var(--brand-color)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                     <Icon icon="lucide:plus" /> {t('disc.addComboItem')}
                   </button>
                 </div>
@@ -311,12 +311,12 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
                       {allItems.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}
                     </select>
                     <input type="number" min="1" title={t('disc.minQtyShort')} value={req.minQty} onChange={(e) => updateRequiredItem(idx, 'minQty', e.target.value)} style={{ ...inputStyle, width: '64px', padding: '10px', textAlign: 'center' }} />
-                    <button onClick={() => removeRequiredItem(idx)} style={{ background: 'rgba(231, 76, 60, 0.08)', color: '#e74c3c', border: 'none', borderRadius: '10px', width: '38px', height: '38px', cursor: 'pointer', flexShrink: 0 }}>
+                    <button onClick={() => removeRequiredItem(idx)} className="ui-r-md" style={{ background: 'rgba(231, 76, 60, 0.08)', color: '#e74c3c', border: 'none', width: '38px', height: '38px', cursor: 'pointer', flexShrink: 0 }}>
                       <Icon icon="lucide:x" />
                     </button>
                   </div>
                 ))}
-                <button onClick={addRequiredItem} style={{ padding: '10px', borderRadius: '10px', border: '1px dashed var(--border)', background: 'transparent', color: 'var(--brand-color)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <button onClick={addRequiredItem} className="ui-r-md ui-border ui-sep--dashed" style={{ padding: '10px', background: 'transparent', color: 'var(--brand-color)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                   <Icon icon="lucide:plus" /> {t('disc.addRequiredItem')}
                 </button>
               </div>
@@ -345,7 +345,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
                     const on = (newRule.days || []).includes(d);
                     return (
                       <button key={d} onClick={() => toggleDay(d)}
-                        style={{ flex: '1 1 auto', minWidth: '42px', padding: '9px 4px', borderRadius: '10px', fontWeight: 'bold', fontSize: '0.8rem', cursor: 'pointer', border: `2px solid ${on ? 'var(--brand-color)' : 'var(--border)'}`, background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-muted)' }}>
+                        className="ui-r-md" style={{ flex: '1 1 auto', minWidth: '42px', padding: '9px 4px', fontWeight: 'bold', fontSize: '0.8rem', cursor: 'pointer', border: `1px solid ${on ? 'var(--brand-color)' : 'var(--border)'}`, background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-muted)' }}>
                         {t(`disc.dow${d}`)}
                       </button>
                     );
@@ -419,7 +419,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 {[{ v: 'recurring', label: t('disc.recurring'), icon: 'lucide:infinity' }, { v: 'once', label: t('disc.once'), icon: 'lucide:ticket' }].map(opt => (
                   <button key={opt.v} onClick={() => patch({ usage: opt.v })}
-                    style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', borderRadius: '12px', fontWeight: 'bold', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', border: `2px solid ${(newRule.usage || 'recurring') === opt.v ? 'var(--brand-color)' : 'var(--border)'}`, background: (newRule.usage || 'recurring') === opt.v ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: (newRule.usage || 'recurring') === opt.v ? 'var(--brand-color)' : 'var(--text-main)' }}>
+                    className="ui-r-md" style={{ flex: '1 1 45%', minWidth: 0, padding: '12px', fontWeight: 'bold', fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', border: `1px solid ${(newRule.usage || 'recurring') === opt.v ? 'var(--brand-color)' : 'var(--border)'}`, background: (newRule.usage || 'recurring') === opt.v ? 'rgba(52, 152, 219, 0.08)' : 'var(--bg-main)', color: (newRule.usage || 'recurring') === opt.v ? 'var(--brand-color)' : 'var(--text-main)' }}>
                     <Icon icon={opt.icon} /> {opt.label}
                   </button>
                 ))}
@@ -428,7 +428,7 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
             </Section>
 
             <button onClick={handleSubmit}
-              style={{ padding: '16px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '16px', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginTop: '4px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
+              className="ui-r-lg" style={{ padding: '16px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginTop: '4px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
               <Icon icon="lucide:plus-circle" />
               {t('disc.btnAdd')}
             </button>
@@ -436,13 +436,13 @@ function DiscountsTab({ menuData, newRule, setNewRule, handleAddDiscountRule, ha
         </div>
 
         {/* ACTIVE RULES LIST */}
-        <div style={{ minWidth: 0, background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', height: 'fit-content' }}>
+        <div className="ui-card" style={{ height: 'fit-content' }}>
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
             <Icon icon="lucide:tags" style={{ color: 'var(--brand-color)' }} />
             {t('disc.activeTitle')}
           </h3>
           {(!menuData.discountRules || menuData.discountRules.length === 0) ? (
-            <div style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)', borderRadius: '20px', border: '2px dashed var(--border)' }}>
+            <div className="ui-r-xl" style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)', border: '1px dashed var(--border)' }}>
               <Icon icon="lucide:ticket" style={{ fontSize: '3rem', color: 'var(--text-muted)', opacity: 0.2, marginBottom: '16px' }} />
               <p style={{ color: 'var(--text-muted)', margin: 0, fontWeight: 'bold' }}>{t('disc.noRules')}</p>
             </div>
@@ -521,22 +521,22 @@ function RuleCard({ rule, t, onToggle, onDelete }) {
   const badges = ruleBadges(rule, t);
 
   return (
-    <div className="mobile-flex-stack" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', padding: '20px', background: 'var(--bg-main)', borderRadius: '20px', border: rule.isActive ? '1px solid var(--brand-color)' : '1px solid var(--border)', opacity: rule.isActive && !consumed ? 1 : 0.6, transition: 'all 0.3s', boxShadow: rule.isActive ? '0 4px 12px rgba(52, 152, 219, 0.1)' : 'none' }}>
+    <div className="mobile-flex-stack ui-r-xl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', padding: '20px', background: 'var(--bg-main)', border: rule.isActive ? '1px solid var(--brand-color)' : '1px solid var(--border)', opacity: rule.isActive && !consumed ? 1 : 0.6, transition: 'all 0.3s', boxShadow: rule.isActive ? '0 4px 12px rgba(52, 152, 219, 0.1)' : 'none' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', minWidth: 0 }}>
-        <div style={{ height: '48px', width: '48px', flexShrink: 0, borderRadius: '14px', background: rule.isActive ? 'rgba(52, 152, 219, 0.1)' : 'var(--bg-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: rule.isActive ? 'var(--brand-color)' : 'var(--text-muted)' }}>
+        <div className="ui-r-lg" style={{ height: '48px', width: '48px', flexShrink: 0, background: rule.isActive ? 'rgba(52, 152, 219, 0.1)' : 'var(--bg-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: rule.isActive ? 'var(--brand-color)' : 'var(--text-muted)' }}>
           <Icon icon={icon} style={{ fontSize: '1.4rem' }} />
         </div>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontWeight: '900', color: 'var(--text-main)', fontSize: '1.1rem' }}>{rule.name}</div>
           <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             <span style={{ color: 'var(--brand-color)', fontWeight: 'bold' }}>{rewardLabel}</span>
-            <span style={{ height: '3px', width: '3px', background: 'var(--border)', borderRadius: '50%' }} className="desktop-only" />
+            <span style={{ height: '3px', width: '3px', background: 'var(--border)' }} className="desktop-only ui-r-round" />
             <span>{targetLabel}</span>
           </div>
           {badges.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '10px' }}>
               {badges.map((b, i) => (
-                <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '8px', background: 'var(--bg-surface)', border: '1px solid var(--border)', fontSize: '0.72rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>
+                <span key={i} className="ui-r-sm ui-border" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', background: 'var(--bg-surface)', fontSize: '0.72rem', fontWeight: 'bold', color: 'var(--text-muted)' }}>
                   <Icon icon={b.icon} style={{ fontSize: '0.85rem' }} /> {b.text}
                 </span>
               ))}
@@ -545,11 +545,11 @@ function RuleCard({ rule, t, onToggle, onDelete }) {
         </div>
       </div>
       <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
-        <button onClick={onToggle} style={{ height: '40px', width: '40px', background: rule.isActive ? 'rgba(241, 196, 15, 0.1)' : 'rgba(46, 204, 113, 0.1)', color: rule.isActive ? '#f1c40f' : '#27ae60', border: 'none', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        <button onClick={onToggle} className="ui-r-md" style={{ height: '40px', width: '40px', background: rule.isActive ? 'rgba(241, 196, 15, 0.1)' : 'rgba(46, 204, 113, 0.1)', color: rule.isActive ? '#f1c40f' : '#27ae60', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           title={rule.isActive ? t('disc.btnPause') : t('disc.btnActivate')}>
           <Icon icon={rule.isActive ? 'lucide:pause' : 'lucide:play'} style={{ fontSize: '1.2rem' }} />
         </button>
-        <button onClick={onDelete} style={{ height: '40px', width: '40px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none', borderRadius: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        <button onClick={onDelete} className="ui-r-md" style={{ height: '40px', width: '40px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           title={t('disc.btnDelete')}>
           <Icon icon="lucide:trash-2" style={{ fontSize: '1.2rem' }} />
         </button>

@@ -9,11 +9,15 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
   return (
     <div
       role="status"
-      style={{
-        display: 'flex', alignItems: 'center', gap: '12px',
-        padding: '12px 16px', marginBottom: '20px', borderRadius: '12px',
-        background: 'rgba(230,126,34,0.12)', border: '1px solid rgba(230,126,34,0.35)',
-        color: 'var(--text-main)',
+      className="ui-r-md" style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '12px',
+        padding: '12px 16px',
+        marginBottom: '20px',
+        background: 'rgba(230,126,34,0.12)',
+        border: '1px solid rgba(230,126,34,0.35)',
+        color: 'var(--text-main)'
       }}
     >
       <Icon
@@ -32,11 +36,15 @@ export default function StaleBanner({ cloudSync, lastSyncedAt, onRetry }) {
       <button
         onClick={onRetry}
         disabled={checking}
-        style={{
-          flexShrink: 0, padding: '8px 14px', borderRadius: '9999px',
-          border: '1px solid rgba(230,126,34,0.5)', background: 'transparent',
-          color: '#e67e22', fontWeight: 700, cursor: checking ? 'default' : 'pointer',
-          opacity: checking ? 0.6 : 1,
+        className="ui-r-pill" style={{
+          flexShrink: 0,
+          padding: '8px 14px',
+          border: '1px solid rgba(230,126,34,0.5)',
+          background: 'transparent',
+          color: '#e67e22',
+          fontWeight: 700,
+          cursor: checking ? 'default' : 'pointer',
+          opacity: checking ? 0.6 : 1
         }}
       >
         {checking ? t('admin.staleChecking') : t('admin.staleRetry')}

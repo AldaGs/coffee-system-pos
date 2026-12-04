@@ -133,7 +133,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
   };
 
   const row = { display: 'flex', alignItems: 'center', gap: 12, padding: '6px 0' };
-  const input = { padding: '10px 12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
+  const input = { padding: '10px 12px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
 
   return (
     <div className="admin-section fade-in">
@@ -143,7 +143,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
           <p style={{ color: 'var(--text-muted)', margin: '4px 0 0', fontSize: '1.1rem' }}>{t('oo.subtitle')}</p>
         </div>
         <button type="button" onClick={save} disabled={!!busy}
-          style={{ flexShrink: 0, padding: '14px 28px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: 16, cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: 10, boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
+          className="ui-r-lg" style={{ flexShrink: 0, padding: '14px 28px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '1.05rem', display: 'flex', alignItems: 'center', gap: 10, boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}>
           <Icon icon="lucide:save" />{t('common.save')}
         </button>
       </div>
@@ -184,7 +184,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
             <strong>{t('ooArea.shipping')}</strong>
           </label>
           <small style={{ color: 'var(--text-muted)' }}>{t('ooArea.shippingHelp')}</small>
-          {areas.map((area) => <div key={area.id} style={{ borderTop: '1px solid var(--border)', paddingTop: '8px', display: 'flex', gap: 8, justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          {areas.map((area) => <div key={area.id} className="ui-sep-t" style={{ paddingTop: '8px', display: 'flex', gap: 8, justifyContent: 'space-between', flexWrap: 'wrap' }}>
             <strong>{area.name || t('ooArea.new')}</strong>
             <span>{area.kind === 'radius' ? t('ooArea.radius') : t('ooArea.polygon')}</span>
             <span>{formatForDisplay(area.feeCents || 0, lang)}</span>
@@ -193,7 +193,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
             <Dialog.Trigger asChild><button type="button" style={{ ...input, cursor: 'pointer', fontWeight: 800, alignSelf: 'flex-start' }}>{t('ooArea.openEditor')}</button></Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 2200, background: 'rgba(0,0,0,0.65)' }} />
-              <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 2201, background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 16, boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, padding: 16 }}>
+              <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 2201, background: 'var(--bg-surface)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, padding: 16 }}>
                 <div style={{ display: 'grid', gap: 8 }}>
                   <Dialog.Title style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.3 }}>{t('ooArea.title')}</Dialog.Title>
                   <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
@@ -209,7 +209,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
                     const baselineArea = (persisted.current.delivery?.areas || []).find((item) => item.id === area.id);
                     const dirty = !baselineArea || JSON.stringify(baselineArea) !== JSON.stringify(area);
                     const detailsId = `delivery-area-${area.id}`;
-                    return <div key={area.id} style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 12, display: 'grid', gap: 10 }}>
+                    return <div key={area.id} className="ui-border ui-r-md" style={{ padding: 12, display: 'grid', gap: 10 }}>
                       <div style={{ display: 'flex', gap: 8, alignItems: 'stretch', minWidth: 0 }}>
                         <button type="button" aria-expanded={open} aria-controls={detailsId} disabled={!!busy}
                           onClick={() => setEditingAreaId((current) => current === area.id ? null : area.id)}
@@ -258,15 +258,14 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
           {!oh.always && oh.rules.map((rule, i) => {
             const rd = bitmaskToDays(rule.days);
             return (
-              <div key={i} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', padding: '8px 0', borderTop: '1px dashed var(--border)' }}>
+              <div key={i} className="ui-sep-t ui-sep--dashed" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', padding: '8px 0' }}>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   {DAY_ORDER.map(d => {
                     const on = rd.includes(d);
                     return (
                       <button key={d} type="button"
                         onClick={() => setRule(i, { days: daysToBitmask(on ? rd.filter(x => x !== d) : [...rd, d]) })}
-                        style={{ padding: '8px 12px', borderRadius: 999, border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 800,
-                          background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
+                        className="ui-r-pill ui-border" style={{ padding: '8px 12px', cursor: 'pointer', fontWeight: 800, background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
                       >{t(DAY_KEY[d])}</button>
                     );
                   })}
@@ -293,8 +292,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
               return (
                 <button key={d} type="button"
                   onClick={() => setSched({ days: daysToBitmask(on ? days.filter(x => x !== d) : [...days, d]) })}
-                  style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 800,
-                    background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
+                  className="ui-r-pill ui-border" style={{ padding: '8px 14px', cursor: 'pointer', fontWeight: 800, background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
                 >{t(DAY_KEY[d])}</button>
               );
             })}
@@ -304,7 +302,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
             <span>–</span>
             <input type="time" value={sched.end} onChange={e => setSched({ end: e.target.value })} style={input} />
           </div>
-          <div style={{ borderTop: '1px solid var(--border)', paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="ui-sep-t" style={{ paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <strong>{t('oo.slots')}</strong>
           <label style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer' }}>
             <input type="checkbox" className="switch" checked={!!sl.enabled} onChange={e => setSl({ enabled: e.target.checked })} />
@@ -335,8 +333,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
                 return (
                   <button key={d} type="button"
                     onClick={() => setSl({ hours: { ...slHours, days: daysToBitmask(on ? slDays.filter(x => x !== d) : [...slDays, d]) } })}
-                    style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 800,
-                      background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
+                    className="ui-r-pill ui-border" style={{ padding: '8px 14px', cursor: 'pointer', fontWeight: 800, background: on ? 'var(--brand-color)' : 'var(--bg-main)', color: on ? 'white' : 'var(--text-main)' }}
                   >{t(DAY_KEY[d])}</button>
                 );
               })}
@@ -406,7 +403,7 @@ function OnlineOrdersTab({ menuData, saveSettingsToCloud, showAlert }) {
             {['off', 'all', 'categories', 'items'].map(m => <option key={m} value={m}>{t(`oo.showcase_${m}`)}</option>)}
           </select>
           {(sc.mode === 'categories' || sc.mode === 'items') && (
-            <div style={{ maxHeight: 240, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 10, padding: 10 }}>
+            <div className="ui-border ui-r-md" style={{ maxHeight: 240, overflowY: 'auto', padding: 10 }}>
               {sc.mode === 'categories'
                 ? catEntries.map(([name]) => (
                   <label key={name} style={{ display: 'flex', gap: 8, padding: '4px 0', cursor: 'pointer' }}>

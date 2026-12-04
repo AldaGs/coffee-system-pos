@@ -25,7 +25,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
   }
 
   return (
-    <div style={{ borderTop: '1px dashed var(--border)', paddingTop: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <div className="ui-sep-t ui-sep--dashed" style={{ paddingTop: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('menusTab.style')}</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
@@ -43,12 +43,14 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
             ].map(d => {
               const on = (theme.density || 'cozy') === d.id;
               return (
-                <button key={d.id} onClick={() => patchTheme({ density: d.id })} style={{
-                  flex: 1, padding: '10px 6px', borderRadius: 8,
-                  border: '1px solid var(--border)',
+                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className="ui-r-sm ui-border" style={{
+                  flex: 1,
+                  padding: '10px 6px',
                   background: on ? 'var(--brand-color)' : 'var(--bg-surface)',
                   color: on ? 'white' : 'var(--text-main)',
-                  fontWeight: 700, cursor: 'pointer', fontSize: '0.78rem'
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  fontSize: '0.78rem'
                 }}>{d.label}</button>
               );
             })}
@@ -119,7 +121,7 @@ function ColorField({ label, value, onChange, onClear }) {
           type="color"
           value={value || '#000000'}
           onChange={e => onChange(e.target.value)}
-          style={{ width: 36, height: 32, border: '1px solid var(--border)', borderRadius: 6, background: 'transparent', cursor: 'pointer', padding: 0 }}
+          className="ui-border ui-r-xs" style={{ width: 36, height: 32, background: 'transparent', cursor: 'pointer', padding: 0 }}
         />
         <code style={{ flex: 1, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{value || 'auto'}</code>
         {value && (

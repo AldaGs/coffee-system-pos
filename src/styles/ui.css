@@ -5,11 +5,13 @@
 :root {
   /* Radius scale. Old inline values snap: 4/6 → xs, 8 → sm, 10/12 → md,
      14/16 → lg, 18/20/24 → xl. */
+  --r-xxs: 4px;
   --r-xs: 6px;
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
   --r-xl: 24px;
+  --r-2xl: 32px;
   --r-pill: 9999px;
 
   /* Strokes. Anything that used to be thicker than 1px is drawn at half width. */
@@ -191,6 +193,8 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
 .ui-sep-t { border-top: var(--stroke) solid var(--border); }
 .ui-sep-b { border-bottom: var(--stroke) solid var(--border); }
 .ui-sep-l { border-left: var(--stroke) solid var(--border); }
+.ui-sep-r { border-right: var(--stroke) solid var(--border); }
+.ui-border { border: var(--stroke) solid var(--border); }
 .ui-sep--dashed { border-style: dashed; }
 
 /* --- Modals --- */
@@ -216,10 +220,14 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   box-shadow: var(--shadow-modal);
 }
 
-/* --- Radius utilities (last, so they override the component defaults above) --- */
-.ui-r-xs { border-radius: var(--r-xs); }
-.ui-r-sm { border-radius: var(--r-sm); }
-.ui-r-md { border-radius: var(--r-md); }
-.ui-r-lg { border-radius: var(--r-lg); }
-.ui-r-xl { border-radius: var(--r-xl); }
-.ui-r-pill { border-radius: var(--r-pill); }
+/* --- Radius utilities (!important: they replace inline styles, so they must beat class rules too) --- */
+.ui-r-xxs { border-radius: var(--r-xxs) !important; }
+.ui-r-xs { border-radius: var(--r-xs) !important; }
+.ui-r-sm { border-radius: var(--r-sm) !important; }
+.ui-r-md { border-radius: var(--r-md) !important; }
+.ui-r-lg { border-radius: var(--r-lg) !important; }
+.ui-r-xl { border-radius: var(--r-xl) !important; }
+.ui-r-2xl { border-radius: var(--r-2xl) !important; }
+.ui-r-pill { border-radius: var(--r-pill) !important; }
+.ui-r-round { border-radius: 50% !important; }
+.ui-r-card { border-radius: var(--admin-card-radius, var(--r-xl)) !important; }

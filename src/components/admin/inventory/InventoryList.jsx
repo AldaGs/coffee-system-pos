@@ -5,14 +5,14 @@ import { isLowStock } from './stockMath';
 import { todayStr } from './inventoryStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 
-const menuItemStyle = { width: '100%', display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', background: 'transparent', border: 'none', borderRadius: '8px', cursor: 'pointer', color: 'var(--text-main)', fontWeight: 600, fontSize: '0.92rem', textAlign: 'left' };
+const menuItemStyle = { width: '100%', display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', background: 'transparent', border: 'none', borderRadius: 'var(--r-sm)', cursor: 'pointer', color: 'var(--text-main)', fontWeight: 600, fontSize: '0.92rem', textAlign: 'left' };
 
 export function LowStockAlert({ returnToItemId, setActiveView, setAuditingItem, setEditingItem, setRestockingItem, sortedItems }) {
   const { t } = useTranslation();
   const lowItems = sortedItems.filter(isLowStock);
   if (lowItems.length === 0) return null;
   return (
-    <div style={{ background: 'rgba(231, 76, 60, 0.06)', border: '1px solid rgba(231, 76, 60, 0.25)', borderRadius: 'var(--admin-card-radius)', padding: '16px 20px', marginBottom: '24px' }}>
+    <div className="ui-r-card" style={{ background: 'rgba(231, 76, 60, 0.06)', border: '1px solid rgba(231, 76, 60, 0.25)', padding: '16px 20px', marginBottom: '24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px', color: '#c0392b', fontWeight: 800 }}>
         <Icon icon="lucide:alert-triangle" style={{ fontSize: '1.3rem' }} />
         {t('inv.reorderAlertTitle')} · {lowItems.length}
@@ -23,7 +23,7 @@ export function LowStockAlert({ returnToItemId, setActiveView, setAuditingItem, 
             key={item.id}
             onClick={() => { returnToItemId.current = item.id; setRestockingItem({ ...item, qtyBought: '', totalPaid: '', paymentSource: 'caja', madeDate: todayStr(), receivedDate: todayStr() }); setEditingItem(null); setAuditingItem(null); setActiveView('list'); }}
             title={t('inv.restock')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 14px', background: 'var(--bg-surface)', border: '1px solid rgba(231, 76, 60, 0.3)', borderRadius: '20px', cursor: 'pointer', color: 'var(--text-main)', fontWeight: 'bold', fontSize: '0.9rem' }}
+            className="ui-r-xl" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 14px', background: 'var(--bg-surface)', border: '1px solid rgba(231, 76, 60, 0.3)', cursor: 'pointer', color: 'var(--text-main)', fontWeight: 'bold', fontSize: '0.9rem' }}
           >
             <Icon icon="lucide:package-plus" style={{ color: '#27ae60' }} />
             {item.name}
@@ -39,7 +39,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
   const { t } = useTranslation();
   return (
     <>
-    <div style={{ background: 'var(--bg-surface)', borderRadius: 'var(--admin-card-radius)', border: '1px solid var(--border)', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
+    <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
       <div className="arc">
         <SortableDataTable
           rows={inventoryRows}
@@ -56,7 +56,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
             {
               key: 'current_stock', label: t('inv.thStock'), numeric: false,
               render: (_, { item }) => (
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: isLowStock(item) ? 'rgba(231, 76, 60, 0.1)' : 'rgba(46, 204, 113, 0.1)', borderRadius: '20px', color: isLowStock(item) ? '#e74c3c' : '#27ae60', fontWeight: 'bold', fontSize: '0.95rem' }} title={Number(item.reorder_point) > 0 ? `${t('inv.reorderPoint')}: ${item.reorder_point} ${item.unit}` : undefined}>
+                <div className="ui-r-xl" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: isLowStock(item) ? 'rgba(231, 76, 60, 0.1)' : 'rgba(46, 204, 113, 0.1)', color: isLowStock(item) ? '#e74c3c' : '#27ae60', fontWeight: 'bold', fontSize: '0.95rem' }} title={Number(item.reorder_point) > 0 ? `${t('inv.reorderPoint')}: ${item.reorder_point} ${item.unit}` : undefined}>
                   <Icon icon={isLowStock(item) ? 'lucide:alert-circle' : 'lucide:check-circle'} />
                   {item.current_stock} {item.unit}
                 </div>
@@ -84,7 +84,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
                     title={t('inv.thActions')}
                     aria-haspopup="menu"
                     aria-expanded={menuOpenId === item.id}
-                    style={{ padding: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '10px', cursor: 'pointer', display: 'flex' }}
+                    className="ui-border ui-r-md" style={{ padding: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex' }}
                   >
                     <Icon icon="lucide:more-vertical" style={{ fontSize: '1.2rem' }} />
                   </button>
@@ -97,7 +97,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
                     <>
                       {/* click-away backdrop */}
                       <div onClick={() => setMenuOpenId(null)} style={{ position: 'fixed', inset: 0, zIndex: 40 }} />
-                      <div role="menu" style={{ position: 'fixed', ...(openUp ? { bottom: window.innerHeight - menuAnchor.top + 6 } : { top: menuAnchor.bottom + 6 }), right: menuAnchor.right, zIndex: 41, minWidth: '180px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', boxShadow: '0 12px 30px rgba(0,0,0,0.18)', overflow: 'hidden', padding: '6px' }}>
+                      <div role="menu" className="ui-border ui-r-md" style={{ position: 'fixed', ...(openUp ? { bottom: window.innerHeight - menuAnchor.top + 6 } : { top: menuAnchor.bottom + 6 }), right: menuAnchor.right, zIndex: 41, minWidth: '180px', background: 'var(--bg-surface)', boxShadow: '0 12px 30px rgba(0,0,0,0.18)', overflow: 'hidden', padding: '6px' }}>
                         <button role="menuitem" className="inv-menu-item" onClick={() => { setMenuOpenId(null); setHistoryModalItem(item.name); fetchHistoryLogs(); }} style={menuItemStyle}>
                           <Icon icon="lucide:history" style={{ fontSize: '1.15rem', color: '#8e44ad' }} />{t('inv.btnHistory')}
                         </button>

@@ -104,14 +104,14 @@ function InventoryTab({ inventoryItems, setInventoryItems, showAlert, showConfir
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <button
             onClick={() => { setActiveView(activeView === 'transform' ? 'list' : 'transform'); setEditingItem(null); setAuditingItem(null); }}
-            style={{ padding: '12px 20px', background: activeView === 'transform' ? '#95a5a6' : '#e67e22', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(230, 126, 34, 0.2)' }}
+            className="ui-r-md" style={{ padding: '12px 20px', background: activeView === 'transform' ? '#95a5a6' : '#e67e22', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(230, 126, 34, 0.2)' }}
           >
             <Icon icon={activeView === 'transform' ? 'lucide:x' : 'lucide:flame'} />
             {activeView === 'transform' ? t('inv.btnCancel') : t('inv.btnRoast')}
           </button>
           <button
             onClick={() => { setActiveView(activeView === 'add' ? 'list' : 'add'); setEditingItem(null); setAuditingItem(null); }}
-            style={{ padding: '12px 20px', background: activeView === 'add' ? '#95a5a6' : 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(52, 152, 219, 0.2)' }}
+            className="ui-r-md" style={{ padding: '12px 20px', background: activeView === 'add' ? '#95a5a6' : 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(52, 152, 219, 0.2)' }}
           >
             <Icon icon={activeView === 'add' ? 'lucide:x' : 'lucide:plus'} />
             {activeView === 'add' ? t('inv.btnCancel') : t('inv.btnReceive')}
@@ -124,7 +124,7 @@ function InventoryTab({ inventoryItems, setInventoryItems, showAlert, showConfir
               setAuditingItem(null);
               if (newView === 'deleted') fetchHistoryLogs();
             }}
-            style={{ padding: '12px 20px', background: activeView === 'deleted' ? '#95a5a6' : '#8e44ad', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(142, 68, 173, 0.2)' }}
+            className="ui-r-md" style={{ padding: '12px 20px', background: activeView === 'deleted' ? '#95a5a6' : '#8e44ad', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(142, 68, 173, 0.2)' }}
           >
             <Icon icon={activeView === 'deleted' ? 'lucide:x' : 'lucide:trash-2'} />
             {activeView === 'deleted' ? t('inv.btnCancel') : t('inv.btnDeleted')}
@@ -137,7 +137,7 @@ function InventoryTab({ inventoryItems, setInventoryItems, showAlert, showConfir
               setAuditingItem(null);
               if (newView === 'lots') fetchLots();
             }}
-            style={{ padding: '12px 20px', background: activeView === 'lots' ? '#95a5a6' : '#16a085', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(22, 160, 133, 0.2)' }}
+            className="ui-r-md" style={{ padding: '12px 20px', background: activeView === 'lots' ? '#95a5a6' : '#16a085', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(22, 160, 133, 0.2)' }}
           >
             <Icon icon={activeView === 'lots' ? 'lucide:x' : 'lucide:layers'} />
             {activeView === 'lots' ? t('inv.btnCancel') : t('inv.btnLots')}

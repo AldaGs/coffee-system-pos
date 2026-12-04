@@ -11,14 +11,14 @@ export function SchemaSection({ dbVersion, isUnknown, isUpToDate, schemaBtnRef, 
         the schema version this build of the app expects. Idempotent and
         safe to re-run. Cloud-only — hidden in local ('guest') mode. --- */}
     {!isLocalMode() && (
-    <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
+    <div className="ui-sep-t" style={{ paddingTop: '20px' }}>
       <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
         <Icon icon="lucide:database-zap" style={{ color: 'var(--brand-color)' }} />
         {t('settings.schemaUpdateTitle')}
       </h3>
 
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '12px 14px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '12px' }}>
-        <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+      <div className="ui-border ui-r-md" style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '12px 14px', background: 'var(--bg-main)' }}>
+        <div className="ui-r-md" style={{ width: '36px', height: '36px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <Icon icon={isUpToDate ? 'lucide:check-circle-2' : 'lucide:arrow-up-circle'} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -48,20 +48,19 @@ export function SchemaSection({ dbVersion, isUnknown, isUpToDate, schemaBtnRef, 
           ref={schemaBtnRef}
           onClick={startSchemaUpdate}
           disabled={schemaUpdating || dbVersion === null}
-          style={{
+          className="ui-r-md" style={{
             flexShrink: 0,
             padding: '10px 14px',
             background: 'var(--brand-color)',
             color: 'white',
             border: 'none',
-            borderRadius: '10px',
             cursor: (schemaUpdating || dbVersion === null) ? 'not-allowed' : 'pointer',
             fontWeight: 700,
             fontSize: '0.9rem',
             display: 'flex',
             alignItems: 'center',
             gap: 8,
-            opacity: (schemaUpdating || dbVersion === null) ? 0.6 : 1,
+            opacity: (schemaUpdating || dbVersion === null) ? 0.6 : 1
           }}
         >
           <Icon

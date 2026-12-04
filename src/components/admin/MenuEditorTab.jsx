@@ -176,7 +176,7 @@ function MenuEditorTab({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', minWidth: 0 }}>
           
           {/* CATEGORY SECTION */}
-          <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+          <div className="ui-card">
             <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
               <Icon icon="lucide:folder-plus" style={{ color: 'var(--brand-color)' }} />
               {t('menu.addCategory')}
@@ -187,9 +187,9 @@ function MenuEditorTab({
                 placeholder={t('menu.placeholderCat')} 
                 value={newCategoryName} 
                 onChange={(e) => setNewCategoryName(e.target.value)} 
-                style={{ flex: 1, minWidth: '150px', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} 
+                className="ui-r-md ui-border" style={{ flex: 1, minWidth: '150px', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} 
               />
-              <button onClick={handleAddCategory} style={{ flex: '1', minWidth: '120px', padding: '14px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
+              <button onClick={handleAddCategory} className="ui-r-md" style={{ flex: '1', minWidth: '120px', padding: '14px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
                 <Icon icon="lucide:plus" />
                 {t('menu.btnAdd')}
               </button>
@@ -197,7 +197,7 @@ function MenuEditorTab({
           </div>
 
           {/* ITEM SECTION */}
-          <div ref={editorRef} style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', scrollMarginTop: '16px' }}>
+          <div ref={editorRef} className="ui-card" style={{ scrollMarginTop: '16px' }}>
             <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
               <Icon icon="lucide:plus-square" style={{ color: 'var(--brand-color)' }} />
               {t('menu.addItem')}
@@ -208,7 +208,7 @@ function MenuEditorTab({
                 <select 
                   value={newItemForm.category} 
                   onChange={(e) => setNewItemForm({ ...newItemForm, category: e.target.value })} 
-                  style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                  className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                 >
                   <option value="" disabled>{t('menu.selectCategory') || 'Seleccionar Categoría'}</option>
                   {Object.keys(menuData.categories).map(cat => <option key={cat} value={cat}>{cat}</option>)}
@@ -222,7 +222,7 @@ function MenuEditorTab({
                     type="text" maxLength="2" placeholder="☕" 
                     value={newItemForm.emoji} 
                     onChange={(e) => setNewItemForm({ ...newItemForm, emoji: e.target.value })} 
-                    style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', textAlign: 'center', fontSize: '1.5rem', outline: 'none' }} 
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', textAlign: 'center', fontSize: '1.5rem', outline: 'none' }} 
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -232,7 +232,7 @@ function MenuEditorTab({
                     placeholder={t('menu.placeholderName')} 
                     value={newItemForm.name} 
                     onChange={(e) => setNewItemForm({ ...newItemForm, name: e.target.value })} 
-                    style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} 
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }} 
                   />
                 </div>
               </div>
@@ -243,7 +243,7 @@ function MenuEditorTab({
                   <select 
                     value={newItemForm.priceType || 'fixed'} 
                     onChange={(e) => setNewItemForm({ ...newItemForm, priceType: e.target.value })} 
-                    style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                    className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                   >
                     <option value="fixed">{t('menu.priceFixed') || 'Fixed Price'}</option>
                     <option value="variable">{t('menu.priceVariable') || 'Variable / Open Price'}</option>
@@ -259,7 +259,7 @@ function MenuEditorTab({
                       placeholder={t('menu.placeholderPrice')} 
                       value={newItemForm.price} 
                       onChange={(e) => setNewItemForm({ ...newItemForm, price: e.target.value })} 
-                      style={{ width: '100%', padding: '14px 14px 14px 32px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: '900', fontSize: '1.2rem' }} 
+                      className="ui-r-md ui-border" style={{ width: '100%', padding: '14px 14px 14px 32px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: '900', fontSize: '1.2rem' }} 
                     />
                   </div>
                 </div>
@@ -273,7 +273,7 @@ function MenuEditorTab({
                 <select
                   value={newItemForm.ivaTreatment || 'tasa0'}
                   onChange={(e) => setNewItemForm({ ...newItemForm, ivaTreatment: e.target.value })}
-                  style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                  className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                 >
                   <option value="iva16">{t('menu.ivaRate16') || 'Grava IVA 16% (preparado)'}</option>
                   <option value="tasa0">{t('menu.ivaRate0') || 'Tasa 0% (alimento no preparado)'}</option>
@@ -290,7 +290,7 @@ function MenuEditorTab({
                   <select
                     value={newItemForm.vendorId || ''}
                     onChange={(e) => setNewItemForm({ ...newItemForm, vendorId: e.target.value })}
-                    style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                    className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                   >
                     <option value="">{t('menu.vendorHouse') || 'Casa (sin vendedor)'}</option>
                     {/* Hide deactivated vendors, but keep the one already assigned
@@ -310,7 +310,7 @@ function MenuEditorTab({
                     <select
                       value={newItemForm.vendorSplitType || ''}
                       onChange={(e) => setNewItemForm({ ...newItemForm, vendorSplitType: e.target.value })}
-                      style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', marginTop: '4px' }}
+                      className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', marginTop: '4px' }}
                     >
                       <option value="">{t('menu.vendorSplitDefault')}</option>
                       <option value="percentage">{t('vendors.splitPercentage')}</option>
@@ -326,7 +326,7 @@ function MenuEditorTab({
                         value={newItemForm.vendorUnitCost || ''}
                         onChange={(e) => setNewItemForm({ ...newItemForm, vendorUnitCost: e.target.value })}
                         placeholder="35.00"
-                        style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+                        className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
                       />
                     </div>
                   )}
@@ -336,7 +336,7 @@ function MenuEditorTab({
               {/* PUBLIC MENU VISIBILITY — same flag as the list's globe toggle.
                   Local installs have no public menu, so the switch is cloud-only. */}
               {!isLocalMode() && (
-                <label style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px', padding: '14px 20px', background: 'var(--bg-main)', borderRadius: '16px', border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 'bold', color: 'var(--text-main)' }}>
+                <label className="ui-r-lg ui-border" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px', padding: '14px 20px', background: 'var(--bg-main)', cursor: 'pointer', fontWeight: 'bold', color: 'var(--text-main)' }}>
                   <input
                     type="checkbox" className="switch"
                     checked={!newItemForm.publicHidden}
@@ -349,7 +349,7 @@ function MenuEditorTab({
               )}
 
               {/* INVENTORY TRACKING */}
-              <div style={{ marginTop: '8px', background: 'var(--bg-main)', padding: '20px', borderRadius: '16px', border: '1px solid var(--border)' }}>
+              <div className="ui-r-lg ui-border" style={{ marginTop: '8px', background: 'var(--bg-main)', padding: '20px' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', marginBottom: '12px', color: 'var(--text-main)' }}>
                   <Icon icon="lucide:package-search" style={{ color: 'var(--brand-color)' }} />
                   {t('menu.invStrategy')}
@@ -375,7 +375,7 @@ function MenuEditorTab({
                       setNewItemForm({ ...newItemForm, inventoryMode: mode, linkedRecipeId: '', linkedWarehouseId: '' });
                     }
                   }}
-                  style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                  className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                 >
                   <option value="none">{t('menu.invNone')}</option>
                   <option value="standard">{t('menu.invStandard')}</option>
@@ -390,7 +390,7 @@ function MenuEditorTab({
                     <select
                       value={newItemForm.linkedWarehouseId || ''}
                       onChange={(e) => setNewItemForm({ ...newItemForm, linkedWarehouseId: e.target.value })}
-                      style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                      className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                     >
                       <option value="">{t('menu.selectInvItem')}</option>
                       {[...(inventoryItems || [])].sort((a, b) => a.name.localeCompare(b.name)).map(item => (
@@ -413,7 +413,7 @@ function MenuEditorTab({
                     <select
                       value={newItemForm.linkedRecipeId || ''}
                       onChange={(e) => setNewItemForm({ ...newItemForm, linkedRecipeId: e.target.value })}
-                      style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                      className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                     >
                       <option value="">{t('menu.pickRecipe')}</option>
                       {[...(recipes || [])].sort((a, b) => a.name.localeCompare(b.name)).map(r => (
@@ -429,7 +429,7 @@ function MenuEditorTab({
                 )}
 
                 {newItemForm.inventoryMode === 'recipe' && newItemForm.linkedRecipeId && (
-                  <div className="fade-in" style={{ marginTop: '16px', padding: '14px', background: 'rgba(39, 174, 96, 0.05)', color: '#27ae60', borderRadius: '12px', border: '1px solid rgba(39, 174, 96, 0.2)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div className="fade-in ui-r-md" style={{ marginTop: '16px', padding: '14px', background: 'rgba(39, 174, 96, 0.05)', color: '#27ae60', border: '1px solid rgba(39, 174, 96, 0.2)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Icon icon="lucide:link-2" />
                     <div>
                       <div style={{ fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase' }}>{t('menu.recipeLinked')}</div>
@@ -442,7 +442,7 @@ function MenuEditorTab({
               </div>
 
               <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
-                <button onClick={handleAddDrink} style={{ flex: 1, padding: '16px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '16px', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
+                <button onClick={handleAddDrink} className="ui-r-lg" style={{ flex: 1, padding: '16px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
                   <Icon icon="lucide:save" />
                   {editingItemId ? t('menu.btnUpdateItem') : t('menu.btnSaveItem')}
                 </button>
@@ -464,7 +464,7 @@ function MenuEditorTab({
                         vendorSplitType: ''
                       });
                     }}
-                    style={{ padding: '16px 20px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '16px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    className="ui-border ui-r-lg" style={{ padding: '16px 20px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                   >
                     <Icon icon="lucide:x" />
                     {t('menu.btnCancel')}
@@ -476,7 +476,7 @@ function MenuEditorTab({
         </div>
 
         {/* PREVIEW SECTION */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', height: 'fit-content', minWidth: 0 }}>
+        <div className="ui-card" style={{ height: 'fit-content' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', gap: '12px', flexWrap: 'wrap' }}>
             <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
               <Icon icon="lucide:layout-panel-left" style={{ color: 'var(--brand-color)' }} />
@@ -484,7 +484,7 @@ function MenuEditorTab({
             </h3>
             <button
               onClick={() => openLibrary({ mode: 'manage' })}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--brand-color)', fontWeight: 'bold', cursor: 'pointer', fontSize: '0.85rem' }}
+              className="ui-r-md ui-border" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'var(--bg-main)', color: 'var(--brand-color)', fontWeight: 'bold', cursor: 'pointer', fontSize: '0.85rem' }}
             >
               <Icon icon="lucide:images" />
               {t('menu.assetLibrary') || 'Biblioteca de imágenes'}
@@ -505,8 +505,8 @@ function MenuEditorTab({
                 const isHidden = hiddenSet.has(category);
                 const isPublicHidden = publicHiddenSet.has(category);
                 return (
-              <div key={category} style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '20px', overflow: 'hidden', opacity: (isHidden || isPublicHidden) ? 0.6 : 1 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'rgba(0,0,0,0.02)', borderBottom: '1px solid var(--border)', gap: '8px', flexWrap: 'wrap' }}>
+              <div key={category} className="ui-border ui-r-xl" style={{ background: 'var(--bg-main)', overflow: 'hidden', opacity: (isHidden || isPublicHidden) ? 0.6 : 1 }}>
+                <div className="ui-sep-b" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'rgba(0,0,0,0.02)', gap: '8px', flexWrap: 'wrap' }}>
                   <h4 style={{ color: 'var(--text-main)', margin: 0, fontWeight: '900', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     {category}
                     {isHidden && <HideBadge kind="register" t={t} />}
@@ -516,7 +516,7 @@ function MenuEditorTab({
                     <button
                       onClick={() => handleMoveCategory && handleMoveCategory(category, -1)}
                       disabled={idx === 0}
-                      style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: idx === 0 ? 'not-allowed' : 'pointer', height: '32px', width: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: idx === 0 ? 0.4 : 1 }}
+                      className="ui-r-md" style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: idx === 0 ? 'not-allowed' : 'pointer', height: '32px', width: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: idx === 0 ? 0.4 : 1 }}
                       title={t('menu.titleMoveCategoryUp') || 'Move up'}
                     >
                       <Icon icon="lucide:arrow-up" style={{ fontSize: '1.1rem' }} />
@@ -524,21 +524,21 @@ function MenuEditorTab({
                     <button
                       onClick={() => handleMoveCategory && handleMoveCategory(category, 1)}
                       disabled={idx === ordered.length - 1}
-                      style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: idx === ordered.length - 1 ? 'not-allowed' : 'pointer', height: '32px', width: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: idx === ordered.length - 1 ? 0.4 : 1 }}
+                      className="ui-r-md" style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: idx === ordered.length - 1 ? 'not-allowed' : 'pointer', height: '32px', width: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: idx === ordered.length - 1 ? 0.4 : 1 }}
                       title={t('menu.titleMoveCategoryDown') || 'Move down'}
                     >
                       <Icon icon="lucide:arrow-down" style={{ fontSize: '1.1rem' }} />
                     </button>
                     <button
                       onClick={() => handleToggleCategoryVisibility && handleToggleCategoryVisibility(category)}
-                      style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: 'pointer', height: '32px', width: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      className="ui-r-md" style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: 'pointer', height: '32px', width: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       title={isHidden ? (t('menu.titleShowCategory') || 'Show in register') : (t('menu.titleHideCategory') || 'Hide from register')}
                     >
                       <Icon icon={isHidden ? 'lucide:eye-off' : 'lucide:eye'} style={{ fontSize: '1.1rem' }} />
                     </button>
                     <button
                       onClick={() => handleToggleCategoryPublicVisibility && handleToggleCategoryPublicVisibility(category)}
-                      style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: isPublicHidden ? 'var(--text-muted)' : 'var(--brand-color)', cursor: 'pointer', height: '32px', width: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      className="ui-r-md" style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: isPublicHidden ? 'var(--text-muted)' : 'var(--brand-color)', cursor: 'pointer', height: '32px', width: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       title={isPublicHidden ? (t('menu.titleShowCategoryPublic') || 'Show in public menu') : (t('menu.titleHideCategoryPublic') || 'Hide from public menu')}
                     >
                       <Icon icon={isPublicHidden ? 'lucide:lock' : 'lucide:globe'} style={{ fontSize: '1.1rem' }} />
@@ -566,12 +566,12 @@ function MenuEditorTab({
                           }
                         });
                       }}
-                      style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: 'pointer', height: '32px', width: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      className="ui-r-md" style={{ background: 'rgba(52, 152, 219, 0.05)', border: 'none', color: 'var(--brand-color)', cursor: 'pointer', height: '32px', width: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       title={t('menu.titleRenameCategory')}
                     >
                       <Icon icon="lucide:edit-3" style={{ fontSize: '1.1rem' }} />
                     </button>
-                    <button onClick={() => handleDeleteCategory(category)} style={{ background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', cursor: 'pointer', height: '32px', width: '32px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <button onClick={() => handleDeleteCategory(category)} className="ui-r-md" style={{ background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', cursor: 'pointer', height: '32px', width: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Icon icon="lucide:trash-2" style={{ fontSize: '1.1rem' }} />
                     </button>
                     </>)}
@@ -591,7 +591,7 @@ function MenuEditorTab({
                             if (el) itemRefs.current.set(item.id, el);
                             else itemRefs.current.delete(item.id);
                           }}
-                          style={{ display: 'flex', flexDirection: 'column', padding: '12px 16px', background: 'var(--bg-surface)', borderRadius: '12px', border: '1px solid var(--border)', gap: '10px', opacity: (item.isHidden || item.publicHidden) ? 0.6 : 1, scrollMarginTop: '16px', scrollMarginBottom: '16px' }}
+                          className="ui-r-md ui-border" style={{ display: 'flex', flexDirection: 'column', padding: '12px 16px', background: 'var(--bg-surface)', gap: '10px', opacity: (item.isHidden || item.publicHidden) ? 0.6 : 1, scrollMarginTop: '16px', scrollMarginBottom: '16px' }}
                         >
                           {/* Top row: item image/info + visibility & delete icons */}
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: compact ? 'wrap' : 'nowrap' }}>
@@ -599,7 +599,7 @@ function MenuEditorTab({
                               <div
                                 onClick={() => openPicker(item.id)}
                                 title={item.imageUrl ? 'Cambiar foto' : 'Subir foto'}
-                                style={{ fontSize: '1.5rem', background: 'var(--bg-main)', width: '48px', height: '48px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', overflow: 'hidden', position: 'relative', flexShrink: 0 }}
+                                className="ui-r-md" style={{ fontSize: '1.5rem', background: 'var(--bg-main)', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', overflow: 'hidden', position: 'relative', flexShrink: 0 }}
                               >
                                 {item.imageUrl ? (
                                   <img src={item.imageUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -635,11 +635,11 @@ function MenuEditorTab({
                                 </span>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', flexWrap: 'wrap' }}>
                                   <span style={{ color: '#27ae60', fontWeight: '900', fontSize: '0.85rem' }}>{formatForDisplay(item.basePrice)}</span>
-                                  <span style={{ height: '3px', width: '3px', background: 'var(--border)', borderRadius: '50%', flexShrink: 0 }} />
+                                  <span className="ui-r-round" style={{ height: '3px', width: '3px', background: 'var(--border)', flexShrink: 0 }} />
                                   {item.priceType === 'variable' && (
                                     <>
                                       <span style={{ color: 'var(--brand-color)', fontSize: '0.7rem', fontWeight: 'bold', textTransform: 'uppercase' }}>{t('menu.badgeVariable') || 'Open Price'}</span>
-                                      <span style={{ height: '3px', width: '3px', background: 'var(--border)', borderRadius: '50%', flexShrink: 0 }} />
+                                      <span className="ui-r-round" style={{ height: '3px', width: '3px', background: 'var(--border)', flexShrink: 0 }} />
                                     </>
                                   )}
                                   {item.inventoryMode === 'recipe' ? (
@@ -663,14 +663,14 @@ function MenuEditorTab({
                             <div style={{ display: 'flex', gap: '6px', flexShrink: 0, width: compact ? '100%' : undefined }}>
                               <button
                                 onClick={() => handleToggleDrinkVisibility && handleToggleDrinkVisibility(category, item.id)}
-                                style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', color: item.isHidden ? 'var(--text-muted)' : 'var(--brand-color)', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                className="ui-border ui-r-md" style={{ background: 'var(--bg-main)', color: item.isHidden ? 'var(--text-muted)' : 'var(--brand-color)', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                 title={item.isHidden ? (t('menu.titleShowItem') || 'Show in register') : (t('menu.titleHideItem') || 'Hide from register')}
                               >
                                 <Icon icon={item.isHidden ? 'lucide:eye-off' : 'lucide:eye'} />
                               </button>
                               <button
                                 onClick={() => handleToggleDrinkPublicVisibility && handleToggleDrinkPublicVisibility(category, item.id)}
-                                style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', color: item.publicHidden ? 'var(--text-muted)' : 'var(--brand-color)', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                className="ui-border ui-r-md" style={{ background: 'var(--bg-main)', color: item.publicHidden ? 'var(--text-muted)' : 'var(--brand-color)', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                 title={item.publicHidden ? (t('menu.titleShowItemPublic') || 'Show in public menu') : (t('menu.titleHideItemPublic') || 'Hide from public menu')}
                               >
                                 <Icon icon={item.publicHidden ? 'lucide:lock' : 'lucide:globe'} />
@@ -691,14 +691,14 @@ function MenuEditorTab({
                               {!compact && !isLocalMode() && (
                                 <button
                                   onClick={() => copyOrderLink(item.id)}
-                                  style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', color: 'var(--brand-color)', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                  className="ui-border ui-r-md" style={{ background: 'var(--bg-main)', color: 'var(--brand-color)', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                   title={t('menu.titleCopyOrderLink')}
                                 >
                                   <Icon icon="lucide:link" />
                                 </button>
                               )}
                               {!compact && (
-                              <button onClick={() => handleDeleteDrink(category, item.id, item.name)} style={{ background: 'rgba(231, 76, 60, 0.05)', border: '1px solid rgba(231, 76, 60, 0.2)', color: '#e74c3c', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+                              <button onClick={() => handleDeleteDrink(category, item.id, item.name)} className="ui-r-md" style={{ background: 'rgba(231, 76, 60, 0.05)', border: '1px solid rgba(231, 76, 60, 0.2)', color: '#e74c3c', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
                                 <Icon icon="lucide:trash-2" />
                               </button>
                               )}
@@ -731,13 +731,13 @@ function MenuEditorTab({
                                 returnToItemId.current = item.id;
                                 editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                               }}
-                              style={{ flex: 1, minWidth: 0, background: 'var(--bg-main)', border: '1px solid var(--border)', color: 'var(--brand-color)', borderRadius: '10px', padding: '8px 12px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                              className="ui-border ui-r-md" style={{ flex: 1, minWidth: 0, background: 'var(--bg-main)', color: 'var(--brand-color)', padding: '8px 12px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
                               title={t('menu.titleEditDetails')}
                             >
                               <Icon icon="lucide:edit-3" style={{ flexShrink: 0 }} />
                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t('menu.btnEditDetails')}</span>
                             </button>
-                            <button onClick={() => setEditingDrink({ categoryName: category, drink: item })} style={{ flex: 1, minWidth: 0, background: 'var(--bg-main)', border: '1px solid var(--border)', color: 'var(--brand-color)', borderRadius: '10px', padding: '8px 12px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+                            <button onClick={() => setEditingDrink({ categoryName: category, drink: item })} className="ui-border ui-r-md" style={{ flex: 1, minWidth: 0, background: 'var(--bg-main)', color: 'var(--brand-color)', padding: '8px 12px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
                               <Icon icon="lucide:settings-2" style={{ flexShrink: 0 }} />
                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t('menu.btnEditMods')}</span>
                             </button>
@@ -801,7 +801,7 @@ function HideBadge({ kind, t }) {
     : (t('menu.registerHiddenBadge') || 'register');
   const color = isPublic ? '#8e44ad' : 'var(--text-muted)';
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.62rem', fontWeight: 'bold', color, textTransform: 'uppercase', letterSpacing: '0.03em', background: isPublic ? 'rgba(142,68,173,0.1)' : 'rgba(0,0,0,0.05)', padding: '2px 7px', borderRadius: '999px', whiteSpace: 'nowrap', flexShrink: 0 }}>
+    <span className="ui-r-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.62rem', fontWeight: 'bold', color, textTransform: 'uppercase', letterSpacing: '0.03em', background: isPublic ? 'rgba(142,68,173,0.1)' : 'rgba(0,0,0,0.05)', padding: '2px 7px', whiteSpace: 'nowrap', flexShrink: 0 }}>
       <Icon icon={isPublic ? 'lucide:lock' : 'lucide:eye-off'} style={{ fontSize: '0.75rem' }} />
       {label}
     </span>
@@ -834,19 +834,19 @@ function OverflowMenu({ actions, title }) {
         <button
           title={title}
           aria-label={title}
-          style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', color: 'var(--brand-color)', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+          className="ui-border ui-r-md" style={{ background: 'var(--bg-main)', color: 'var(--brand-color)', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
         >
           <Icon icon="lucide:more-horizontal" />
         </button>
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Content align="end" sideOffset={6} collisionPadding={12}
-          style={{ zIndex: 1000, minWidth: '200px', maxWidth: 'min(320px, var(--radix-dropdown-menu-content-available-width))', boxSizing: 'border-box', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.15)', padding: '6px', display: 'flex', flexDirection: 'column' }}>
+          style={{ zIndex: 1000, minWidth: '200px', maxWidth: 'min(320px, var(--radix-dropdown-menu-content-available-width))', boxSizing: 'border-box', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', boxShadow: '0 10px 30px rgba(0,0,0,0.15)', padding: '6px', display: 'flex', flexDirection: 'column' }}>
           {items.map((a, i) => (
             <Menu.Item
               key={i}
               onSelect={a.onClick}
-              style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', color: a.danger ? '#e74c3c' : 'var(--text-main)', fontSize: '0.9rem', fontWeight: 600 }}
+              style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: 'var(--r-sm)', cursor: 'pointer', color: a.danger ? '#e74c3c' : 'var(--text-main)', fontSize: '0.9rem', fontWeight: 600 }}
             >
               <Icon icon={a.icon} style={{ flexShrink: 0 }} />
               {a.label}

@@ -46,19 +46,19 @@ function PublicPageTraffic({ page }) {
       </div>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger asChild>
-          <button type="button" style={{ padding: '12px 18px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: 12, cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <button type="button" className="ui-r-md" style={{ padding: '12px 18px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
             <Icon icon="lucide:bar-chart-3" />{t('traffic.open')}
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 2200, background: 'rgba(0,0,0,0.65)' }} />
-          <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 2201, background: 'var(--bg-main)', color: 'var(--text-main)', borderRadius: 16, boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 16, borderBottom: '1px solid var(--border)' }}>
+          <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 2201, background: 'var(--bg-main)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
+            <div className="ui-sep-b" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 16 }}>
               <Dialog.Title style={{ margin: 0, fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Icon icon="lucide:mouse-pointer-click" style={{ color: 'var(--brand-color)' }} />{t(`traffic.title_${page}`)}
               </Dialog.Title>
               <Dialog.Close asChild>
-                <button type="button" aria-label={t('traffic.close')} style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 10, padding: 8, cursor: 'pointer', color: 'var(--text-main)', display: 'flex' }}>
+                <button type="button" aria-label={t('traffic.close')} className="ui-border ui-r-md" style={{ background: 'none', padding: 8, cursor: 'pointer', color: 'var(--text-main)', display: 'flex' }}>
                   <Icon icon="lucide:x" />
                 </button>
               </Dialog.Close>
@@ -101,7 +101,7 @@ function TrafficReport({ page }) {
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
       {PERIODS.map((p) => (
         <button key={p} type="button" onClick={() => setPeriod(p)}
-          style={{ padding: '8px 14px', borderRadius: 999, cursor: 'pointer', fontWeight: 700, border: `1px solid ${p === period ? 'var(--brand-color)' : 'var(--border)'}`, background: p === period ? 'var(--brand-color)' : 'var(--bg-surface)', color: p === period ? 'white' : 'var(--text-main)' }}>
+          className="ui-r-pill" style={{ padding: '8px 14px', cursor: 'pointer', fontWeight: 700, border: `1px solid ${p === period ? 'var(--brand-color)' : 'var(--border)'}`, background: p === period ? 'var(--brand-color)' : 'var(--bg-surface)', color: p === period ? 'white' : 'var(--text-main)' }}>
           {t(`traffic.period_${p}`)}
         </button>
       ))}
@@ -162,8 +162,8 @@ function TrafficReport({ page }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-main)', fontSize: '0.9rem' }}>
                   <span>{t(key)}</span><span><b>{value ?? 0}</b> <span style={muted}>· {pct(value, funnel.visits)}</span></span>
                 </div>
-                <div style={{ height: 8, borderRadius: 4, background: 'var(--border)', marginTop: 4 }}>
-                  <div style={{ height: '100%', borderRadius: 4, background: 'var(--brand-color)', width: `${Math.min(100, ((Number(value) || 0) / top) * 100)}%` }} />
+                <div className="ui-r-xxs" style={{ height: 8, background: 'var(--border)', marginTop: 4 }}>
+                  <div className="ui-r-xxs" style={{ height: '100%', background: 'var(--brand-color)', width: `${Math.min(100, ((Number(value) || 0) / top) * 100)}%` }} />
                 </div>
               </div>
             ))}
@@ -205,7 +205,7 @@ function TrafficReport({ page }) {
                 </thead>
                 <tbody>
                   {shownItems.slice(0, 25).map((it) => (
-                    <tr key={it.id} style={{ borderTop: '1px solid var(--border)' }}>
+                    <tr key={it.id} className="ui-sep-t">
                       <td style={{ ...td, textAlign: 'left' }}>{it.name}</td>
                       {isOrder && <td style={td}>{it.opens}</td>}
                       {isOrder && <td style={td}>{it.adds}</td>}

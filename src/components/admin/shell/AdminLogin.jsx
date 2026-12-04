@@ -1,16 +1,16 @@
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../../hooks/useTranslation';
 
-const fieldStyle = { padding: '16px', borderRadius: '16px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', outline: 'none' };
+const fieldStyle = { padding: '16px', borderRadius: 'var(--r-lg)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', outline: 'none' };
 const labelStyle = { fontWeight: 'bold', fontSize: '0.9rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' };
 
 export default function AdminLogin({ loginForm, setLoginForm, onSubmit, onBack }) {
   const { t } = useTranslation();
   return (
     <div style={{ display: 'flex', height: '100dvh', width: '100vw', backgroundColor: 'var(--bg-main)', justifyContent: 'center', alignItems: 'center', fontFamily: 'system-ui', overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
-      <div className="fade-in" style={{ background: 'var(--bg-surface)', padding: '48px', borderRadius: '32px', width: '100%', maxWidth: '450px', boxShadow: '0 20px 60px rgba(0,0,0,0.1)', border: '1px solid var(--border)' }}>
+      <div className="fade-in ui-r-2xl ui-border" style={{ background: 'var(--bg-surface)', padding: '48px', width: '100%', maxWidth: '450px', boxShadow: '0 20px 60px rgba(0,0,0,0.1)' }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div style={{ width: '80px', height: '80px', background: 'var(--brand-color)', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px auto', boxShadow: '0 10px 20px rgba(52, 152, 219, 0.3)' }}>
+          <div className="ui-r-xl" style={{ width: '80px', height: '80px', background: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px auto', boxShadow: '0 10px 20px rgba(52, 152, 219, 0.3)' }}>
             <Icon icon="lucide:shield-lock" style={{ fontSize: '2.5rem', color: 'white' }} />
           </div>
           <h2 style={{ margin: 0, color: 'var(--text-main)', fontSize: '2rem', fontWeight: '900' }}>{t('admin.loginTitle')}</h2>
@@ -26,7 +26,7 @@ export default function AdminLogin({ loginForm, setLoginForm, onSubmit, onBack }
             <label style={labelStyle}><Icon icon="lucide:key-round" />{t('admin.password')}</label>
             <input type="password" value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })} style={fieldStyle} required />
           </div>
-          <button type="submit" style={{ padding: '18px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '18px', cursor: 'pointer', fontWeight: '900', fontSize: '1.2rem', marginTop: '8px', boxShadow: '0 10px 25px rgba(52, 152, 219, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+          <button type="submit" className="ui-r-xl" style={{ padding: '18px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.2rem', marginTop: '8px', boxShadow: '0 10px 25px rgba(52, 152, 219, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
             <Icon icon="lucide:log-in" />
             {t('admin.accessBtn')}
           </button>

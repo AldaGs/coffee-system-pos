@@ -39,8 +39,8 @@ function defaultRange() {
   return { from: iso(first), to: iso(now) };
 }
 
-const card = { background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '20px', padding: '24px', marginBottom: '24px' };
-const inputStyle = { padding: '12px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' };
+const card = { background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)', padding: '24px', marginBottom: '24px' };
+const inputStyle = { padding: '12px', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' };
 const th = { textAlign: 'right', padding: '10px 12px', fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' };
 const td = { textAlign: 'right', padding: '12px', fontWeight: 'bold', color: 'var(--text-main)' };
 
@@ -320,11 +320,11 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
             {t('vendors.active')}
           </label>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button disabled={busy} onClick={saveVendor} style={{ padding: '12px 18px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <button disabled={busy} onClick={saveVendor} className="ui-r-md" style={{ padding: '12px 18px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Icon icon="lucide:save" />{editingId ? t('vendors.save') : t('vendors.addVendor')}
             </button>
             {editingId && (
-              <button disabled={busy} onClick={resetForm} style={{ padding: '12px 16px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold' }}>
+              <button disabled={busy} onClick={resetForm} className="ui-border ui-r-md" style={{ padding: '12px 16px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}>
                 {t('vendors.cancel')}
               </button>
             )}
@@ -349,7 +349,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {vendors.map((v) => (
-              <div key={v.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--bg-main)', borderRadius: '12px', border: '1px solid var(--border)' }}>
+              <div key={v.id} className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--bg-main)' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>
                     {v.name}{v.isActive === false ? ' · ✕' : ''}
@@ -361,10 +361,10 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                       : `${splitLabel(v.splitType, v.commissionPercent, t)} · ${v.commissionPercent}%`}
                   </div>
                 </div>
-                <button onClick={() => startEdit(v)} title={t('vendors.edit')} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', color: 'var(--brand-color)', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer' }}>
+                <button onClick={() => startEdit(v)} title={t('vendors.edit')} className="ui-border ui-r-md" style={{ background: 'var(--bg-surface)', color: 'var(--brand-color)', padding: '8px 10px', cursor: 'pointer' }}>
                   <Icon icon="lucide:edit-3" />
                 </button>
-                <button onClick={() => removeVendor(v)} title={t('vendors.delete')} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', color: '#e74c3c', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer' }}>
+                <button onClick={() => removeVendor(v)} title={t('vendors.delete')} className="ui-border ui-r-md" style={{ background: 'var(--bg-surface)', color: '#e74c3c', padding: '8px 10px', cursor: 'pointer' }}>
                   <Icon icon="lucide:trash-2" />
                 </button>
               </div>
@@ -389,14 +389,14 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
               {t('vendors.to')}
               <input style={inputStyle} type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} />
             </label>
-            <button onClick={exportCSV} style={{ padding: '12px 16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <button onClick={exportCSV} className="ui-r-md" style={{ padding: '12px 16px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Icon icon="lucide:download" />{t('vendors.exportCSV')}
             </button>
           </div>
         </div>
 
         {itemVendorMap.size > 0 && (
-          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '16px', padding: '12px 14px', background: 'var(--bg-main)', borderRadius: '12px', border: '1px solid var(--border)', cursor: 'pointer' }}>
+          <label className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '16px', padding: '12px 14px', background: 'var(--bg-main)', cursor: 'pointer' }}>
             <input type="checkbox" className="switch" checked={useMenuFallback} onChange={(e) => setUseMenuFallback(e.target.checked)} style={{ marginTop: '2px' }} />
             <span>
               <span style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>{t('vendors.menuFallback')}</span>
@@ -411,7 +411,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                <tr className="ui-sep-b">
                   <th style={{ ...th, textAlign: 'left' }}>{t('vendors.colVendor')}</th>
                   <th style={th}>{t('vendors.colUnits')}</th>
                   <th style={th}>{t('vendors.colGross')}</th>
@@ -427,7 +427,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
               <tbody>
                 {rows.map((r) => (
                   <Fragment key={r.key}>
-                    <tr style={{ borderBottom: '1px solid var(--border)', cursor: 'pointer' }} onClick={() => setExpanded(expanded === r.key ? null : r.key)}>
+                    <tr className="ui-sep-b" style={{ cursor: 'pointer' }} onClick={() => setExpanded(expanded === r.key ? null : r.key)}>
                       <td style={{ ...td, textAlign: 'left' }}>
                         <Icon icon={expanded === r.key ? 'lucide:chevron-down' : 'lucide:chevron-right'} style={{ verticalAlign: 'middle', marginRight: '6px', color: 'var(--text-muted)' }} />
                         {r.vendorName}{r.isHouse ? ` · ${t('vendors.house')}` : ` · ${r.splitType === 'percentage' ? `${r.commissionPercent}%` : splitLabel(r.splitType, r.commissionPercent, t)}`}
@@ -447,10 +447,10 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                             <td style={{ ...td, color: paid ? 'var(--text-main)' : 'var(--text-muted)' }}>{paid ? formatForDisplay(paid) : '—'}</td>
                             <td style={{ ...td, color: balance > 0 ? '#e67e22' : (balance < 0 ? '#e74c3c' : '#27ae60') }}>{formatForDisplay(balance)}</td>
                             <td style={{ ...td, whiteSpace: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
-                              <button onClick={() => setShareRow(r)} disabled={sharing} title={t('vendors.shareStatement')} style={{ background: 'var(--bg-main)', color: 'var(--brand-color)', border: '1px solid var(--border)', borderRadius: '10px', padding: '6px 10px', cursor: 'pointer', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '4px', marginRight: '6px' }}>
+                              <button onClick={() => setShareRow(r)} disabled={sharing} title={t('vendors.shareStatement')} className="ui-border ui-r-md" style={{ background: 'var(--bg-main)', color: 'var(--brand-color)', padding: '6px 10px', cursor: 'pointer', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '4px', marginRight: '6px' }}>
                                 <Icon icon="lucide:share-2" />
                               </button>
-                              <button onClick={() => openPay(r)} title={t('vendors.recordPayment')} style={{ background: '#27ae60', color: 'white', border: 'none', borderRadius: '10px', padding: '6px 10px', cursor: 'pointer', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                              <button onClick={() => openPay(r)} title={t('vendors.recordPayment')} className="ui-r-md" style={{ background: '#27ae60', color: 'white', border: 'none', padding: '6px 10px', cursor: 'pointer', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                                 <Icon icon="lucide:hand-coins" />
                               </button>
                             </td>
@@ -470,7 +470,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                 ))}
               </tbody>
               <tfoot>
-                <tr style={{ borderTop: '2px solid var(--border)' }}>
+                <tr style={{ borderTop: '1px solid var(--border)' }}>
                   <td style={{ ...td, textAlign: 'left' }}>{t('vendors.totals')}</td>
                   <td style={td}>{totals.units}</td>
                   <td style={td}>{formatForDisplay(totals.grossCents)}</td>
@@ -515,7 +515,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
               {tiles.map((tile) => (
-                <div key={tile.label} style={{ background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '14px', padding: '14px 16px' }}>
+                <div key={tile.label} className="ui-border ui-r-lg" style={{ background: 'var(--bg-main)', padding: '14px 16px' }}>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.03em' }}>{tile.label}{' '}<InfoTip text={tile.hint} section="vendors" /></div>
                   <div style={{ fontSize: tile.strong ? '1.35rem' : '1.15rem', fontWeight: '800', color: tile.color, marginTop: '4px' }}>{formatForDisplay(tile.value)}</div>
                 </div>
@@ -536,7 +536,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {payouts.map((p) => (
-              <div key={p.local_id || p.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--bg-main)', borderRadius: '12px', border: '1px solid var(--border)' }}>
+              <div key={p.local_id || p.id} className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--bg-main)' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 'bold', color: 'var(--text-main)' }}>
                     {p.vendor_name} · <span style={{ color: p.amount < 0 ? '#e74c3c' : 'var(--brand-color)' }}>{formatForDisplay(Math.round(Number(p.amount) || 0))}</span>
@@ -548,7 +548,7 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                   </div>
                 </div>
                 {p.amount >= 0 && (
-                  <button onClick={() => undoPayout(p)} title={t('vendors.reverse')} style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', color: '#e74c3c', borderRadius: '10px', padding: '8px 10px', cursor: 'pointer' }}>
+                  <button onClick={() => undoPayout(p)} title={t('vendors.reverse')} className="ui-border ui-r-md" style={{ background: 'var(--bg-surface)', color: '#e74c3c', padding: '8px 10px', cursor: 'pointer' }}>
                     <Icon icon="lucide:undo-2" />
                   </button>
                 )}
@@ -566,26 +566,26 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginTop: 0 }}>{shareRow.vendorName} · {range.from || ''} → {range.to || ''}</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px' }}>
               <div style={{ display: 'flex', gap: '8px' }}>
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf')} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '14px', cursor: 'pointer', textAlign: 'left' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf')} className="ui-r-lg" style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
                 <Icon icon="lucide:file-text" width="24" />
                 <span>
                   <span style={{ display: 'block', fontWeight: 800, fontSize: '1rem' }}>{t('vendors.sharePdf')}</span>
                   <span style={{ display: 'block', fontSize: '0.78rem', opacity: 0.85 }}>{t('vendors.sharePdfHint')}</span>
                 </span>
               </button>
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf', true)} title={t('vendors.download')} aria-label={t('vendors.download')} style={{ padding: '0 16px', background: 'var(--bg-main)', color: 'var(--brand-color)', border: '1px solid var(--border)', borderRadius: '14px', cursor: 'pointer' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'pdf', true)} title={t('vendors.download')} aria-label={t('vendors.download')} className="ui-border ui-r-lg" style={{ padding: '0 16px', background: 'var(--bg-main)', color: 'var(--brand-color)', cursor: 'pointer' }}>
                   <Icon icon="lucide:download" width="22" />
                 </button>
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png')} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '14px', cursor: 'pointer', textAlign: 'left' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png')} className="ui-border ui-r-lg" style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', textAlign: 'left' }}>
                 <Icon icon="lucide:image" width="24" style={{ color: 'var(--brand-color)' }} />
                 <span>
                   <span style={{ display: 'block', fontWeight: 800, fontSize: '1rem' }}>{t('vendors.sharePng')}</span>
                   <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('vendors.sharePngHint')}</span>
                 </span>
               </button>
-              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png', true)} title={t('vendors.download')} aria-label={t('vendors.download')} style={{ padding: '0 16px', background: 'var(--bg-main)', color: 'var(--brand-color)', border: '1px solid var(--border)', borderRadius: '14px', cursor: 'pointer' }}>
+              <button disabled={sharing} onClick={() => shareStatement(shareRow, 'png', true)} title={t('vendors.download')} aria-label={t('vendors.download')} className="ui-border ui-r-lg" style={{ padding: '0 16px', background: 'var(--bg-main)', color: 'var(--brand-color)', cursor: 'pointer' }}>
                   <Icon icon="lucide:download" width="22" />
                 </button>
               </div>
@@ -646,10 +646,10 @@ function VendorsTab({ vendors = [], sales = [], menuData = null, payouts = [], t
                 </span>
               </label>
               <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', marginTop: '4px' }}>
-                <button disabled={busy} onClick={() => setPayFor(null)} style={{ padding: '12px 16px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold' }}>
+                <button disabled={busy} onClick={() => setPayFor(null)} className="ui-border ui-r-md" style={{ padding: '12px 16px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}>
                   {t('vendors.payCancel')}
                 </button>
-                <button disabled={busy} onClick={submitPay} style={{ padding: '12px 18px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <button disabled={busy} onClick={submitPay} className="ui-r-md" style={{ padding: '12px 18px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Icon icon="lucide:hand-coins" />{t('vendors.payConfirm')}
                 </button>
               </div>

@@ -79,30 +79,30 @@ function TipsTab({ activeCashierName = null }) {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '32px' }}>
-        <div style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: '20px', border: '1px solid var(--border)', borderTop: '4px solid #16a085' }}>
+        <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px', borderTop: '2px solid #16a085' }}>
           <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1 }}>{t('tips.balance')}</div>
           <div style={{ fontSize: '2.2rem', fontWeight: 900, color: balance.balance < 0 ? '#e74c3c' : '#16a085', marginTop: 6 }}>{formatForDisplay(balance.balance)}</div>
         </div>
-        <div style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: '20px', border: '1px solid var(--border)' }}>
+        <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px' }}>
           <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1 }}>{t('tips.accrued')}</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', marginTop: 6 }}>{formatForDisplay(balance.accrued)}</div>
         </div>
-        <div style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: '20px', border: '1px solid var(--border)' }}>
+        <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px' }}>
           <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1 }}>{t('tips.paidOut')}</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', marginTop: 6 }}>{formatForDisplay(balance.paid)}</div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: '20px', border: '1px solid var(--border)', marginBottom: '32px' }}>
+      <form onSubmit={handleSubmit} className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px', marginBottom: '32px' }}>
         <h3 style={{ marginTop: 0, color: 'var(--text-main)' }}>{t('tips.recordPayout')}</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>{t('tips.amount')}</span>
-            <input type="number" step="0.01" min="0" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} style={{ padding: '12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }} />
+            <input type="number" step="0.01" min="0" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="ui-r-md ui-border" style={{ padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)' }} />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>{t('tips.method')}</span>
-            <select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })} style={{ padding: '12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
+            <select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })} className="ui-r-md ui-border" style={{ padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)' }}>
               <option value="cash">{t('tips.methodCash')}</option>
               <option value="payroll">{t('tips.methodPayroll')}</option>
               <option value="transfer">{t('tips.methodTransfer')}</option>
@@ -111,30 +111,30 @@ function TipsTab({ activeCashierName = null }) {
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>{t('tips.recipient')}</span>
-            <input type="text" value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} placeholder={t('tips.recipientPlaceholder')} style={{ padding: '12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }} />
+            <input type="text" value={form.recipient} onChange={(e) => setForm({ ...form, recipient: e.target.value })} placeholder={t('tips.recipientPlaceholder')} className="ui-r-md ui-border" style={{ padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)' }} />
           </label>
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>{t('tips.note')}</span>
-            <input type="text" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} style={{ padding: '12px', borderRadius: 10, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }} />
+            <input type="text" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className="ui-r-md ui-border" style={{ padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)' }} />
           </label>
         </div>
         <div style={{ marginTop: 16, display: 'flex', justifyContent: 'flex-end' }}>
-          <button type="submit" disabled={saving} style={{ padding: '12px 24px', borderRadius: 12, background: 'var(--brand-color)', color: 'white', border: 'none', fontWeight: 800, cursor: saving ? 'wait' : 'pointer' }}>
+          <button type="submit" disabled={saving} className="ui-r-md" style={{ padding: '12px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', fontWeight: 800, cursor: saving ? 'wait' : 'pointer' }}>
             {saving ? t('common.saving') : t('tips.btnRecord')}
           </button>
         </div>
       </form>
 
-      <div style={{ background: 'var(--bg-surface)', padding: '24px', borderRadius: '20px', border: '1px solid var(--border)' }}>
+      <div className="ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '24px' }}>
         <h3 style={{ marginTop: 0, color: 'var(--text-main)' }}>{t('tips.ledger')}</h3>
         {events.length === 0 ? (
           <p style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('tips.noEvents')}</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {events.slice(0, 200).map((ev) => (
-              <div key={ev.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px', background: 'var(--bg-main)', borderRadius: 12, border: '1px solid var(--border)' }}>
+              <div key={ev.id} className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px', background: 'var(--bg-main)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: eventColor(ev.event_type) }} />
+                  <span className="ui-r-round" style={{ width: 8, height: 8, background: eventColor(ev.event_type) }} />
                   <div>
                     <div style={{ fontWeight: 800, color: 'var(--text-main)' }}>{eventLabel(ev.event_type)}</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

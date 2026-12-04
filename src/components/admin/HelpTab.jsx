@@ -19,11 +19,17 @@ function Badge({ kind, label }) {
   const s = BADGE_STYLES[kind] || BADGE_STYLES.advanced;
   return (
     <span
-      style={{
-        display: 'inline-flex', alignItems: 'center', gap: '4px',
-        fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase',
-        letterSpacing: '0.04em', padding: '2px 8px', borderRadius: '999px',
-        background: s.bg, color: s.color,
+      className="ui-r-pill" style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '4px',
+        fontSize: '0.68rem',
+        fontWeight: 700,
+        textTransform: 'uppercase',
+        letterSpacing: '0.04em',
+        padding: '2px 8px',
+        background: s.bg,
+        color: s.color
       }}
     >
       <Icon icon={s.icon} style={{ fontSize: '0.75rem' }} />
@@ -36,10 +42,10 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
   return (
     <div
       id={`help-${section.id}`}
-      style={{
+      className="ui-border ui-r-md" style={{
         scrollMarginTop: '16px',
-        border: '1px solid var(--border)', borderRadius: '12px',
-        background: 'var(--bg-surface)', overflow: 'hidden',
+        background: 'var(--bg-surface)',
+        overflow: 'hidden'
       }}
     >
       <button
@@ -73,7 +79,7 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
               </div>
               <dl style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {section.fields.map((f, i) => (
-                  <div key={i} style={{ borderLeft: '3px solid var(--brand-color)', paddingLeft: '12px' }}>
+                  <div key={i} style={{ borderLeft: '1.5px solid var(--brand-color)', paddingLeft: '12px' }}>
                     <dt style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.95rem' }}>{f.name}</dt>
                     <dd style={{ margin: '2px 0 0', color: 'var(--text-muted)', lineHeight: 1.5, fontSize: '0.9rem' }}>{f.desc}</dd>
                   </div>
@@ -160,10 +166,13 @@ function HelpTab({ initialSection = null }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('help.searchPlaceholder')}
-          style={{
-            width: '100%', padding: '12px 14px 12px 42px', borderRadius: '10px',
-            border: '1px solid var(--border)', background: 'var(--bg-surface)',
-            color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box',
+          className="ui-r-md ui-border" style={{
+            width: '100%',
+            padding: '12px 14px 12px 42px',
+            background: 'var(--bg-surface)',
+            color: 'var(--text-main)',
+            fontSize: '1rem',
+            boxSizing: 'border-box'
           }}
         />
       </div>

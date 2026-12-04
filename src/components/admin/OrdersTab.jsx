@@ -107,7 +107,7 @@ function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeF
           </div>
         )}
         {dexieSales.length === 0 && (
-          <div style={{ padding: '80px 20px', textAlign: 'center', background: 'var(--bg-surface)', borderRadius: '24px', border: '2px dashed var(--border)' }}>
+          <div className="ui-r-xl" style={{ padding: '80px 20px', textAlign: 'center', background: 'var(--bg-surface)', border: '1px dashed var(--border)' }}>
             <Icon icon="lucide:receipt" style={{ fontSize: '4rem', color: 'var(--text-muted)', opacity: 0.2, marginBottom: '20px' }} />
             <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '1.2rem', fontWeight: 'bold' }}>
               {t('orders.noHistory')}

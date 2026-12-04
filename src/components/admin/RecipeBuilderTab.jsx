@@ -102,7 +102,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
         </div>
         <button
           onClick={handleCreateDraftRecipe}
-          style={{ padding: '12px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
+          className="ui-r-md" style={{ padding: '12px 24px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 12px rgba(52, 152, 219, 0.2)' }}>
           <Icon icon="lucide:plus" />
           {t('recipe.btnNew')}
         </button>
@@ -111,8 +111,8 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
       <div className="admin-grid-responsive" style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
 
         {/* LEFT: SAVED RECIPES LIST */}
-        <div style={{ flex: '1 1 320px', background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '75vh', overflowY: 'auto', border: '1px solid var(--border)' }}>
-          <h3 style={{ marginTop: 0, borderBottom: '1px solid var(--border)', paddingBottom: '16px', color: 'var(--text-main)', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="ui-card" style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '75vh', overflowY: 'auto' }}>
+          <h3 className="ui-sep-b" style={{ marginTop: 0, paddingBottom: '16px', color: 'var(--text-main)', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Icon icon="lucide:book-open" style={{ color: 'var(--brand-color)' }} />
             {t('recipe.savedTitle')}
           </h3>
@@ -126,7 +126,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
 
           {activeRecipe && activeRecipe.isDraft && (
             <button
-              style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '16px', cursor: 'pointer', textAlign: 'left', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}
+              className="ui-r-lg" style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', textAlign: 'left', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}
             >
               <Icon icon="lucide:pencil-line" />
               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeRecipe.name || t('recipe.draft')}</span>
@@ -137,10 +137,10 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
             <button
               key={recipe.id}
               onClick={() => setActiveRecipe(recipe)}
-              style={{ padding: '16px', background: activeRecipe?.id === recipe.id ? 'var(--brand-color)' : 'var(--bg-main)', color: activeRecipe?.id === recipe.id ? 'white' : 'var(--text-main)', border: `1px solid ${activeRecipe?.id === recipe.id ? 'var(--brand-color)' : 'var(--border)'}`, borderRadius: '16px', cursor: 'pointer', textAlign: 'left', fontWeight: 'bold', transition: 'all 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}
+              className="ui-r-lg" style={{ padding: '16px', background: activeRecipe?.id === recipe.id ? 'var(--brand-color)' : 'var(--bg-main)', color: activeRecipe?.id === recipe.id ? 'white' : 'var(--text-main)', border: `1px solid ${activeRecipe?.id === recipe.id ? 'var(--brand-color)' : 'var(--border)'}`, cursor: 'pointer', textAlign: 'left', fontWeight: 'bold', transition: 'all 0.2s', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}
             >
               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{recipe.name}</span>
-              <span style={{ fontSize: '0.85rem', opacity: 0.9, background: activeRecipe?.id === recipe.id ? 'rgba(255,255,255,0.2)' : 'var(--bg-surface)', padding: '4px 10px', borderRadius: '10px' }}>
+              <span className="ui-r-md" style={{ fontSize: '0.85rem', opacity: 0.9, background: activeRecipe?.id === recipe.id ? 'rgba(255,255,255,0.2)' : 'var(--bg-surface)', padding: '4px 10px' }}>
                 {formatForDisplay(toCents(calculateLiveCost(recipe.ingredients)))}
               </span>
             </button>
@@ -152,7 +152,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
           <div style={{ flex: '3 1 500px', minWidth: '300px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
 
             {/* TOP HEADER SETTINGS */}
-            <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', gap: '24px', border: '1px solid var(--border)' }}>
+            <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={{ fontWeight: 'bold', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -164,7 +164,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     placeholder={t('recipe.placeholderName')}
                     value={activeRecipe.name}
                     onChange={(e) => setActiveRecipe({ ...activeRecipe, name: e.target.value })}
-                    style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', fontSize: '1.2rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+                    className="ui-border ui-r-md" style={{ padding: '14px', fontSize: '1.2rem', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
                   />
                 </div>
 
@@ -174,13 +174,13 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     {t('recipe.linkStatus')}
                   </label>
                   {linkedMenuItemName ? (
-                    <div style={{ padding: '14px', background: 'rgba(52, 152, 219, 0.05)', color: '#2980b9', borderRadius: '12px', border: '1px solid rgba(52, 152, 219, 0.2)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div className="ui-r-md" style={{ padding: '14px', background: 'rgba(52, 152, 219, 0.05)', color: '#2980b9', border: '1px solid rgba(52, 152, 219, 0.2)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <Icon icon="lucide:check-circle-2" />
                       {t('recipe.linkedTo')} {linkedMenuItemName}
                     </div>
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <div style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--brand-color)', fontWeight: 'bold', borderRadius: '12px', border: '1px dashed var(--brand-color)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div className="ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--brand-color)', fontWeight: 'bold', border: '1px dashed var(--brand-color)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <Icon icon="lucide:sparkles" />
                         {t('recipe.notLinked')}
                       </div>
@@ -188,12 +188,11 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                         onClick={openPublishModal}
                         disabled={activeRecipe.isDraft}
                         title={activeRecipe.isDraft ? t('recipe.publishDisabledTooltip') : t('recipe.publishEnabledTooltip')}
-                        style={{
+                        className="ui-r-md" style={{
                           padding: '12px 16px',
                           background: activeRecipe.isDraft ? 'var(--bg-main)' : 'var(--brand-color)',
                           color: activeRecipe.isDraft ? 'var(--text-muted)' : 'white',
                           border: 'none',
-                          borderRadius: '12px',
                           cursor: activeRecipe.isDraft ? 'not-allowed' : 'pointer',
                           fontWeight: 'bold',
                           display: 'flex',
@@ -216,13 +215,13 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
             </div>
 
             {/* INGREDIENTS LIST */}
-            <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', borderBottom: '1px solid var(--border)', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+            <div className="ui-card">
+              <div className="ui-sep-b" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', paddingBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
                 <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Icon icon="lucide:list-ordered" style={{ color: 'var(--brand-color)' }} />
                   {t('recipe.cogsTitle')}
                 </h3>
-                <button onClick={handleAddIngredient} style={{ padding: '10px 20px', background: 'rgba(52, 152, 219, 0.1)', color: '#3498db', border: '1px solid #3498db', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <button onClick={handleAddIngredient} className="ui-r-md" style={{ padding: '10px 20px', background: 'rgba(52, 152, 219, 0.1)', color: '#3498db', border: '1px solid #3498db', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Icon icon="lucide:plus-circle" />
                   {t('recipe.btnAddRow')}
                 </button>
@@ -241,12 +240,12 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                   const matchedWarehouseItem = !isManual ? inventoryItems?.find(inv => inv.name === ing.name) : null;
 
                   return (
-                    <div key={ing.id} className="recipe-ingredient-row" style={{ background: isManual ? 'rgba(155, 89, 182, 0.05)' : 'var(--bg-main)', padding: '12px', borderRadius: '16px', border: `1px solid ${isManual ? 'rgba(155, 89, 182, 0.2)' : 'var(--border)'}` }}>
+                    <div key={ing.id} className="recipe-ingredient-row ui-r-lg" style={{ background: isManual ? 'rgba(155, 89, 182, 0.05)' : 'var(--bg-main)', padding: '12px', border: `1px solid ${isManual ? 'rgba(155, 89, 182, 0.2)' : 'var(--border)'}` }}>
                       <div className="rc-name" style={{ display: 'flex', gap: '8px', alignItems: 'center', minWidth: 0 }}>
                         <button
                           onClick={() => handleUpdateIngredient(ing.id, 'isManual', !isManual)}
                           title={isManual ? t('recipe.titleLiveInventory') : t('recipe.titleManualCost')}
-                          style={{ padding: '10px', background: isManual ? '#9b59b6' : 'var(--bg-surface)', color: isManual ? 'white' : 'var(--text-muted)', border: isManual ? 'none' : '1px solid var(--border)', borderRadius: '10px', cursor: 'pointer', display: 'flex' }}
+                          className="ui-r-md" style={{ padding: '10px', background: isManual ? '#9b59b6' : 'var(--bg-surface)', color: isManual ? 'white' : 'var(--text-muted)', border: isManual ? 'none' : '1px solid var(--border)', cursor: 'pointer', display: 'flex' }}
                         >
                           <Icon icon={isManual ? 'lucide:database-backup' : 'lucide:database'} />
                         </button>
@@ -257,13 +256,13 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                             placeholder={t('recipe.placeholderTheoretical')}
                             value={ing.name || ''}
                             onChange={(e) => handleUpdateIngredient(ing.id, 'name', e.target.value)}
-                            style={{ flex: 1, padding: '12px', borderRadius: '10px', border: '1px solid #9b59b6', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }}
+                            className="ui-r-md" style={{ flex: 1, padding: '12px', border: '1px solid #9b59b6', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none' }}
                           />
                         ) : (
                           <select
                             value={ing.name}
                             onChange={(e) => handleUpdateIngredient(ing.id, 'name', e.target.value)}
-                            style={{ flex: 1, padding: '12px', borderRadius: '10px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+                            className="ui-r-md ui-border" style={{ flex: 1, padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
                           >
                             <option value="">{t('recipe.selectWarehouse')}</option>
                             {sortedInventory.map(invItem => (
@@ -273,7 +272,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                         )}
                       </div>
 
-                      <div className="rc-qty" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-surface)', border: `1px solid ${isManual ? '#9b59b6' : 'var(--border)'}`, borderRadius: '10px', overflow: 'hidden', minWidth: 0 }}>
+                      <div className="rc-qty ui-r-md" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-surface)', border: `1px solid ${isManual ? '#9b59b6' : 'var(--border)'}`, overflow: 'hidden', minWidth: 0 }}>
                         <input
                           type="number"
                           placeholder={t('recipe.qty')}
@@ -297,7 +296,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                       </div>
 
                       {isManual ? (
-                        <div className="rc-cost" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-surface)', border: '1px solid #9b59b6', borderRadius: '10px', paddingLeft: '10px', minWidth: 0 }}>
+                        <div className="rc-cost ui-r-md" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-surface)', border: '1px solid #9b59b6', paddingLeft: '10px', minWidth: 0 }}>
                           <span style={{ color: '#9b59b6', fontSize: '0.8rem', fontWeight: 'bold' }}>$</span>
                           <input
                             type="number"
@@ -309,20 +308,20 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                           />
                         </div>
                       ) : (
-                        <div className="rc-cost" style={{ padding: '12px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', background: 'rgba(0,0,0,0.02)', borderRadius: '10px' }}>
+                        <div className="rc-cost ui-r-md" style={{ padding: '12px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', background: 'rgba(0,0,0,0.02)' }}>
                           ${fromMillicents(matchedWarehouseItem?.unit_cost || 0)}
                         </div>
                       )}
 
                       <div className="rc-total" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                        <div style={{ flex: 1, padding: '12px', borderRadius: '10px', background: 'var(--bg-main)', color: 'var(--text-main)', textAlign: 'right', fontWeight: '900', border: '1px solid var(--border)' }}>
+                        <div className="ui-r-md ui-border" style={{ flex: 1, padding: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', textAlign: 'right', fontWeight: '900' }}>
                           {isManual
                             ? formatForDisplay(toCents(parseFloat(ing.qty || 0) * parseFloat(ing.manualCostPerUnit || 0)))
                             : formatMillicentsForDisplay(matchedWarehouseItem && ing.qty ? parseFloat(ing.qty) * (matchedWarehouseItem.unit_cost || 0) : 0)
                           }
                         </div>
 
-                        <button onClick={() => handleDeleteIngredient(ing.id)} style={{ padding: '10px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex' }}>
+                        <button onClick={() => handleDeleteIngredient(ing.id)} className="ui-r-md" style={{ padding: '10px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: 'none', cursor: 'pointer', display: 'flex' }}>
                           <Icon icon="lucide:trash-2" />
                         </button>
                       </div>
@@ -334,7 +333,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
 
             {/* PROFIT ENGINE */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
-              <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', borderTop: '4px solid #3498db' }}>
+              <div className="ui-card ui-card--accent" style={{ '--accent': '#3498db' }}>
                 <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
                   <Icon icon="lucide:target" style={{ color: '#3498db' }} />
                   {t('recipe.targetFoodCost')}
@@ -348,7 +347,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     type="range" min="10" max="60"
                     value={activeRecipe.target_margin || 25}
                     onChange={(e) => setActiveRecipe({ ...activeRecipe, target_margin: parseFloat(e.target.value) })}
-                    style={{ width: '100%', height: '8px', borderRadius: '4px', accentColor: '#3498db' }}
+                    className="ui-r-xxs" style={{ width: '100%', height: '8px', accentColor: '#3498db' }}
                   />
                 </div>
 
@@ -358,12 +357,12 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                   const expectedProfit = recommendedPrice - liveTotalCost;
                   return (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      <div style={{ padding: '20px', background: 'var(--bg-main)', borderRadius: '16px', textAlign: 'center' }}>
+                      <div className="ui-r-lg" style={{ padding: '20px', background: 'var(--bg-main)', textAlign: 'center' }}>
                         <p style={{ color: 'var(--text-muted)', margin: '0 0 4px 0', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '1px', fontWeight: 'bold' }}>{t('recipe.totalCogs')}</p>
                         <div style={{ fontSize: '1.5rem', fontWeight: '900', color: 'var(--text-main)' }}>{formatForDisplay(toCents(liveTotalCost))}</div>
                       </div>
 
-                      <div style={{ padding: '24px', background: 'rgba(46, 204, 113, 0.05)', borderRadius: '16px', border: '1px solid rgba(46, 204, 113, 0.2)', textAlign: 'center' }}>
+                      <div className="ui-r-lg" style={{ padding: '24px', background: 'rgba(46, 204, 113, 0.05)', border: '1px solid rgba(46, 204, 113, 0.2)', textAlign: 'center' }}>
                         <p style={{ color: '#27ae60', margin: '0 0 4px 0', fontWeight: '800', fontSize: '0.85rem' }}>{t('recipe.recPrice')}</p>
                         <div style={{ fontSize: '3rem', fontWeight: '900', color: '#27ae60', letterSpacing: '-1px' }}>{formatForDisplay(toCents(recommendedPrice))}</div>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: '#27ae60', fontSize: '0.9rem', marginTop: '4px', fontWeight: 'bold' }}>
@@ -377,14 +376,14 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
               </div>
 
               {/* WHAT-IF NAPKIN MATH */}
-              <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+              <div className="ui-card">
                 <h3 style={{ marginTop: 0, marginBottom: '8px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
                   <Icon icon="lucide:calculator" style={{ color: 'var(--brand-color)' }} />
                   {t('recipe.whatIfTitle')}
                 </h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>{t('recipe.whatIfSubtitle')}</p>
 
-                <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-main)', border: '2px solid var(--border)', borderRadius: '16px', padding: '0 16px', marginBottom: '24px' }}>
+                <div className="ui-r-lg" style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-main)', border: '1px solid var(--border)', padding: '0 16px', marginBottom: '24px' }}>
                   <span style={{ fontSize: '1.5rem', color: 'var(--text-muted)', fontWeight: 'bold' }}>$</span>
                   <input
                     type="number" step="0.01" placeholder={t('recipe.customPricePlaceholder')}
@@ -401,7 +400,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                   const foodCostPercentage = liveTotalCost > 0 ? ((liveTotalCost / customPrice) * 100).toFixed(1) : 0;
                   const grossMarginPercentage = netProfit > 0 ? ((netProfit / customPrice) * 100).toFixed(1) : 0;
                   return (
-                    <div style={{ background: netProfit >= 0 ? 'rgba(26, 188, 156, 0.05)' : 'rgba(231, 76, 60, 0.05)', padding: '24px', borderRadius: '16px', border: `1px solid ${netProfit >= 0 ? 'rgba(26, 188, 156, 0.2)' : 'rgba(231, 76, 60, 0.2)'}` }}>
+                    <div className="ui-r-lg" style={{ background: netProfit >= 0 ? 'rgba(26, 188, 156, 0.05)' : 'rgba(231, 76, 60, 0.05)', padding: '24px', border: `1px solid ${netProfit >= 0 ? 'rgba(26, 188, 156, 0.2)' : 'rgba(231, 76, 60, 0.2)'}` }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: `1px dashed ${netProfit >= 0 ? '#1abc9c' : '#e74c3c'}`, paddingBottom: '12px' }}>
                         <span style={{ color: 'var(--text-main)', fontWeight: 'bold' }}>{t('recipe.netProfitCup')}</span>
                         <span style={{ fontWeight: '900', fontSize: '1.8rem', color: netProfit >= 0 ? '#1abc9c' : '#e74c3c' }}>
@@ -421,7 +420,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     </div>
                   );
                 })() : (
-                  <div style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)', borderRadius: '16px', border: '1px dashed var(--border)', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                  <div className="ui-r-lg ui-border ui-sep--dashed" style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--bg-main)', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                     Enter a price to see margin analysis
                   </div>
                 )}
@@ -430,20 +429,20 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
 
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-end', marginTop: '16px', flexWrap: 'wrap' }}>
               {!activeRecipe.isDraft && (
-                <button onClick={() => handleDeleteRecipe(activeRecipe.id)} style={{ flex: '1', padding: '16px 24px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: '2px solid rgba(231, 76, 60, 0.2)', borderRadius: '16px', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.2s' }}>
+                <button onClick={() => handleDeleteRecipe(activeRecipe.id)} className="ui-r-lg" style={{ flex: '1', padding: '16px 24px', background: 'rgba(231, 76, 60, 0.05)', color: '#e74c3c', border: '1px solid rgba(231, 76, 60, 0.2)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.2s' }}>
                   <Icon icon="lucide:trash-2" />
                   {t('recipe.btnDelete')}
                 </button>
               )}
-              <button onClick={handleSaveRecipeToCloud} style={{ flex: '2', minWidth: '200px', padding: '16px 48px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '16px', cursor: 'pointer', fontWeight: '900', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
+              <button onClick={handleSaveRecipeToCloud} className="ui-r-lg" style={{ flex: '2', minWidth: '200px', padding: '16px 48px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 8px 20px rgba(39, 174, 96, 0.2)' }}>
                 <Icon icon="lucide:save" />
                 {t('recipe.btnSave')}
               </button>
             </div>
           </div>
         ) : (
-          <div style={{ flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'var(--bg-surface)', borderRadius: 'var(--admin-card-radius)', minHeight: '500px', border: '2px dashed var(--border)', color: 'var(--text-muted)', gap: '16px', padding: 'var(--admin-padding)' }}>
-            <div style={{ background: 'var(--bg-main)', padding: '24px', borderRadius: '50%', boxShadow: '0 4px 10px rgba(0,0,0,0.02)' }}>
+          <div className="ui-r-card" style={{ flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', background: 'var(--bg-surface)', minHeight: '500px', border: '1px dashed var(--border)', color: 'var(--text-muted)', gap: '16px', padding: 'var(--admin-padding)' }}>
+            <div className="ui-r-round" style={{ background: 'var(--bg-main)', padding: '24px', boxShadow: '0 4px 10px rgba(0,0,0,0.02)' }}>
               <Icon icon="lucide:chef-hat" style={{ fontSize: '4rem', opacity: 0.2 }} />
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', textAlign: 'center', fontWeight: 'bold' }}>
@@ -461,7 +460,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(52, 152, 219, 0.1)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div className="ui-r-lg" style={{ width: '48px', height: '48px', background: 'rgba(52, 152, 219, 0.1)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <Icon icon="lucide:upload-cloud" style={{ fontSize: '1.6rem' }} />
               </div>
               <div>
@@ -478,7 +477,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                 <select
                   value={publishModal.category}
                   onChange={(e) => setPublishModal({ ...publishModal, category: e.target.value })}
-                  style={{ padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+                  className="ui-r-md ui-border" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', cursor: 'pointer' }}
                 >
                   {Object.keys(menuData?.categories || {}).length === 0 && (
                     <option value="">{t('recipe.publishNoCategories')}</option>
@@ -496,7 +495,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     type="text" maxLength="2"
                     value={publishModal.emoji}
                     onChange={(e) => setPublishModal({ ...publishModal, emoji: e.target.value })}
-                    style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', textAlign: 'center', fontSize: '1.5rem', outline: 'none' }}
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', textAlign: 'center', fontSize: '1.5rem', outline: 'none' }}
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -505,7 +504,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     type="text"
                     value={publishModal.name}
                     onChange={(e) => setPublishModal({ ...publishModal, name: e.target.value })}
-                    style={{ width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
                   />
                 </div>
               </div>
@@ -518,7 +517,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
                     type="number" step="0.01" placeholder="0.00"
                     value={publishModal.price}
                     onChange={(e) => setPublishModal({ ...publishModal, price: e.target.value })}
-                    style={{ width: '100%', padding: '14px 14px 14px 32px', borderRadius: '12px', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: '900', fontSize: '1.2rem' }}
+                    className="ui-r-md ui-border" style={{ width: '100%', padding: '14px 14px 14px 32px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: '900', fontSize: '1.2rem' }}
                   />
                 </div>
               </div>
@@ -527,13 +526,13 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '24px' }}>
               <button
                 onClick={() => setPublishModal(null)}
-                style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', border: '2px solid var(--border)', borderRadius: '12px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem' }}
+                className="ui-r-md" style={{ flex: 1, padding: '14px', background: 'transparent', color: 'var(--text-main)', border: '1px solid var(--border)', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem' }}
               >
                 {t('recipe.btnCancel')}
               </button>
               <button
                 onClick={submitPublishModal}
-                style={{ flex: 1, padding: '14px', background: '#27ae60', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '900', fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                className="ui-r-md" style={{ flex: 1, padding: '14px', background: '#27ae60', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
               >
                 <Icon icon="lucide:plus-circle" />
                 {t('recipe.btnPublish')}

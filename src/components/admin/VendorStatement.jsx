@@ -19,7 +19,7 @@ const tint = (hex, alpha = 0.12) => {
   return `rgba(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}, ${alpha})`;
 };
 
-const HEAD = { fontSize: '11px', color: MUTED, textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0 0 10px', borderBottom: `2px solid ${HAIR}` };
+const HEAD = { fontSize: '11px', color: MUTED, textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0 0 10px', borderBottom: `1px solid ${HAIR}` };
 const CELL = { padding: '10px 0', borderBottom: `1px solid ${HAIR}`, fontSize: '14px', fontVariantNumeric: 'tabular-nums' };
 const perUnit = (totalCents, units) => Math.round((totalCents || 0) / (units || 1));
 
@@ -44,16 +44,20 @@ export default function VendorStatement({ id, row, paidCents = 0, range = {}, br
   const splitLabel = splitLabelFor(row.splitType, row.commissionPercent, t);
 
   return (
-    <div id={id} style={{
-      width: '680px', boxSizing: 'border-box', background: '#ffffff', color: INK,
+    <div id={id} className="ui-r-xl" style={{
+      width: '680px',
+      boxSizing: 'border-box',
+      background: '#ffffff',
+      color: INK,
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-      padding: '0', borderRadius: '20px', overflow: 'hidden',
+      padding: '0',
+      overflow: 'hidden'
     }}>
       {/* Header band */}
       <div style={{ background: INK, color: '#fff', padding: '28px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {branding.logo
-            ? <img src={branding.logo} alt="" style={{ height: '48px', width: '48px', objectFit: 'contain', borderRadius: '10px', background: '#fff', padding: '4px' }} />
+            ? <img src={branding.logo} alt="" className="ui-r-md" style={{ height: '48px', width: '48px', objectFit: 'contain', background: '#fff', padding: '4px' }} />
             : null}
           <div>
             <div style={{ fontSize: '20px', fontWeight: 800, letterSpacing: '0.2px' }}>{shopName}</div>
@@ -75,7 +79,7 @@ export default function VendorStatement({ id, row, paidCents = 0, range = {}, br
           <div>
             <div style={{ fontSize: '12px', color: MUTED, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>{t('vendors.statementFor')}</div>
             <div style={{ fontSize: '26px', fontWeight: 800, marginTop: '4px' }}>{row.vendorName}</div>
-            <div style={{ display: 'inline-block', marginTop: '8px', fontSize: '12px', fontWeight: 700, color: ACCENT, background: tint(ACCENT), borderRadius: '999px', padding: '4px 12px' }}>{splitLabel}</div>
+            <div className="ui-r-pill" style={{ display: 'inline-block', marginTop: '8px', fontSize: '12px', fontWeight: 700, color: ACCENT, background: tint(ACCENT), padding: '4px 12px' }}>{splitLabel}</div>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: '12px', color: MUTED, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px' }}>{t('vendors.statementPeriod')}</div>
@@ -118,16 +122,16 @@ export default function VendorStatement({ id, row, paidCents = 0, range = {}, br
         </div>
 
         {/* Summary panel */}
-        <div style={{ background: PANEL, borderRadius: '16px', padding: '20px 24px', border: `1px solid ${HAIR}` }}>
+        <div className="ui-r-lg" style={{ background: PANEL, padding: '20px 24px', border: `1px solid ${HAIR}` }}>
           <Row label={t('vendors.colGross')} value={formatForDisplay(row.grossCents)} />
           {row.refundCents ? <Row label={t('vendors.colRefunds')} value={`- ${formatForDisplay(row.refundCents)}`} color="#dc2626" /> : null}
           {hasTax ? <Row label={t('vendors.colBase')} value={formatForDisplay(row.baseCents)} /> : null}
           {hasTax ? <Row label={t('vendors.colTax')} value={formatForDisplay(row.taxCents)} /> : null}
           <Row label={splitLabel} value={`- ${formatForDisplay(row.commissionCents)}`} color="#dc2626" />
-          <div style={{ borderTop: `2px solid ${HAIR}`, margin: '8px 0 2px' }} />
+          <div style={{ borderTop: `1px solid ${HAIR}`, margin: '8px 0 2px' }} />
           <Row label={t('vendors.colPayout')} value={formatForDisplay(row.payoutCents)} strong big color={ACCENT} />
           {paidCents ? <Row label={t('vendors.colPaid')} value={`- ${formatForDisplay(paidCents)}`} color={MUTED} /> : null}
-          <div style={{ marginTop: '12px', background: balance > 0 ? '#fef3c7' : '#dcfce7', borderRadius: '12px', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="ui-r-md" style={{ marginTop: '12px', background: balance > 0 ? '#fef3c7' : '#dcfce7', padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '14px', fontWeight: 800, color: INK }}>{t('vendors.colBalance')}</span>
             <span style={{ fontSize: '24px', fontWeight: 900, color: balance > 0 ? '#92400e' : '#15803d', fontVariantNumeric: 'tabular-nums' }}>{formatForDisplay(balance)}</span>
           </div>

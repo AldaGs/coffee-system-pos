@@ -68,20 +68,20 @@ function ActivityTab() {
           <select
             value={timeFilter}
             onChange={(e) => setTimeFilter(e.target.value)}
-            style={{ padding: '12px 16px', borderRadius: '12px', border: '1px solid var(--border)', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
+            className="ui-r-md ui-border" style={{ padding: '12px 16px', fontWeight: 'bold', background: 'var(--bg-surface)', color: 'var(--text-main)', outline: 'none', cursor: 'pointer' }}
           >
             <option value="today">{t('activity.filterToday')}</option>
             <option value="week">{t('activity.filterWeek')}</option>
             <option value="month">{t('activity.filterMonth')}</option>
             <option value="all">{t('activity.filterAll')}</option>
           </select>
-          <button onClick={fetchLogs} style={{ padding: '12px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', color: 'var(--text-main)', cursor: 'pointer', display: 'flex' }}>
+          <button onClick={fetchLogs} className="ui-border ui-r-md" style={{ padding: '12px', background: 'var(--bg-surface)', color: 'var(--text-main)', cursor: 'pointer', display: 'flex' }}>
             <Icon icon="lucide:refresh-cw" className={isLoading ? "spin" : ""} />
           </button>
         </div>
       </div>
 
-      <div style={{ background: 'var(--bg-surface)', borderRadius: 'var(--admin-card-radius)', border: '1px solid var(--border)', overflow: 'hidden' }}>
+      <div className="ui-r-card ui-border" style={{ background: 'var(--bg-surface)', overflow: 'hidden' }}>
         {isLoading ? (
           <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('activity.loading')}</div>
         ) : logs.length === 0 ? (
@@ -106,12 +106,10 @@ function ActivityTab() {
                   borderBottom: index < logs.length - 1 ? '1px solid var(--border)' : 'none',
                   background: index % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.02)'
                 }}>
-                  <div style={{
+                  <div className="ui-r-md ui-border" style={{
                     minWidth: '48px',
                     height: '48px',
-                    borderRadius: '12px',
                     background: 'var(--bg-main)',
-                    border: '1px solid var(--border)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'

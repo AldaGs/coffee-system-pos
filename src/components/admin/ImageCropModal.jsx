@@ -138,7 +138,7 @@ const overlayStyle = {
 
 const modalStyle = {
   background: 'var(--bg-surface)',
-  borderRadius: 16, width: '100%', maxWidth: 560,
+  borderRadius: 'var(--r-lg)', width: '100%', maxWidth: 560,
   display: 'flex', flexDirection: 'column', overflow: 'hidden',
   boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
 };
@@ -164,7 +164,7 @@ const controlsStyle = {
 const presetRowStyle = { display: 'flex', gap: 8, flexWrap: 'wrap' };
 
 const presetBtnStyle = {
-  padding: '8px 14px', borderRadius: 10, fontWeight: 700,
+  padding: '8px 14px', borderRadius: 'var(--r-md)', fontWeight: 700,
   fontSize: '0.85rem', cursor: 'pointer'
 };
 
@@ -178,13 +178,13 @@ const actionRowStyle = {
 };
 
 const cancelBtnStyle = {
-  padding: '12px 20px', borderRadius: 12,
+  padding: '12px 20px', borderRadius: 'var(--r-md)',
   background: 'var(--bg-main)', color: 'var(--text-main)',
   border: '1px solid var(--border)', fontWeight: 700, cursor: 'pointer'
 };
 
 const confirmBtnStyle = {
-  padding: '12px 20px', borderRadius: 12,
+  padding: '12px 20px', borderRadius: 'var(--r-md)',
   background: 'var(--brand-color)', color: 'white',
   border: 'none', fontWeight: 800,
   display: 'inline-flex', alignItems: 'center', gap: 8

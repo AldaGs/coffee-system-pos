@@ -24,7 +24,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
       <div className="admin-grid-responsive" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '32px', alignItems: 'flex-start' }}>
 
         {/* ADD MEMBER FORM */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
             <Icon icon="lucide:user-plus" style={{ color: 'var(--brand-color)' }} />
             {t('team.addTitle') || 'Add Team Member'}
@@ -38,7 +38,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
                 placeholder={t('team.labelName')}
                 value={newCashier.name}
                 onChange={(e) => setNewCashier({ ...newCashier, name: e.target.value })}
-                style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+                className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
               />
             </div>
 
@@ -52,7 +52,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
                   placeholder={t('team.labelPin')}
                   value={newCashier.pin}
                   onChange={(e) => setNewCashier({ ...newCashier, pin: e.target.value.replace(/\D/g, '') })}
-                  style={{ width: '100%', padding: '14px 14px 14px 42px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', letterSpacing: '8px', fontSize: '1.2rem', boxSizing: 'border-box' }}
+                  className="ui-border ui-r-md" style={{ width: '100%', padding: '14px 14px 14px 42px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', letterSpacing: '8px', fontSize: '1.2rem', boxSizing: 'border-box' }}
                 />
               </div>
               <small style={{ color: 'var(--text-muted)' }}>{t('team.pinHelp')}</small>
@@ -63,7 +63,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
               <select
                 value={newCashier.role || ROLES.EMPLOYEE}
                 onChange={(e) => setNewCashier({ ...newCashier, role: e.target.value })}
-                style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+                className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
               >
                 <option value={ROLES.EMPLOYEE}>{t('team.role.employee') || 'Employee'}</option>
                 <option value={ROLES.MANAGER}>{t('team.role.manager') || 'Manager'}</option>
@@ -72,7 +72,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
               <small style={{ color: 'var(--text-muted)' }}>{t('team.roleHelp')}{' '}<InfoTip text={t('team.roleInfo')} section="team" /></small>
             </div>
 
-            <button onClick={handleAddCashier} style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '16px', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', marginTop: '8px', boxShadow: '0 8px 20px rgba(52, 152, 219, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+            <button onClick={handleAddCashier} className="ui-r-lg" style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: '900', fontSize: '1.1rem', marginTop: '8px', boxShadow: '0 8px 20px rgba(52, 152, 219, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
               <Icon icon="lucide:plus" />
               {t('team.btnAdd')}
             </button>
@@ -80,7 +80,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
         </div>
 
         {/* TEAM LIST TABLE */}
-        <div style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)' }}>
+        <div className="ui-card">
           <h3 style={{ marginTop: 0, marginBottom: '24px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
             <Icon icon="lucide:users" style={{ color: 'var(--brand-color)' }} />
             {t('team.listTitle') || 'Team List'}
@@ -97,10 +97,10 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
               </thead>
               <tbody style={{ color: 'var(--text-main)' }}>
                 {cashiers.map(member => (
-                  <tr key={member.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                  <tr key={member.id} className="ui-sep-b">
                     <td style={{ padding: '16px', fontWeight: 'bold' }} data-label={t('team.colName')}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--bg-main)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '0.8rem', border: '1px solid var(--border)' }}>
+                        <div className="ui-r-round ui-border" style={{ width: '32px', height: '32px', background: 'var(--bg-main)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '0.8rem' }}>
                           {member.name.charAt(0).toUpperCase()}
                         </div>
                         {member.name}
@@ -111,15 +111,14 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
                         const role = getRole(member);
                         const s = ROLE_STYLES[role] || ROLE_STYLES.employee;
                         return (
-                          <span style={{
+                          <span className="ui-r-xl" style={{
                             padding: '4px 10px',
-                            borderRadius: '20px',
                             fontSize: '0.75rem',
                             fontWeight: '800',
                             textTransform: 'uppercase',
                             background: s.bg,
                             color: s.fg,
-                            border: `1px solid ${s.border}`,
+                            border: `1px solid ${s.border}`
                           }}>
                             {t(`team.role.${role}`) || role}
                           </span>
@@ -129,7 +128,7 @@ function TeamTab({ newCashier, setNewCashier, handleAddCashier, cashiers, handle
                     <td style={{ padding: '16px', textAlign: 'right' }} data-label={t('team.colActions')}>
                       <button
                         onClick={() => handleDeleteCashier(member.id)}
-                        style={{ background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', cursor: 'pointer', padding: '8px', borderRadius: '10px', transition: 'all 0.2s' }}
+                        className="ui-r-md" style={{ background: 'rgba(231, 76, 60, 0.05)', border: 'none', color: '#e74c3c', cursor: 'pointer', padding: '8px', transition: 'all 0.2s' }}
                         onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(231, 76, 60, 0.1)'}
                         onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(231, 76, 60, 0.05)'}
                       >

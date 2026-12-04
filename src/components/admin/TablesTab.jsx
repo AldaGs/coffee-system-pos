@@ -86,10 +86,10 @@ function TablesTab({ showAlert, showConfirm }) {
           onChange={e => setNewName(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
           placeholder={t('floors.namePlaceholder')}
-          style={{ flex: 1, padding: '10px 12px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' }}
+          className="ui-r-sm ui-border" style={{ flex: 1, padding: '10px 12px', background: 'var(--bg-main)', color: 'var(--text-main)' }}
         />
         <button onClick={handleCreate} disabled={!newName.trim()}
-          style={{ padding: '10px 16px', borderRadius: 8, border: 'none', background: 'var(--brand-color, #3498db)', color: '#fff', fontWeight: 700, cursor: 'pointer', opacity: newName.trim() ? 1 : 0.5 }}>
+          className="ui-r-sm" style={{ padding: '10px 16px', border: 'none', background: 'var(--brand-color, #3498db)', color: '#fff', fontWeight: 700, cursor: 'pointer', opacity: newName.trim() ? 1 : 0.5 }}>
           {t('floors.btnCreate')}
         </button>
       </div>
@@ -97,7 +97,7 @@ function TablesTab({ showAlert, showConfirm }) {
       {loading ? (
         <p style={{ color: 'var(--text-muted)' }}>{t('floors.loading')}</p>
       ) : floors.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)', border: '1px dashed var(--border)', borderRadius: 12 }}>
+        <div className="ui-border ui-sep--dashed ui-r-md" style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)' }}>
           <Icon icon="lucide:armchair" style={{ fontSize: '2rem', opacity: 0.5 }} />
           <p style={{ margin: '8px 0 0' }}>{t('floors.empty')}</p>
         </div>
@@ -106,7 +106,7 @@ function TablesTab({ showAlert, showConfirm }) {
           {floors.map(floor => {
             const count = tablesOf(floor.document).length;
             return (
-              <div key={floor.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 12, border: '1px solid var(--border)', background: 'var(--bg-card)' }}>
+              <div key={floor.id} className="ui-r-md ui-border" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', background: 'var(--bg-card)' }}>
                 <Icon icon="lucide:map" style={{ color: 'var(--brand-color)', fontSize: '1.3rem' }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 700 }}>{floor.name}</div>
@@ -130,7 +130,7 @@ function TablesTab({ showAlert, showConfirm }) {
 }
 
 function iconBtn(kind) {
-  const base = { width: 38, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, cursor: 'pointer', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
+  const base = { width: 38, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 'var(--r-sm)', cursor: 'pointer', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)' };
   if (kind === 'primary') return { ...base, background: 'var(--brand-color, #3498db)', color: '#fff', border: 'none' };
   if (kind === 'danger') return { ...base, color: 'var(--danger, #e74c3c)' };
   return base;

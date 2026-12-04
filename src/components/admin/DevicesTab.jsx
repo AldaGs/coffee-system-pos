@@ -245,17 +245,16 @@ function DevicesTab({ showAlert, showConfirm }) {
       </div>
 
       {/* Burn-after-reading explainer — always shown above the form. */}
-      <div style={{
+      <div className="ui-r-md" style={{
         background: 'rgba(52, 152, 219, 0.06)',
         border: '1px solid rgba(52, 152, 219, 0.25)',
         color: 'var(--text-main)',
         padding: '14px 18px',
-        borderRadius: '12px',
         marginBottom: '24px',
         display: 'flex',
         alignItems: 'flex-start',
         gap: '12px',
-        fontSize: '0.92rem',
+        fontSize: '0.92rem'
       }}>
         <Icon icon="lucide:shield-check" style={{ fontSize: '1.2rem', flexShrink: 0, marginTop: '2px', color: '#3498db' }} />
         <div>{t('devices.authBanner')}</div>
@@ -264,7 +263,7 @@ function DevicesTab({ showAlert, showConfirm }) {
       <div style={{ maxWidth: '560px' }}>
 
         {/* CREATE DEVICE FORM */}
-        <form onSubmit={handleSubmit} style={{ background: 'var(--bg-surface)', padding: 'var(--admin-padding)', borderRadius: 'var(--admin-card-radius)', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <form onSubmit={handleSubmit} className="ui-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <h3 style={{ margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem', fontWeight: '800' }}>
             <Icon icon="lucide:tablet-smartphone" style={{ color: 'var(--brand-color)' }} />
             {t('devices.formTitle')}
@@ -274,7 +273,7 @@ function DevicesTab({ showAlert, showConfirm }) {
             {/* Email-mode toggle: default 'auto' generates slug@device.tinypos.com.
                 'custom' lets the admin type any email — useful when the hardware
                 already belongs to a known person/account. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', background: 'var(--bg-main)', border: '1px solid var(--border)', borderRadius: '12px' }}>
+            <div className="ui-border ui-r-md" style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', background: 'var(--bg-main)' }}>
               <Icon icon="lucide:at-sign" style={{ color: 'var(--brand-color)' }} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.92rem' }}>
@@ -290,22 +289,31 @@ function DevicesTab({ showAlert, showConfirm }) {
                 aria-checked={useCustomEmail}
                 onClick={() => { setUseCustomEmail(v => !v); setDeviceName(''); }}
                 disabled={submitting}
-                style={{
-                  flexShrink: 0, width: '44px', height: '26px',
+                className="ui-r-pill" style={{
+                  flexShrink: 0,
+                  width: '44px',
+                  height: '26px',
                   background: useCustomEmail
                     ? 'var(--brand-color)'
                     : 'color-mix(in srgb, var(--text-muted) 55%, transparent)',
-                  borderRadius: '999px', border: 'none',
-                  position: 'relative', padding: 0, cursor: 'pointer',
-                  transition: 'background 0.2s ease', boxSizing: 'border-box',
+                  border: 'none',
+                  position: 'relative',
+                  padding: 0,
+                  cursor: 'pointer',
+                  transition: 'background 0.2s ease',
+                  boxSizing: 'border-box'
                 }}
               >
-                <span aria-hidden="true" style={{
-                  position: 'absolute', top: '2px',
+                <span aria-hidden="true" className="ui-r-round" style={{
+                  position: 'absolute',
+                  top: '2px',
                   left: useCustomEmail ? '20px' : '2px',
-                  width: '20px', height: '20px', borderRadius: '50%',
-                  background: 'white', transition: 'left 0.2s ease',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.25)', display: 'block',
+                  width: '20px',
+                  height: '20px',
+                  background: 'white',
+                  transition: 'left 0.2s ease',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.25)',
+                  display: 'block'
                 }} />
               </button>
             </div>
@@ -319,7 +327,7 @@ function DevicesTab({ showAlert, showConfirm }) {
                 placeholder={useCustomEmail ? t('devices.fieldEmailPlaceholder') : t('devices.fieldNamePlaceholder')}
                 value={deviceName}
                 onChange={(e) => setDeviceName(e.target.value)}
-                style={{ padding: '14px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
+                className="ui-border ui-r-md" style={{ padding: '14px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold' }}
                 disabled={submitting}
                 required
               />
@@ -344,7 +352,7 @@ function DevicesTab({ showAlert, showConfirm }) {
                   placeholder={t('devices.fieldPasswordPlaceholder')}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  style={{ width: '100%', padding: '14px 44px 14px 42px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', boxSizing: 'border-box' }}
+                  className="ui-border ui-r-md" style={{ width: '100%', padding: '14px 44px 14px 42px', background: 'var(--bg-main)', color: 'var(--text-main)', outline: 'none', fontWeight: 'bold', boxSizing: 'border-box' }}
                   disabled={submitting}
                   required
                   minLength={6}
@@ -361,7 +369,7 @@ function DevicesTab({ showAlert, showConfirm }) {
             </div>
 
             {error && (
-              <div style={{ background: 'rgba(231, 76, 60, 0.08)', border: '1px solid rgba(231, 76, 60, 0.25)', color: '#c0392b', padding: '12px 14px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.9rem' }}>
+              <div className="ui-r-md" style={{ background: 'rgba(231, 76, 60, 0.08)', border: '1px solid rgba(231, 76, 60, 0.25)', color: '#c0392b', padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.9rem' }}>
                 <Icon icon="lucide:alert-circle" />
                 <span>{error}</span>
               </div>
@@ -370,7 +378,7 @@ function DevicesTab({ showAlert, showConfirm }) {
             <button
               type="submit"
               disabled={submitting}
-              style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '16px', cursor: submitting ? 'not-allowed' : 'pointer', fontWeight: '900', fontSize: '1.05rem', marginTop: '8px', boxShadow: '0 8px 20px rgba(52, 152, 219, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', opacity: submitting ? 0.7 : 1 }}
+              className="ui-r-lg" style={{ padding: '16px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: submitting ? 'not-allowed' : 'pointer', fontWeight: '900', fontSize: '1.05rem', marginTop: '8px', boxShadow: '0 8px 20px rgba(52, 152, 219, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', opacity: submitting ? 0.7 : 1 }}
             >
               <Icon
                 icon={submitting ? 'lucide:loader-2' : 'lucide:shield-check'}
@@ -406,21 +414,20 @@ function DevicesTab({ showAlert, showConfirm }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{
+            className="ui-border" style={{
               background: 'var(--bg-surface)',
               borderRadius: 'var(--admin-card-radius, 20px)',
               padding: '32px',
               maxWidth: '480px',
               width: '100%',
               boxShadow: '0 30px 80px rgba(0,0,0,0.3)',
-              border: '1px solid var(--border)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '20px',
+              gap: '20px'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(39, 174, 96, 0.12)', color: '#27ae60', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
+              <div className="ui-r-round" style={{ width: '48px', height: '48px', background: 'rgba(39, 174, 96, 0.12)', color: '#27ae60', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
                 <Icon icon="lucide:check-circle-2" />
               </div>
               <div>
@@ -432,7 +439,7 @@ function DevicesTab({ showAlert, showConfirm }) {
             </div>
 
             {created.deviceName && (
-              <div style={{ background: 'var(--bg-main)', padding: '12px 16px', borderRadius: '12px', border: '1px solid var(--border)' }}>
+              <div className="ui-r-md ui-border" style={{ background: 'var(--bg-main)', padding: '12px 16px' }}>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>{t('devices.fieldDevice')}</div>
                 <div style={{ marginTop: '4px', fontWeight: 800, color: 'var(--text-main)', fontSize: '1.05rem' }}>{created.deviceName}</div>
               </div>
@@ -462,7 +469,7 @@ function DevicesTab({ showAlert, showConfirm }) {
               />
             </div>
 
-            <div style={{ background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', borderRadius: '12px', padding: '12px 14px', color: '#b8860b', fontSize: '0.85rem', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div className="ui-r-md" style={{ background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', padding: '12px 14px', color: '#b8860b', fontSize: '0.85rem', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
               <Icon icon="lucide:alert-triangle" style={{ flexShrink: 0, marginTop: '2px' }} />
               <span>{t('devices.warnSavePassword')}</span>
             </div>
@@ -470,14 +477,14 @@ function DevicesTab({ showAlert, showConfirm }) {
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '4px' }}>
               <button
                 onClick={() => copyToClipboard(`${created.email}\n${created.password}`, 'both')}
-                style={{ padding: '12px 18px', background: 'var(--bg-main)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}
+                className="ui-border ui-r-md" style={{ padding: '12px 18px', background: 'var(--bg-main)', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}
               >
                 <Icon icon={copied === 'both' ? 'lucide:check' : 'lucide:copy'} />
                 {copied === 'both' ? t('devices.copyAllDone') : t('devices.copyAll')}
               </button>
               <button
                 onClick={() => setCreated(null)}
-                style={{ padding: '12px 22px', background: 'var(--brand-color)', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}
+                className="ui-r-md" style={{ padding: '12px 22px', background: 'var(--brand-color)', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}
               >
                 <Icon icon="lucide:check" />
                 {t('devices.done')}
@@ -494,8 +501,8 @@ function DevicesTab({ showAlert, showConfirm }) {
 
 function CredentialRow({ label, value, icon, mono, copied, onCopy, copyLabel, copiedLabel, ariaLabel }) {
   return (
-    <div style={{ background: 'var(--bg-main)', padding: '14px 16px', borderRadius: '12px', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '14px' }}>
-      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+    <div className="ui-r-md ui-border" style={{ background: 'var(--bg-main)', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: '14px' }}>
+      <div className="ui-r-md" style={{ width: '36px', height: '36px', background: 'var(--bg-surface)', color: 'var(--brand-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         <Icon icon={icon} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -507,7 +514,7 @@ function CredentialRow({ label, value, icon, mono, copied, onCopy, copyLabel, co
       <button
         type="button"
         onClick={onCopy}
-        style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-main)', padding: '8px 10px', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700 }}
+        className="ui-border ui-r-md" style={{ background: 'transparent', color: 'var(--text-main)', padding: '8px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700 }}
         aria-label={ariaLabel}
       >
         <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} />
