@@ -1,0 +1,130 @@
+/* Shared UI tokens + element classes. Inline style={{}} blocks are migrating
+   here so shape (radius) and stroke live in one place. Prefixed `ui-` to stay
+   clear of older App.css names (.card-table, .modal-content, .btn-confirm…). */
+
+:root {
+  /* Radius scale. Old inline values snap: 4/6 → xs, 8 → sm, 10/12 → md,
+     14/16 → lg, 18/20/24 → xl. */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 9999px;
+
+  /* Strokes. Anything that used to be thicker than 1px is drawn at half width. */
+  --stroke: 1px;          /* hairline borders, unchanged */
+  --stroke-strong: 1px;   /* was 2px */
+  --stroke-accent: 2px;   /* was 4px (colored top bars on admin cards) */
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Containers --- */
+
+/* Top-level admin card (white surface, big padding). */
+.ui-card {
+  background: var(--bg-surface);
+  padding: var(--admin-padding, 32px);
+  border-radius: var(--admin-card-radius, var(--r-xl));
+  border: var(--stroke) solid var(--border);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+/* Colored top bar: <div className="ui-card ui-card--accent" style={{ '--accent': '#3498db' }}> */
+.ui-card--accent { border-top: var(--stroke-accent) solid var(--accent, var(--brand-color)); }
+
+/* Grouped block inside a card (tinted background). */
+.ui-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--bg-main);
+  border: var(--stroke) solid var(--border);
+}
+
+/* --- Form fields --- */
+
+.ui-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--r-md);
+  border: var(--stroke) solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+}
+.ui-input:focus-visible { border-color: var(--brand-color); }
+.ui-input--sm { padding: 8px 10px; border-radius: var(--r-sm); font-size: 0.9rem; }
+textarea.ui-input { resize: vertical; font-family: inherit; }
+
+.ui-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* --- Buttons --- */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border: var(--stroke) solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-btn--lg { padding: 14px 18px; border-radius: var(--r-md); font-size: 1rem; }
+.ui-btn--primary { background: var(--brand-color); border-color: var(--brand-color); color: #fff; }
+.ui-btn--danger { background: transparent; border-color: var(--color-danger); color: var(--color-danger); }
+.ui-btn--success { background: color-mix(in srgb, var(--color-success) 10%, transparent); border-color: var(--color-success); color: var(--color-success); }
+.ui-btn--ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
+.ui-btn--dashed { background: transparent; border: var(--stroke-strong) dashed var(--brand-color); color: var(--brand-color); }
+
+/* --- Pills / badges --- */
+
+.ui-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--tone, var(--text-muted)) 14%, transparent);
+  color: var(--tone, var(--text-muted));
+}
+
+/* --- Modals --- */
+
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+}
+.ui-modal {
+  width: min(500px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-modal);
+}

@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
+import './styles/ui.css'
 import './utils/icons' // Pre-load icons for offline use
 import App from './App.jsx'
 import { DialogProvider } from './contexts/DialogContext.jsx'
