@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04), not started. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). Phase 0 done; Phase 1 next. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -102,7 +102,7 @@ check. Phases 3 to 5 are split into one commit per screen or per few files.
   with sample menu, tickets, orders and settings, so register and admin screens
   can be screenshotted before and after each change. This was the blind spot of
   the shape migration.
-- **Style report script** (`scripts/style-report.mjs`): the AST profile behind
+- **Style report script** (`tools/style-report.mjs`): the AST profile behind
   the inventory above, so progress is measurable per phase.
 - **Ratchet test** (`src/tests/inlineStyles.test.js`): counts `style={{}}`
   blocks per area against a checked-in baseline and fails if any area goes up.
@@ -110,6 +110,22 @@ check. Phases 3 to 5 are split into one commit per screen or per few files.
 
 Done when: a demo store loads in the preview, and the report and ratchet run in
 `npm test`.
+
+**Done (2026-12-04).**
+- **Demo store:** `/?demo` seeds a local store and unlocks it for the tab;
+  `/?demo=reset` wipes and reseeds. It includes 4 categories, 15 items with
+  modifiers, a discount, 2 cashiers, 2 open tickets and 15 days of sales.
+  Fixture and PINs are in `src/dev/demoFixture.js`, the seed in
+  `src/dev/demoStore.js`. The import sits behind an inline
+  `import.meta.env.DEV` check, so the production build has no trace of it
+  (verified).
+- **Report:** `node tools/style-report.mjs` (`--repeats`, `--write-baseline`).
+  The area rules live in `tools/styleAreas.js`, shared with the test.
+- **Ratchet:** `src/tests/inlineStyles.test.js` against
+  `src/tests/inlineStyles.baseline.json`. Starting baseline: admin 2,233,
+  public 439, register 397, shared 313, canvas 232.
+- `@babel/parser` is now a declared devDependency. It was already installed
+  through Vite's React plugin.
 
 ### Phase 1: Tokens and file split
 

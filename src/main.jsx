@@ -15,7 +15,7 @@ import { installGlobalErrorReporting } from './utils/reportError'
 try { sessionStorage.removeItem('tinypos_chunk_reload'); } catch { /* ignore */ }
 installGlobalErrorReporting()
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const render = () => ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary>
       <ThemeProvider>
@@ -29,3 +29,15 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </React.StrictMode>
 )
+
+// Dev only: ?demo seeds and unlocks a local demo store (see src/dev/demoStore.js).
+// The import.meta.env.DEV check must stay inline so production builds drop the branch.
+if (import.meta.env.DEV && new URLSearchParams(location.search).has('demo')) {
+  const reset = new URLSearchParams(location.search).get('demo') === 'reset'
+  import('./dev/demoStore')
+    .then(({ seedDemoStore }) => seedDemoStore({ reset }))
+    .catch((err) => console.error('Demo store seed failed:', err))
+    .finally(() => { history.replaceState(null, '', location.pathname); render() })
+} else {
+  render()
+}

@@ -36,7 +36,10 @@ function MainApp() {
   // credential check (LocalAuthGate), and sync is a no-op. `localMode` is kept in
   // state so selecting it on the LandingPage re-renders into the local pipeline.
   const [localMode, setLocalMode] = useState(() => getMode() === MODE_LOCAL);
-  const [localAuthed, setLocalAuthed] = useState(false);
+  // Dev only: a ?demo store (src/dev/demoStore.js) skips the credential gate for this tab.
+  const [localAuthed, setLocalAuthed] = useState(
+    () => import.meta.env.DEV && sessionStorage.getItem('tinypos_demo_unlocked') === '1'
+  );
 
   const [showGuide, setShowGuide] = useState(false);
 

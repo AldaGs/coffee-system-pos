@@ -380,6 +380,10 @@ npm run build    # production bundle
 
 The serverless functions in `api/` run under `vercel dev` for the OAuth + provisioning flow.
 
+**Demo store (dev only).** Open `http://localhost:5173/?demo` to get a seeded local store (menu, cashiers, open tickets, two weeks of sales) without signing up; `?demo=reset` wipes this browser's store and reseeds. Cashier PINs and the demo login are in [`src/dev/demoFixture.js`](src/dev/demoFixture.js). The seed is left out of production builds.
+
+**Inline-style report.** `node tools/style-report.mjs` shows how many inline styles remain by area and kind; a test keeps the per-area counts from going up (see [`docs/css-migration-plan.md`](docs/css-migration-plan.md)).
+
 
 
 ---
