@@ -1,0 +1,228 @@
+# Plan: from inline styles to CSS
+
+Status: **approved** (2026-12-04), not started. Decisions are recorded at the end. Follows the UI shape work in
+[`ui-system.md`](ui-system.md), which moved corners and borders into
+[`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
+everything else.
+
+## Why
+
+Inline `style={{}}` can't do `:hover`, `:focus-visible`, media queries, dark-mode
+overrides or transitions between states. It also repeats the same values
+hundreds of times with small drift. Moving to CSS gives us:
+
+- **One place to change the look.** Type scale, spacing and colors become
+  tokens, so a redesign is a token edit, not a 3,600-site hunt.
+- **States and breakpoints.** Hover, focus, active, disabled and responsive
+  rules live next to the element they style.
+- **Consistency.** Today there are 25+ font sizes and 20 gap values. A scale
+  brings that down to about 7 of each.
+
+## Goals
+
+1. Static styling lives in CSS. Inline `style` is only for values known at
+   runtime (positions, user colors, computed sizes), and those go in as CSS
+   variables where possible (`style={{ '--tone': color }}`).
+2. Tokens for type, weight, spacing, shadows and z-index, alongside the
+   existing radius, stroke and tone tokens.
+3. No visual change except deliberate scale snapping, which is called out per
+   phase.
+4. A guardrail so inline styles can't grow back.
+
+## Inventory (2026-12-04)
+
+Measured with an AST pass over `src/**/*.jsx`:
+
+| | Count |
+|---|---|
+| `style={{}}` blocks | 3,614 |
+| Style properties | 13,882 |
+| Properties with a runtime value | 581 (4%) |
+| Blocks that are fully static | 3,103 (86%) |
+| Static blocks that repeat 3+ times verbatim | 1,350 |
+
+By kind of property:
+
+| Kind | Props | Examples |
+|---|---|---|
+| Layout | 4,037 | `display: flex` ×1,081, `alignItems: center` ×604, `flexDirection: column` ×294 |
+| Color | 2,822 | `color: var(--text-main)` ×483, `var(--text-muted)` ×475 |
+| Typography | 2,624 | `fontWeight: bold` ×399; font sizes `0.85rem` ×169, `0.9rem` ×127, `1.2rem` ×105, `1.1rem` ×102, `0.8rem` ×100… |
+| Spacing | 2,035 | gaps `8px` ×352, `10px` ×184, `12px` ×137, `6px` ×126 |
+| Sizing | 858 | `width: 100%` ×166, `flex: 1` ×163 |
+| Position/interaction | 793 | `cursor: pointer` ×363 |
+| Border | 611 | mostly conditional colors now |
+
+By area: admin 2,233 · register 397 · shared/other 389 · public 363 · canvas 232.
+
+Top files: AnalyticsTab 142, MenuEditorTab 127, DiscountsTab 123,
+RecipeBuilderTab 122, VendorsTab 111, LoyaltyTab 107, PublicCFDI 103,
+OnlineOrdersTab 86, ModifierLibraryTab 81, ReceiptSettingsTab 80,
+RecipeCostCalculator 76, CheckoutModal 72.
+
+Most repeated whole objects are things like "muted label" (`color: muted;
+display: block; fontSize: .85rem; fontWeight: bold; marginBottom: 6px`, ×23),
+vertical stacks (`flex column gap 8px`, ×87) and centered rows. These are the
+primitives the plan starts with.
+
+CSS today: `App.css` 1,642 lines (mostly register), `index.css` 124,
+`styles/ui.css` 262.
+
+## Approach
+
+**Plain CSS, no new dependency.** Three layers:
+
+1. **Tokens** (`styles/tokens.css`): every value lives here.
+2. **Global `ui-` classes** (`styles/primitives.css`, `styles/components.css`):
+   layout primitives, text styles and the existing components. They're used
+   across screens, so they're global and prefixed `ui-`.
+3. **Per-screen CSS Modules** (`Foo.module.css` next to `Foo.jsx`): the
+   one-off structure of a single screen. Vite supports these natively, and the
+   Arc components already use them. Being scoped, they can't collide with
+   anything else, which avoids repeating `App.css`'s naming sprawl.
+
+Rules for what stays inline:
+- Runtime values: put them in a CSS variable and read it in CSS
+  (`style={{ '--x': pct + '%' }}`).
+- Boolean or enum states: class or `data-` attribute (`data-active`,
+  `data-status="ready"`), not a conditional style.
+- Canvas (Konva) props aren't CSS and stay as they are.
+
+Tailwind and CSS-in-JS were ruled out: both add a dependency, and Tailwind would
+just move the inline sprawl into class strings.
+
+## Phases
+
+Each phase lands as its own commit(s) on main with build, tests and a visual
+check. Phases 3 to 5 are split into one commit per screen or per few files.
+
+### Phase 0: Enablers
+
+- **Demo store for visual checks.** A dev-only seed that creates a local store
+  with sample menu, tickets, orders and settings, so register and admin screens
+  can be screenshotted before and after each change. This was the blind spot of
+  the shape migration.
+- **Style report script** (`scripts/style-report.mjs`): the AST profile behind
+  the inventory above, so progress is measurable per phase.
+- **Ratchet test** (`src/tests/inlineStyles.test.js`): counts `style={{}}`
+  blocks per area against a checked-in baseline and fails if any area goes up.
+  Each phase lowers the baseline.
+
+Done when: a demo store loads in the preview, and the report and ratchet run in
+`npm test`.
+
+### Phase 1: Tokens and file split
+
+- Split `ui.css` into `styles/tokens.css`, `styles/primitives.css` and
+  `styles/components.css`, keeping each file under about 400 lines.
+- Add tokens:
+  - **Type:** `--fs-xs` .75, `--fs-sm` .85, `--fs-md` 1, `--fs-lg` 1.2,
+    `--fs-xl` 1.5, `--fs-2xl` 2, `--fs-3xl` 2.5rem.
+  - **Weights:** `--fw-regular` 400, `--fw-bold` 700, `--fw-heavy` 800
+    (900 folds into 800).
+  - **Spacing:** `--sp-1` 4, `--sp-2` 6, `--sp-3` 8, `--sp-4` 12, `--sp-5` 16,
+    `--sp-6` 20, `--sp-7` 24, `--sp-8` 32px.
+  - **Other:** shadows (`--shadow-card`, `--shadow-modal`, `--shadow-pop`) and
+    z-index layers (`--z-fab`, `--z-overlay`, `--z-toast`), replacing the
+    magic numbers 900, 1000, 1100, 2000, 9999 and 10000.
+
+Done when: no visual change, and the build and tests pass.
+
+### Phase 2: Primitives by codemod
+
+Extend the existing AST codemod to swap exact property combinations for
+classes. It stays mechanical, so it can run across the whole tree:
+
+| Class | Replaces |
+|---|---|
+| `ui-stack` (+ `--gap`) | `display: flex; flexDirection: column; gap: N` |
+| `ui-row` (+ `--gap`, `ui-row--wrap`) | `display: flex; alignItems: center; gap: N` |
+| `ui-spread` | `display: flex; justifyContent: space-between` (+ `alignItems`) |
+| `ui-grid` (+ `--cols`/`--min`) | the `repeat(auto-fit, minmax(...))` grids |
+| `ui-grow`, `ui-shrink-0` | `flex: 1; minWidth: 0`, `flexShrink: 0` |
+| `ui-text-muted`, `ui-text-main`, `ui-text-brand` | the bare color objects (×95, ×56…) |
+| `ui-label` | the muted bold small label (×23 verbatim, many near-misses) |
+| `ui-title`, `ui-section-title`, `ui-stat` | card titles, uppercase section headers, big numbers |
+| `ui-code` | `monospace` inline code chips |
+| `ui-clickable` | `cursor: pointer` on non-buttons |
+
+Gaps and font sizes snap to the Phase 1 scale here, for example 10px → 12
+and 0.82rem → 0.85. This is the one deliberate visual change, and it gets
+reviewed with before/after screenshots from the demo store.
+
+Expected: roughly 40–50% of static properties gone, with no hand edits.
+
+Done when: the ratchet baseline is lowered and the screenshots are reviewed.
+
+### Phase 3: Register
+
+- Fold the register parts of `App.css` and the remaining inline styles into
+  `Register.module.css` plus one module per register component.
+- Turn conditional styles into `data-` attributes and classes, e.g.
+  `CheckoutModal`'s split-mode buttons, ticket line states and floor-table
+  status.
+- Remove dead `App.css` rules (check each selector is still used).
+
+Done when: register components have only runtime inline values, and `App.css`
+keeps only truly global rules or is gone.
+
+### Phase 4: Admin, one tab per commit
+
+Order by inline count: Analytics, MenuEditor, Discounts, RecipeBuilder,
+Vendors, Loyalty, OnlineOrders, ModifierLibrary, ReceiptSettings, then
+`inventory/`, `cfdi/`, `orders/`, `settings/`, `menus/` and `shell/`.
+
+Per tab:
+- Shared style constants (`inputStyle`, `card`, `btn`, `sectionStyle`, about
+  25 in total) become `ui-` classes or module classes.
+- The repeated admin section header and card title pattern becomes
+  `ui-section-title` / `ui-title`.
+- What's left goes into `TabName.module.css`.
+
+Done when: every admin file has only runtime inline values.
+
+### Phase 5: Public and shared pages
+
+PublicCFDI, RecipeCostCalculator, publicMenu, publicOrder, setup, the auth
+gate, the landing page and shared dialogs.
+
+Public menu templates have theme-driven colors and fonts. Those become CSS
+variables set once on the template root, not per element.
+
+Done when: same bar as Phase 4.
+
+### Phase 6: Guardrail and docs
+
+- ESLint core rule `no-restricted-syntax` (no new dependency) warns on static
+  literals inside `style={{}}`. It doesn't flag runtime values or CSS variables.
+- Keep the ratchet at its final baseline.
+- Update `ui-system.md` (it becomes "UI styling") and the README contributing
+  rule.
+
+## Out of scope
+
+- Konva canvas editors (`menuCanvas`, `floor`): canvas props, not CSS.
+- Receipt image components (`TicketImage`, `FlyingReceipt`) and share-card
+  renders, which `html-to-image` snapshots. Their classes would work too, but
+  they're low value and high risk.
+- `api/` HTML emails, which need inline styles for email clients.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| Cascade order. `ui-` (global) loads before `index.css`/`App.css`, and modules load later. | Modules for one-offs only; `ui-` stays low-specificity; radius utilities already `!important` |
+| Visual drift from snapping to the scales | Only in Phase 2, reviewed with demo-store screenshots |
+| Conditional styles lost in conversion | Codemod skips any object with runtime values; those are done by hand with `data-` attributes |
+| Big diffs hide mistakes | One screen per commit, ratchet numbers in each commit message |
+| No way to see admin/register screens | Phase 0 demo store |
+
+## Decisions (2026-12-04)
+
+1. **One-off styles go in CSS Modules** (`Foo.module.css` next to the
+   component). Global `ui-` classes are reserved for primitives and shared
+   components.
+2. **Values snap to the token scales** in Phase 2, reviewed with before/after
+   screenshots.
+3. **A dev-only demo store seed is built first** (Phase 0), so every later
+   phase can be checked visually.
