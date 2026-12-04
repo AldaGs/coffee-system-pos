@@ -334,6 +334,8 @@ These shipped to production but haven't seen enough real-world hours yet:
 
 - **Frontend:** React 19, Vite, Zustand (immer), Iconify, react-konva (canvas editor)
 
+- **UI styling:** shared tokens and `ui-` classes in [`src/styles/ui.css`](src/styles/ui.css): squircle corners, concentric radii, 1px strokes. See [`docs/ui-system.md`](docs/ui-system.md)
+
 - **Local DB:** Dexie.js (IndexedDB) — see [`src/db.js`](src/db.js)
 
 - **Cloud:** Supabase (Postgres + RLS + Realtime + Auth)
@@ -580,6 +582,8 @@ PRs welcome. Please:
 3. New mutable tables must carry a `local_id uuid UNIQUE` and be wired into the relevant syncer.
 
 4. New tables must ship with RLS enabled in the same migration.
+
+5. Style new UI with the `ui-` classes and `--r-*` tokens from [`docs/ui-system.md`](docs/ui-system.md): no inline `borderRadius` or hand-drawn borders.
 
 
 
