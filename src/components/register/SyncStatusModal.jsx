@@ -15,7 +15,7 @@ function SyncStatusModal({ isSyncModalOpen, setIsSyncModalOpen, isCurrentlyOffli
         </div>
 
         {isCurrentlyOffline ? (
-          <div className="ui-note tone-danger" style={{ display: 'block', padding: '16px', marginBottom: '20px', fontWeight: 'normal', borderColor: 'var(--tone)' }}>
+          <div className="ui-note tone-danger" style={{ display: 'block', '--pad': '16px', marginBottom: '20px', fontWeight: 'normal', borderColor: 'var(--tone)' }}>
             <div style={{ marginBottom: '12px' }}>
               <strong>{t('sync.offlineTitle')}</strong><br />
               {!navigator.onLine ? t('sync.offlineDesc') : t('sync.authErrorDesc') || "Tu sesión ha expirado o el dispositivo no está autorizado. Por favor, reinicia la app para re-autorizar."}
@@ -23,7 +23,7 @@ function SyncStatusModal({ isSyncModalOpen, setIsSyncModalOpen, isCurrentlyOffli
             {navigator.onLine && <SignOutButton variant="outline" />}
           </div>
         ) : (
-          <div className="ui-note tone-success" style={{ display: 'block', padding: '16px', marginBottom: '20px', fontWeight: 'normal', borderColor: 'var(--tone)' }}>
+          <div className="ui-note tone-success" style={{ display: 'block', '--pad': '16px', marginBottom: '20px', fontWeight: 'normal', borderColor: 'var(--tone)' }}>
             <strong>🟢 {t('sync.onlineTitle')}</strong><br />
             {t('sync.onlineDesc')}
           </div>

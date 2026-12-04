@@ -14,7 +14,7 @@ function CorteModal({ isCorteModalOpen, setIsCorteModalOpen, shiftCashSales, shi
           <button onClick={() => setIsCorteModalOpen(false)} aria-label={t('common.close')} className="ui-icon-btn" style={{ color: 'var(--text-main)' }}>✕</button>
         </div>
 
-        <div className="ui-inset ui-inset--bordered" style={{ padding: '16px', marginBottom: '20px' }}>
+        <div className="ui-inset ui-inset--bordered" style={{ '--pad': '16px', marginBottom: '20px' }}>
           <h4 style={{ margin: '0 0 10px 0', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('corte.breakdown')}</h4>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', color: 'var(--text-main)' }}>
             <span>{t('corte.cashSales')}</span> <span>{formatForDisplay(shiftCashSales)}</span>

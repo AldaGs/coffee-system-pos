@@ -581,7 +581,8 @@ html, body {
   --text-muted: #4b5563;
   --border: #e5e7eb;
   --admin-padding: 32px;
-  --admin-card-radius: 24px;
+  /* Concentric with what cards hold: inner radius (--r-min, ui.css) + card padding. */
+  --admin-card-radius: calc(var(--r-min, 8px) + var(--admin-padding));
   /* Semantic action colors (audit 4.6) */
   --action-primary: var(--brand-color, #f28b05);
   /* NOTE: --border intentionally stays neutral (#e5e7eb above). A leftover
@@ -1100,7 +1101,6 @@ body.dark-mode {
   /* Shrink heavy paddings on mobile */
   :root {
     --admin-padding: 16px;
-    --admin-card-radius: 16px;
   }
   
   .admin-section-header {

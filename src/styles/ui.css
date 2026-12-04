@@ -19,8 +19,8 @@
   --stroke-strong: 1px;   /* was 2px */
   --stroke-accent: 2px;   /* was 4px (colored top bars on admin cards) */
 
-  /* Concentric corners: an element nested in a ui- container gets
-     radius = container radius − container padding, never below --r-min. */
+  /* Concentric corners: controls inside containers use --r-min and each
+     container's radius is --r-min + its padding (see "Concentric corners"). */
   --r-min: var(--r-sm);
 
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.05);
@@ -33,7 +33,7 @@
 .ui-card {
   background: var(--bg-surface);
   padding: var(--admin-padding, 32px);
-  border-radius: var(--admin-card-radius, var(--r-xl));
+  border-radius: calc(var(--r-min) + var(--admin-padding, 32px));
   border: var(--stroke) solid var(--border);
   box-shadow: var(--shadow-card);
   min-width: 0;
@@ -46,8 +46,9 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px;
-  border-radius: var(--in-r, var(--r-lg));
+  --pad: 18px;
+  padding: var(--pad);
+  border-radius: calc(var(--r-min) + var(--pad));
   background: var(--bg-main);
   border: var(--stroke) solid var(--border);
 }
@@ -158,20 +159,21 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
 /* --- Blocks --- */
 
 /* Tinted inner block, no border. Add ui-inset--bordered for a framed tile. */
-.ui-inset { padding: 12px; border-radius: var(--in-r, var(--r-sm)); background: var(--bg-main); }
+.ui-inset { --pad: 12px; padding: var(--pad); border-radius: calc(var(--r-min) + var(--pad)); background: var(--bg-main); }
 .ui-inset--bordered { border: var(--stroke) solid var(--border); }
 
 /* Framed block on the current surface (list rows, order cards). */
-.ui-tile { padding: 12px; border-radius: var(--in-r, var(--r-md)); border: var(--stroke) solid var(--border); }
-.ui-tile--sm { padding: 8px; border-radius: var(--in-r, var(--r-sm)); }
+.ui-tile { --pad: 12px; padding: var(--pad); border-radius: calc(var(--r-min) + var(--pad)); border: var(--stroke) solid var(--border); }
+.ui-tile--sm { --pad: 8px; }
 
 /* Tone-tinted message (success, warning…). */
 .ui-note {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px;
-  border-radius: var(--in-r, var(--r-sm));
+  --pad: 12px;
+  padding: var(--pad);
+  border-radius: calc(var(--r-min) + var(--pad));
   font-weight: 700;
   background: color-mix(in srgb, var(--tone, var(--brand-color)) 10%, transparent);
   color: var(--tone, var(--brand-color));
@@ -217,25 +219,21 @@ textarea.ui-input { resize: vertical; font-family: inherit; }
   width: min(500px, 100%);
   max-height: calc(100dvh - 32px);
   overflow: auto;
-  padding: 24px;
-  border-radius: var(--r-lg);
+  --pad: 24px;
+  padding: var(--pad);
+  border-radius: calc(var(--r-min) + var(--pad));
   background: var(--bg-surface);
   color: var(--text-main);
   box-shadow: var(--shadow-modal);
 }
 
 /* --- Concentric corners ---
-   Each container hands its children `--in-r` (its own radius minus its padding).
-   Set on the children, not the container, so a nested container still takes its
-   parent's value for itself and hands a new one down. ui- components read --in-r
-   with their usual radius as the fallback. ui-r-* utilities still win. */
-.ui-card > *     { --in-r: max(var(--r-min), calc(var(--admin-card-radius, var(--r-xl)) - var(--admin-padding, 32px))); }
-.ui-modal > *    { --in-r: max(var(--r-min), calc(var(--r-lg) - 24px)); }
-.ui-panel > *    { --in-r: max(var(--r-min), calc(var(--r-lg) - 18px)); }
-.ui-inset > *,
-.ui-note > *,
-.ui-tile > *     { --in-r: max(var(--r-min), calc(var(--r-md) - 12px)); }
-.ui-tile--sm > * { --in-r: max(var(--r-min), calc(var(--r-sm) - 8px)); }
+   Containers grow to fit what they hold: radius = --r-min + padding, so a
+   control sitting one padding in from the edge (radius --r-min) shares the
+   container's corner centre. Containers keep padding in --pad; override
+   '--pad' (not padding) inline to keep the math right. Controls inside any
+   container get --in-r = --r-min; ui-r-* utilities still win. */
+:is(.ui-card, .ui-modal, .ui-panel, .ui-inset, .ui-note, .ui-tile) > * { --in-r: var(--r-min); }
 
 /* --- Squircles ---
    Every rounded corner becomes a squircle where the browser supports

@@ -297,7 +297,7 @@ export default function OnlineOrdersInbox({
   return (
     <>
       {current && slot && createPortal(
-        <div className="ui-tile" style={{ padding: 10, marginBottom: 12 }}>
+        <div className="ui-tile" style={{ '--pad': '10px', marginBottom: 12 }}>
           <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('oo.inboxTitle')} · {t(`oo.st_${current.status}`)}</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {stageChip(current)}
@@ -307,7 +307,7 @@ export default function OnlineOrdersInbox({
           {notesOpen && current.notes && createPortal(
             <div role="dialog" aria-modal="true" aria-label={t('oo.notes')} onClick={() => setNotesOpen(false)}
               className="ui-overlay" style={{ zIndex: 1100 }}>
-              <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ padding: 20, width: 'min(480px, 100%)', maxHeight: '80dvh' }}>
+              <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ '--pad': '20px', width: 'min(480px, 100%)', maxHeight: '80dvh' }}>
                 <h3 style={{ marginTop: 0 }}><Icon icon="lucide:sticky-note" style={{ verticalAlign: '-2px' }} /> {t('oo.notes')} · {current.customer_name}</h3>
                 <p style={{ whiteSpace: 'pre-wrap', fontSize: '1.05rem', lineHeight: 1.5 }}>{current.notes}</p>
                 <button type="button" onClick={() => setNotesOpen(false)} className="ui-btn ui-btn--solid ui-btn--block" style={{ '--tone': '#7f8c8d' }}>{t('oo.closeNotes')}</button>
@@ -334,11 +334,11 @@ export default function OnlineOrdersInbox({
 
       {open && (
         <div onClick={() => setOpen(false)} className="ui-overlay" style={{ zIndex: 2000 }}>
-          <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ width: 'min(560px, 100%)', maxHeight: '85dvh', padding: 20 }}>
+          <div onClick={(e) => e.stopPropagation()} className="ui-modal" style={{ width: 'min(560px, 100%)', maxHeight: '85dvh', '--pad': '20px' }}>
             <h3 style={{ marginTop: 0 }}>{t('oo.inboxTitle')}</h3>
             {orders.length === 0 && <p style={{ color: 'var(--text-muted)' }}>{t('oo.noOrders')}</p>}
             {orders.map((o) => (
-              <div key={o.id} className="ui-tile" style={{ padding: 14, marginBottom: 12 }}>
+              <div key={o.id} className="ui-tile" style={{ '--pad': '14px', marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                   <strong>{o.customer_name} · {showPhone(o.phone)}</strong>
                   <span style={{ fontWeight: 700 }}>{t(`oo.st_${o.status}`)}</span>

@@ -130,7 +130,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
               </div>
             )}
             {loyaltyModal.data.isRewardReady ? (
-              <div className="ui-tile tone-pink" style={{ background: 'rgba(255, 20, 147, 0.05)', borderColor: 'var(--tone)', padding: '20px', marginBottom: '20px' }}>
+              <div className="ui-tile tone-pink" style={{ background: 'rgba(255, 20, 147, 0.05)', borderColor: 'var(--tone)', '--pad': '20px', marginBottom: '20px' }}>
                 <div style={{ marginBottom: '10px' }}>
                   <Icon icon="lucide:party-popper" style={{ fontSize: '3rem', color: '#ff1493' }} />
                 </div>
@@ -146,7 +146,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
                 )}
               </div>
             ) : (
-              <div className="ui-tile" style={{ background: 'var(--bg-main)', padding: '20px', marginBottom: '20px' }}>
+              <div className="ui-tile" style={{ background: 'var(--bg-main)', '--pad': '20px', marginBottom: '20px' }}>
                 <h2 style={{ color: 'var(--brand-color)', margin: '0 0 10px 0' }}>{t('loy.visitLabel')}{loyaltyModal.data.visits}</h2>
                 {loyaltyModal.data.isProjection && (
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0 0 8px 0', fontStyle: 'italic' }}>

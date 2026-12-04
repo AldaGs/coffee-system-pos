@@ -77,7 +77,7 @@ function CheckoutModal({
             ))}
           </div>
           {hasInput && (
-            <div className={`ui-note ${diff < 0 ? 'tone-danger' : 'tone-success'}`} style={{ display: 'block', padding: '16px', marginBottom: '16px', borderColor: 'var(--tone)' }}>
+            <div className={`ui-note ${diff < 0 ? 'tone-danger' : 'tone-success'}`} style={{ display: 'block', '--pad': '16px', marginBottom: '16px', borderColor: 'var(--tone)' }}>
               <span className="ui-eyebrow">
                 {diff < 0 ? t('check.cashMissing') : t('check.cashChange')}
               </span>
@@ -98,7 +98,7 @@ function CheckoutModal({
       <div className="ui-modal" style={{ textAlign: 'center', width: 'min(600px, 100%)' }}>
         <h2 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>{t('check.title')}</h2>
         
-        <div className="ui-inset" style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '20px', padding: '15px' }}>
+        <div className="ui-inset" style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '20px', '--pad': '15px' }}>
           <div>
             <span className="ui-eyebrow">{t('check.totalDue')}</span>
             <p style={{ fontSize: '1.2rem', fontWeight: 'bold', margin: '5px 0 0 0', color: 'var(--brand-color)' }}><MoneyCounter cents={totalDue} /></p>
@@ -165,7 +165,7 @@ function CheckoutModal({
           )}
 
           {splitMode === 'even' && (
-            <div className="ui-inset ui-inset--bordered" style={{ padding: '20px' }}>
+            <div className="ui-inset ui-inset--bordered" style={{ '--pad': '20px' }}>
               <p style={{ color: 'var(--text-muted)', marginBottom: '16px', textAlign: 'center' }}>{t('check.evenSubtitle')}</p>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '15px', marginBottom: '20px' }}>
                 <span style={{ fontWeight: 'bold', color: 'var(--text-main)', fontSize: '1.2rem' }}>{t('check.people')}</span>
