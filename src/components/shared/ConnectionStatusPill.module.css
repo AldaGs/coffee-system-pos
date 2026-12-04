@@ -1,0 +1,54 @@
+/* ConnectionStatusPill: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.Icon {
+  font-size: 1.1rem;
+}
+
+.text {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--sp-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.62rem;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--bg, #fff);
+}
+
+.btn2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: var(--sp-2) 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  max-width: 100%;
+}
+
+.Icon2 {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.text2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

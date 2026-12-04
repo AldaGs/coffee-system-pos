@@ -1,0 +1,60 @@
+/* ProjectStep: one-off styles (moved from inline in the CSS migration). */
+
+.linkBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  padding: var(--sp-1);
+}
+
+.btn {
+  color: var(--brand-color);
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.box {
+  background: rgba(241, 196, 15, 0.1);
+  border: 1px solid rgba(241, 196, 15, 0.35);
+  padding: 14px;
+}
+
+.box2 {
+  color: #b8860b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--sp-2);
+}
+
+.row {
+  font-family: ui-monospace, monospace;
+  word-break: break-all;
+}
+
+.row2 {
+  background: var(--bg-surface);
+  padding: var(--sp-2) 10px;
+}
+
+.box3 {
+  color: #b8860b;
+  margin-top: var(--sp-3);
+}
+
+.Icon {
+  animation: spin 1s linear infinite;
+}
+
+.Icon2 {
+  flex-shrink: 0;
+}
+
+.btn2 {
+  color: var(--text-muted);
+}
+
+.IconOff {
+  animation: none;
+}

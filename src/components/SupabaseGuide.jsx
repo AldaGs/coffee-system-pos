@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
+import css from './SupabaseGuide.module.css';
+import guideCss from './SupabaseGuide.module.css';
 
 // ─── Design tokens matching tinypos LandingPage ───────────────────────────────
 const C = {
@@ -19,28 +21,13 @@ const C = {
   warnLight: '#fffbeb',
 };
 
-const styles = {
-  page: {
-    backgroundColor: '#fdfdfd',
-    fontFamily: 'system-ui, -apple-system, sans-serif',
-    color: '#0d3a66',
-    height: '100dvh',
-    overflowY: 'auto',
-    WebkitOverflowScrolling: 'touch',
-    userSelect: 'text',
-  },
+const styles = {
 
-  // ── Nav ──
-  nav: {
-    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-    padding: '20px 5%', backgroundColor: 'white', borderBottom: '1px solid #f0f0f0',
-    position: 'sticky', top: 0, zIndex: 100,
-  },
+  // ── Nav ──
   navLogo: {
     display: 'flex', alignItems: 'center', gap: '10px',
     textDecoration: 'none', color: C.text,
-  },
-  navLogoText: { fontSize: '1.4rem', fontWeight: 900, letterSpacing: '-0.5px' },
+  },
   navBack: {
     display: 'flex', alignItems: 'center', gap: 6,
     color: C.muted, fontSize: '0.9rem', fontWeight: 600,
@@ -51,37 +38,9 @@ const styles = {
     transition: 'all 0.15s',
   },
 
-  // ── Hero ──
-  hero: {
-    backgroundColor: '#fdfdfd',
-    padding: '72px 5% 48px',
-    textAlign: 'center',
-    position: 'relative',
-    overflow: 'hidden',
-  },
-  heroBadge: {
-    display: 'inline-flex', alignItems: 'center', gap: 6,
-    background: 'rgba(242,139,5,0.1)',
-    border: '1px solid rgba(242,139,5,0.2)',
-    color: '#f28b05',
-    padding: '6px 14px', borderRadius: 'var(--r-xl)',
-    fontSize: '0.75rem', fontWeight: 700,
-    letterSpacing: '0.06em', textTransform: 'uppercase',
-    marginBottom: 24,
-  },
-  heroTitle: {
-    fontSize: 'clamp(2rem, 5vw, 3rem)', color: '#0d3a66',
-    fontWeight: 900, lineHeight: 1.1,
-    marginBottom: 16, letterSpacing: '-1px',
-  },
-  heroSubtitle: {
-    fontSize: '1.1rem', color: '#546e7a',
-    maxWidth: 600, margin: '0 auto',
-    lineHeight: 1.6,
-  },
+  // ── Hero ──
 
-  // ── Main content ──
-  main: { maxWidth: 820, margin: '0 auto', padding: '40px 5% 80px' },
+  // ── Main content ──
 
   // ── Section ──
   sectionLabel: {
@@ -138,24 +97,7 @@ const styles = {
     fontSize: '0.85rem', lineHeight: 1.7, color: C.text, margin: 0,
   },
 
-  // ── CTA ──
-  ctaBox: {
-    background: 'white',
-    border: '1px solid #e2e8f0',
-    boxShadow: '0 20px 50px rgba(0,0,0,0.05)',
-    borderRadius: 'var(--r-xl)', padding: '48px 32px',
-    textAlign: 'center', color: '#0d3a66',
-    marginTop: 56,
-  },
-  ctaTitle: {
-    fontSize: '1.6rem', fontWeight: 900,
-    marginBottom: 10, letterSpacing: '-0.5px',
-  },
-  ctaDesc: {
-    color: '#546e7a',
-    fontSize: '0.95rem', marginBottom: 28,
-    lineHeight: 1.6, maxWidth: 480, margin: '0 auto 28px',
-  },
+  // ── CTA ──
   btnPrimary: {
     padding: '16px 36px',
     background: C.green, color: 'white',
@@ -198,31 +140,19 @@ function FeatureCard({ icon, color, title, children }) {
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ borderBottom: `1px solid ${C.border}`, padding: '16px 0' }}>
+    <div className={css.box} style={{ borderBottom: `1px solid ${C.border}` }}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="ui-row ui-spread ui-gap-5 ui-clickable" style={{
-          width: '100%',
-          background: 'none',
-          border: 'none',
-          textAlign: 'left',
-          padding: 0,
-          color: C.text
-        }}
+        className={`ui-row ui-spread ui-gap-5 ui-clickable ${css.row}`} style={{ color: C.text }}
       >
         <span className="ui-fs-md ui-fw-heavy">{q}</span>
         <Icon
           icon={open ? 'lucide:minus' : 'lucide:plus'}
-          style={{ color: C.muted, flexShrink: 0, fontSize: '1rem' }}
+          className={css.Icon} style={{ color: C.muted }}
         />
       </button>
       {open && (
-        <p className="ui-fs-sm" style={{
-          color: C.muted,
-          lineHeight: 1.75,
-          marginTop: 12,
-          paddingRight: 24
-        }}>
+        <p className={`ui-fs-sm ${css.text}`} style={{ color: C.muted }}>
           {a}
         </p>
       )}
@@ -233,20 +163,20 @@ function FAQItem({ q, a }) {
 // ─── Main component ───────────────────────────────────────────────────────────
 export default function SupabaseGuide({ onBack }) {
   return (
-    <div style={styles.page}>
+    <div className={`${guideCss.page}`}>
 
       {/* Nav */}
-      <nav style={styles.nav}>
+      <nav className={`${guideCss.nav}`}>
         <a href="/" style={styles.navLogo}>
           <div className="ui-row ui-gap-4">
-            <div className="ui-r-pill ui-center ui-fs-xl" style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white' }}>
+            <div className={`ui-r-pill ui-center ui-fs-xl ${css.center}`}>
               <img
                 src="/icon.svg"
                 alt="tinypos"
-                className="ui-r-md" style={{ width: '50px', height: '50px', top: '-5px' }}
+                className={`ui-r-md ${css.image}`}
               />
             </div>
-            <span style={styles.navLogoText}>tinypos</span>
+            <span className={`${guideCss.navLogoText}`}>tinypos</span>
           </div>
         </a>
         <button
@@ -261,16 +191,16 @@ export default function SupabaseGuide({ onBack }) {
       </nav>
 
       {/* Hero */}
-      <div style={styles.hero}>
-        <div style={styles.heroBadge}>
+      <div className={`${guideCss.hero}`}>
+        <div className={`${guideCss.heroBadge}`}>
           <Icon icon="lucide:shield-check" />
           Tu nube privada
         </div>
-        <h1 style={styles.heroTitle}>
+        <h1 className={`${guideCss.heroTitle}`}>
           Tu negocio,<br />
           <span style={{ color: C.brand }}>tu propia nube segura</span>
         </h1>
-        <p style={styles.heroSubtitle}>
+        <p className={`${guideCss.heroSubtitle}`}>
           A diferencia de otros sistemas de punto de venta, tinypos conecta tu tienda a una
           base de datos que <strong>tú</strong> posees. Cero mensualidades, cero intermediarios,
           control total de tus datos.
@@ -278,10 +208,10 @@ export default function SupabaseGuide({ onBack }) {
       </div>
 
       {/* Main content */}
-      <div style={styles.main}>
+      <div className={`${guideCss.main}`}>
 
         {/* Value Prop 1 — Own Your Data */}
-        <div style={{ marginBottom: 32 }}>
+        <div className={css.box2}>
           <p style={styles.sectionLabel}>Tu información, tus reglas</p>
           <h2 style={styles.sectionTitle}>Control total de tus datos</h2>
           <p style={styles.sectionDesc}>
@@ -291,7 +221,7 @@ export default function SupabaseGuide({ onBack }) {
             Si algún día quieres irte, te llevas todo contigo.
           </p>
 
-          <div className="ui-gap-5" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+          <div className={`ui-gap-5 ${css.box3}`}>
             <FeatureCard icon="lucide:database" color={C.blue} title="Tu base de datos">
               Las ventas, el inventario y los clientes viven en una cuenta gratuita de Supabase a tu nombre.
             </FeatureCard>
@@ -307,7 +237,7 @@ export default function SupabaseGuide({ onBack }) {
         <hr style={styles.divider} />
 
         {/* Value Prop 2 — Zero-Touch Automation */}
-        <div style={{ marginBottom: 32 }}>
+        <div className={css.box2}>
           <p style={styles.sectionLabel}>Automatización completa</p>
           <h2 style={styles.sectionTitle}>Un clic. Cero configuración.</h2>
           <p style={styles.sectionDesc}>
@@ -316,16 +246,12 @@ export default function SupabaseGuide({ onBack }) {
             automáticamente — listo en menos de un minuto.
           </p>
 
-          <div className="ui-r-md" style={{
-            background: C.greenLight,
-            border: `1px solid #bbf7d0`,
-            padding: '22px 26px'
-          }}>
-            <div className="ui-row ui-gap-3 ui-fw-heavy" style={{ marginBottom: 12, color: C.green }}>
+          <div className={`ui-r-md ${css.box4}`} style={{ background: C.greenLight, border: `1px solid #bbf7d0` }}>
+            <div className={`ui-row ui-gap-3 ui-fw-heavy ${css.row2}`} style={{ color: C.green }}>
               <Icon icon="lucide:sparkles" />
               Lo que hacemos por ti, en automático
             </div>
-            <ul className="ui-fs-sm" style={{ paddingLeft: 20, lineHeight: 2, color: C.text, margin: 0 }}>
+            <ul className={`ui-fs-sm ${css.ul}`} style={{ color: C.text }}>
               <li>Construimos todas las tablas (ventas, menú, inventario, clientes…)</li>
               <li>Configuramos las reglas de seguridad de tu base de datos</li>
               <li>Cargamos los datos iniciales de tu tienda</li>
@@ -337,7 +263,7 @@ export default function SupabaseGuide({ onBack }) {
         <hr style={styles.divider} />
 
         {/* Value Prop 3 — Enterprise Security */}
-        <div style={{ marginBottom: 32 }}>
+        <div className={css.box2}>
           <p style={styles.sectionLabel}>Seguridad de nivel empresarial</p>
           <h2 style={styles.sectionTitle}>Conexión segura con Supabase OAuth</h2>
           <p style={styles.sectionDesc}>
@@ -346,7 +272,7 @@ export default function SupabaseGuide({ onBack }) {
             y solo accede a tu proyecto durante los segundos que tarda la instalación.
           </p>
 
-          <div className="ui-gap-5" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginBottom: 14 }}>
+          <div className={`ui-gap-5 ${css.box5}`}>
             <FeatureCard icon="lucide:key-round" color={C.blue} title="Sin contraseñas guardadas">
               Usamos OAuth oficial de Supabase. Tu contraseña maestra nunca pasa por nuestros servidores.
             </FeatureCard>
@@ -367,7 +293,7 @@ export default function SupabaseGuide({ onBack }) {
         <hr style={styles.divider} />
 
         {/* Value Prop 4 — Cost */}
-        <div style={{ marginBottom: 32 }}>
+        <div className={css.box2}>
           <p style={styles.sectionLabel}>Costo</p>
           <h2 style={styles.sectionTitle}>Tu ERP en la nube por <span style={{ color: C.green }}>$0</span></h2>
           <p style={styles.sectionDesc}>
@@ -376,24 +302,15 @@ export default function SupabaseGuide({ onBack }) {
             no hay cargos sorpresa.
           </p>
 
-          <div className="ui-r-lg ui-row ui-wrap ui-gap-7" style={{
-            background: C.surface,
-            border: `1px solid ${C.border}`,
-            padding: '28px'
-          }}>
-            <div className="ui-r-lg ui-center ui-shrink-0 ui-fs-2xl" style={{
-              width: 64,
-              height: 64,
-              background: `${C.green}15`,
-              color: C.green
-            }}>
+          <div className={`ui-r-lg ui-row ui-wrap ui-gap-7 ${css.row3}`} style={{ background: C.surface, border: `1px solid ${C.border}` }}>
+            <div className={`ui-r-lg ui-center ui-shrink-0 ui-fs-2xl ${css.center2}`} style={{ background: `${C.green}15`, color: C.green }}>
               <Icon icon="lucide:gift" />
             </div>
-            <div className="ui-flex-1" style={{ minWidth: 220 }}>
-              <div className="ui-fs-lg ui-fw-heavy" style={{ marginBottom: 6, color: C.text }}>
+            <div className={`ui-flex-1 ${css.row4}`}>
+              <div className={`ui-fs-lg ui-fw-heavy ${css.box6}`} style={{ color: C.text }}>
                 Tier gratuito de Supabase
               </div>
-              <div className="ui-fs-sm" style={{ color: C.muted, lineHeight: 1.7 }}>
+              <div className={`ui-fs-sm ${css.box7}`} style={{ color: C.muted }}>
                 500 MB de base de datos, 5 GB de transferencia mensual y respaldos automáticos —
                 suficiente para años de operación de un negocio típico.
               </div>
@@ -434,18 +351,18 @@ export default function SupabaseGuide({ onBack }) {
         </div>
 
         {/* CTA */}
-        <div style={styles.ctaBox}>
-          <div className="ui-flex" style={{ justifyContent: 'center', marginBottom: 12 }}>
-            <div className="ui-r-pill ui-center ui-fs-xl" style={{ width: '68px', height: '68px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white' }}>
+        <div className={`${guideCss.ctaBox}`}>
+          <div className={`ui-flex ${css.row5}`}>
+            <div className={`ui-r-pill ui-center ui-fs-xl ${css.center3}`}>
               <img
                 src="/icon.svg"
                 alt="tinypos"
-                className="ui-r-md" style={{ width: '74px', height: '74px' }}
+                className={`ui-r-md ${css.image2}`}
               />
             </div>
           </div>
-          <h2 style={styles.ctaTitle}>Tu nube te está esperando</h2>
-          <p style={styles.ctaDesc}>
+          <h2 className={`${guideCss.ctaTitle}`}>Tu nube te está esperando</h2>
+          <p className={`${guideCss.ctaDesc}`}>
             Un clic en <strong>Conectar</strong> y tendrás tu propia base de datos lista para vender.
           </p>
           <button

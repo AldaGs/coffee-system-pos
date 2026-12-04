@@ -7,7 +7,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { ThemeEditor } from './ThemeEditor';
 import { buildTemplateCatalog } from './menuShared';
 import ms from './menuShared.module.css';
-import s from './DesignedEditor.module.css';
+import css from './DesignedEditor.module.css';
 
 // Options for the implicit kind='live' catalog menu — the one shared as the
 // default public menu / QR. Writes onto the live menu row's data jsonb, read
@@ -24,7 +24,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
     } catch (err) { showAlert?.('Error', err.message); }
   }
   return (
-    <div className={`ui-sep-t ui-stack ui-gap-5 ${s.stackHideOos}`}>
+    <div className={`ui-sep-t ui-stack ui-gap-5 ${css.stackHideOos}`}>
       <label className="ui-row ui-gap-4 ui-clickable">
         <input
           type="checkbox" className="switch"
@@ -33,7 +33,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
         />
         <span className="ui-text-main ui-fs-sm">
           {t('menusTab.hideOos')}
-          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
+          <span className={`ui-text-muted ui-fw-regular ${css.hideOosLiveHint}`}>
             {t('menusTab.hideOosLiveHint')}
           </span>
         </span>
@@ -47,7 +47,7 @@ export function LiveMenuOptions({ menu, onChange, showAlert }) {
         />
         <span className="ui-text-main ui-fs-sm">
           Mostrar modificadores
-          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
+          <span className={`ui-text-muted ui-fw-regular ${css.hideOosLiveHint}`}>
             (opciones bajo cada producto)
           </span>
         </span>
@@ -82,16 +82,16 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
   }
 
   return (
-    <div className={`ui-sep-t ui-stack ui-gap-5 ${s.stackHideOos}`}>
+    <div className={`ui-sep-t ui-stack ui-gap-5 ${css.stackHideOos}`}>
       <div>
-        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.template}`}>{t('menusTab.template')}</p>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.template}`}>{t('menusTab.template')}</p>
         <div className="ui-flex ui-wrap ui-gap-3">
           {[
             { id: 'list',       label: t('menusTab.tplList'),       icon: 'lucide:align-justify' },
             { id: 'cards',      label: t('menusTab.tplCards'),      icon: 'lucide:layout-grid' },
             { id: 'chalkboard', label: t('menusTab.tplChalkboard'), icon: 'lucide:square-pen' }
           ].map(tpl => (
-            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className={`ui-r-md ui-border ui-row ui-gap-2 ui-fw-heavy ui-clickable ${s.row} ${(template === tpl.id) ? s.rowOn : s.rowOff}`}>
+            <button key={tpl.id} onClick={() => applyTemplate(tpl.id)} className={`ui-r-md ui-border ui-row ui-gap-2 ui-fw-heavy ui-clickable ${css.row} ${(template === tpl.id) ? css.rowOn : css.rowOff}`}>
               <Icon icon={tpl.icon} />{tpl.label}
             </button>
           ))}
@@ -99,23 +99,23 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
       </div>
 
       <div>
-        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.template}`}>{t('menusTab.categories')}</p>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.template}`}>{t('menusTab.categories')}</p>
         <div className="ui-flex ui-wrap ui-gap-2">
-          <button onClick={toggleAll} className={`ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable ${s.allCategories} ${(all) ? s.rowOn : s.rowOff}`}>{t('menusTab.allCategories')}</button>
+          <button onClick={toggleAll} className={`ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable ${css.allCategories} ${(all) ? css.rowOn : css.rowOff}`}>{t('menusTab.allCategories')}</button>
           {categoryNames.map(name => {
             const on = !all && selected.includes(name);
             return (
-              <button key={name} onClick={() => toggleCategory(name)} className={`ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable ${s.allCategories} ${(on) ? s.rowOn : s.rowOff}`}>{name}</button>
+              <button key={name} onClick={() => toggleCategory(name)} className={`ui-r-pill ui-border ui-fs-sm ui-fw-bold ui-clickable ${css.allCategories} ${(on) ? css.rowOn : css.rowOff}`}>{name}</button>
             );
           })}
         </div>
       </div>
 
       <div className="ui-row ui-gap-4">
-        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.accentColor}`}>{t('menusTab.accentColor')}</p>
-        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className={`ui-border ui-r-sm ui-clickable ${s.input}`} />
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.accentColor}`}>{t('menusTab.accentColor')}</p>
+        <input type="color" value={accent || '#f28b05'} onChange={e => setAccent(e.target.value)} onBlur={() => applyAccent(accent)} className={`ui-border ui-r-sm ui-clickable ${css.input}`} />
         {accent && (
-          <button onClick={() => applyAccent('')} className={`${ms.btnSecondary} ${s.useBrandDefault}`}>
+          <button onClick={() => applyAccent('')} className={`${ms.btnSecondary} ${css.useBrandDefault}`}>
             {t('menusTab.useBrandDefault')}
           </button>
         )}
@@ -129,7 +129,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
         />
         <span className="ui-text-main ui-fs-sm">
           {t('menusTab.hideOos')}
-          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
+          <span className={`ui-text-muted ui-fw-regular ${css.hideOosLiveHint}`}>
             {t('menusTab.hideOosHint')}
           </span>
         </span>
@@ -143,7 +143,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
         />
         <span className="ui-text-main ui-fs-sm">
           Mostrar modificadores
-          <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
+          <span className={`ui-text-muted ui-fw-regular ${css.hideOosLiveHint}`}>
             (opciones bajo cada producto)
           </span>
         </span>
@@ -158,7 +158,7 @@ export function DesignedEditor({ menu, onChange, showAlert, categoryNames, menuC
           />
           <span className="ui-text-main ui-fs-sm">
             {t('menusTab.showImages')}
-            <span className={`ui-text-muted ui-fw-regular ${s.hideOosLiveHint}`}>
+            <span className={`ui-text-muted ui-fw-regular ${css.hideOosLiveHint}`}>
               {t('menusTab.showImagesHint')}
             </span>
           </span>
@@ -226,10 +226,10 @@ function CanvasBetaToggle({ menu, data, onChange, showAlert, onOpenCanvas, templ
   const templateLabel = TEMPLATE_LABEL[template] || TEMPLATE_LABEL.list;
 
   return (
-    <div className={`ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4 ${s.rowCanvasTitle}`}>
-      <div className={`ui-flex-1 ${s.rowCanvasTitle2}`}>
-        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.accentColor}`}>{t('menusTab.canvasTitle')}</p>
-        <p className={`ui-text-muted ui-fs-xs ${s.text}`}>
+    <div className={`ui-sep-t ui-sep--dashed ui-row ui-wrap ui-gap-4 ${css.rowCanvasTitle}`}>
+      <div className={`ui-flex-1 ${css.rowCanvasTitle2}`}>
+        <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.accentColor}`}>{t('menusTab.canvasTitle')}</p>
+        <p className={`ui-text-muted ui-fs-xs ${css.text}`}>
           {hasDoc
             ? t('menusTab.canvasActiveDesc')
             : t('menusTab.canvasSeedDesc').replace('{template}', templateLabel)}

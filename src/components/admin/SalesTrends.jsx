@@ -3,7 +3,7 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { ActivityHeatmap, BarChart, DonutChart } from '../ui/arc';
-import s from './SalesTrends.module.css';
+import css from './SalesTrends.module.css';
 
 const HEATMAP_DAYS = 365;
 
@@ -67,17 +67,17 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
     });
   }, [allSales]);
 
-  const empty = <p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noSales')}</p>;
+  const empty = <p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noSales')}</p>;
 
   return (
     <>
-      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.trends}`}>
-        <Icon icon="lucide:trending-up" className={s.Icon} />
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.trends}`}>
+        <Icon icon="lucide:trending-up" className={css.Icon} />
         {t('analytics.trends')}
       </h3>
-      <div className={`arc admin-grid-responsive ui-gap-7 ${s.boxBusyHours}`}>
-        <div className={s.card}>
-          <h3 className={s.cardTitle}><Icon icon="lucide:clock" className={s.Icon} />{t('analytics.busyHours')}</h3>
+      <div className={`arc admin-grid-responsive ui-gap-7 ${css.boxBusyHours}`}>
+        <div className={css.card}>
+          <h3 className={css.cardTitle}><Icon icon="lucide:clock" className={css.Icon} />{t('analytics.busyHours')}</h3>
           {byHour.length === 0 ? empty : (
             <BarChart
               data={byHour}
@@ -91,8 +91,8 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
             />
           )}
         </div>
-        <div className={s.card}>
-          <h3 className={s.cardTitle}><Icon icon="lucide:pie-chart" className={s.Icon} />{t('analytics.productMix')}</h3>
+        <div className={css.card}>
+          <h3 className={css.cardTitle}><Icon icon="lucide:pie-chart" className={css.Icon} />{t('analytics.productMix')}</h3>
           {productMix.length === 0 ? empty : (
             <DonutChart
               data={productMix}
@@ -106,8 +106,8 @@ function SalesTrends({ filteredSales = [], allSales = [] }) {
           )}
         </div>
       </div>
-      <div className={`arc ${s.card} ${s.boxDailyOrders}`}>
-        <h3 className={s.cardTitle}><Icon icon="lucide:calendar" className={s.Icon} />{t('analytics.dailyOrders')}</h3>
+      <div className={`arc ${css.card} ${css.boxDailyOrders}`}>
+        <h3 className={css.cardTitle}><Icon icon="lucide:calendar" className={css.Icon} />{t('analytics.dailyOrders')}</h3>
         <ActivityHeatmap
           days={days}
           label={t('analytics.dailyOrders')}

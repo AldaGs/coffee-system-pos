@@ -1,0 +1,62 @@
+/* UpgradeNagModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.center {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: var(--z-nag);
+  padding: var(--sp-6);
+  animation: fadeIn 0.2s ease;
+}
+
+.stack {
+  background: var(--bg-surface);
+  padding: var(--sp-8);
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+}
+
+.center2 {
+  width: 56px;
+  height: 56px;
+  background: rgba(52, 152, 219, 0.12);
+  color: #3498db;
+}
+
+.title {
+  margin: 0;
+}
+
+.text {
+  margin: var(--sp-1) 0 0 0;
+}
+
+.text2 {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.stack2 {
+  margin-top: var(--sp-1);
+}
+
+.center3 {
+  padding: var(--sp-5);
+  background: #099b46;
+  color: white;
+  border: none;
+}
+
+.btn {
+  padding: var(--sp-4);
+  background: var(--bg-main);
+}
+
+.btn2 {
+  padding: var(--sp-2);
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

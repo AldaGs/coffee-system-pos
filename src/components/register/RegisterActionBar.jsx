@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react';
 import { getRole } from '../../utils/cashierRoles';
 import { gateRegisterAction, showOverrideLock } from '../../utils/actionGate';
 import ConnectionStatusPill from '../shared/ConnectionStatusPill';
-import s from './RegisterActionBar.module.css';
+import css from './RegisterActionBar.module.css';
 
 // RegisterActionBar — the shared system toolbar that sits in the top-right of
 // the menu header: offline/sync badge, cashier chip, and the Gasto / Corte /
@@ -54,23 +54,23 @@ function RegisterActionBar({
         onClick={() => setIsHelpModalOpen(true)}
         aria-label={t('help.title')}
         title={t('help.title')}
-        className={`ui-btn ui-btn--pill ui-shrink-0 ${s.btnTitle}`}
+        className={`ui-btn ui-btn--pill ui-shrink-0 ${css.btnTitle}`}
       >
-        <Icon icon="lucide:life-buoy" className={s.Icon} />
+        <Icon icon="lucide:life-buoy" className={css.Icon} />
       </button>
 
       <button className="mobile-hamburger desktop-hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>☰</button>
 
       {isMobileMenuOpen && (
         <div
-          className={`mobile-menu-overlay desktop-hidden ${s.menuScrim}`}
+          className={`mobile-menu-overlay desktop-hidden ${css.menuScrim}`}
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       <div className={`action-buttons-container ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
-        <span className={`ui-pill ui-pill--outline tone-brand ui-gap-2 ui-fs-sm ${s.pill}`}>
-          <Icon icon="lucide:user" className={s.Icon2} /> {activeCashier?.name}
+        <span className={`ui-pill ui-pill--outline tone-brand ui-gap-2 ui-fs-sm ${css.pill}`}>
+          <Icon icon="lucide:user" className={css.Icon2} /> {activeCashier?.name}
         </span>
 
         {posSettings?.isAdvancedMode && (
@@ -84,9 +84,9 @@ function RegisterActionBar({
               });
             }}
             aria-label={expenseLocked ? t('settings.lockBadgeAria') : undefined}
-            className={`ui-btn ui-btn--solid ui-btn--pill tone-danger ui-gap-3 ui-fs-md ${s.gasto}`}
+            className={`ui-btn ui-btn--solid ui-btn--pill tone-danger ui-gap-3 ui-fs-md ${css.gasto}`}
           >
-            {expenseLocked && <Icon icon="lucide:lock" className={s.Icon3} />}
+            {expenseLocked && <Icon icon="lucide:lock" className={css.Icon3} />}
             {t('menuArea.gasto')}
           </button>
         )}
@@ -104,7 +104,7 @@ function RegisterActionBar({
               });
             }
             requirePin(t('menuArea.authCorte'), () => setIsCorteModalOpen(true));
-          }} className={`ui-btn ui-btn--solid ui-btn--pill ui-gap-3 ui-fs-md ${s.gasto}`}>
+          }} className={`ui-btn ui-btn--solid ui-btn--pill ui-gap-3 ui-fs-md ${css.gasto}`}>
             {t('menuArea.corte')}
           </button>
         )}

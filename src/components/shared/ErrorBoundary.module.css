@@ -1,0 +1,67 @@
+/* ErrorBoundary: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.center {
+  height: 100dvh;
+  width: 100vw;
+  background-color: var(--bg-main, #f8f9fa);
+  font-family: system-ui;
+  padding: var(--sp-7);
+  box-sizing: border-box;
+}
+
+.box {
+  background: var(--bg-surface, #ffffff);
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  border: 1px solid var(--border, #e2e8f0);
+  text-align: center;
+}
+
+.center2 {
+  width: 80px;
+  height: 80px;
+  background: rgba(231, 76, 60, 0.1);
+  margin: 0 auto var(--sp-7) auto;
+  color: #e74c3c;
+}
+
+.Icon {
+  font-size: 3rem;
+}
+
+.title {
+  margin: 0 0 var(--sp-4) 0;
+  color: var(--text-main, #2d3748);
+}
+
+.text {
+  color: var(--text-muted, #718096);
+  margin: 0 0 var(--sp-7) 0;
+  line-height: 1.6;
+}
+
+.box2 {
+  background: #f1f5f9;
+  padding: var(--sp-5);
+  margin-bottom: var(--sp-8);
+  text-align: left;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+}
+
+.code {
+  color: #e74c3c;
+  font-family: monospace;
+}
+
+.center3 {
+  width: 100%;
+  padding: var(--sp-5);
+  background: var(--brand-color, #e67e22);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 25px rgba(230, 126, 34, 0.3);
+  transition: transform 0.1s;
+}

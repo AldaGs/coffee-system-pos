@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import CanvasRenderer from '../menuCanvas/CanvasRenderer';
 import { mapGroups } from './shared';
+import css from './TvMode.module.css';
 
 export function TvMode({ data, brand, lang }) {
   const menu = data.menu || {};
@@ -88,8 +89,8 @@ export function TvMode({ data, brand, lang }) {
   // top-left on a black backdrop. (The header was the orange bar bleeding in.)
   if (slide?.kind === 'canvas-page') {
     return (
-      <div style={{ position: 'fixed', inset: 0, background: '#000', overflow: 'hidden' }}>
-        <div style={{ width: '100%', height: '100%', opacity: visible ? 1 : 0, transition: 'opacity 0.35s ease' }}>
+      <div className={css.box}>
+        <div className={css.box2} style={{ opacity: visible ? 1 : 0 }}>
           <CanvasRenderer
             document={menu.data.document}
             data={data}
@@ -103,18 +104,18 @@ export function TvMode({ data, brand, lang }) {
   }
 
   return (
-    <div style={tvPageStyle}>
-      <div style={{ ...tvHeaderStyle, background: brand }}>
-        <h1 style={tvHeaderTitleStyle}>{data.shop?.name || 'Menu'}</h1>
+    <div className={css.tvPage}>
+      <div className={css.tvHeader} style={{ background: brand }}>
+        <h1 className={css.tvHeaderTitle}>{data.shop?.name || 'Menu'}</h1>
         {slides.length > 1 && (
-          <div style={tvDotsStyle}>
+          <div className={css.tvDots}>
             {slides.map((_, i) => (
-              <span key={i} style={{ ...tvDotStyle, background: i === idx ? 'white' : 'rgba(255,255,255,0.35)' }} />
+              <span key={i} className={`${css.tvDot} ${(i === idx) ? css.textOn : css.textOff}`} />
             ))}
           </div>
         )}
       </div>
-      <div style={{ ...tvSlideStyle, opacity: visible ? 1 : 0 }}>
+      <div className={`${css.tvSlide} ${(visible) ? css.boxOn : css.boxOff}`}>
         {slide?.kind === 'category' && <TvCategorySlide category={slide.payload} groupsById={mapGroups(data.modifier_groups)} lang={lang} brand={brand} showModifiers={showModifiers} />}
         {slide?.kind === 'page' && <TvPageSlide url={slide.payload.url} />}
         {slide?.kind === 'canvas-page' && (
@@ -127,7 +128,7 @@ export function TvMode({ data, brand, lang }) {
           />
         )}
         {slide?.kind === 'placeholder' && (
-          <div className="ui-fs-xl" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          <div className={`ui-fs-xl ${css.box3}`}>
             {menu.name || 'Menú'} — formato no disponible aún
           </div>
         )}
@@ -140,30 +141,24 @@ export function TvMode({ data, brand, lang }) {
 function TvCategorySlide({ category, groupsById, lang, brand, showModifiers = true }) {
   const items = category?.items || [];
   return (
-    <div className="ui-stack" style={{ width: '100%', height: '100%', padding: '40px 80px 60px', gap: 40, color: 'white' }}>
-      <h2 className="ui-fw-heavy" style={{ margin: 0, fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', letterSpacing: '-0.02em', color: brand }}>
+    <div className={`ui-stack ${css.stack}`}>
+      <h2 className={`ui-fw-heavy ${css.title}`} style={{ color: brand }}>
         {category?.name || ''}
       </h2>
-      <div className="ui-flex-1" style={{
-        display: 'grid',
-        gridTemplateColumns: items.length > 6 ? '1fr 1fr' : '1fr',
-        gap: '18px 60px',
-        overflow: 'hidden',
-        alignContent: 'start'
-      }}>
+      <div className={`ui-flex-1 ${css.row} ${(items.length > 6) ? css.rowOn : css.rowOff}`}>
         {items.map(item => (
-          <div key={item.id} className="ui-flex ui-spread ui-gap-7" style={{ alignItems: 'baseline', borderBottom: '1px solid rgba(255,255,255,0.12)', paddingBottom: 14 }}>
+          <div key={item.id} className={`ui-flex ui-spread ui-gap-7 ${css.row2}`}>
             <div className="ui-grow">
-              <div className="ui-fw-heavy" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', lineHeight: 1.2 }}>
+              <div className={`ui-fw-heavy ${css.box4}`}>
                 {item.emoji ? `${item.emoji} ` : ''}{item.name}
               </div>
               {showModifiers && item.modifier_group_ids?.length > 0 && (
-                <div style={{ fontSize: 'clamp(0.9rem, 1.2vw, 1.1rem)', color: 'rgba(255,255,255,0.65)', marginTop: 4 }}>
+                <div className={css.box5}>
                   {item.modifier_group_ids.map(id => groupsById.get(id)?.name).filter(Boolean).join(' · ')}
                 </div>
               )}
             </div>
-            <div className="ui-fw-heavy" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', whiteSpace: 'nowrap' }}>
+            <div className={`ui-fw-heavy ${css.box6}`}>
               {item.price_type === 'open' ? '—' : formatForDisplay(item.price_cents, lang)}
             </div>
           </div>
@@ -175,44 +170,11 @@ function TvCategorySlide({ category, groupsById, lang, brand, showModifiers = tr
 
 function TvPageSlide({ url }) {
   return (
-    <img src={url} alt="" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+    <img src={url} alt="" className={css.image} />
   );
 }
 
-const tvPageStyle = {
-  position: 'fixed',
-  inset: 0,
-  background: '#0b0b0b',
-  color: 'white',
-  display: 'flex',
-  flexDirection: 'column',
-  fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-  overflow: 'hidden'
-};
 
-const tvHeaderStyle = {
-  padding: '24px 80px',
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  color: 'white'
-};
 
-const tvHeaderTitleStyle = {
-  margin: 0,
-  fontSize: 'clamp(1.4rem, 2.4vw, 2.4rem)',
-  fontWeight: 900,
-  letterSpacing: '-0.01em'
-};
 
-const tvDotsStyle = { display: 'flex', gap: 8 };
-const tvDotStyle = { width: 10, height: 10, borderRadius: 'var(--r-pill)', display: 'inline-block' };
 
-const tvSlideStyle = {
-  flex: 1,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  transition: 'opacity 350ms ease',
-  minHeight: 0
-};

@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { beginCloudUpgrade } from '../../utils/appMode';
-import s from './PublicMenusLocked.module.css';
+import css from './PublicMenusLocked.module.css';
 
 // Public Menus needs a Supabase project to serve /menu, so a local install
 // can't use it. Show the tab anyway, locked, with the same upgrade entry point
@@ -10,20 +10,20 @@ export default function PublicMenusLocked() {
   const { t } = useTranslation();
   return (
     <div className="admin-section fade-in">
-      <div className={`admin-section-header ${s.boxPublicMenus}`}>
-        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.publicMenus}`}>{t('admin.publicMenus')}</h1>
+      <div className={`admin-section-header ${css.boxPublicMenus}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.publicMenus}`}>{t('admin.publicMenus')}</h1>
       </div>
-      <div className={`ui-r-xl ${s.boxTitle}`}>
-        <h3 className={`ui-row ui-gap-3 ui-text-main ${s.title}`}>
-          <Icon icon="lucide:lock" className={s.Icon} />
+      <div className={`ui-r-xl ${css.boxTitle}`}>
+        <h3 className={`ui-row ui-gap-3 ui-text-main ${css.title}`}>
+          <Icon icon="lucide:lock" className={css.Icon} />
           {t('publicMenusLocked.title')}
         </h3>
-        <p className={`ui-text-muted ${s.body}`}>
+        <p className={`ui-text-muted ${css.body}`}>
           {t('publicMenusLocked.body')}
         </p>
         <button
           onClick={beginCloudUpgrade}
-          className={`ui-r-md ui-center ui-gap-3 ui-fw-heavy ui-clickable ${s.cta}`}
+          className={`ui-r-md ui-center ui-gap-3 ui-fw-heavy ui-clickable ${css.cta}`}
         >
           <Icon icon="lucide:globe" />
           {t('publicMenusLocked.cta')}

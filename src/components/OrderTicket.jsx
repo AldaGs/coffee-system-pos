@@ -4,6 +4,7 @@
 // Delivery fee is untaxed; `totalCents` includes it.
 import { formatForDisplay } from '../utils/moneyUtils';
 import { calculateItemizedTaxBreakdown } from '../utils/posMath';
+import css from './OrderTicket.module.css';
 
 const TT = {
   es: { total: 'Total', delivery: 'Envío', subtotal: 'Subtotal', pending: 'Pendiente de confirmar', iva: 'IVA', withIva: 'con IVA', zero: 'tasa 0' },
@@ -19,26 +20,25 @@ function OrderTicket({ items = [], deliveryFeeCents = 0, totalCents, pendingShip
     ? calculateItemizedTaxBreakdown(
       items.map((l) => ({ basePrice: l.line_cents, qty: 1, ivaTreatment: l.iva })), goods, taxRate)
     : null;
-  const row = { display: 'flex', justifyContent: 'space-between', gap: 8, padding: '4px 0' };
   return (
-    <div className="ui-r-md" style={{ background: 'white', color: '#222', border: '1px solid #eee', padding: 16, ...style }}>
+    <div className={`ui-r-md ${css.box}`} style={{ ...style }}>
       {items.map((l, i) => (
-        <div key={i} style={row}>
+        <div key={i} className={css.row}>
           <span>
             {l.qty}× {l.name}{l.modifiers?.length ? ` (${l.modifiers.map((m) => m.name).join(', ')})` : ''}
-            {showIva && <small style={{ color: '#888' }}> · {l.iva === 'iva16' ? tt.withIva : tt.zero}</small>}
+            {showIva && <small className={css.small}> · {l.iva === 'iva16' ? tt.withIva : tt.zero}</small>}
           </span>
           <span>{fmt(l.line_cents)}</span>
         </div>
       ))}
-      {(fee > 0 || pendingShipping) && <div style={row}><span>{tt.delivery}</span><span>{pendingShipping ? tt.pending : fmt(fee)}</span></div>}
+      {(fee > 0 || pendingShipping) && <div className={css.row}><span>{tt.delivery}</span><span>{pendingShipping ? tt.pending : fmt(fee)}</span></div>}
       {tax && (
-        <div style={{ borderTop: '1px solid #eee', marginTop: 8, paddingTop: 8, color: '#555' }}>
-          <div style={row}><span>{tt.subtotal}</span><span>{fmt(tax.subtotal + (fee ? 0 : 0))}</span></div>
-          <div style={row}><span>{tt.iva} ({taxRate}%)</span><span>{fmt(tax.tax)}</span></div>
+        <div className={css.box2}>
+          <div className={css.row}><span>{tt.subtotal}</span><span>{fmt(tax.subtotal + (fee ? 0 : 0))}</span></div>
+          <div className={css.row}><span>{tt.iva} ({taxRate}%)</span><span>{fmt(tax.tax)}</span></div>
         </div>
       )}
-      <div style={{ ...row, fontWeight: 800, borderTop: '1px solid #eee', marginTop: 8, paddingTop: 8 }}>
+      <div className={`${css.row} ${css.box3}`}>
         <span>{pendingShipping ? tt.subtotal : tt.total}</span><span>{fmt(totalCents)}</span>
       </div>
     </div>

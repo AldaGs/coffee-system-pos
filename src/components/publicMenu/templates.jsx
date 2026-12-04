@@ -3,6 +3,7 @@ import { formatForDisplay } from '../../utils/moneyUtils';
 import { applyTheme, syncGoogleFontLink } from '../../utils/menuTheme';
 import { RoastLine, WhatsAppButton } from './items';
 import { mapGroups } from './shared';
+import css from './templates.module.css';
 
 export function TemplatedMenu({ data, brand, lang }) {
   const menu = data.menu || {};
@@ -41,7 +42,7 @@ export function TemplatedMenu({ data, brand, lang }) {
   // anti-bounce in index.css) would otherwise clip a template taller than the
   // viewport. The template paints its own full-height background inside.
   return (
-    <div className="tinymenu-scroll" style={templateScrollStyle}>
+    <div className={`tinymenu-scroll ${css.templateScroll}`}>
       <TemplateCmp
         shopName={data.shop?.name || 'Menu'}
         menuName={menu.name || ''}
@@ -56,50 +57,53 @@ export function TemplatedMenu({ data, brand, lang }) {
   );
 }
 
-const templateScrollStyle = {
-  height: '100dvh',
-  overflowY: 'auto',
-  overflowX: 'hidden',
-  WebkitOverflowScrolling: 'touch'
-};
+
+// Theme values become CSS variables once on the template root; templates.module.css reads them.
+function themeVars({ fontFamily, background, text, accent, density }, extra = {}) {
+  return {
+    '--t-bg': background, '--t-text': text, '--t-accent': accent, '--t-font': fontFamily,
+    '--d-pad': `${density.pad}px`, '--d-gap': `${density.gap}px`, '--d-section': `${density.sectionGap}px`,
+    ...extra,
+  };
+}
 
 function ListTemplate({ shopName, menuName, categories, groupsById, theme, lang, showModifiers = true, showImages = false }) {
-  const { fontFamily, background, text, accent, density } = theme;
+  const { density } = theme;
   // When images are on, size the thumbnail off the row density so denser
   // menus stay compact. Falls back to the emoji in a tinted box when an item
   // has no image, keeping every row aligned.
   const thumb = Math.max(44, density.gap * 5);
   return (
-    <div style={{ minHeight: '100vh', background, fontFamily, color: text, paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <header style={{ padding: `${density.pad + 12}px 20px ${density.pad}px`, textAlign: 'center', background: accent, color: 'white' }}>
-        <h1 className="ui-fs-2xl ui-fw-heavy" style={{ margin: 0, letterSpacing: '-0.01em' }}>{shopName}</h1>
-        {menuName && <p className="ui-fw-bold" style={{ margin: '6px 0 0', opacity: 0.85 }}>{menuName}</p>}
+    <div className={`${css.box} ${css.themed}`} style={themeVars(theme, { '--thumb': `${thumb}px` })}>
+      <header className={`${css.header} ${css.listHeader}`}>
+        <h1 className={`ui-fs-2xl ui-fw-heavy ${css.h1}`}>{shopName}</h1>
+        {menuName && <p className={`ui-fw-bold ${css.text}`}>{menuName}</p>}
       </header>
-      <main style={{ padding: `${density.pad}px 16px 40px`, maxWidth: 720, margin: '0 auto' }}>
+      <main className={`${css.main} ${css.listMain}`}>
         {categories.map(c => (
-          <section key={c.id} style={{ marginBottom: density.sectionGap }}>
-            <h2 className="ui-fs-xl ui-fw-heavy" style={{ margin: `0 0 ${density.gap}px`, color: accent, borderBottom: `1px solid ${accent}`, paddingBottom: 6 }}>{c.name}</h2>
-            <ul className="ui-stack ui-gap-1" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          <section key={c.id} className={css.section}>
+            <h2 className={`ui-fs-xl ui-fw-heavy ${css.title} ${css.listCategory}`}>{c.name}</h2>
+            <ul className={`ui-stack ui-gap-1 ${css.stack}`}>
               {c.items.map(it => (
-                <li key={it.id} className="ui-row ui-spread ui-gap-4" style={{ padding: `${density.gap}px 4px`, borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
+                <li key={it.id} className={`ui-row ui-spread ui-gap-4 ${css.row} ${css.listRow}`}>
                   {showImages && (
                     it.image_url ? (
-                      <img src={it.image_url} alt="" loading="lazy" className="ui-r-md ui-shrink-0" style={{ width: thumb, height: thumb, objectFit: 'cover', display: 'block' }} />
+                      <img src={it.image_url} alt="" loading="lazy" className={`ui-r-md ui-shrink-0 ${css.image} ${css.thumb}`} />
                     ) : (
-                      <div className="ui-r-md ui-center ui-shrink-0" style={{ width: thumb, height: thumb, background: `${accent}1a`, fontSize: thumb * 0.5 }}>{it.emoji || '•'}</div>
+                      <div className={`ui-r-md ui-center ui-shrink-0 ${css.thumb} ${css.thumbEmoji}`}>{it.emoji || '•'}</div>
                     )
                   )}
                   <div className="ui-grow">
                     <div className="ui-fw-bold">{!showImages && it.emoji ? `${it.emoji} ` : ''}{it.name}</div>
                     {showModifiers && it.modifier_group_ids?.length > 0 && (
-                      <div className="ui-fs-sm" style={{ opacity: 0.6, marginTop: 2 }}>
+                      <div className={`ui-fs-sm ${css.box2}`}>
                         {it.modifier_group_ids.map(id => groupsById.get(id)?.name).filter(Boolean).join(' · ')}
                       </div>
                     )}
                     <RoastLine roastDate={it.roast_date} lang={lang} />
                     {it.whatsapp_url && <WhatsAppButton url={it.whatsapp_url} lang={lang} itemId={it.id} />}
                   </div>
-                  <div className="ui-fw-heavy" style={{ whiteSpace: 'nowrap' }}>
+                  <div className={`ui-fw-heavy ${css.box3}`}>
                     {it.price_type === 'open' ? '—' : formatForDisplay(it.price_cents, lang)}
                   </div>
                 </li>
@@ -113,36 +117,35 @@ function ListTemplate({ shopName, menuName, categories, groupsById, theme, lang,
 }
 
 function CardsTemplate({ shopName, menuName, categories, groupsById, theme, lang, showModifiers = true }) {
-  const { fontFamily, background, text, accent, density } = theme;
   return (
-    <div style={{ minHeight: '100vh', background, fontFamily, color: text, paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <header style={{ padding: `${density.pad + 20}px 20px ${density.pad + 8}px`, textAlign: 'center' }}>
-        <div className="ui-r-pill ui-fs-xs ui-fw-heavy" style={{ display: 'inline-block', padding: '4px 14px', background: accent, color: 'white', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+    <div className={`${css.box} ${css.themed}`} style={themeVars(theme)}>
+      <header className={`${css.header2} ${css.cardsHeader}`}>
+        <div className={`ui-r-pill ui-fs-xs ui-fw-heavy ${css.box4} ${css.accentBg}`}>
           {menuName || 'Menú'}
         </div>
-        <h1 className="ui-fs-2xl ui-fw-heavy" style={{ margin: '14px 0 0', letterSpacing: '-0.02em' }}>{shopName}</h1>
+        <h1 className={`ui-fs-2xl ui-fw-heavy ${css.h12}`}>{shopName}</h1>
       </header>
-      <main style={{ padding: '0 16px 40px', maxWidth: 980, margin: '0 auto' }}>
+      <main className={css.main2}>
         {categories.map(c => (
-          <section key={c.id} style={{ marginBottom: density.sectionGap }}>
-            <h2 className="ui-fs-xl ui-fw-heavy" style={{ margin: `0 0 ${density.gap + 4}px`, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{c.name}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: density.gap + 4 }}>
+          <section key={c.id} className={css.section}>
+            <h2 className={`ui-fs-xl ui-fw-heavy ${css.title2} ${css.cardsCategory}`}>{c.name}</h2>
+            <div className={`${css.box5} ${css.cardsGrid}`}>
               {c.items.map(it => (
-                <article key={it.id} className="ui-r-lg ui-stack" style={{ background: 'white', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
+                <article key={it.id} className={`ui-r-lg ui-stack ${css.stack2}`}>
                   {it.image_url ? (
-                    <img src={it.image_url} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
+                    <img src={it.image_url} alt="" loading="lazy" className={css.image2} />
                   ) : (
-                    <div className="ui-center" style={{ aspectRatio: '4/3', background: '#eee', fontSize: '3rem' }}>{it.emoji || '•'}</div>
+                    <div className={`ui-center ${css.center}`}>{it.emoji || '•'}</div>
                   )}
-                  <div className="ui-stack ui-gap-3 ui-flex-1" style={{ padding: 14 }}>
-                    <div className="ui-flex ui-spread ui-gap-4" style={{ alignItems: 'baseline' }}>
-                      <h3 className="ui-fs-md ui-fw-heavy" style={{ margin: 0, lineHeight: 1.2 }}>{it.name}</h3>
-                      <span className="ui-fw-heavy" style={{ color: accent, whiteSpace: 'nowrap' }}>
+                  <div className={`ui-stack ui-gap-3 ui-flex-1 ${css.stack3}`}>
+                    <div className={`ui-flex ui-spread ui-gap-4 ${css.row2}`}>
+                      <h3 className={`ui-fs-md ui-fw-heavy ${css.title3}`}>{it.name}</h3>
+                      <span className={`ui-fw-heavy ${css.box3} ${css.accentText}`}>
                         {it.price_type === 'open' ? '—' : formatForDisplay(it.price_cents, lang)}
                       </span>
                     </div>
                     {showModifiers && it.modifier_group_ids?.length > 0 && (
-                      <div className="ui-fs-xs" style={{ opacity: 0.55 }}>
+                      <div className={`ui-fs-xs ${css.box6}`}>
                         {it.modifier_group_ids.map(id => groupsById.get(id)?.name).filter(Boolean).join(' · ')}
                       </div>
                     )}
@@ -163,29 +166,28 @@ function ChalkboardTemplate({ shopName, menuName, categories, groupsById, theme,
   // Defaults give the original chalkboard look without a theme; user
   // overrides flow in via applyTheme — pick a lighter background + serif
   // font and you've got a wedding-menu vibe instead.
-  const { fontFamily, background, text, accent, density } = theme;
   return (
-    <div style={{ minHeight: '100vh', background, color: text, fontFamily, paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <header style={{ padding: `${density.pad + 20}px 20px ${density.pad + 4}px`, textAlign: 'center', borderBottom: `1px dashed ${text}55` }}>
-        <h1 className="ui-fs-3xl ui-fw-bold" style={{ margin: 0, letterSpacing: '0.02em', color: accent }}>{shopName}</h1>
-        {menuName && <p style={{ margin: '6px 0 0', opacity: 0.8 }}>~ {menuName} ~</p>}
+    <div className={`${css.box} ${css.themed}`} style={themeVars(theme)}>
+      <header className={`${css.header2} ${css.chalkHeader}`}>
+        <h1 className={`ui-fs-3xl ui-fw-bold ${css.h13} ${css.accentText}`}>{shopName}</h1>
+        {menuName && <p className={css.text2}>~ {menuName} ~</p>}
       </header>
-      <main style={{ padding: `${density.pad + 4}px 20px 40px`, maxWidth: 780, margin: '0 auto' }}>
+      <main className={`${css.main3} ${css.chalkMain}`}>
         {categories.map(c => (
-          <section key={c.id} style={{ marginBottom: density.sectionGap }}>
-            <h2 className="ui-fs-2xl" style={{ margin: `0 0 ${density.gap + 2}px`, color: accent, textAlign: 'center' }}>· {c.name} ·</h2>
-            <ul className="ui-stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: density.gap - 2 }}>
+          <section key={c.id} className={css.section}>
+            <h2 className={`ui-fs-2xl ${css.header2} ${css.chalkCategory}`}>· {c.name} ·</h2>
+            <ul className={`ui-stack ${css.stack} ${css.chalkList}`}>
               {c.items.map(it => (
-                <li key={it.id} className="ui-flex ui-spread ui-gap-5" style={{ padding: '8px 0', borderBottom: `1px dotted ${text}33` }}>
-                  <div className="ui-fs-lg" style={{ minWidth: 0 }}>
+                <li key={it.id} className={`ui-flex ui-spread ui-gap-5 ${css.row3} ${css.chalkRow}`}>
+                  <div className={`ui-fs-lg ${css.box7}`}>
                     {it.emoji ? `${it.emoji} ` : ''}{it.name}
                     {showModifiers && it.modifier_group_ids?.length > 0 && (
-                      <div className="ui-fs-sm" style={{ opacity: 0.6, marginTop: 2 }}>
+                      <div className={`ui-fs-sm ${css.box2}`}>
                         {it.modifier_group_ids.map(id => groupsById.get(id)?.name).filter(Boolean).join(' · ')}
                       </div>
                     )}
                   </div>
-                  <div className="ui-fs-lg" style={{ whiteSpace: 'nowrap' }}>
+                  <div className={`ui-fs-lg ${css.box3}`}>
                     {it.price_type === 'open' ? '—' : formatForDisplay(it.price_cents, lang)}
                   </div>
                 </li>

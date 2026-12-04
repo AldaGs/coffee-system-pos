@@ -1,0 +1,134 @@
+/* Shared admin-menus styles (formerly style objects in shared.js). */
+
+.pageStyle {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: #fafafa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.headerStyle {
+  padding: 28px var(--sp-6) var(--sp-7);
+  color: white;
+  text-align: center;
+}
+
+.headerTitleStyle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.navStyle {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: var(--sp-4) var(--sp-5);
+  background: white;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  -webkit-overflow-scrolling: touch;
+}
+
+.navButtonStyle {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: var(--sp-3) var(--sp-1);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mainStyle {
+  padding: var(--sp-3) var(--sp-5) var(--sp-8);
+}
+
+.listStyle {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemStyle {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--sp-5) var(--sp-1);
+  border-bottom: 1px solid #eee;
+}
+
+.itemLeftStyle {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.emojiStyle {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.imageStyle {
+  width: 72px;
+  max-height: 96px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  flex-shrink: 0;
+  background: #eee;
+}
+
+.itemNameStyle {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.soldOutBadgeStyle {
+  margin-left: var(--sp-3);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c0392b;
+  background: rgba(192,57,43,0.1);
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.modifiersWrapStyle {
+  margin-top: var(--sp-1);
+}
+
+.priceStyle {
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.centerStyle {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-7);
+  text-align: center;
+  color: #444;
+  font-family: system-ui, -apple-system, sans-serif;
+}

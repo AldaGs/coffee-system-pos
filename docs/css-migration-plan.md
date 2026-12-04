@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04). Phases 0–4 done; Phase 5 (public and shared pages) next. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). Phases 0–5 done; Phase 6 (guardrail and docs) next. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -316,6 +316,39 @@ Public menu templates have theme-driven colors and fonts. Those become CSS
 variables set once on the template root, not per element.
 
 Done when: same bar as Phase 4.
+
+**Done (2026-12-04).** Same codemod passes as Phase 4 over the 48 remaining
+files, plus:
+
+- **Shared style exports:** `publicMenu/shared.js` and `publicOrder/shared.js`
+  became `shared.module.css` (imported as `menuCss` / `orderCss`). The setup
+  `styles` map and SupabaseGuide's local `styles` map became modules as well
+  (`setupCss` / `guideCss`).
+- **`SETUP_CSS`**, a global stylesheet kept as a JS string and injected with
+  `<style>`, is now `setup/setup.css`.
+- **Public menu templates:** each theme sets CSS variables once on the
+  template root (`themeVars()`: `--t-bg/text/accent/font`,
+  `--d-pad/gap/section`, `--thumb`), and `templates.module.css` reads them.
+  The hex-alpha tints became `color-mix()`.
+- **Bug fixed (it affected Phases 3–4 too):**
+  - The codemods imported each module as `s`. In 14 files a local `s`
+    (`.map(s => …)`, `const s = …`, destructured props) shadowed it, so 152
+    `className={s.x}` read the wrong object and those styles silently didn't
+    apply. 3 of those files were admin files in the Phase 4 commit.
+  - Every module import is now named `css`, and all 3,268 references were
+    repointed.
+  - `src/tests/cssModuleRefs.test.js` fails if a file declares a variable with
+    the same name as a CSS Module import. It catches the Phase 4 `HelpTab.jsx`.
+- **Bug caught before commit:** the shared-export pass deleted `pageStyle` and
+  `srOnly` while `publicOrder/ui.jsx` still used them inside conditional
+  styles. That was fixed by hand; the build would have failed.
+- **Results:** public `style={{}}` 393 → 49, shared 269 → 36. Overall 3,614 →
+  456 blocks, 232 of them in the out-of-scope canvas editors.
+- **Checked:** calculator (with the example loaded), CFDI and menu error
+  states, upgrade guide, enroll card, register checkout and admin, all the
+  same as before. The public menu, order and CFDI form need cloud data, so
+  only their error states were compared. The setup wizard wasn't reachable
+  with the local demo store.
 
 ### Phase 6: Guardrail and docs
 

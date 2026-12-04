@@ -26,7 +26,7 @@ import { MenuCard, ConflictBanner } from './menus/MenuCard';
 import { PublicMenuContent } from './menus/PublicMenuContent';
 import { progressLabel } from './menus/menuShared';
 import ms from './menus/menuShared.module.css';
-import s from './MenusTab.module.css';
+import css from './MenusTab.module.css';
 
 function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
   const { t } = useTranslation();
@@ -60,10 +60,10 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
 
   return (
     <div className="admin-section fade-in">
-      <div className={`admin-section-header ui-flex ui-spread ui-wrap ui-gap-5 ${s.rowTitle}`}>
+      <div className={`admin-section-header ui-flex ui-spread ui-wrap ui-gap-5 ${css.rowTitle}`}>
         <div>
-          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('menusTab.title')}{' '}<InfoTip text={t('pageInfo.menus')} section="menus" /></h1>
-          <p className={`ui-text-muted ui-fs-md ${s.subtitle}`}>
+          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>{t('menusTab.title')}{' '}<InfoTip text={t('pageInfo.menus')} section="menus" /></h1>
+          <p className={`ui-text-muted ui-fs-md ${css.subtitle}`}>
             {t('menusTab.subtitle')}
           </p>
         </div>
@@ -72,7 +72,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
         </button>
       </div>
 
-      <div className={`ui-r-card ui-border ui-stack ui-gap-5 ${s.stackNewNamePlaceholder}`}>
+      <div className={`ui-r-card ui-border ui-stack ui-gap-5 ${css.stackNewNamePlaceholder}`}>
         <div className="ui-flex ui-wrap ui-gap-4">
           <input
             type="text"
@@ -80,7 +80,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
             value={newName}
             onChange={e => setNewName(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
-            className={`ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold ${s.rowNewNamePlaceholder}`}
+            className={`ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold ${css.rowNewNamePlaceholder}`}
           />
           <button onClick={handleCreate} className={ms.btnPrimary}>
             <Icon icon="lucide:plus" /> {t('menusTab.btnCreate')}
@@ -92,7 +92,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
             ref={fileInputRef}
             type="file"
             accept="application/pdf,image/png,image/jpeg,image/webp"
- className={s.input}
+ className={css.input}
             onChange={e => {
               const f = e.target.files?.[0];
               e.target.value = ''; // allow re-uploading the same file later
@@ -102,11 +102,11 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
         </div>
         {uploadProgress && (
           <div className="ui-row ui-gap-4 ui-text-muted ui-fs-sm">
-            <Icon icon="lucide:loader" className={s.Icon} />
+            <Icon icon="lucide:loader" className={css.Icon} />
             {progressLabel(uploadProgress, t)}
           </div>
         )}
-        <p className={`ui-text-muted ui-fs-sm ${s.title}`}>
+        <p className={`ui-text-muted ui-fs-sm ${css.title}`}>
           {t('menusTab.uploadHint').replace('{pdf}', Math.round(MAX_PDF_BYTES / 1024 / 1024)).replace('{img}', Math.round(MAX_IMAGE_BYTES / 1024 / 1024))}
         </p>
       </div>
@@ -117,7 +117,7 @@ function MenusTab({ showAlert, showConfirm, menuData, onSetItemPublicFields }) {
 
       <ConflictBanner conflicts={findScheduleConflicts(menus)} />
 
-      <div className={`ui-stack ui-gap-5 ${s.stack}`}>
+      <div className={`ui-stack ui-gap-5 ${css.stack}`}>
         {menus.map(menu => (
           <MenuCard
             key={menu.id}

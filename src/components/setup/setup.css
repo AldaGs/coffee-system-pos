@@ -1,0 +1,57 @@
+/* Setup screens: focus, hover and animation states (was the SETUP_CSS string injected with <style>). */
+.setup-input:focus,
+.setup-select:focus {
+  border-color: var(--brand-color) !important;
+  box-shadow: 0 0 0 4px rgba(242, 139, 5, 0.15);
+  background: var(--bg-surface) !important;
+}
+.setup-back:hover {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+.setup-cta-supabase {
+  position: relative;
+  overflow: hidden;
+}
+.setup-cta-supabase::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(62, 179, 112, 0.55);
+  animation: setup-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+.setup-cta-supabase:hover {
+  box-shadow: 0 14px 32px rgba(62, 179, 112, 0.45);
+}
+@keyframes setup-pulse {
+  0%   { box-shadow: 0 0 0 0   rgba(62, 179, 112, 0.55); }
+  70%  { box-shadow: 0 0 0 18px rgba(62, 179, 112, 0);   }
+  100% { box-shadow: 0 0 0 0   rgba(62, 179, 112, 0);    }
+}
+@keyframes setup-text-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+.setup-loading-text {
+  animation: setup-text-pulse 1.6s ease-in-out infinite;
+}
+@keyframes setup-toast-in {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+.setup-toast {
+  animation: setup-toast-in 0.25s ease-out both;
+}
+.setup-primary-cta:hover {
+  box-shadow: 0 12px 30px rgba(242, 139, 5, 0.45);
+}
+.setup-success-cta:hover {
+  box-shadow: 0 12px 30px rgba(242, 139, 5, 0.45);
+}
+.setup-primary-cta:disabled,
+.setup-success-cta:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

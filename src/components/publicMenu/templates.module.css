@@ -1,0 +1,224 @@
+/* templates: one-off styles (moved from inline in the CSS migration). */
+
+.templateScroll {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.box {
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.header {
+  text-align: center;
+  color: white;
+}
+
+.h1 {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  margin: var(--sp-2) 0 0;
+  opacity: 0.85;
+}
+
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.title {
+  padding-bottom: var(--sp-2);
+}
+
+.stack {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.row {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.image {
+  object-fit: cover;
+  display: block;
+}
+
+.box2 {
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+.box3 {
+  white-space: nowrap;
+}
+
+.header2 {
+  text-align: center;
+}
+
+.box4 {
+  display: inline-block;
+  padding: var(--sp-1) 14px;
+  color: white;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.h12 {
+  margin: 14px 0 0;
+  letter-spacing: -0.02em;
+}
+
+.main2 {
+  padding: 0 var(--sp-5) 40px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.title2 {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.box5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.stack2 {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.image2 {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+}
+
+.center {
+  aspect-ratio: 4/3;
+  background: #eee;
+  font-size: 3rem;
+}
+
+.stack3 {
+  padding: 14px;
+}
+
+.row2 {
+  align-items: baseline;
+}
+
+.title3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.box6 {
+  opacity: 0.55;
+}
+
+.h13 {
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.text2 {
+  margin: var(--sp-2) 0 0;
+  opacity: 0.8;
+}
+
+.main3 {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.row3 {
+  padding: var(--sp-3) 0;
+}
+
+.box7 {
+  min-width: 0;
+}
+
+/* --- Theme: values come from CSS variables set once by themeVars() on the template root. --- */
+.themed {
+  background: var(--t-bg);
+  color: var(--t-text);
+  font-family: var(--t-font);
+}
+.section {
+  margin-bottom: var(--d-section);
+}
+.accentText {
+  color: var(--t-accent);
+}
+.accentBg {
+  background: var(--t-accent);
+}
+
+/* List */
+.listHeader {
+  padding: calc(var(--d-pad) + 12px) 20px var(--d-pad);
+  background: var(--t-accent);
+}
+.listMain {
+  padding: var(--d-pad) 16px 40px;
+}
+.listCategory {
+  margin: 0 0 var(--d-gap);
+  color: var(--t-accent);
+  border-bottom: 1px solid var(--t-accent);
+}
+.listRow {
+  padding: var(--d-gap) 4px;
+}
+.thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+}
+.thumbEmoji {
+  background: color-mix(in srgb, var(--t-accent) 10%, transparent); /* was accent + '1a' */
+  font-size: calc(var(--thumb) * 0.5);
+}
+
+/* Cards */
+.cardsHeader {
+  padding: calc(var(--d-pad) + 20px) 20px calc(var(--d-pad) + 8px);
+}
+.cardsCategory {
+  margin: 0 0 calc(var(--d-gap) + 4px);
+}
+.cardsGrid {
+  gap: calc(var(--d-gap) + 4px);
+}
+
+/* Chalkboard */
+.chalkHeader {
+  padding: calc(var(--d-pad) + 20px) 20px calc(var(--d-pad) + 4px);
+  border-bottom: 1px dashed color-mix(in srgb, var(--t-text) 33%, transparent); /* was text + '55' */
+}
+.chalkMain {
+  padding: calc(var(--d-pad) + 4px) 20px 40px;
+}
+.chalkCategory {
+  margin: 0 0 calc(var(--d-gap) + 2px);
+  color: var(--t-accent);
+}
+.chalkList {
+  gap: calc(var(--d-gap) - 2px);
+}
+.chalkRow {
+  border-bottom: 1px dotted color-mix(in srgb, var(--t-text) 20%, transparent); /* was text + '33' */
+}

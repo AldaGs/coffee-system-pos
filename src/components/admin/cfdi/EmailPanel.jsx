@@ -1,16 +1,16 @@
 import { Icon } from '@iconify/react';
-import s from './EmailPanel.module.css';
+import css from './EmailPanel.module.css';
 
 // Resend settings, message template, preview and test send for emailed CFDIs.
 export default function EmailPanel({ email, t }) {
   const { emailStatus, emailForm, setEmailForm, emailBusy, emailPreview, handleSaveEmail, handlePreviewEmail, handleTestEmail } = email;
   return (
-    <div className={`ui-border ui-r-md ui-stack ui-gap-4 ${s.stackEmailTitle}`}>
-      <h3 className={`ui-row ui-gap-3 ui-text-main ui-fs-lg ${s.emailTitle}`}>
-        <Icon icon="lucide:mail" className={s.Icon} />
+    <div className={`ui-border ui-r-md ui-stack ui-gap-4 ${css.stackEmailTitle}`}>
+      <h3 className={`ui-row ui-gap-3 ui-text-main ui-fs-lg ${css.emailTitle}`}>
+        <Icon icon="lucide:mail" className={css.Icon} />
         {t('cfdiTab.emailTitle')}
       </h3>
-      <p className={`ui-text-muted ${s.emailTitle}`}>
+      <p className={`ui-text-muted ${css.emailTitle}`}>
         {t('cfdiTab.emailDescBefore')} <a href="https://resend.com" target="_blank" rel="noreferrer" className="ui-text-brand">Resend</a> {t('cfdiTab.emailDescAfter')}
       </p>
       {emailStatus.configured && <strong className="ui-text-brand">{t('cfdiTab.apiKeySaved')}</strong>}
@@ -20,21 +20,21 @@ export default function EmailPanel({ email, t }) {
         placeholder={emailStatus.configured ? t('cfdiTab.apiKeyNew') : t('cfdiTab.apiKeyPlaceholder')}
         value={emailForm.apiKey}
         onChange={e => setEmailForm(prev => ({ ...prev, apiKey: e.target.value }))}
-        className={`ui-r-sm ui-border ui-text-main ${s.input}`}
+        className={`ui-r-sm ui-border ui-text-main ${css.input}`}
       />
       <input
         type="text"
         placeholder={t('cfdiTab.fromPlaceholder')}
         value={emailForm.from}
         onChange={e => setEmailForm(prev => ({ ...prev, from: e.target.value }))}
-        className={`ui-r-sm ui-border ui-text-main ${s.input}`}
+        className={`ui-r-sm ui-border ui-text-main ${css.input}`}
       />
       <input
         type="email"
         placeholder={t('cfdiTab.replyToPlaceholder')}
         value={emailForm.replyTo}
         onChange={e => setEmailForm(prev => ({ ...prev, replyTo: e.target.value }))}
-        className={`ui-r-sm ui-border ui-text-main ${s.input}`}
+        className={`ui-r-sm ui-border ui-text-main ${css.input}`}
       />
       <input
         type="email"
@@ -42,12 +42,12 @@ export default function EmailPanel({ email, t }) {
         placeholder={t('cfdiTab.bccPlaceholder')}
         value={emailForm.bcc}
         onChange={e => setEmailForm(prev => ({ ...prev, bcc: e.target.value }))}
-        className={`ui-r-sm ui-border ui-text-main ${s.input}`}
+        className={`ui-r-sm ui-border ui-text-main ${css.input}`}
       />
-      <strong className={`ui-text-main ${s.messageTitle}`}>{t('cfdiTab.messageTitle')}</strong>
+      <strong className={`ui-text-main ${css.messageTitle}`}>{t('cfdiTab.messageTitle')}</strong>
       <small className="ui-text-muted">
         {t('cfdiTab.use')} {['{cliente}', '{negocio}', '{folio}', '{rfc}', '{ticket}'].map((p, i) => (
-          <span key={p}>{i > 0 && ', '}<code className={`ui-r-xxs ${s.code}`}>{p}</code></span>
+          <span key={p}>{i > 0 && ', '}<code className={`ui-r-xxs ${css.code}`}>{p}</code></span>
         ))}. {t('cfdiTab.messageHint')}
       </small>
       <textarea
@@ -56,7 +56,7 @@ export default function EmailPanel({ email, t }) {
         placeholder={t('cfdiTab.messagePlaceholder')}
         maxLength={2000}
         rows={4}
-        className={`ui-r-sm ui-border ui-text-main ${s.textareaMessagePlaceholder}`}
+        className={`ui-r-sm ui-border ui-text-main ${css.textareaMessagePlaceholder}`}
       />
       <textarea
         value={emailForm.footer}
@@ -64,7 +64,7 @@ export default function EmailPanel({ email, t }) {
         placeholder={t('cfdiTab.footerPlaceholder')}
         maxLength={500}
         rows={2}
-        className={`ui-r-sm ui-border ui-text-main ${s.textareaMessagePlaceholder}`}
+        className={`ui-r-sm ui-border ui-text-main ${css.textareaMessagePlaceholder}`}
       />
       {emailPreview && (
         <iframe
@@ -72,7 +72,7 @@ export default function EmailPanel({ email, t }) {
           sandbox=""
           // Links would navigate the iframe itself, wiping the preview.
           srcDoc={`<style>a{pointer-events:none}</style>${emailPreview}`}
-          className={`ui-border ui-r-sm ${s.iframeEmailPreviewTitle}`}
+          className={`ui-border ui-r-sm ${css.iframeEmailPreviewTitle}`}
         />
       )}
       <label className="ui-row ui-gap-4 ui-text-main ui-clickable">
@@ -84,7 +84,7 @@ export default function EmailPanel({ email, t }) {
           type="button"
           onClick={handleSaveEmail}
           disabled={!!emailBusy || !emailForm.from.trim() || (!emailStatus.configured && !emailForm.apiKey.trim())}
-          className={`ui-r-sm ui-row ui-gap-3 ui-fw-bold ui-clickable ${s.save} ${(emailBusy) ? s.saveOn : s.saveOff}`}
+          className={`ui-r-sm ui-row ui-gap-3 ui-fw-bold ui-clickable ${css.save} ${(emailBusy) ? css.saveOn : css.saveOff}`}
         >
           <Icon icon="lucide:save" /> {t('common.save')}
         </button>
@@ -93,7 +93,7 @@ export default function EmailPanel({ email, t }) {
             type="button"
             onClick={handlePreviewEmail}
             disabled={!!emailBusy}
-            className={`ui-border ui-r-sm ui-row ui-gap-3 ui-text-main ui-clickable ${s.preview}`}
+            className={`ui-border ui-r-sm ui-row ui-gap-3 ui-text-main ui-clickable ${css.preview}`}
           >
             <Icon icon={emailBusy === 'preview' ? 'lucide:loader' : 'lucide:eye'} className={emailBusy === 'preview' ? 'spin' : ''} /> {t('cfdiTab.preview')}
           </button>
@@ -103,7 +103,7 @@ export default function EmailPanel({ email, t }) {
             type="button"
             onClick={handleTestEmail}
             disabled={!!emailBusy}
-            className={`ui-border ui-r-sm ui-row ui-gap-3 ui-text-main ui-clickable ${s.preview}`}
+            className={`ui-border ui-r-sm ui-row ui-gap-3 ui-text-main ui-clickable ${css.preview}`}
           >
             <Icon icon={emailBusy === 'test' ? 'lucide:loader' : 'lucide:send'} className={emailBusy === 'test' ? 'spin' : ''} /> {t('cfdiTab.sendTest')}
           </button>

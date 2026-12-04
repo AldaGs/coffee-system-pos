@@ -94,7 +94,10 @@ must beat class rules the way inline did.
 ## Per-component CSS Modules
 
 One-off styles for a single component live in `Component.module.css` next to
-it (`import s from './Component.module.css'`, then `className={s.x}`). Use
+it (`import css from './Component.module.css'`, then `className={css.x}`).
+Don't declare another `css` variable in that file; a test enforces this.
+Values set at runtime go in as CSS variables on one root element, e.g. the
+public menu templates' `themeVars()`, and the module reads them with `var()`. Use
 `data-` attributes for states (`data-paid`, `data-active`) and style them with
 `.x[data-paid]`, instead of conditional inline styles. To beat an App.css rule
 that targets the element by tag, scope the module selector under the global

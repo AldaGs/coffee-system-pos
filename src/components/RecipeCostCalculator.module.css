@@ -1,0 +1,340 @@
+/* RecipeCostCalculator: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stack {
+  min-height: 100dvh;
+  background-color: var(--bg-main, #f4f6f8);
+  font-family: var(--font-main, system-ui);
+  color: var(--text-main, #111827);
+  overflow: auto;
+}
+
+.row {
+  padding: var(--sp-6) 5%;
+  background-color: var(--bg-surface, white);
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.image {
+  width: 40px;
+  height: 40px;
+}
+
+.text {
+  letter-spacing: -0.5px;
+}
+
+.text2 {
+  font-weight: 300;
+}
+
+.row2 {
+  text-decoration: none;
+  padding: var(--sp-3) var(--sp-5);
+  transition: all 0.2s;
+}
+
+.row3 {
+  padding: clamp(32px, 6vw, 64px) 5%;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.row4 {
+  margin-bottom: var(--sp-8);
+  align-items: flex-start;
+}
+
+.h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+
+.text3 {
+  margin: 0;
+}
+
+.row5 {
+  padding: var(--sp-4) var(--sp-7);
+  background: var(--brand-color, #f28b05);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(242, 139, 5, 0.2);
+}
+
+.stack2 {
+  background: var(--bg-surface, white);
+  padding: var(--sp-7);
+  box-shadow: var(--shadow-card);
+}
+
+.Icon {
+  color: var(--brand-color);
+}
+
+.input {
+  padding: 14px;
+  background: var(--bg-main);
+  outline: none;
+}
+
+.row6 {
+  margin-bottom: var(--sp-7);
+  padding-bottom: var(--sp-5);
+}
+
+.row7 {
+  padding: 10px var(--sp-6);
+  background: rgba(242, 139, 5, 0.1);
+  border: 1px solid var(--brand-color);
+}
+
+.box {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 44px;
+  align-items: center;
+  background: var(--bg-main);
+  padding: var(--sp-4);
+}
+
+.input2 {
+  padding: var(--sp-4);
+  background: var(--bg-surface);
+  outline: none;
+}
+
+.row8 {
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.input3 {
+  width: 100%;
+  padding: var(--sp-4);
+  border: none;
+  background: transparent;
+  outline: none;
+  text-align: right;
+}
+
+.select {
+  padding: 0 var(--sp-3);
+  background: rgba(0,0,0,0.03);
+  border: none;
+  height: 42px;
+  outline: none;
+}
+
+.row9 {
+  background: var(--bg-surface);
+  padding-left: 10px;
+}
+
+.input4 {
+  width: 100%;
+  padding: var(--sp-4);
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+.box2 {
+  padding: var(--sp-4);
+  background: var(--bg-surface);
+  text-align: right;
+}
+
+.row10 {
+  padding: 10px;
+  background: rgba(231, 76, 60, 0.05);
+  color: #e74c3c;
+  border: none;
+}
+
+.box3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.box4 {
+  background: var(--bg-surface, white);
+  padding: var(--sp-7);
+  box-shadow: var(--shadow-card);
+  border-top: 2px solid var(--brand-color);
+}
+
+.row11 {
+  margin-top: 0;
+  margin-bottom: var(--sp-7);
+}
+
+.stack3 {
+  margin-bottom: var(--sp-8);
+}
+
+.input5 {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--brand-color);
+}
+
+.box5 {
+  padding: var(--sp-6);
+  background: var(--bg-main);
+  text-align: center;
+}
+
+.text4 {
+  margin: 0 0 var(--sp-1) 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.box6 {
+  padding: var(--sp-7);
+  background: rgba(39, 174, 96, 0.05);
+  border: 1px solid rgba(39, 174, 96, 0.2);
+  text-align: center;
+}
+
+.text5 {
+  color: #27ae60;
+  margin: 0 0 var(--sp-1) 0;
+}
+
+.box7 {
+  font-size: 3rem;
+  color: #27ae60;
+  letter-spacing: -1px;
+}
+
+.center {
+  color: #27ae60;
+  margin-top: var(--sp-1);
+}
+
+.row12 {
+  margin-top: 0;
+  margin-bottom: var(--sp-3);
+}
+
+.text6 {
+  margin-bottom: var(--sp-7);
+}
+
+.row13 {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  padding: 0 var(--sp-5);
+  margin-bottom: var(--sp-7);
+}
+
+.row14 {
+  padding: var(--sp-5);
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+.box8 {
+  padding: var(--sp-7);
+}
+
+.row15 {
+  margin-bottom: var(--sp-5);
+  padding-bottom: var(--sp-4);
+}
+
+.box9 {
+  padding: 40px var(--sp-6);
+  text-align: center;
+  background: var(--bg-main);
+}
+
+.row16 {
+  justify-content: flex-end;
+  margin-top: var(--sp-5);
+}
+
+.btn {
+  padding: var(--sp-5) var(--sp-8);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.box10 {
+  margin-top: 64px;
+  padding: 40px;
+  background: linear-gradient(135deg, #0d3a66 0%, #1e4b8a 100%);
+  color: white;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(13, 58, 102, 0.2);
+}
+
+.title {
+  margin: 0 0 10px;
+}
+
+.text7 {
+  margin: 0 0 var(--sp-8);
+  color: rgba(255,255,255,0.8);
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.a {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-5) 40px;
+  background: var(--brand-color);
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(242, 139, 5, 0.3);
+}
+
+.footer {
+  padding: var(--sp-8);
+  text-align: center;
+}
+
+.rowOn {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.rowOff {
+  cursor: pointer;
+  opacity: 1;
+}
+
+.boxOn {
+  background: rgba(26, 188, 156, 0.05);
+  border: 1px solid rgba(26, 188, 156, 0.2);
+}
+
+.boxOff {
+  background: rgba(231, 76, 60, 0.05);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+.rowOn2 {
+  border-bottom: 1px dashed #1abc9c;
+}
+
+.rowOff2 {
+  border-bottom: 1px dashed #e74c3c;
+}
+
+.textOn {
+  color: #1abc9c;
+}
+
+.textOff {
+  color: #e74c3c;
+}

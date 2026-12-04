@@ -13,7 +13,7 @@ import { isMenuItemSoldOut } from '../../utils/inventoryMath';
 import { orderBaseUrl } from '../../utils/customDomainSync';
 import { itemOrderLink } from '../../utils/orderDeepLink';
 import InfoTip from '../shared/InfoTip';
-import s from './MenuEditorTab.module.css';
+import css from './MenuEditorTab.module.css';
 
 // Base /order URL for this shop (custom order domain when linked). ?p= always
 // works, on any host, and skips the domain lookup.
@@ -167,19 +167,19 @@ function MenuEditorTab({
 
   return (
     <div className="admin-section fade-in">
-      <div className={`admin-section-header ${s.boxTitle}`}>
-        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('menu.title')}{' '}<InfoTip text={t('pageInfo.menu')} section="menu" /></h1>
-        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('menu.subtitle')}</p>
+      <div className={`admin-section-header ${css.boxTitle}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>{t('menu.title')}{' '}<InfoTip text={t('pageInfo.menu')} section="menu" /></h1>
+        <p className={`ui-text-muted ui-fs-lg ${css.subtitle}`}>{t('menu.subtitle')}</p>
       </div>
 
-      <div className={`admin-grid-responsive ui-gap-8 ${s.boxAddCategory}`}>
+      <div className={`admin-grid-responsive ui-gap-8 ${css.boxAddCategory}`}>
 
-        <div className={`ui-stack ui-gap-8 ${s.stackAddCategory}`}>
+        <div className={`ui-stack ui-gap-8 ${css.stackAddCategory}`}>
           
           {/* CATEGORY SECTION */}
           <div className="ui-card">
-            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.addCategory}`}>
-              <Icon icon="lucide:folder-plus" className={s.Icon} />
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.addCategory}`}>
+              <Icon icon="lucide:folder-plus" className={css.Icon} />
               {t('menu.addCategory')}
             </h3>
             <div className="ui-flex ui-wrap ui-gap-4">
@@ -188,9 +188,9 @@ function MenuEditorTab({
                 placeholder={t('menu.placeholderCat')} 
                 value={newCategoryName} 
                 onChange={(e) => setNewCategoryName(e.target.value)} 
-                className={`ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold ${s.rowPlaceholderCat}`} 
+                className={`ui-r-md ui-border ui-flex-1 ui-text-main ui-fw-bold ${css.rowPlaceholderCat}`} 
               />
-              <button onClick={handleAddCategory} className={`ui-r-md ui-center ui-gap-3 ui-flex-1 ui-fw-bold ui-clickable ${s.btnAdd}`}>
+              <button onClick={handleAddCategory} className={`ui-r-md ui-center ui-gap-3 ui-flex-1 ui-fw-bold ui-clickable ${css.btnAdd}`}>
                 <Icon icon="lucide:plus" />
                 {t('menu.btnAdd')}
               </button>
@@ -198,9 +198,9 @@ function MenuEditorTab({
           </div>
 
           {/* ITEM SECTION */}
-          <div ref={editorRef} className={`ui-card ${s.boxAddItem}`}>
-            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.addCategory}`}>
-              <Icon icon="lucide:plus-square" className={s.Icon} />
+          <div ref={editorRef} className={`ui-card ${css.boxAddItem}`}>
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.addCategory}`}>
+              <Icon icon="lucide:plus-square" className={css.Icon} />
               {t('menu.addItem')}
             </h3>
             <div className="ui-stack ui-gap-5">
@@ -209,21 +209,21 @@ function MenuEditorTab({
                 <select 
                   value={newItemForm.category} 
                   onChange={(e) => setNewItemForm({ ...newItemForm, category: e.target.value })} 
-                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.select}`}
+                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.select}`}
                 >
                   <option value="" disabled>{t('menu.selectCategory') || 'Seleccionar Categoría'}</option>
                   {Object.keys(menuData.categories).map(cat => <option key={cat} value={cat}>{cat}</option>)}
                 </select>
               </div>
               
-              <div className={`ui-gap-4 ${s.boxPlaceholderName}`}>
+              <div className={`ui-gap-4 ${css.boxPlaceholderName}`}>
                 <div className="ui-stack ui-gap-3">
                   <label className="ui-text-muted ui-fs-sm ui-fw-bold">Icon</label>
                   <input 
                     type="text" maxLength="2" placeholder="☕" 
                     value={newItemForm.emoji} 
                     onChange={(e) => setNewItemForm({ ...newItemForm, emoji: e.target.value })} 
-                    className={`ui-r-md ui-border ui-text-main ui-fs-xl ${s.input}`} 
+                    className={`ui-r-md ui-border ui-text-main ui-fs-xl ${css.input}`} 
                   />
                 </div>
                 <div className="ui-stack ui-gap-3">
@@ -233,18 +233,18 @@ function MenuEditorTab({
                     placeholder={t('menu.placeholderName')} 
                     value={newItemForm.name} 
                     onChange={(e) => setNewItemForm({ ...newItemForm, name: e.target.value })} 
-                    className={`ui-r-md ui-border ui-text-main ui-fw-bold ${s.inputPlaceholderName}`} 
+                    className={`ui-r-md ui-border ui-text-main ui-fw-bold ${css.inputPlaceholderName}`} 
                   />
                 </div>
               </div>
               
-              <div className={`ui-gap-5 ${s.boxPlaceholderPrice}`}>
+              <div className={`ui-gap-5 ${css.boxPlaceholderPrice}`}>
                 <div className="ui-stack ui-gap-3">
                   <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('menu.labelPriceType') || 'Price Type'}</label>
                   <select 
                     value={newItemForm.priceType || 'fixed'} 
                     onChange={(e) => setNewItemForm({ ...newItemForm, priceType: e.target.value })} 
-                    className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.select}`}
+                    className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.select}`}
                   >
                     <option value="fixed">{t('menu.priceFixed') || 'Fixed Price'}</option>
                     <option value="variable">{t('menu.priceVariable') || 'Variable / Open Price'}</option>
@@ -253,14 +253,14 @@ function MenuEditorTab({
 
                 <div className="ui-stack ui-gap-3">
                   <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('menu.labelPrice') || 'Base Price'}</label>
-                  <div className={s.boxPlaceholderPrice2}>
-                    <span className={`ui-text-muted ui-fw-bold ${s.text}`}>$</span>
+                  <div className={css.boxPlaceholderPrice2}>
+                    <span className={`ui-text-muted ui-fw-bold ${css.text}`}>$</span>
                     <input 
                       type="number" 
                       placeholder={t('menu.placeholderPrice')} 
                       value={newItemForm.price} 
                       onChange={(e) => setNewItemForm({ ...newItemForm, price: e.target.value })} 
-                      className={`ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-heavy ${s.inputPlaceholderPrice}`} 
+                      className={`ui-r-md ui-border ui-text-main ui-fs-lg ui-fw-heavy ${css.inputPlaceholderPrice}`} 
                     />
                   </div>
                 </div>
@@ -269,12 +269,12 @@ function MenuEditorTab({
               {/* IVA TREATMENT — drives the tax split tinybooks ingests. MX:
                   prepared/served = 16%; unprepared food (ground coffee to-go) =
                   tasa 0%; exento = no IVA and no input-IVA credit. */}
-              <div className={`ui-stack ui-gap-3 ${s.stack}`}>
+              <div className={`ui-stack ui-gap-3 ${css.stack}`}>
                 <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('menu.labelIva') || 'Tratamiento de IVA'}</label>
                 <select
                   value={newItemForm.ivaTreatment || 'tasa0'}
                   onChange={(e) => setNewItemForm({ ...newItemForm, ivaTreatment: e.target.value })}
-                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.select}`}
+                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.select}`}
                 >
                   <option value="iva16">{t('menu.ivaRate16') || 'Grava IVA 16% (preparado)'}</option>
                   <option value="tasa0">{t('menu.ivaRate0') || 'Tasa 0% (alimento no preparado)'}</option>
@@ -286,12 +286,12 @@ function MenuEditorTab({
                   onto every sale line (via the cart spread) so the per-vendor
                   settlement report can total each vendor's sales. */}
               {vendors.length > 0 && (
-                <div className={`ui-stack ui-gap-3 ${s.stack}`}>
+                <div className={`ui-stack ui-gap-3 ${css.stack}`}>
                   <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t('menu.labelVendor') || 'Vendedor'}</label>
                   <select
                     value={newItemForm.vendorId || ''}
                     onChange={(e) => setNewItemForm({ ...newItemForm, vendorId: e.target.value })}
-                    className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.select}`}
+                    className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.select}`}
                   >
                     <option value="">{t('menu.vendorHouse') || 'Casa (sin vendedor)'}</option>
                     {/* Hide deactivated vendors, but keep the one already assigned
@@ -311,7 +311,7 @@ function MenuEditorTab({
                     <select
                       value={newItemForm.vendorSplitType || ''}
                       onChange={(e) => setNewItemForm({ ...newItemForm, vendorSplitType: e.target.value })}
-                      className={`ui-r-md ui-border ui-text-main ui-fw-bold ${s.selectVendorSplitDefault}`}
+                      className={`ui-r-md ui-border ui-text-main ui-fw-bold ${css.selectVendorSplitDefault}`}
                     >
                       <option value="">{t('menu.vendorSplitDefault')}</option>
                       <option value="percentage">{t('vendors.splitPercentage')}</option>
@@ -320,14 +320,14 @@ function MenuEditorTab({
                     </select>
                   )}
                   {(itemSplit === 'cost' || itemSplit === 'fixed') && (
-                    <div className={`ui-stack ui-gap-2 ${s.stack2}`}>
+                    <div className={`ui-stack ui-gap-2 ${css.stack2}`}>
                       <label className="ui-text-muted ui-fs-sm ui-fw-bold">{t(itemSplit === 'fixed' ? 'menu.labelVendorFixed' : 'menu.labelVendorCost')}</label>
                       <input
                         type="number" min="0" step="0.01"
                         value={newItemForm.vendorUnitCost || ''}
                         onChange={(e) => setNewItemForm({ ...newItemForm, vendorUnitCost: e.target.value })}
                         placeholder="35.00"
-                        className={`ui-r-md ui-border ui-text-main ui-fw-bold ${s.select}`}
+                        className={`ui-r-md ui-border ui-text-main ui-fw-bold ${css.select}`}
                       />
                     </div>
                   )}
@@ -337,35 +337,35 @@ function MenuEditorTab({
               {/* PUBLIC MENU VISIBILITY — same flag as the list's globe toggle.
                   Local installs have no public menu, so the switch is cloud-only. */}
               {!isLocalMode() && (
-                <label className={`ui-r-lg ui-border ui-row ui-gap-4 ui-text-main ui-fw-bold ui-clickable ${s.showOnPublic}`}>
+                <label className={`ui-r-lg ui-border ui-row ui-gap-4 ui-text-main ui-fw-bold ui-clickable ${css.showOnPublic}`}>
                   <input
-                    type="checkbox" className={`switch ${s.input3}`}
+                    type="checkbox" className={`switch ${css.input3}`}
                     checked={!newItemForm.publicHidden}
                     onChange={(e) => setNewItemForm({ ...newItemForm, publicHidden: !e.target.checked })}
                     style={{ width: '18px', height: '18px' }}
                   />
-                  <Icon icon="lucide:globe" className={s.Icon} />
+                  <Icon icon="lucide:globe" className={css.Icon} />
                   {t('menu.showOnPublic')}
                 </label>
               )}
 
               {/* INVENTORY TRACKING */}
-              <div className={`ui-r-lg ui-border ${s.boxInvStrategy}`}>
-                <label className={`ui-row ui-gap-3 ui-text-main ui-fw-bold ${s.invStrategy}`}>
-                  <Icon icon="lucide:package-search" className={s.Icon} />
+              <div className={`ui-r-lg ui-border ${css.boxInvStrategy}`}>
+                <label className={`ui-row ui-gap-3 ui-text-main ui-fw-bold ${css.invStrategy}`}>
+                  <Icon icon="lucide:package-search" className={css.Icon} />
                   {t('menu.invStrategy')}
                 </label>
                 {/* Inventory and Recipes are Advanced Mode tabs, so without it there
                     is nothing to link to: show a hint instead of empty pickers. An
                     item that already has a link keeps it, shown read-only. */}
                 {!isAdvancedMode && (
-                  <p className={`ui-row ui-gap-2 ui-text-muted ui-fs-sm ${s.invNeedsAdvanced}`}>
+                  <p className={`ui-row ui-gap-2 ui-text-muted ui-fs-sm ${css.invNeedsAdvanced}`}>
                     <Icon icon="lucide:lock" />
                     {t('menu.invNeedsAdvanced')}
                   </p>
                 )}
                 {(isAdvancedMode || (newItemForm.inventoryMode || 'none') !== 'none') && (
-                <fieldset disabled={!isAdvancedMode} className={s.fieldsetInvNone}>
+                <fieldset disabled={!isAdvancedMode} className={css.fieldsetInvNone}>
                 <select
                   value={newItemForm.inventoryMode || 'none'}
                   onChange={(e) => {
@@ -376,7 +376,7 @@ function MenuEditorTab({
                       setNewItemForm({ ...newItemForm, inventoryMode: mode, linkedRecipeId: '', linkedWarehouseId: '' });
                     }
                   }}
-                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectInvNone}`}
+                  className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.selectInvNone}`}
                 >
                   <option value="none">{t('menu.invNone')}</option>
                   <option value="standard">{t('menu.invStandard')}</option>
@@ -384,14 +384,14 @@ function MenuEditorTab({
                 </select>
 
                 {newItemForm.inventoryMode === 'standard' && (
-                  <div className={`fade-in ${s.boxSelectPhysical}`}>
-                    <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.selectPhysical}`}>
+                  <div className={`fade-in ${css.boxSelectPhysical}`}>
+                    <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${css.selectPhysical}`}>
                       {t('menu.selectPhysical')}
                     </label>
                     <select
                       value={newItemForm.linkedWarehouseId || ''}
                       onChange={(e) => setNewItemForm({ ...newItemForm, linkedWarehouseId: e.target.value })}
-                      className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectInvNone}`}
+                      className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.selectInvNone}`}
                     >
                       <option value="">{t('menu.selectInvItem')}</option>
                       {[...(inventoryItems || [])].sort((a, b) => a.name.localeCompare(b.name)).map(item => (
@@ -399,7 +399,7 @@ function MenuEditorTab({
                       ))}
                     </select>
                     {!inventoryItems?.length && onGoToTab && (
-                      <button type="button" onClick={() => onGoToTab('inventory')} className={s.createLink}>
+                      <button type="button" onClick={() => onGoToTab('inventory')} className={css.createLink}>
                         <Icon icon="lucide:plus" /> {t('menu.createInvItem')}
                       </button>
                     )}
@@ -407,14 +407,14 @@ function MenuEditorTab({
                 )}
 
                 {newItemForm.inventoryMode === 'recipe' && (
-                  <div className={`fade-in ${s.boxSelectPhysical}`}>
-                    <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.selectPhysical}`}>
+                  <div className={`fade-in ${css.boxSelectPhysical}`}>
+                    <label className={`ui-text-muted ui-fs-sm ui-fw-bold ${css.selectPhysical}`}>
                       {t('menu.selectRecipe')}
                     </label>
                     <select
                       value={newItemForm.linkedRecipeId || ''}
                       onChange={(e) => setNewItemForm({ ...newItemForm, linkedRecipeId: e.target.value })}
-                      className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectInvNone}`}
+                      className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.selectInvNone}`}
                     >
                       <option value="">{t('menu.pickRecipe')}</option>
                       {[...(recipes || [])].sort((a, b) => a.name.localeCompare(b.name)).map(r => (
@@ -422,7 +422,7 @@ function MenuEditorTab({
                       ))}
                     </select>
                     {onNewRecipe && (
-                      <button type="button" onClick={() => onNewRecipe(newItemForm.name)} className={s.createLink}>
+                      <button type="button" onClick={() => onNewRecipe(newItemForm.name)} className={css.createLink}>
                         <Icon icon="lucide:plus" /> {recipes?.length ? t('menu.newRecipeForProduct') : t('menu.createRecipe')}
                       </button>
                     )}
@@ -430,10 +430,10 @@ function MenuEditorTab({
                 )}
 
                 {newItemForm.inventoryMode === 'recipe' && newItemForm.linkedRecipeId && (
-                  <div className={`fade-in ui-r-md ui-row ui-gap-3 ${s.rowRecipeLinked}`}>
+                  <div className={`fade-in ui-r-md ui-row ui-gap-3 ${css.rowRecipeLinked}`}>
                     <Icon icon="lucide:link-2" />
                     <div>
-                      <div className={`ui-fs-xs ui-fw-bold ${s.recipeLinked}`}>{t('menu.recipeLinked')}</div>
+                      <div className={`ui-fs-xs ui-fw-bold ${css.recipeLinked}`}>{t('menu.recipeLinked')}</div>
                       <div className="ui-fw-heavy">{recipes.find(r => r.id === newItemForm.linkedRecipeId)?.name}</div>
                     </div>
                   </div>
@@ -442,8 +442,8 @@ function MenuEditorTab({
                 )}
               </div>
 
-              <div className={`ui-flex ui-gap-4 ${s.stack}`}>
-                <button onClick={handleAddDrink} className={`ui-r-lg ui-center ui-gap-4 ui-flex-1 ui-fs-lg ui-fw-heavy ui-clickable ${s.center}`}>
+              <div className={`ui-flex ui-gap-4 ${css.stack}`}>
+                <button onClick={handleAddDrink} className={`ui-r-lg ui-center ui-gap-4 ui-flex-1 ui-fs-lg ui-fw-heavy ui-clickable ${css.center}`}>
                   <Icon icon="lucide:save" />
                   {editingItemId ? t('menu.btnUpdateItem') : t('menu.btnSaveItem')}
                 </button>
@@ -465,7 +465,7 @@ function MenuEditorTab({
                         vendorSplitType: ''
                       });
                     }}
-                    className={`ui-border ui-r-lg ui-center ui-gap-3 ui-text-main ui-fw-bold ui-clickable ${s.btnCancel}`}
+                    className={`ui-border ui-r-lg ui-center ui-gap-3 ui-text-main ui-fw-bold ui-clickable ${css.btnCancel}`}
                   >
                     <Icon icon="lucide:x" />
                     {t('menu.btnCancel')}
@@ -477,15 +477,15 @@ function MenuEditorTab({
         </div>
 
         {/* PREVIEW SECTION */}
-        <div className={`ui-card ${s.boxLivePreview}`}>
-          <div className={`ui-row ui-spread ui-wrap ui-gap-4 ${s.rowLivePreview}`}>
-            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.title}`}>
-              <Icon icon="lucide:layout-panel-left" className={s.Icon} />
+        <div className={`ui-card ${css.boxLivePreview}`}>
+          <div className={`ui-row ui-spread ui-wrap ui-gap-4 ${css.rowLivePreview}`}>
+            <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.title}`}>
+              <Icon icon="lucide:layout-panel-left" className={css.Icon} />
               {t('menu.livePreview')}
             </h3>
             <button
               onClick={() => openLibrary({ mode: 'manage' })}
-              className={`ui-r-md ui-border ui-gap-3 ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${s.assetLibrary}`}
+              className={`ui-r-md ui-border ui-gap-3 ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${css.assetLibrary}`}
             >
               <Icon icon="lucide:images" />
               {t('menu.assetLibrary') || 'Biblioteca de imágenes'}
@@ -506,9 +506,9 @@ function MenuEditorTab({
                 const isHidden = hiddenSet.has(category);
                 const isPublicHidden = publicHiddenSet.has(category);
                 return (
-              <div key={category} className={`ui-border ui-r-xl ${s.boxTitleRenameCategory} ${(isHidden || isPublicHidden) ? s.boxTitleRenameCategoryOn : s.boxTitleRenameCategoryOff}`}>
-                <div className={`ui-sep-b ui-row ui-spread ui-wrap ui-gap-3 ${s.rowTitleRenameCategory}`}>
-                  <h4 className={`ui-row ui-wrap ui-gap-2 ui-text-main ui-fs-lg ui-fw-heavy ${s.title}`}>
+              <div key={category} className={`ui-border ui-r-xl ${css.boxTitleRenameCategory} ${(isHidden || isPublicHidden) ? css.boxTitleRenameCategoryOn : css.boxTitleRenameCategoryOff}`}>
+                <div className={`ui-sep-b ui-row ui-spread ui-wrap ui-gap-3 ${css.rowTitleRenameCategory}`}>
+                  <h4 className={`ui-row ui-wrap ui-gap-2 ui-text-main ui-fs-lg ui-fw-heavy ${css.title}`}>
                     {category}
                     {isHidden && <HideBadge kind="register" t={t} />}
                     {isPublicHidden && <HideBadge kind="public" t={t} />}
@@ -517,32 +517,32 @@ function MenuEditorTab({
                     <button
                       onClick={() => handleMoveCategory && handleMoveCategory(category, -1)}
                       disabled={idx === 0}
-                      className={`ui-r-md ui-center ui-text-brand ${s.center2} ${(idx === 0) ? s.centerOn : s.centerOff}`}
+                      className={`ui-r-md ui-center ui-text-brand ${css.center2} ${(idx === 0) ? css.centerOn : css.centerOff}`}
                       title={t('menu.titleMoveCategoryUp') || 'Move up'}
                     >
-                      <Icon icon="lucide:arrow-up" className={s.Icon2} />
+                      <Icon icon="lucide:arrow-up" className={css.Icon2} />
                     </button>
                     <button
                       onClick={() => handleMoveCategory && handleMoveCategory(category, 1)}
                       disabled={idx === ordered.length - 1}
-                      className={`ui-r-md ui-center ui-text-brand ${s.center2} ${(idx === ordered.length - 1) ? s.centerOn : s.centerOff}`}
+                      className={`ui-r-md ui-center ui-text-brand ${css.center2} ${(idx === ordered.length - 1) ? css.centerOn : css.centerOff}`}
                       title={t('menu.titleMoveCategoryDown') || 'Move down'}
                     >
-                      <Icon icon="lucide:arrow-down" className={s.Icon2} />
+                      <Icon icon="lucide:arrow-down" className={css.Icon2} />
                     </button>
                     <button
                       onClick={() => handleToggleCategoryVisibility && handleToggleCategoryVisibility(category)}
-                      className={`ui-r-md ui-center ui-text-brand ui-clickable ${s.center2}`}
+                      className={`ui-r-md ui-center ui-text-brand ui-clickable ${css.center2}`}
                       title={isHidden ? (t('menu.titleShowCategory') || 'Show in register') : (t('menu.titleHideCategory') || 'Hide from register')}
                     >
-                      <Icon icon={isHidden ? 'lucide:eye-off' : 'lucide:eye'} className={s.Icon2} />
+                      <Icon icon={isHidden ? 'lucide:eye-off' : 'lucide:eye'} className={css.Icon2} />
                     </button>
                     <button
                       onClick={() => handleToggleCategoryPublicVisibility && handleToggleCategoryPublicVisibility(category)}
-                      className={`ui-r-md ui-center ui-clickable ${s.center2} ${(isPublicHidden) ? s.centerOn2 : s.Icon}`}
+                      className={`ui-r-md ui-center ui-clickable ${css.center2} ${(isPublicHidden) ? css.centerOn2 : css.Icon}`}
                       title={isPublicHidden ? (t('menu.titleShowCategoryPublic') || 'Show in public menu') : (t('menu.titleHideCategoryPublic') || 'Hide from public menu')}
                     >
-                      <Icon icon={isPublicHidden ? 'lucide:lock' : 'lucide:globe'} className={s.Icon2} />
+                      <Icon icon={isPublicHidden ? 'lucide:lock' : 'lucide:globe'} className={css.Icon2} />
                     </button>
                     {compact ? (
                       <OverflowMenu
@@ -567,20 +567,20 @@ function MenuEditorTab({
                           }
                         });
                       }}
-                      className={`ui-r-md ui-center ui-text-brand ui-clickable ${s.center2}`}
+                      className={`ui-r-md ui-center ui-text-brand ui-clickable ${css.center2}`}
                       title={t('menu.titleRenameCategory')}
                     >
-                      <Icon icon="lucide:edit-3" className={s.Icon2} />
+                      <Icon icon="lucide:edit-3" className={css.Icon2} />
                     </button>
-                    <button onClick={() => handleDeleteCategory(category)} className={`ui-r-md ui-center ui-clickable ${s.center3}`}>
-                      <Icon icon="lucide:trash-2" className={s.Icon2} />
+                    <button onClick={() => handleDeleteCategory(category)} className={`ui-r-md ui-center ui-clickable ${css.center3}`}>
+                      <Icon icon="lucide:trash-2" className={css.Icon2} />
                     </button>
                     </>)}
                   </div>
                 </div>
-                <div className={s.boxNoItems}>
+                <div className={css.boxNoItems}>
                   {menuData.categories[category].length === 0 ? (
-                    <div className={`ui-text-muted ui-fs-sm ${s.noItems}`}>
+                    <div className={`ui-text-muted ui-fs-sm ${css.noItems}`}>
                       {t('menu.noItems')}
                     </div>
                   ) : (
@@ -592,18 +592,18 @@ function MenuEditorTab({
                             if (el) itemRefs.current.set(item.id, el);
                             else itemRefs.current.delete(item.id);
                           }}
-                          className={`ui-r-md ui-border ui-stack ui-gap-4 ${s.stackBadgeRecipe} ${(item.isHidden || item.publicHidden) ? s.boxTitleRenameCategoryOn : s.boxTitleRenameCategoryOff}`}
+                          className={`ui-r-md ui-border ui-stack ui-gap-4 ${css.stackBadgeRecipe} ${(item.isHidden || item.publicHidden) ? css.boxTitleRenameCategoryOn : css.boxTitleRenameCategoryOff}`}
                         >
                           {/* Top row: item image/info + visibility & delete icons */}
-                          <div className={`ui-row ui-spread ui-gap-3 ${(compact) ? s.rowBadgeRecipeOn : s.rowBadgeRecipeOff}`}>
-                            <div className={`ui-row ui-gap-3 ${s.stackAddCategory} ${(compact) ? s.rowBadgeRecipeOn2 : s.rowBadgeRecipeOff2}`}>
+                          <div className={`ui-row ui-spread ui-gap-3 ${(compact) ? css.rowBadgeRecipeOn : css.rowBadgeRecipeOff}`}>
+                            <div className={`ui-row ui-gap-3 ${css.stackAddCategory} ${(compact) ? css.rowBadgeRecipeOn2 : css.rowBadgeRecipeOff2}`}>
                               <div
                                 onClick={() => openPicker(item.id)}
                                 title={item.imageUrl ? 'Cambiar foto' : 'Subir foto'}
-                                className={`ui-r-md ui-center ui-shrink-0 ui-fs-xl ui-clickable ${s.center4}`}
+                                className={`ui-r-md ui-center ui-shrink-0 ui-fs-xl ui-clickable ${css.center4}`}
                               >
                                 {item.imageUrl ? (
-                                  <img src={item.imageUrl} alt="" className={s.image} />
+                                  <img src={item.imageUrl} alt="" className={css.image} />
                                 ) : (
                                   <span>{item.emoji || '•'}</span>
                                 )}
@@ -612,7 +612,7 @@ function MenuEditorTab({
                               <button
                                 onClick={(e) => { e.stopPropagation(); openLibrary({ mode: 'pick', itemId: item.id }); }}
                                 title="Elegir de la biblioteca"
-                                className={`ui-shrink-0 ui-text-brand ui-clickable ${s.btn}`}
+                                className={`ui-shrink-0 ui-text-brand ui-clickable ${css.btn}`}
                               >
                                 <Icon icon="lucide:images" />
                               </button>
@@ -620,40 +620,40 @@ function MenuEditorTab({
                                 <button
                                   onClick={(e) => { e.stopPropagation(); handleClearItemImage && handleClearItemImage(item.id); }}
                                   title="Quitar foto"
-                                  className={`ui-shrink-0 ui-clickable ${s.btn2}`}
+                                  className={`ui-shrink-0 ui-clickable ${css.btn2}`}
                                 >
                                   <Icon icon="lucide:image-off" />
                                 </button>
                               )}
                               </>)}
-                              <div className={`ui-stack ${s.stackAddCategory}`}>
-                                <span className={`ui-gap-2 ui-text-main ui-fw-bold ${s.text2} ${(compact) ? s.textOn : s.textOff}`}>
+                              <div className={`ui-stack ${css.stackAddCategory}`}>
+                                <span className={`ui-gap-2 ui-text-main ui-fw-bold ${css.text2} ${(compact) ? css.textOn : css.textOff}`}>
                                   <span style={compact
                                     ? { overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', whiteSpace: 'normal', wordBreak: 'break-word' }
                                     : { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</span>
                                   {item.isHidden && <HideBadge kind="register" t={t} />}
                                   {item.publicHidden && <HideBadge kind="public" t={t} />}
                                 </span>
-                                <div className={`ui-row ui-wrap ui-gap-2 ${s.rowBadgeRecipe}`}>
-                                  <span className={`ui-fs-sm ui-fw-heavy ${s.text3}`}>{formatForDisplay(item.basePrice)}</span>
-                                  <span className={`ui-r-round ui-shrink-0 ${s.text4}`} />
+                                <div className={`ui-row ui-wrap ui-gap-2 ${css.rowBadgeRecipe}`}>
+                                  <span className={`ui-fs-sm ui-fw-heavy ${css.text3}`}>{formatForDisplay(item.basePrice)}</span>
+                                  <span className={`ui-r-round ui-shrink-0 ${css.text4}`} />
                                   {item.priceType === 'variable' && (
                                     <>
-                                      <span className={`ui-text-brand ui-fs-xs ui-fw-bold ${s.recipeLinked}`}>{t('menu.badgeVariable') || 'Open Price'}</span>
-                                      <span className={`ui-r-round ui-shrink-0 ${s.text4}`} />
+                                      <span className={`ui-text-brand ui-fs-xs ui-fw-bold ${css.recipeLinked}`}>{t('menu.badgeVariable') || 'Open Price'}</span>
+                                      <span className={`ui-r-round ui-shrink-0 ${css.text4}`} />
                                     </>
                                   )}
                                   {item.inventoryMode === 'recipe' ? (
-                                    <span className={`ui-fs-xs ui-fw-bold ${s.badgeRecipe}`}>{t('menu.badgeRecipe')}</span>
+                                    <span className={`ui-fs-xs ui-fw-bold ${css.badgeRecipe}`}>{t('menu.badgeRecipe')}</span>
                                   ) : item.inventoryMode === 'standard' ? (
-                                    <span className={`ui-fs-xs ui-fw-bold ${s.badgeStandard}`}>{t('menu.badgeStandard')}</span>
+                                    <span className={`ui-fs-xs ui-fw-bold ${css.badgeStandard}`}>{t('menu.badgeStandard')}</span>
                                   ) : (
-                                    <span className={`ui-text-muted ui-fs-xs ui-fw-bold ${s.recipeLinked}`}>{t('menu.badgeUntracked')}</span>
+                                    <span className={`ui-text-muted ui-fs-xs ui-fw-bold ${css.recipeLinked}`}>{t('menu.badgeUntracked')}</span>
                                   )}
                                   {isMenuItemSoldOut(item, { inventory: inventoryItems || [], recipes: recipes || [] }) && (
                                     <span
                                       title={isLocalMode() ? t('menu.soldOutHintLocal') : t('menu.soldOutHint')}
-                                      className={`ui-gap-1 ui-fs-xs ui-fw-bold ${s.badgeSoldOut}`}
+                                      className={`ui-gap-1 ui-fs-xs ui-fw-bold ${css.badgeSoldOut}`}
                                     >
                                       <Icon icon="lucide:alert-circle" /> {t('menu.badgeSoldOut')}
                                     </span>
@@ -664,20 +664,20 @@ function MenuEditorTab({
                             <div className="ui-flex ui-gap-2 ui-shrink-0" style={{ width: compact ? '100%' : undefined }}>
                               <button
                                 onClick={() => handleToggleDrinkVisibility && handleToggleDrinkVisibility(category, item.id)}
-                                className={`ui-border ui-r-md ui-row ui-clickable ${s.row} ${(item.isHidden) ? s.centerOn2 : s.Icon}`}
+                                className={`ui-border ui-r-md ui-row ui-clickable ${css.row} ${(item.isHidden) ? css.centerOn2 : css.Icon}`}
                                 title={item.isHidden ? (t('menu.titleShowItem') || 'Show in register') : (t('menu.titleHideItem') || 'Hide from register')}
                               >
                                 <Icon icon={item.isHidden ? 'lucide:eye-off' : 'lucide:eye'} />
                               </button>
                               <button
                                 onClick={() => handleToggleDrinkPublicVisibility && handleToggleDrinkPublicVisibility(category, item.id)}
-                                className={`ui-border ui-r-md ui-row ui-clickable ${s.row} ${(item.publicHidden) ? s.centerOn2 : s.Icon}`}
+                                className={`ui-border ui-r-md ui-row ui-clickable ${css.row} ${(item.publicHidden) ? css.centerOn2 : css.Icon}`}
                                 title={item.publicHidden ? (t('menu.titleShowItemPublic') || 'Show in public menu') : (t('menu.titleHideItemPublic') || 'Hide from public menu')}
                               >
                                 <Icon icon={item.publicHidden ? 'lucide:lock' : 'lucide:globe'} />
                               </button>
                               {compact && (
-                                <div className={s.box}>
+                                <div className={css.box}>
                                   <OverflowMenu
                                     title={t('menu.moreActions') || 'Más acciones'}
                                     actions={[
@@ -692,14 +692,14 @@ function MenuEditorTab({
                               {!compact && !isLocalMode() && (
                                 <button
                                   onClick={() => copyOrderLink(item.id)}
-                                  className={`ui-border ui-r-md ui-row ui-text-brand ui-clickable ${s.row}`}
+                                  className={`ui-border ui-r-md ui-row ui-text-brand ui-clickable ${css.row}`}
                                   title={t('menu.titleCopyOrderLink')}
                                 >
                                   <Icon icon="lucide:link" />
                                 </button>
                               )}
                               {!compact && (
-                              <button onClick={() => handleDeleteDrink(category, item.id, item.name)} className={`ui-r-md ui-row ui-clickable ${s.row2}`}>
+                              <button onClick={() => handleDeleteDrink(category, item.id, item.name)} className={`ui-r-md ui-row ui-clickable ${css.row2}`}>
                                 <Icon icon="lucide:trash-2" />
                               </button>
                               )}
@@ -732,15 +732,15 @@ function MenuEditorTab({
                                 returnToItemId.current = item.id;
                                 editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                               }}
-                              className={`ui-border ui-r-md ui-center ui-gap-1 ui-grow ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${s.centerTitleEditDetails}`}
+                              className={`ui-border ui-r-md ui-center ui-gap-1 ui-grow ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${css.centerTitleEditDetails}`}
                               title={t('menu.titleEditDetails')}
                             >
-                              <Icon icon="lucide:edit-3" className={s.Icon3} />
-                              <span className={s.btnEditDetails}>{t('menu.btnEditDetails')}</span>
+                              <Icon icon="lucide:edit-3" className={css.Icon3} />
+                              <span className={css.btnEditDetails}>{t('menu.btnEditDetails')}</span>
                             </button>
-                            <button onClick={() => setEditingDrink({ categoryName: category, drink: item })} className={`ui-border ui-r-md ui-center ui-gap-1 ui-grow ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${s.centerTitleEditDetails}`}>
-                              <Icon icon="lucide:settings-2" className={s.Icon3} />
-                              <span className={s.btnEditDetails}>{t('menu.btnEditMods')}</span>
+                            <button onClick={() => setEditingDrink({ categoryName: category, drink: item })} className={`ui-border ui-r-md ui-center ui-gap-1 ui-grow ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${css.centerTitleEditDetails}`}>
+                              <Icon icon="lucide:settings-2" className={css.Icon3} />
+                              <span className={css.btnEditDetails}>{t('menu.btnEditMods')}</span>
                             </button>
                           </div>
                         </div>
@@ -763,7 +763,7 @@ function MenuEditorTab({
         ref={fileInputRef}
         type="file"
         accept="image/*"
- className={s.input2}
+ className={css.input2}
         onChange={onFileSelected}
       />
       {cropSrc && (
@@ -801,8 +801,8 @@ function HideBadge({ kind, t }) {
     : (t('menu.registerHiddenBadge') || 'register');
   const color = isPublic ? '#8e44ad' : 'var(--text-muted)';
   return (
-    <span className={`ui-r-pill ui-gap-1 ui-shrink-0 ui-fw-bold ${s.text5} ${(isPublic) ? s.textOn2 : s.textOff2}`} style={{ color }}>
-      <Icon icon={isPublic ? 'lucide:lock' : 'lucide:eye-off'} className={s.Icon4} />
+    <span className={`ui-r-pill ui-gap-1 ui-shrink-0 ui-fw-bold ${css.text5} ${(isPublic) ? css.textOn2 : css.textOff2}`} style={{ color }}>
+      <Icon icon={isPublic ? 'lucide:lock' : 'lucide:eye-off'} className={css.Icon4} />
       {label}
     </span>
   );
@@ -834,7 +834,7 @@ function OverflowMenu({ actions, title }) {
         <button
           title={title}
           aria-label={title}
-          className={`ui-border ui-r-md ui-row ui-text-brand ui-clickable ${s.row}`}
+          className={`ui-border ui-r-md ui-row ui-text-brand ui-clickable ${css.row}`}
         >
           <Icon icon="lucide:more-horizontal" />
         </button>
@@ -848,7 +848,7 @@ function OverflowMenu({ actions, title }) {
               onSelect={a.onClick}
               style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: 'var(--r-sm)', cursor: 'pointer', color: a.danger ? '#e74c3c' : 'var(--text-main)', fontSize: '0.9rem', fontWeight: 600 }}
             >
-              <Icon icon={a.icon} className={s.Icon3} />
+              <Icon icon={a.icon} className={css.Icon3} />
               {a.label}
             </Menu.Item>
           ))}

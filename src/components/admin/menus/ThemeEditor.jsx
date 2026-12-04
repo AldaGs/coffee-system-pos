@@ -4,7 +4,7 @@ import { FONT_PRESETS } from '../../../utils/menuTheme';
 import { useTranslation } from '../../../hooks/useTranslation';
 import Field from './Field';
 import ms from './menuShared.module.css';
-import s from './ThemeEditor.module.css';
+import css from './ThemeEditor.module.css';
 
 // Phase 4b theme tokens. Writes onto menu.data.theme. Defaults (left empty)
 // let the template fall back to its built-in look, so adopting themes is
@@ -26,10 +26,10 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
   }
 
   return (
-    <div className={`ui-sep-t ui-sep--dashed ui-stack ui-gap-5 ${s.stackStyle}`}>
-      <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.style}`}>{t('menusTab.style')}</p>
+    <div className={`ui-sep-t ui-sep--dashed ui-stack ui-gap-5 ${css.stackStyle}`}>
+      <p className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.style}`}>{t('menusTab.style')}</p>
 
-      <div className={`ui-gap-4 ${s.boxFont}`}>
+      <div className={`ui-gap-4 ${css.boxFont}`}>
         <Field label={t('menusTab.font')}>
           <select value={theme.font_preset || 'system'} onChange={e => patchTheme({ font_preset: e.target.value })} className={ms.inputStyle}>
             {Object.entries(FONT_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
@@ -44,14 +44,14 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
             ].map(d => {
               const on = (theme.density || 'cozy') === d.id;
               return (
-                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className={`ui-r-sm ui-border ui-flex-1 ui-fs-xs ui-fw-bold ui-clickable ${s.row} ${(on) ? s.rowOn : s.rowOff}`}>{d.label}</button>
+                <button key={d.id} onClick={() => patchTheme({ density: d.id })} className={`ui-r-sm ui-border ui-flex-1 ui-fs-xs ui-fw-bold ui-clickable ${css.row} ${(on) ? css.rowOn : css.rowOff}`}>{d.label}</button>
               );
             })}
           </div>
         </Field>
       </div>
 
-      <div className={`ui-gap-4 ${s.boxColorBackground}`}>
+      <div className={`ui-gap-4 ${css.boxColorBackground}`}>
         <ColorField label={t('menusTab.colorBackground')} value={theme.background} onClear={() => patchTheme({ background: '' })} onChange={v => patchTheme({ background: v })} />
         <ColorField label={t('menusTab.colorText')} value={theme.text}       onClear={() => patchTheme({ text: '' })}       onChange={v => patchTheme({ text: v })} />
         <ColorField label={t('menusTab.colorAccent')} value={theme.accent}     onClear={() => patchTheme({ accent: '' })}     onChange={v => patchTheme({ accent: v })} />
@@ -67,7 +67,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
         />
       </Field>
 
-      <label className={`ui-row ui-gap-3 ui-clickable ${s.hideTitle}`}>
+      <label className={`ui-row ui-gap-3 ui-clickable ${css.hideTitle}`}>
         <input type="checkbox" className="switch" checked={!!theme.hide_title} onChange={e => patchTheme({ hide_title: e.target.checked })} />
         {t('menusTab.hideTitle')}
       </label>
@@ -98,7 +98,7 @@ export function ThemeEditor({ menu, data, onChange, showAlert }) {
           placeholder=".tp-order button { border-radius: 999px; }"
           defaultValue={theme.custom_css || ''}
           onBlur={e => patchTheme({ custom_css: e.target.value })}
-          className={`${ms.inputStyle} ${s.textarea}`}
+          className={`${ms.inputStyle} ${css.textarea}`}
         />
       </Field>
     </div>
@@ -114,11 +114,11 @@ function ColorField({ label, value, onChange, onClear }) {
           type="color"
           value={value || '#000000'}
           onChange={e => onChange(e.target.value)}
-          className={`ui-border ui-r-xs ui-clickable ${s.input}`}
+          className={`ui-border ui-r-xs ui-clickable ${css.input}`}
         />
         <code className="ui-flex-1 ui-text-muted ui-fs-xs">{value || 'auto'}</code>
         {value && (
-          <button onClick={onClear} title={t('menusTab.clear')} className={`ui-text-muted ui-clickable ${s.btnClear}`}>
+          <button onClick={onClear} title={t('menusTab.clear')} className={`ui-text-muted ui-clickable ${css.btnClear}`}>
             <Icon icon="lucide:x" />
           </button>
         )}

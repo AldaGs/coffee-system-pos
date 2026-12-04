@@ -1,0 +1,89 @@
+/* App: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin-top: var(--sp-6);
+}
+
+.center {
+  height: 100dvh;
+  background-color: var(--bg-app);
+  font-family: var(--font-main, system-ui);
+  padding: var(--sp-6);
+}
+
+.box {
+  background: var(--bg-surface);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.box2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.center2 {
+  width: 80px;
+  height: 80px;
+  background: rgba(52, 152, 219, 0.1);
+  margin: 0 auto 15px;
+}
+
+.title2 {
+  margin: 0 0 var(--sp-3) 0;
+}
+
+.text {
+  margin: 0;
+}
+
+.box3 {
+  position: relative;
+}
+
+.Icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.input {
+  width: 100%;
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) 38px;
+  background: var(--bg-main);
+  box-sizing: border-box;
+}
+
+.center3 {
+  padding: 18px;
+  background: #f28b05;
+  color: white;
+  border: none;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.row {
+  background: rgba(231,76,60,0.08);
+  border: 1px solid rgba(231,76,60,0.25);
+  color: #c0392b;
+  padding: 10px 14px;
+  align-items: flex-start;
+}
+
+.Icon2 {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.centerOn {
+  opacity: 0.7;
+}
+
+.centerOff {
+  opacity: 1;
+}

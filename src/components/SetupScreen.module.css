@@ -1,0 +1,67 @@
+/* SetupScreen: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.row {
+  justify-content: center;
+  margin-bottom: var(--sp-1);
+}
+
+.text {
+  width: 32px;
+  height: 5px;
+}
+
+.center {
+  background: transparent;
+  border: none;
+  padding: var(--sp-2);
+}
+
+.row2 {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 260px;
+  max-width: 90%;
+  padding: var(--sp-4) var(--sp-5);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+
+.stack {
+  align-items: center;
+  justify-content: center;
+  padding: 40px var(--sp-3) var(--sp-5);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 var(--sp-2) 0;
+}
+
+.text2 {
+  margin: 0;
+  min-height: 1.2em;
+}
+
+.textOn {
+  background: var(--brand-color);
+}
+
+.textOff {
+  background: var(--border);
+}
+
+.rowOn {
+  background: var(--color-danger);
+}
+
+.rowOff {
+  background: var(--color-success);
+}

@@ -5,7 +5,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import Field from './Field';
 import { dayLabel } from './menuShared';
 import ms from './menuShared.module.css';
-import s from './ScheduleEditor.module.css';
+import css from './ScheduleEditor.module.css';
 
 export function ScheduleEditor({ menu, onChange, showAlert }) {
   const { t } = useTranslation();
@@ -23,9 +23,9 @@ export function ScheduleEditor({ menu, onChange, showAlert }) {
   }
 
   return (
-    <div className={`ui-sep-t ${s.boxAddSchedule}`}>
-      <div className={`ui-row ui-spread ${s.rowAddSchedule}`}>
-        <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
+    <div className={`ui-sep-t ${css.boxAddSchedule}`}>
+      <div className={`ui-row ui-spread ${css.rowAddSchedule}`}>
+        <p className={`ui-text-muted ui-fs-sm ${css.text}`}>
           {menu.schedules.length === 0
             ? t('menusTab.noSchedules')
             : t('menusTab.anySchedule')}
@@ -68,7 +68,7 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
   }
 
   return (
-    <div className={`ui-r-md ui-border ui-stack ui-gap-4 ${s.stackFromTime}`}>
+    <div className={`ui-r-md ui-border ui-stack ui-gap-4 ${css.stackFromTime}`}>
       <div className="ui-flex ui-wrap ui-gap-2">
         {DAY_ORDER.map(d => {
           const on = days.includes(d);
@@ -76,16 +76,16 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
             <button
               key={d}
               onClick={() => toggleDay(d)}
-              className={`ui-r-pill ui-border ui-fs-xs ui-fw-heavy ui-clickable ${s.btn} ${(on) ? s.btnOn : s.btnOff}`}
+              className={`ui-r-pill ui-border ui-fs-xs ui-fw-heavy ui-clickable ${css.btn} ${(on) ? css.btnOn : css.btnOff}`}
             >{dayLabel(d, t)}</button>
           );
         })}
-        <span className={`ui-text-muted ui-fs-xs ${s.text2}`}>
+        <span className={`ui-text-muted ui-fs-xs ${css.text2}`}>
           {days.length === 0 ? t('menusTab.everyDay') : ''}
         </span>
       </div>
 
-      <div className={`ui-gap-4 ${s.boxFromTime}`}>
+      <div className={`ui-gap-4 ${css.boxFromTime}`}>
         <Field label={t('menusTab.fromTime')}>
           <input type="time" value={startTime}
             onChange={e => setStartTime(e.target.value)}
@@ -112,7 +112,7 @@ function ScheduleRow({ schedule, onPatch, onRemove }) {
         </Field>
       </div>
 
-      <div className={`ui-flex ${s.rowDeleteSchedule}`}>
+      <div className={`ui-flex ${css.rowDeleteSchedule}`}>
         <button onClick={onRemove} className={ms.dangerBtn}>
           <Icon icon="lucide:trash-2" /> {t('menusTab.deleteSchedule')}
         </button>

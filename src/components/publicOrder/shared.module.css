@@ -1,0 +1,50 @@
+/* Shared admin-menus styles (formerly style objects in shared.js). */
+
+.pageStyle {
+  height: 100dvh;
+  overflow-y: auto;
+  background: #fafafa;
+  color: #222;
+  -webkit-overflow-scrolling: touch;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.centerStyle {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-7);
+  text-align: center;
+  color: #444;
+  font-family: system-ui, sans-serif;
+}
+
+.inputStyle {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--sp-4) 14px;
+  border-radius: var(--r-md);
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  background: white;
+}
+
+.qtyBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

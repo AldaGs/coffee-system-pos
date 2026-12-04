@@ -1,0 +1,18 @@
+/* GateBanner: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  margin: var(--sp-4) var(--sp-5) 0;
+  padding: 14px var(--sp-5);
+  background: #fff4e5;
+  border: 1px solid #f5d9a8;
+  color: #5a3b00;
+}
+
+.details {
+  margin-top: var(--sp-2);
+}
+
+.ul {
+  margin: var(--sp-1) 0 0;
+  padding-left: 18px;
+}

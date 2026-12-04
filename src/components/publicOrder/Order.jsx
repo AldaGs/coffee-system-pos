@@ -2,7 +2,8 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { useLegal } from '../../hooks/useLegal';
 import { STR } from './strings';
-import { DRAFT_KEY, HISTORY_KEY, centerStyle, inputStyle, menuColors, onceFor, readJson, releaseTracker, trackerFor, useWide, writeJson } from './shared';
+import { DRAFT_KEY, HISTORY_KEY, menuColors, onceFor, readJson, releaseTracker, trackerFor, useWide, writeJson } from './shared';
+import orderCss from './shared.module.css';
 import { lineKey } from './orderMath';
 import { useOrderMenu, useDeepLinkAdd } from './orderHooks';
 import { useCart } from './useCart';
@@ -10,25 +11,26 @@ import { useCheckout } from './useCheckout';
 import { Loading, Page, Sheet, ShopHeader } from './ui';
 import GateBanner from './GateBanner';
 import CheckoutPanel from './CheckoutPanel';
+import css from './Order.module.css';
 
 function ModifierSheet({ picking, groups, brand, fmt, s, onToggle, onConfirm, onClose }) {
   return (
     <Sheet onClose={onClose}>
-      <h3 style={{ marginTop: 0 }}>{picking.item.name}</h3>
+      <h3 className={css.title}>{picking.item.name}</h3>
       {(picking.item.modifier_group_ids || []).map((gid) => groups.get(gid)).filter(Boolean).map((g) => (
-        <div key={g.id} style={{ marginBottom: 12 }}>
-          <div className="ui-fs-sm ui-fw-bold" style={{ color: brand, textTransform: 'uppercase' }}>{g.name}</div>
+        <div key={g.id} className={css.box}>
+          <div className={`ui-fs-sm ui-fw-bold ${css.box2}`} style={{ color: brand }}>{g.name}</div>
           {g.options.map((o) => (
-            <label key={o.id} className="ui-row ui-gap-4" style={{ padding: '8px 0' }}>
+            <label key={o.id} className={`ui-row ui-gap-4 ${css.row}`}>
               <input type={g.allow_multiple ? 'checkbox' : 'radio'} name={g.id} checked={picking.mods.includes(o.id)} onChange={() => onToggle(g, o.id)} />
               <span className="ui-flex-1">{o.name}</span>
-              {!!o.price_delta_cents && <span style={{ color: '#666' }}>+{fmt(o.price_delta_cents)}</span>}
+              {!!o.price_delta_cents && <span className={css.text}>+{fmt(o.price_delta_cents)}</span>}
             </label>
           ))}
         </div>
       ))}
       <button type="button" onClick={onConfirm}
-        className="ui-r-md ui-fw-heavy ui-clickable" style={{ width: '100%', background: brand, color: 'white', border: 'none', padding: 14 }}>{s.addToCart}</button>
+        className={`ui-r-md ui-fw-heavy ui-clickable ${css.btn}`} style={{ background: brand }}>{s.addToCart}</button>
     </Sheet>
   );
 }
@@ -41,14 +43,13 @@ function ItemList({ items, wide, gate, brand, fmt, s, onAdd }) {
       {items.map((it) => {
         const out = it.available === false || it.price_type !== 'fixed';
         return (
-          <li key={it.id} style={{ display: 'flex', gap: 12, alignItems: 'center', opacity: out ? 0.5 : 1,
-            ...(wide ? { background: 'white', color: '#222', borderRadius: 'var(--r-lg)', padding: 14, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : { padding: '14px 0', borderBottom: '1px solid #eee' }) }}>
-            {it.image_url ? <img src={it.image_url} alt="" className="ui-r-md" style={{ width: 64, height: 64, objectFit: 'cover' }} /> : <span className="ui-fs-xl">{it.emoji}</span>}
+          <li key={it.id} className={css.li} style={{ opacity: out ? 0.5 : 1, ...(wide ? { background: 'white', color: '#222', borderRadius: 'var(--r-lg)', padding: 14, boxShadow: '0 2px 10px rgba(0,0,0,0.05)' } : { padding: '14px 0', borderBottom: '1px solid #eee' }) }}>
+            {it.image_url ? <img src={it.image_url} alt="" className={`ui-r-md ${css.image}`} /> : <span className="ui-fs-xl">{it.emoji}</span>}
             <div className="ui-grow">
               <div className="ui-fw-bold">{it.name}</div>
-              <div style={{ color: '#666' }}>{out && it.available === false ? s.soldOut : fmt(it.price_cents)}</div>
+              <div className={css.text}>{out && it.available === false ? s.soldOut : fmt(it.price_cents)}</div>
             </div>
-            {!out && !gate && <button type="button" onClick={() => onAdd(it)} className="ui-r-md ui-fw-heavy ui-clickable" style={{ background: brand, color: 'white', border: 'none', padding: '10px 16px' }}>{s.add}</button>}
+            {!out && !gate && <button type="button" onClick={() => onAdd(it)} className={`ui-r-md ui-fw-heavy ui-clickable ${css.btn2}`} style={{ background: brand }}>{s.add}</button>}
           </li>
         );
       })}
@@ -99,7 +100,7 @@ export default function Order({ client, lang, setLang }) {
     return () => clearTimeout(id);
   }, [deepOpen]);
 
-  if (loadErr) return <div style={centerStyle}>{loadErr}</div>;
+  if (loadErr) return <div className={`${orderCss.centerStyle}`}>{loadErr}</div>;
   if (!data) return <Loading text={s.loading} />;
 
   const colors = menuColors(data);
@@ -110,7 +111,7 @@ export default function Order({ client, lang, setLang }) {
 
   const openCart = () => (wide ? asideRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : setCheckingOut(true));
   const header = <ShopHeader shop={{ ...data.shop, brand_color: brand, home_url: colors.homeUrl, logo: colors.logoUrl || data.shop?.logo, hide_title: colors.hideTitle }} lang={lang} setLang={setLang} cartCount={count} onCart={gate ? null : openCart} cartLabel={s.cart} />;
-  if (categories.length === 0) return <Page client={client} lang={lang} colors={colors}>{header}<div style={{ padding: 32, textAlign: 'center' }}>{s.noMenu}</div></Page>;
+  if (categories.length === 0) return <Page client={client} lang={lang} colors={colors}>{header}<div className={css.box3}>{s.noMenu}</div></Page>;
 
   const last = history[0];
   const repeatLast = () => {
@@ -123,20 +124,20 @@ export default function Order({ client, lang, setLang }) {
   const cartBody = <CheckoutPanel co={co} cartApi={cartApi} feeCents={feeCents} shop={data.shop} client={client} legal={legal} lang={lang} s={s} brand={brand} fmt={fmt} />;
 
   const menuCol = (
-    <div style={{ minWidth: 0 }}>
+    <div className={css.box4}>
       {/* Not taking orders (closed / paused / disabled): same menu, read-only, with a banner on top. */}
       {gate && <GateBanner s={s} gate={gate} shop={data.shop} />}
       {last && !gate && !checkingOut && (
-        <div className="ui-flex ui-wrap ui-gap-3" style={{ padding: '12px 16px' }}>
-          <button type="button" onClick={repeatLast} style={{ ...inputStyle, width: 'auto', cursor: 'pointer', fontWeight: 700, color: brand, border: `1px solid ${brand}` }}>{s.repeat}</button>
-          <a href={`/order/track/${last.token}${window.location.search}`} className="ui-fw-bold" style={{ alignSelf: 'center', color: brand }}>{s.pastOrders}</a>
+        <div className={`ui-flex ui-wrap ui-gap-3 ${css.row2}`}>
+          <button type="button" onClick={repeatLast} className={`${orderCss.inputStyle}`} style={{ width: 'auto', cursor: 'pointer', fontWeight: 700, color: brand, border: `1px solid ${brand}` }}>{s.repeat}</button>
+          <a href={`/order/track/${last.token}${window.location.search}`} className={`ui-fw-bold ${css.a}`} style={{ color: brand }}>{s.pastOrders}</a>
         </div>
       )}
 
-      <nav className="ui-flex ui-gap-4" style={{ overflowX: 'auto', padding: wide ? '12px 4px' : '12px 16px', background: wide ? colors.background : 'white', color: wide ? colors.text : '#222', borderBottom: '1px solid #eee', position: 'sticky', top: 0, zIndex: 5 }}>
+      <nav className={`ui-flex ui-gap-4 ${css.row3} ${(wide) ? css.rowOn : css.row2}`} style={{ background: wide ? colors.background : 'white', color: wide ? colors.text : '#222' }}>
         {categories.map((c) => (
           <button key={c.id} type="button" onClick={() => { setActiveCat(c.id); track('category_view', { categoryId: c.id }); }}
-            className="ui-fw-bold ui-clickable" style={{ background: 'none', border: 'none', borderBottom: `1px solid ${c.id === active.id ? brand : 'transparent'}`, color: c.id === active.id ? brand : '#555', padding: '8px 4px', whiteSpace: 'nowrap' }}>
+            className={`ui-fw-bold ui-clickable ${css.btn3}`} style={{ borderBottom: `1px solid ${c.id === active.id ? brand : 'transparent'}`, color: c.id === active.id ? brand : '#555' }}>
             {c.name}
           </button>
         ))}
@@ -150,17 +151,17 @@ export default function Order({ client, lang, setLang }) {
     <Page client={client} lang={lang} colors={colors} bottomPad={!wide && !gate && count > 0 && !checkingOut ? 96 : 16}>
       {header}
       {wide && !gate ? (
-        <div className="ui-gap-7" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', maxWidth: 1200, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '0 24px', alignItems: 'start' }}>
+        <div className={`ui-gap-7 ${css.box5}`}>
           {menuCol}
-          <aside ref={asideRef} className="ui-r-lg" style={{ position: 'sticky', top: 16, marginTop: 16, maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto', background: 'white', color: '#222', padding: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.08)' }}>
+          <aside ref={asideRef} className={`ui-r-lg ${css.aside}`}>
             {cartBody}
           </aside>
         </div>
       ) : menuCol}
 
       {!wide && !gate && count > 0 && !checkingOut && (
-        <button type="button" className="tp-up ui-r-lg ui-fs-md ui-fw-heavy ui-clickable" onClick={() => setCheckingOut(true)}
-          style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 10, background: brand, color: 'white', border: 'none', padding: 16, boxShadow: '0 6px 20px rgba(0,0,0,0.25)' }}>
+        <button type="button" className={`tp-up ui-r-lg ui-fs-md ui-fw-heavy ui-clickable ${css.btn4}`} onClick={() => setCheckingOut(true)}
+          style={{ background: brand }}>
           {s.cart} ({count}) · {fmt(total)}
         </button>
       )}

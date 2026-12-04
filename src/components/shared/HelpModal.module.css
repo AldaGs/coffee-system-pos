@@ -1,0 +1,23 @@
+/* HelpModal: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxClose {
+  z-index: var(--z-overlay);
+}
+
+.boxClose2 {
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rowClose {
+  justify-content: flex-end;
+  margin-bottom: var(--sp-1);
+}
+
+.btnClose {
+  background: none;
+  border: none;
+}

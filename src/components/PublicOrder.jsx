@@ -11,7 +11,8 @@
 
 import { useState } from 'react';
 import { STR } from './publicOrder/strings';
-import { MOTION_CSS, centerStyle, useClient } from './publicOrder/shared';
+import { MOTION_CSS, useClient } from './publicOrder/shared';
+import orderCss from './publicOrder/shared.module.css';
 import { Loading } from './publicOrder/ui';
 import Order from './publicOrder/Order';
 import Track from './publicOrder/Track';
@@ -23,7 +24,7 @@ function PublicOrder() {
   const [lang, setLang] = useState(() => (navigator.language || 'es').startsWith('en') ? 'en' : 'es');
   const s = STR[lang] || STR.es;
 
-  if (error) return <div style={centerStyle}>{s.badLink}</div>;
+  if (error) return <div className={`${orderCss.centerStyle}`}>{s.badLink}</div>;
   if (!client) return <><style>{MOTION_CSS}</style><Loading text={s.loading} /></>;
   return <><style>{MOTION_CSS}</style>{trackToken
     ? <Track client={client} token={trackToken} lang={lang} setLang={setLang} />

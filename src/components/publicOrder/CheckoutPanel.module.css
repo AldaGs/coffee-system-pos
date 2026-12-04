@@ -1,0 +1,105 @@
+/* CheckoutPanel: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  color: #666;
+}
+
+.row {
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid #eee;
+}
+
+.text2 {
+  width: 80px;
+  text-align: right;
+}
+
+.row2 {
+  margin: var(--sp-4) 0 0;
+}
+
+.row3 {
+  padding: 10px var(--sp-3);
+}
+
+.box {
+  margin-top: var(--sp-4);
+}
+
+.box2 {
+  display: grid;
+}
+
+.box3 {
+  margin-bottom: var(--sp-2);
+}
+
+.stack {
+  padding: 10px var(--sp-1);
+  align-items: center;
+}
+
+.box4 {
+  margin-top: var(--sp-3);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--sp-2);
+}
+
+.row4 {
+  margin-top: var(--sp-2);
+}
+
+.btn {
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.small {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
+.row5 {
+  margin-bottom: var(--sp-1);
+}
+
+.row6 {
+  height: 6px;
+  border: none;
+  padding: 0;
+}
+
+.small2 {
+  color: #888;
+}
+
+.title {
+  margin: var(--sp-1) 0 var(--sp-4);
+}
+
+.row7 {
+  margin: var(--sp-4) 0;
+}
+
+.text3 {
+  color: #888;
+  margin: 10px 0 0;
+}
+
+.btn2 {
+  background: none;
+  border: none;
+  color: #888;
+  margin-top: var(--sp-4);
+  text-decoration: underline;
+}
+
+.rowOn {
+  cursor: pointer;
+}
+
+.rowOff {
+  cursor: default;
+}

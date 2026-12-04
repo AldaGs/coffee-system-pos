@@ -1,0 +1,40 @@
+/* TransferDetails: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  margin-top: var(--sp-3);
+  padding: 10px;
+  background: #f5f5f5;
+  white-space: pre-wrap;
+}
+
+.box2 {
+  display: grid;
+  margin-top: var(--sp-3);
+}
+
+.row {
+  padding: var(--sp-3) 10px;
+  background: #f5f5f5;
+}
+
+.box3 {
+  color: #777;
+}
+
+.box4 {
+  overflow-wrap: anywhere;
+}
+
+.row2 {
+  padding: var(--sp-2) 10px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+.rowOn {
+  color: #27ae60;
+}
+
+.rowOff {
+  color: #333;
+}

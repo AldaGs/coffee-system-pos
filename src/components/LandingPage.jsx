@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { translations } from '../utils/translations';
+import css from './LandingPage.module.css';
 
 // The landing page only shows on a device with no store yet, so there is no
 // saved language setting: use the visitor's pick from the toggle if they made
@@ -24,33 +25,26 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
   };
 
   return (
-    <div className="ui-stack" style={{
-      height: '100dvh',
-      backgroundColor: '#fdfdfd',
-      fontFamily: 'var(--font-main, system-ui)',
-      color: '#0d3a66',
-      overflowY: 'auto',
-      WebkitOverflowScrolling: 'touch'
-    }}>
+    <div className={`ui-stack ${css.stackSwitchLangAria}`}>
 
       {/* NAVIGATION BAR */}
-      <nav className="ui-row ui-spread" style={{ padding: '20px 5%', backgroundColor: 'white', borderBottom: '1px solid #f0f0f0' }}>
+      <nav className={`ui-row ui-spread ${css.rowSwitchLangAria}`}>
         <div className="ui-row ui-gap-4">
-          <div className="ui-r-pill ui-center ui-fs-xl" style={{ width: '46px', height: '46px', background: 'linear-gradient(210deg, #0d3a66, #4770d6)', color: 'white' }}>
+          <div className={`ui-r-pill ui-center ui-fs-xl ${css.center}`}>
             <img
               src="/icon.svg"
               alt="tinypos"
-              className="ui-r-md" style={{ width: '50px', height: '50px', top: "-5px" }}
+              className={`ui-r-md ${css.image}`}
             />
           </div>
-          <h1 className="ui-fs-xl ui-fw-heavy" style={{ margin: 0, color: '#0d3a66', letterSpacing: '-0.5px' }}>tinypos</h1>
+          <h1 className={`ui-fs-xl ui-fw-heavy ${css.h1}`}>tinypos</h1>
         </div>
 
         <div className="ui-row ui-gap-6">
         <button
           onClick={toggleLang}
           aria-label={t('landing.switchLangAria')}
-          className="ui-r-pill ui-row ui-gap-2 ui-fs-md ui-fw-bold ui-clickable" style={{ background: 'none', border: '1px solid #e2e8f0', padding: '6px 14px', color: '#546e7a' }}
+          className={`ui-r-pill ui-row ui-gap-2 ui-fs-md ui-fw-bold ui-clickable ${css.rowSwitchLangAria2}`}
         >
           <Icon icon="lucide:globe" />
           {lang === 'es' ? 'English' : 'Español'}
@@ -60,7 +54,7 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
           aria-label={t('landing.viewSource')}
           target="_blank"
           rel="noopener noreferrer"
-          className="ui-row ui-gap-3 ui-fs-lg ui-fw-bold" style={{ color: '#546e7a', textDecoration: 'none' }}
+          className={`ui-row ui-gap-3 ui-fs-lg ui-fw-bold ${css.rowViewSource}`}
         >
           <Icon icon="mdi:github" fontSize="1.4rem" aria-hidden />
           <span className="landing-hide-narrow">{t('landing.viewSource')}</span>
@@ -69,76 +63,66 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
       </nav>
 
       {/* HERO SECTION */}
-      <main className="ui-stack ui-flex-1" style={{ justifyContent: 'center', alignItems: 'center', padding: 'clamp(40px, 8vw, 80px) 5%', textAlign: 'center' }}>
-        <div className="fade-in" style={{ maxWidth: '900px' }}>
-          <h2 className="ui-fw-heavy" style={{ fontSize: 'clamp(2.4rem, 8vw, 4rem)', color: '#0d3a66', marginBottom: '24px', lineHeight: '1.05', letterSpacing: '-1px' }}>
-            {t('landing.heroTitle')} <span style={{ color: 'var(--brand-color, #f28b05)' }}>{t('landing.heroHighlight')}</span>
+      <main className={`ui-stack ui-flex-1 ${css.stackHeroTitle}`}>
+        <div className={`fade-in ${css.boxHeroTitle}`}>
+          <h2 className={`ui-fw-heavy ${css.heroTitle}`}>
+            {t('landing.heroTitle')} <span className={css.heroHighlight}>{t('landing.heroHighlight')}</span>
           </h2>
-          <p style={{ fontSize: 'clamp(1rem, 3vw, 1.35rem)', color: '#546e7a', marginBottom: '48px', maxWidth: '700px', margin: '0 auto 48px', lineHeight: '1.5' }}>
+          <p className={css.heroSubtitle}>
             {t('landing.heroSubtitle')}
           </p>
 
           {/* PRIMARY CTA: zero-infrastructure local start. */}
-          <div className="ui-stack ui-gap-5" style={{ alignItems: 'center' }}>
+          <div className={`ui-stack ui-gap-5 ${css.stackStartLocal}`}>
             <button
               onClick={() => onSelectMode('local')}
-              className="ui-r-lg ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable" style={{ padding: '20px 48px', backgroundColor: '#099b46', color: 'white', border: 'none', boxShadow: '0 6px 18px rgba(5, 78, 35, 0.3)', transition: 'transform 0.2s ease', display: 'inline-flex', alignItems: 'center' }}
+              className={`ui-r-lg ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable ${css.startLocal}`}
               onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
               onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
             >
               <Icon icon="lucide:rocket" />
               {t('landing.startLocal')}
             </button>
-            <span className="ui-fs-md ui-fw-regular" style={{ color: '#94a3b8' }}>
+            <span className={`ui-fs-md ui-fw-regular ${css.startLocalHint}`}>
               {t('landing.startLocalHint')}
             </span>
           </div>
 
           {/* RETURNING USERS: sign in to a cloud-backed store. Local stores can't be
               opened from another device, so say so right here. */}
-          <p className="ui-fs-md" style={{ marginTop: '28px', marginBottom: '6px', color: '#0d3a66' }}>
+          <p className={`ui-fs-md ${css.signInPrompt}`}>
             {t('landing.signInPrompt')}{' '}
             <button onClick={() => onSelectMode('connect')} style={linkButton}>{t('landing.signIn')}</button>
           </p>
-          <p className="ui-fs-sm" style={{ margin: '0 auto', maxWidth: '520px', color: '#94a3b8', lineHeight: '1.4' }}>
+          <p className={`ui-fs-sm ${css.deviceNote}`}>
             {t('landing.deviceNote')}
           </p>
 
           {/* NEW STORE ON THE CLOUD FROM DAY ONE (the original setup flow), demoted:
               local stores can upgrade later from General Settings. */}
-          <p className="ui-fs-md" style={{ marginTop: '18px', color: '#546e7a' }}>
+          <p className={`ui-fs-md ${css.textCreateCloud}`}>
             <button onClick={() => onSelectMode('new')} style={{ ...linkButton, fontWeight: 600, color: '#546e7a' }}>{t('landing.createCloud')}</button>
           </p>
 
           {/* --- ADD THIS SECONDARY LINK --- */}
           <button
             onClick={onShowGuide}
-            className="ui-gap-3 ui-fs-md ui-fw-bold ui-clickable" style={{
-              background: 'none',
-              border: 'none',
-              color: '#546e7a',
-              display: 'inline-flex',
-              alignItems: 'center',
-              textDecoration: 'underline',
-              textUnderlineOffset: '4px',
-              paddingTop: "20px",
-              flexDirection: 'column'
-            }}
+            className={`ui-gap-3 ui-fs-md ui-fw-bold ui-clickable ${css.btnGuideLink}`}
           >
-            <div className="ui-flex ui-gap-3 ui-fs-md ui-fw-bold" style={{ flexDirection: "row", alignItems: 'center' }}>
+            <div className={`ui-flex ui-gap-3 ui-fs-md ui-fw-bold ${css.rowGuideLink}`}>
               <Icon icon="lucide:book-open" />
-              <span style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+              <span className={css.guideLink}>
                 {t('landing.guideLink')}
               </span>
             </div>
-            <span className="ui-fs-md ui-fw-regular" style={{ color: '#94a3b8' }}>
+            <span className={`ui-fs-md ui-fw-regular ${css.startLocalHint}`}>
               {t('landing.guideHint')}
             </span>
           </button>
         </div>
 
         {/* FEATURE HIGHLIGHTS */}
-        <div className="ui-flex ui-wrap ui-gap-8" style={{ marginTop: '100px', justifyContent: 'center', maxWidth: '1100px' }}>
+        <div className={`ui-flex ui-wrap ui-gap-8 ${css.rowFeatHardwareTitle}`}>
           <FeatureCard
             icon="lucide:printer"
             color="#3498db"
@@ -151,7 +135,7 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
             title={t('landing.featDataTitle')}
             desc={
               <>
-                {t('landing.featDataDescPre')} <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" className="ui-fw-bold" style={{ color: '#f28b05', textDecoration: 'none' }}>Supabase</a> {t('landing.featDataDescPost')}
+                {t('landing.featDataDescPre')} <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" className={`ui-fw-bold ${css.a}`}>Supabase</a> {t('landing.featDataDescPost')}
               </>
             }
           />
@@ -172,7 +156,7 @@ export default function LandingPage({ onSelectMode, onShowGuide }) {
         </div>
       </main>
 
-      <footer className="ui-fs-sm" style={{ padding: '30px', textAlign: 'center', borderTop: '1px solid #f0f0f0', color: '#94a3b8' }}>
+      <footer className={`ui-fs-sm ${css.footer}`}>
         &copy; {new Date().getFullYear()} tinypos. {t('landing.footer')}
       </footer>
     </div>
@@ -183,22 +167,16 @@ const linkButton = { background: 'none', border: 'none', padding: 0, color: '#0d
 
 function FeatureCard({ icon, title, desc, color, href, linkLabel }) {
   return (
-    <div className="ui-r-xl ui-stack" style={{ flex: '1 1 300px', textAlign: 'center', padding: '32px', background: 'white', border: '1px solid #f0f0f0', transition: 'all 0.3s ease', alignItems: 'center' }}>
-      <div className="ui-r-xl ui-center ui-fs-2xl" style={{
-        width: '64px',
-        height: '64px',
-        background: `${color}15`,
-        color: color,
-        margin: '0 auto 20px'
-      }}>
+    <div className={`ui-r-xl ui-stack ${css.stack}`}>
+      <div className={`ui-r-xl ui-center ui-fs-2xl ${css.center2}`} style={{ background: `${color}15`, color: color }}>
         <Icon icon={icon} />
       </div>
-      <h3 className="ui-fs-lg ui-fw-heavy" style={{ color: '#0d3a66', marginBottom: '12px' }}>{title}</h3>
-      <p className="ui-flex-1 ui-fs-md" style={{ color: '#546e7a', lineHeight: '1.6', margin: 0 }}>{desc}</p>
+      <h3 className={`ui-fs-lg ui-fw-heavy ${css.title}`}>{title}</h3>
+      <p className={`ui-flex-1 ui-fs-md ${css.row}`}>{desc}</p>
       {href && (
         <a
           href={href}
-          className="ui-r-md ui-gap-2 ui-fs-md ui-fw-heavy" style={{ marginTop: '20px', display: 'inline-flex', alignItems: 'center', padding: '10px 22px', background: color, color: 'white', textDecoration: 'none' }}
+          className={`ui-r-md ui-gap-2 ui-fs-md ui-fw-heavy ${css.a2}`} style={{ background: color }}
         >
           {linkLabel}
         </a>

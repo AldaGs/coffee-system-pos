@@ -1,0 +1,47 @@
+/* InfoTip: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.btn {
+  background: none;
+  border: none;
+  padding: 2px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.Icon {
+  font-size: 1rem;
+}
+
+.boxLearnMore {
+  position: fixed;
+  z-index: var(--z-overlay);
+  background: var(--bg-surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  padding: var(--sp-4) 14px;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.text {
+  margin: 0;
+}
+
+.learnMore {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: var(--sp-3);
+}
+
+.btnOn {
+  color: var(--brand-color);
+}
+
+.btnOff {
+  color: var(--text-muted);
+}

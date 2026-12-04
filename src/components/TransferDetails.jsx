@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Icon } from '@iconify/react';
+import css from './TransferDetails.module.css';
 
 const L = {
   es: { bank: 'Banco', clabe: 'CLABE / cuenta', holder: 'Titular', copy: 'Copiar', copied: 'Copiado' },
@@ -15,7 +16,7 @@ export default function TransferDetails({ payments, lang = 'es' }) {
   const fields = ['bank', 'clabe', 'holder'].filter((k) => t[k]?.trim());
   if (!fields.length) {
     return payments?.transferInfo
-      ? <div className="ui-r-md ui-fs-sm" style={{ marginTop: 8, padding: 10, background: '#f5f5f5', whiteSpace: 'pre-wrap' }}>{payments.transferInfo}</div>
+      ? <div className={`ui-r-md ui-fs-sm ${css.box}`}>{payments.transferInfo}</div>
       : null;
   }
   const copy = async (k) => {
@@ -24,15 +25,15 @@ export default function TransferDetails({ payments, lang = 'es' }) {
     setTimeout(() => setCopied((c) => (c === k ? null : c)), 1500);
   };
   return (
-    <div className="ui-gap-2" style={{ display: 'grid', marginTop: 8 }}>
+    <div className={`ui-gap-2 ${css.box2}`}>
       {fields.map((k) => (
-        <div key={k} className="ui-r-md ui-row ui-gap-3" style={{ padding: '8px 10px', background: '#f5f5f5' }}>
+        <div key={k} className={`ui-r-md ui-row ui-gap-3 ${css.row}`}>
           <div className="ui-grow">
-            <div className="ui-fs-xs" style={{ color: '#777' }}>{s[k]}</div>
-            <div className="ui-fw-bold" style={{ overflowWrap: 'anywhere', fontVariantNumeric: k === 'clabe' ? 'tabular-nums' : undefined }}>{t[k].trim()}</div>
+            <div className={`ui-fs-xs ${css.box3}`}>{s[k]}</div>
+            <div className={`ui-fw-bold ${css.box4}`} style={{ fontVariantNumeric: k === 'clabe' ? 'tabular-nums' : undefined }}>{t[k].trim()}</div>
           </div>
           <button type="button" onClick={() => copy(k)} aria-label={`${s.copy} ${s[k]}`}
-            className="ui-r-sm ui-row ui-gap-1 ui-shrink-0 ui-fs-sm ui-fw-bold ui-clickable" style={{ padding: '6px 10px', border: '1px solid #ddd', background: 'white', color: copied === k ? '#27ae60' : '#333' }}>
+            className={`ui-r-sm ui-row ui-gap-1 ui-shrink-0 ui-fs-sm ui-fw-bold ui-clickable ${css.row2} ${(copied === k) ? css.rowOn : css.rowOff}`}>
             <Icon icon={copied === k ? 'lucide:check' : 'lucide:copy'} />{copied === k ? s.copied : s.copy}
           </button>
         </div>

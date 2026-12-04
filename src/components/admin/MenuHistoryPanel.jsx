@@ -8,7 +8,7 @@ import { Icon } from '@iconify/react';
 import { listVersions, manualSnapshot, restoreVersion, getVersion } from '../../api/menuVersions';
 import { useDialog } from '../../hooks/useDialog';
 import { useTranslation } from '../../hooks/useTranslation';
-import s from './MenuHistoryPanel.module.css';
+import css from './MenuHistoryPanel.module.css';
 
 function relTime(iso, t) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -90,48 +90,48 @@ function MenuHistoryPanel({ onAfterRestore }) {
   };
 
   return (
-    <div className={s.card}>
-      <div className={s.header}>
-        <h3 className={s.title}>
-          <Icon icon="lucide:history" className={s.Icon} />
+    <div className={css.card}>
+      <div className={css.header}>
+        <h3 className={css.title}>
+          <Icon icon="lucide:history" className={css.Icon} />
           {t('menuHistory.title')}
         </h3>
         <button
           onClick={handleManual}
           disabled={busy}
-          className={`${s.btn} ${s.btnSnapshot}`}
+          className={`${css.btn} ${css.btnSnapshot}`}
           title={t('menuHistory.titleSnapshot')}
         >
           <Icon icon="lucide:bookmark-plus" />
           {t('menuHistory.btnSnapshot')}
         </button>
       </div>
-      <p className={s.desc}>
+      <p className={css.desc}>
         {t('menuHistory.desc')}
       </p>
 
       {versions.length === 0 ? (
-        <p className={s.empty}>{t('menuHistory.empty')}</p>
+        <p className={css.empty}>{t('menuHistory.empty')}</p>
       ) : (
-        <ul className={s.list}>
+        <ul className={css.list}>
           {versions.map(v => {
             const meta = REASON_COPY[v.reason] || { color: '#888' };
             const label = meta.labelKey ? t(meta.labelKey) : v.reason;
             return (
-              <li key={v.id} className={s.row}>
+              <li key={v.id} className={css.row}>
                 <div className="ui-grow">
                   <div className="ui-row ui-wrap ui-gap-3">
-                    <span className={s.badge} style={{ background: meta.color }}>{label}</span>
-                    <span className={s.time}>{relTime(v.created_at, t)}</span>
+                    <span className={css.badge} style={{ background: meta.color }}>{label}</span>
+                    <span className={css.time}>{relTime(v.created_at, t)}</span>
                   </div>
                   {v.trigger_op && (
-                    <div className={s.trigger}>{v.trigger_op}</div>
+                    <div className={css.trigger}>{v.trigger_op}</div>
                   )}
                 </div>
                 <div className="ui-flex ui-gap-3 ui-shrink-0">
                   <button
                     onClick={() => handlePreview(v)}
-                    className={`ui-border ${s.btn} ${s.btnTitlePreview}`}
+                    className={`ui-border ${css.btn} ${css.btnTitlePreview}`}
                     title={t('menuHistory.titlePreview')}
                   >
                     <Icon icon="lucide:eye" />
@@ -139,7 +139,7 @@ function MenuHistoryPanel({ onAfterRestore }) {
                   <button
                     onClick={() => handleRestore(v)}
                     disabled={busy}
-                    className={`${s.btn} ${s.btnRestore}`}
+                    className={`${css.btn} ${css.btnRestore}`}
                   >
                     <Icon icon="lucide:rotate-ccw" />
                     {t('menuHistory.btnRestore')}
@@ -152,13 +152,13 @@ function MenuHistoryPanel({ onAfterRestore }) {
       )}
 
       {preview && (
-        <div className={s.previewOverlay} onClick={() => setPreview(null)}>
-          <div className={s.previewBox} onClick={e => e.stopPropagation()}>
-            <div className={`ui-row ui-spread ${s.rowVersion}`}>
+        <div className={css.previewOverlay} onClick={() => setPreview(null)}>
+          <div className={css.previewBox} onClick={e => e.stopPropagation()}>
+            <div className={`ui-row ui-spread ${css.rowVersion}`}>
               <strong>{t('menuHistory.version')} #{preview.id} — {new Date(preview.created_at).toLocaleString()}</strong>
-              <button onClick={() => setPreview(null)} className={s.closeBtn}><Icon icon="lucide:x" /></button>
+              <button onClick={() => setPreview(null)} className={css.closeBtn}><Icon icon="lucide:x" /></button>
             </div>
-            <pre className={s.pre}>{JSON.stringify(preview.snapshot, null, 2)}</pre>
+            <pre className={css.pre}>{JSON.stringify(preview.snapshot, null, 2)}</pre>
           </div>
         </div>
       )}

@@ -1,0 +1,25 @@
+/* ExportKeysButton: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.boxDeviceProvisioning {
+  padding: var(--sp-6);
+  border: 1px solid #eee;
+  background-color: #f8f9fa;
+  margin-bottom: var(--sp-6);
+}
+
+.deviceProvisioning {
+  margin: 0 0 var(--sp-3) 0;
+  color: #2c3e50;
+}
+
+.deviceProvisioningDesc {
+  color: #666;
+  margin-bottom: var(--sp-5);
+}
+
+.btnDownloadKeys {
+  padding: var(--sp-4) var(--sp-7);
+  background-color: #3498db;
+  color: white;
+  border: none;
+}

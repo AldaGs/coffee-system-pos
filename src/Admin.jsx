@@ -48,7 +48,7 @@ import { useMenuAssets } from './components/admin/shell/useMenuAssets';
 import { useSettingsActions } from './components/admin/shell/useSettingsActions';
 import { useAdminAnalytics } from './components/admin/shell/useAdminAnalytics';
 import { useRecipeActions } from './components/admin/shell/useRecipeActions';
-import s from './Admin.module.css';
+import css from './Admin.module.css';
 
 const urlParam = (name) => {
   try { return new URLSearchParams(window.location.search).get(name); } catch { return null; }
@@ -159,11 +159,11 @@ function Admin() {
 
       <HelpLinkContext.Provider value={openHelp}>
       <main className="admin-main">
-        <div className={`desktop-hidden ui-row ui-gap-5 ${s.rowTitle}`}>
-          <button className={`mobile-hamburger ui-border ui-r-md ui-flex ${s.row}`} onClick={() => setIsMobileMenuOpen(true)}>
-            <Icon icon="lucide:menu" className={s.Icon} />
+        <div className={`desktop-hidden ui-row ui-gap-5 ${css.rowTitle}`}>
+          <button className={`mobile-hamburger ui-border ui-r-md ui-flex ${css.row}`} onClick={() => setIsMobileMenuOpen(true)}>
+            <Icon icon="lucide:menu" className={css.Icon} />
           </button>
-          <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.title}`}>{t('admin.title')}</h2>
+          <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${css.title}`}>{t('admin.title')}</h2>
         </div>
 
         {(data.cloudSync === 'stale' || data.cloudSync === 'checking') && !isLocalMode() && (
@@ -171,7 +171,7 @@ function Admin() {
         )}
 
         {isSaving && (
-          <div className={`ui-r-md ui-row ui-gap-4 ui-fw-bold ${s.rowSaving}`}>
+          <div className={`ui-r-md ui-row ui-gap-4 ui-fw-bold ${css.rowSaving}`}>
             <Icon icon="lucide:check-circle" />
             <span>{t('admin.saving')}</span>
           </div>

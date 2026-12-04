@@ -1,0 +1,107 @@
+/* ui: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stack {
+  min-height: 100%;
+}
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  color: #888;
+}
+
+.Icon {
+  vertical-align: -0.15em;
+}
+
+.box {
+  display: grid;
+  justify-items: center;
+}
+
+.row {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 20;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.box2 {
+  background: white;
+  color: #222;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  padding: var(--sp-6);
+  box-sizing: border-box;
+}
+
+.header {
+  color: white;
+  padding: var(--sp-6) var(--sp-6);
+  text-align: center;
+  position: relative;
+}
+
+.image {
+  display: block;
+  margin: 0 auto var(--sp-3);
+  max-height: 56px;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+.a {
+  display: block;
+}
+
+.a2 {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: white;
+  padding: var(--sp-1) 10px;
+}
+
+.center {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: white;
+  width: 42px;
+  height: 42px;
+}
+
+.Icon2 {
+  font-size: 1.4rem;
+}
+
+.text {
+  position: absolute;
+  background: white;
+  min-width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  padding: 0 var(--sp-1);
+  box-sizing: border-box;
+}
+
+.shopTitle {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-heavy);
+}

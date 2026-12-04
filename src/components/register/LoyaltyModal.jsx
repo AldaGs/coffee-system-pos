@@ -3,7 +3,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { needsCustomerCapture, isLoyaltyActive } from '../../utils/customerCapture';
 import CustomerCaptureControls from './CustomerCaptureControls';
 import CustomerQrCard from './CustomerQrCard';
-import s from './LoyaltyModal.module.css';
+import css from './LoyaltyModal.module.css';
 
 function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoyalty, handleAttachCustomer, handleRedeemReward, handleGuestReceipt, phoneError, sendFinalMessage, isAdvancedMode }) {
   const { t } = useTranslation();
@@ -44,9 +44,9 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
 
   return (
     <div className="modal-overlay">
-      <div className={`ui-modal ${s.modal}`}>
-        <div className={`ui-row ui-spread ${s.row}`}>
-          <h2 className={`ui-text-main ${s.title}`}>
+      <div className={`ui-modal ${css.modal}`}>
+        <div className={`ui-row ui-spread ${css.row}`}>
+          <h2 className={`ui-text-main ${css.title}`}>
             {effectiveLoyaltyActive
               ? t('loy.title')
               : captureNeeded
@@ -63,7 +63,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
 
         {loyaltyModal.step === 'phone' && (
           <div>
-            <p className={`ui-text-muted ${s.row}`}>
+            <p className={`ui-text-muted ${css.row}`}>
               {effectiveLoyaltyActive
                 ? t('loy.checkPhone')
                 : captureNeeded
@@ -78,7 +78,7 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
               value={loyaltyModal.phone}
               onChange={(e) => setLoyaltyModal({ ...loyaltyModal, phone: e.target.value })}
               onKeyDown={handleKeyDown}
-              className={`ui-input ui-input--lg ui-input--brand ${s.phoneInput}${phoneError ? ' input-error-shake' : ''}`}
+              className={`ui-input ui-input--lg ui-input--brand ${css.phoneInput}${phoneError ? ' input-error-shake' : ''}`}
             />
 
             {captureNeeded && <CustomerCaptureControls onCapture={onCapture} />}
@@ -87,12 +87,12 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
               {primaryLabel && (
                 <button
                   onClick={() => (effectiveLoyaltyActive ? handleCheckLoyalty() : onCapture(loyaltyModal.phone))}
-                  className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid ${s.btn}`}
+                  className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid ${css.btn}`}
                 >
                   {primaryLabel}
                 </button>
               )}
-              <button onClick={handleGuestReceipt} className={`ui-btn ui-btn--lg ui-btn--block ${s.sendBtn} ${primaryLabel ? `ui-btn--outline ${s.sendBtnSecondary}` : 'ui-btn--solid tone-whatsapp'}`}>
+              <button onClick={handleGuestReceipt} className={`ui-btn ui-btn--lg ui-btn--block ${css.sendBtn} ${primaryLabel ? `ui-btn--outline ${css.sendBtnSecondary}` : 'ui-btn--solid tone-whatsapp'}`}>
                 {primaryLabel ? t('loy.btnSendOnly') : t('loy.btnSendNormal')}
               </button>
             </div>
@@ -101,21 +101,21 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
 
         {loyaltyModal.step === 'attached' && loyaltyModal.data && (
           <div>
-            <div className={`ui-note tone-success ${s.saved}`}>
+            <div className={`ui-note tone-success ${css.saved}`}>
               <Icon icon="lucide:check-circle" />
               {t('cap.saved') || 'Customer saved — member pricing applied.'}
             </div>
-            <div className={s.box}>
-              <p className={`ui-text-muted ui-fs-sm ${s.cardHint}`}>
+            <div className={css.box}>
+              <p className={`ui-text-muted ui-fs-sm ${css.cardHint}`}>
                 {t('cap.cardHint') || 'Customer can save this QR as their reusable card:'}
               </p>
               <CustomerQrCard phone={loyaltyModal.data.phone} />
             </div>
-            <button onClick={() => sendFinalMessage(loyaltyModal.data.phone, null)} className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-whatsapp ui-gap-4 ${s.btnSendWA}`}>
-              <Icon icon="mdi:whatsapp" className={s.Icon} />
+            <button onClick={() => sendFinalMessage(loyaltyModal.data.phone, null)} className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-whatsapp ui-gap-4 ${css.btnSendWA}`}>
+              <Icon icon="mdi:whatsapp" className={css.Icon} />
               {t('loy.btnSendWA')}
             </button>
-            <button onClick={close} className={`ui-btn ui-btn--block ui-btn--outline ui-text-muted ui-fs-md ${s.done}`}>
+            <button onClick={close} className={`ui-btn ui-btn--block ui-btn--outline ui-text-muted ui-fs-md ${css.done}`}>
               {t('cap.done') || 'Done'}
             </button>
           </div>
@@ -124,41 +124,41 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
         {loyaltyModal.step === 'result' && loyaltyModal.data && (
           <div>
             {loyaltyModal.data.isCompleted && (
-              <div className={`ui-note tone-success ${s.saved}`}>
+              <div className={`ui-note tone-success ${css.saved}`}>
                 <Icon icon="lucide:check-circle" />
                 {t('loy.programCompleted') || 'This customer has completed the program.'}
               </div>
             )}
             {loyaltyModal.data.isRewardReady ? (
-              <div className={`ui-tile tone-pink ${s.tileRewardReady}`}>
-                <div className={s.box2}>
-                  <Icon icon="lucide:party-popper" className={s.Icon2} />
+              <div className={`ui-tile tone-pink ${css.tileRewardReady}`}>
+                <div className={css.box2}>
+                  <Icon icon="lucide:party-popper" className={css.Icon2} />
                 </div>
-                <h2 className={s.rewardReady}>{t('loy.rewardReady')}</h2>
-                <p className={`ui-text-main ui-fs-lg ${s.title}`}>
+                <h2 className={css.rewardReady}>{t('loy.rewardReady')}</h2>
+                <p className={`ui-text-main ui-fs-lg ${css.title}`}>
                   <strong>{t('loy.tellCustomer')}</strong><br />
                   {t('loy.rewardMsg').replace('{{num}}', loyaltyModal.data.visits).replace('{{reward}}', loyaltyModal.data.reward)}
                 </p>
                 {loyaltyModal.data.isProjection && (
-                  <p className={`ui-text-muted ui-fs-sm ${s.afterPay}`}>
+                  <p className={`ui-text-muted ui-fs-sm ${css.afterPay}`}>
                     ★ {loyaltyModal.data.currentVisits} → {loyaltyModal.data.visits} {t('loy.afterPay') || '(after payment)'}
                   </p>
                 )}
               </div>
             ) : (
-              <div className={`ui-tile ${s.tileVisitLabel}`}>
-                <h2 className={`ui-text-brand ${s.visitLabel}`}>{t('loy.visitLabel')}{loyaltyModal.data.visits}</h2>
+              <div className={`ui-tile ${css.tileVisitLabel}`}>
+                <h2 className={`ui-text-brand ${css.visitLabel}`}>{t('loy.visitLabel')}{loyaltyModal.data.visits}</h2>
                 {loyaltyModal.data.isProjection && (
-                  <p className={`ui-text-muted ui-fs-sm ${s.afterPay2}`}>
+                  <p className={`ui-text-muted ui-fs-sm ${css.afterPay2}`}>
                     ★ {loyaltyModal.data.currentVisits} + {loyaltyModal.data.earnedToday} {t('loy.afterPay') || '(after payment)'}
                   </p>
                 )}
-                <div className={`ui-flex ui-gap-2 ui-fs-xl ${s.row2}`}>
+                <div className={`ui-flex ui-gap-2 ui-fs-xl ${css.row2}`}>
                   {[...Array(loyaltyModal.data.visits % loyaltyModal.data.target || loyaltyModal.data.target)].map((_, i) => (
-                    <Icon key={i} icon="lucide:star" className={s.Icon3} />
+                    <Icon key={i} icon="lucide:star" className={css.Icon3} />
                   ))}
                 </div>
-                <p className={`ui-text-main ui-fs-lg ${s.title}`}>
+                <p className={`ui-text-main ui-fs-lg ${css.title}`}>
                   <strong>{t('loy.tellCustomer')}</strong><br />
                   {t('loy.statusMsg')
                     .replace('{{num}}', loyaltyModal.data.visits)
@@ -170,20 +170,20 @@ function LoyaltyModal({ loyaltyModal, setLoyaltyModal, menuData, handleCheckLoya
             {loyaltyModal.data.canRedeem && (
               <button
                 onClick={handleRedeemReward}
-                className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-pink ui-gap-4 ${s.btnSendWA}`}
+                className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-pink ui-gap-4 ${css.btnSendWA}`}
               >
-                <Icon icon="lucide:gift" className={s.Icon} />
+                <Icon icon="lucide:gift" className={css.Icon} />
                 {t('loy.btnApplyReward') || 'Apply free reward'}
               </button>
             )}
             {loyaltyModal.data.justRedeemed && (
-              <div className={`ui-note tone-success ${s.redeemedNotice}`}>
-                <Icon icon="lucide:check-circle" className={s.Icon4} />
+              <div className={`ui-note tone-success ${css.redeemedNotice}`}>
+                <Icon icon="lucide:check-circle" className={css.Icon4} />
                 {t('loy.redeemedNotice') || 'Reward applied to this ticket.'}
               </div>
             )}
-            <button onClick={() => sendFinalMessage(loyaltyModal.phone.replace(/\D/g, ''), loyaltyModal.data)} className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-whatsapp ui-gap-4 ${s.btn}`}>
-              <Icon icon="mdi:whatsapp" className={s.Icon} />
+            <button onClick={() => sendFinalMessage(loyaltyModal.phone.replace(/\D/g, ''), loyaltyModal.data)} className={`ui-btn ui-btn--lg ui-btn--block ui-btn--solid tone-whatsapp ui-gap-4 ${css.btn}`}>
+              <Icon icon="mdi:whatsapp" className={css.Icon} />
               {t('loy.btnSendWA')}
             </button>
           </div>

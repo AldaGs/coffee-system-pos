@@ -1,0 +1,132 @@
+/* UpgradeGuide: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.a {
+  color: #f28b05;
+}
+
+.box {
+  height: 100dvh;
+  background: #fdfdfd;
+  color: #0d3a66;
+  font-family: var(--font-main, system-ui);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.row {
+  padding: 18px 5%;
+  border-bottom: 1px solid #f0f0f0;
+  background: white;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: #546e7a;
+}
+
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) 5%;
+}
+
+.box2 {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.center {
+  width: 72px;
+  height: 72px;
+  background: rgba(242, 139, 5, 0.12);
+  color: #f28b05;
+  margin: 0 auto var(--sp-6);
+}
+
+.h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 0 0 var(--sp-4);
+  letter-spacing: -0.5px;
+}
+
+.text {
+  color: #546e7a;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+
+.row2 {
+  background: white;
+  border: 1px solid #f0f0f0;
+  padding: var(--sp-7);
+  align-items: flex-start;
+}
+
+.center2 {
+  width: 48px;
+  height: 48px;
+  background: rgba(242, 139, 5, 0.1);
+  color: #f28b05;
+  position: relative;
+}
+
+.center3 {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 24px;
+  height: 24px;
+  background: #f28b05;
+  color: white;
+}
+
+.title {
+  margin: 0 0 var(--sp-2);
+}
+
+.text2 {
+  margin: 0;
+  color: #546e7a;
+  line-height: 1.55;
+}
+
+.stack {
+  margin-top: 40px;
+  text-align: center;
+  align-items: center;
+}
+
+.btn2 {
+  padding: var(--sp-5) 40px;
+  background: #f28b05;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(242, 139, 5, 0.3);
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn3 {
+  padding: 10px var(--sp-7);
+  background: transparent;
+  color: #546e7a;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text3 {
+  margin-top: var(--sp-1);
+  color: #94a3b8;
+}

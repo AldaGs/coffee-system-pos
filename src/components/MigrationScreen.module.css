@@ -1,0 +1,126 @@
+/* MigrationScreen: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.center {
+  height: 100dvh;
+  background: var(--bg-app, #fdfdfd);
+  font-family: var(--font-main, system-ui);
+  padding: var(--sp-6);
+}
+
+.box {
+  background: var(--bg-surface, #fff);
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  border: 1px solid var(--border, #eee);
+  text-align: center;
+}
+
+.center2 {
+  width: 72px;
+  height: 72px;
+  background: rgba(52, 152, 219, 0.12);
+  color: #3498db;
+  margin: 0 auto var(--sp-6);
+}
+
+.title {
+  margin: 0 0 10px;
+  color: var(--text-main, #0d3a66);
+}
+
+.box2 {
+  margin: var(--sp-6) auto;
+}
+
+.text {
+  color: var(--text-muted, #546e7a);
+  margin: 0;
+}
+
+.text2 {
+  color: var(--text-muted, #94a3b8);
+  margin-top: var(--sp-4);
+}
+
+.box3 {
+  margin-top: var(--sp-4);
+}
+
+.center3 {
+  color: #099b46;
+  margin: 0 0 var(--sp-5);
+}
+
+.row {
+  background: rgba(52, 152, 219, 0.08);
+  border: 1px solid rgba(52, 152, 219, 0.25);
+  padding: var(--sp-5);
+  text-align: left;
+}
+
+.Icon {
+  color: #3498db;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.box4 {
+  color: var(--text-main, #0d3a66);
+  line-height: 1.5;
+}
+
+.center4 {
+  width: 100%;
+  margin-top: 18px;
+  padding: var(--sp-5);
+  background: #099b46;
+  color: white;
+  border: none;
+}
+
+.box5 {
+  margin-top: var(--sp-5);
+  text-align: left;
+}
+
+.box6 {
+  background: rgba(231,76,60,0.08);
+  border: 1px solid rgba(231,76,60,0.25);
+  color: #c0392b;
+  padding: var(--sp-4) 14px;
+}
+
+.ul {
+  margin: var(--sp-3) 0 0;
+  padding-left: 18px;
+}
+
+.row2 {
+  margin-top: var(--sp-5);
+}
+
+.row3 {
+  padding: 14px;
+  background: #3498db;
+  color: white;
+  border: none;
+}
+
+.row4 {
+  padding: 14px;
+  background: var(--bg-main, #f1f5f9);
+  color: var(--text-main, #0d3a66);
+  border: 1px solid var(--border, #e2e8f0);
+}
+
+.box7 {
+  margin-top: var(--sp-5);
+  background: rgba(241, 196, 15, 0.08);
+  border: 1px solid rgba(241, 196, 15, 0.25);
+  color: #b8860b;
+  padding: var(--sp-4) 14px;
+  text-align: left;
+}

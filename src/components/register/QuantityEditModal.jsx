@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import s from './QuantityEditModal.module.css';
+import css from './QuantityEditModal.module.css';
 
 function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
   const [qty, setQty] = useState(item ? String(item.qty || 1) : '');
@@ -16,9 +16,9 @@ function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
 
   return (
     <div className="modal-overlay">
-      <div className={`ui-modal ${s.modal}`}>
+      <div className={`ui-modal ${css.modal}`}>
         <h2>Ingresar nueva cantidad</h2>
-        <p className={`ui-text-muted ui-fs-md ${s.text}`}>
+        <p className={`ui-text-muted ui-fs-md ${css.text}`}>
           {item.emoji} {item.name}
         </p>
         <input
@@ -28,7 +28,7 @@ function QuantityEditModal({ isOpen, item, onConfirm, onClose }) {
           onChange={(e) => setQty(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') handleConfirm(); if (e.key === 'Escape') onClose(); }}
           autoFocus
-          className={`ui-input ui-input--lg ui-input--brand ui-fs-2xl ${s.input}`}
+          className={`ui-input ui-input--lg ui-input--brand ui-fs-2xl ${css.input}`}
 
         />
         <div className="modal-actions">

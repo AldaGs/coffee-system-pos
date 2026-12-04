@@ -1,0 +1,60 @@
+/* CountryPicker: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.Icon {
+  flex-shrink: 0;
+}
+
+.row {
+  padding: 0 10px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+.center {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: var(--z-overlay);
+  padding: var(--sp-5);
+}
+
+.stack {
+  background: white;
+  color: #222;
+  width: 100%;
+  max-width: 420px;
+  max-height: 80dvh;
+  overflow: hidden;
+}
+
+.input {
+  margin: var(--sp-4);
+  padding: var(--sp-4) 14px;
+  border: 1px solid #ddd;
+}
+
+.box {
+  overflow-y: auto;
+}
+
+.row2 {
+  width: 100%;
+  padding: 10px var(--sp-5);
+  border: none;
+  border-top: 1px solid #f0f0f0;
+  text-align: left;
+}
+
+.text {
+  color: #777;
+}
+
+.rowOn {
+  background: #f5f5f5;
+  font-weight: 800;
+}
+
+.rowOff {
+  background: white;
+  font-weight: 400;
+}

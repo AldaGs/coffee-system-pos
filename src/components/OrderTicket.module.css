@@ -1,0 +1,33 @@
+/* OrderTicket: one-off styles (moved from inline in the CSS migration). */
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: var(--sp-1) 0;
+}
+
+.box {
+  background: white;
+  color: #222;
+  border: 1px solid #eee;
+  padding: var(--sp-5);
+}
+
+.small {
+  color: #888;
+}
+
+.box2 {
+  border-top: 1px solid #eee;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  color: #555;
+}
+
+.box3 {
+  font-weight: 800;
+  border-top: 1px solid #eee;
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+}

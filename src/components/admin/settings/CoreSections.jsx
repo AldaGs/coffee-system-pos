@@ -3,7 +3,7 @@ import InfoTip from '../../shared/InfoTip';
 import { SettingToggle, TimezonePicker } from './fields';
 import { parseColorToHex } from './parseColor';
 import { useTranslation } from '../../../hooks/useTranslation';
-import s from './CoreSections.module.css';
+import css from './CoreSections.module.css';
 
 export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commitBrandColor, generalSettings, setBrandColorInput, setBrandColorInvalid, setGeneralSettings }) {
   const { t } = useTranslation();
@@ -11,10 +11,10 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
     <>
     <div className="ui-stack ui-gap-3">
       <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-        <Icon icon="lucide:terminal" className={s.Icon} />
+        <Icon icon="lucide:terminal" className={css.Icon} />
         {t('settings.registerName')}
       </label>
-      <input type="text" value={generalSettings.name} onChange={(e) => setGeneralSettings({ ...generalSettings, name: e.target.value })} placeholder="e.g., Front Counter iPad" className={`ui-border ui-r-md ui-text-main ui-fs-md ${s.input}`} />
+      <input type="text" value={generalSettings.name} onChange={(e) => setGeneralSettings({ ...generalSettings, name: e.target.value })} placeholder="e.g., Front Counter iPad" className={`ui-border ui-r-md ui-text-main ui-fs-md ${css.input}`} />
     </div>
 
     {/* Store-wide business type. Synced (lives in generalSettings →
@@ -22,14 +22,14 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
         defaults + vocabulary across the app and is read by sibling apps. */}
     <div className="ui-stack ui-gap-3">
       <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-        <Icon icon="lucide:store" className={s.Icon} />
+        <Icon icon="lucide:store" className={css.Icon} />
         {t('settings.businessType')}
       </label>
-      <small className={`ui-text-muted ${s.businessTypeDesc}`}>{t('settings.businessTypeDesc')}</small>
+      <small className={`ui-text-muted ${css.businessTypeDesc}`}>{t('settings.businessTypeDesc')}</small>
       <select
         value={generalSettings.businessType || 'restaurant'}
         onChange={(e) => setGeneralSettings({ ...generalSettings, businessType: e.target.value })}
-        className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.input}`}
+        className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${css.input}`}
       >
         <option value="restaurant">{t('settings.bizRestaurant')}</option>
         <option value="quickservice">{t('settings.bizQuickService')}</option>
@@ -42,10 +42,10 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
     <div className="mobile-flex-stack ui-flex ui-gap-6">
       <div className="ui-stack ui-gap-3 ui-flex-1">
         <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-          <Icon icon="lucide:palette" className={s.Icon} />
+          <Icon icon="lucide:palette" className={css.Icon} />
           {t('settings.brandColor')}
         </label>
-        <div className={`ui-r-md ui-row ui-gap-4 ${s.row} ${(brandColorInvalid) ? s.rowOn : s.rowOff}`}>
+        <div className={`ui-r-md ui-row ui-gap-4 ${css.row} ${(brandColorInvalid) ? css.rowOn : css.rowOff}`}>
           <input
             type="color"
             value={generalSettings.brandColor}
@@ -54,7 +54,7 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
               setBrandColorInput(e.target.value);
               setBrandColorInvalid(false);
             }}
-            className={`ui-r-sm ui-shrink-0 ui-clickable ${s.input2}`}
+            className={`ui-r-sm ui-shrink-0 ui-clickable ${css.input2}`}
           />
           <input
             type="text"
@@ -74,20 +74,20 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"
-            className={`ui-grow ui-text-main ui-fs-sm ui-fw-bold ${s.input3}`}
+            className={`ui-grow ui-text-main ui-fs-sm ui-fw-bold ${css.input3}`}
           />
         </div>
       </div>
 
       <div className="ui-stack ui-gap-3 ui-flex-1">
         <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-          <Icon icon="lucide:languages" className={s.Icon} />
+          <Icon icon="lucide:languages" className={css.Icon} />
           {t('settings.language')}
         </label>
         <select
           value={generalSettings.language || 'en'}
           onChange={(e) => setGeneralSettings({ ...generalSettings, language: e.target.value })}
-          className={`ui-r-md ui-border ui-text-main ui-fs-md ui-clickable ${s.select}`}
+          className={`ui-r-md ui-border ui-text-main ui-fs-md ui-clickable ${css.select}`}
         >
           <option value="en">English (US)</option>
           <option value="es">Español (MX)</option>
@@ -99,7 +99,7 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
         brunch/winter/etc. windows in the shop's wall clock instead of UTC. */}
     <div className="ui-stack ui-gap-3">
       <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-        <Icon icon="lucide:clock" className={s.Icon} />
+        <Icon icon="lucide:clock" className={css.Icon} />
         {t('settings.timezone')}
         <span className="ui-text-muted ui-fs-sm ui-fw-regular">
           {t('settings.timezoneHint')}
@@ -113,10 +113,10 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
 
     <div className="ui-stack ui-gap-3">
       <label className="ui-row ui-gap-3 ui-text-main ui-fw-bold">
-        <Icon icon="lucide:monitor" className={s.Icon} />
+        <Icon icon="lucide:monitor" className={css.Icon} />
         {t('settings.colorTheme')}
       </label>
-      <select value={generalSettings.isDarkMode} onChange={(e) => setGeneralSettings({ ...generalSettings, isDarkMode: e.target.value === 'true' })} className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${s.input}`}>
+      <select value={generalSettings.isDarkMode} onChange={(e) => setGeneralSettings({ ...generalSettings, isDarkMode: e.target.value === 'true' })} className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${css.input}`}>
         <option value={false}>☀️ {t('settings.lightMode')}</option>
         <option value={true}>🌙 {t('settings.darkMode')}</option>
       </select>
@@ -129,24 +129,24 @@ export function BrandingSection({ generalSettings, handleAppLogoUpload, setGener
   const { t } = useTranslation();
   return (
     <>
-    <div className={`ui-sep-t ${s.boxAppBranding}`}>
-      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.appBranding}`}>
-        <Icon icon="lucide:image" className={s.Icon} />
+    <div className={`ui-sep-t ${css.boxAppBranding}`}>
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.appBranding}`}>
+        <Icon icon="lucide:image" className={css.Icon} />
         {t('settings.appBranding')}
       </h3>
 
       <div className="ui-stack ui-gap-4">
         <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.appLogo')}</label>
         <div className="ui-row ui-wrap ui-gap-5">
-          <label className={`ui-border ui-r-md ui-row ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold ui-clickable ${s.upload}`}>
+          <label className={`ui-border ui-r-md ui-row ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold ui-clickable ${css.upload}`}>
             <Icon icon="lucide:upload" />
             {t('common.upload')}
-            <input type="file" accept="image/*" onChange={handleAppLogoUpload} className={s.input4} />
+            <input type="file" accept="image/*" onChange={handleAppLogoUpload} className={css.input4} />
           </label>
           {generalSettings.appBootLogo && (
             <button
               onClick={() => setGeneralSettings({ ...generalSettings, appBootLogo: null })}
-              className={`ui-r-md ui-row ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable ${s.removeLogo}`}
+              className={`ui-r-md ui-row ui-gap-2 ui-fs-sm ui-fw-bold ui-clickable ${css.removeLogo}`}
             >
               <Icon icon="lucide:trash-2" />
               {t('settings.removeLogo')}
@@ -155,33 +155,33 @@ export function BrandingSection({ generalSettings, handleAppLogoUpload, setGener
         </div>
 
         {generalSettings.appBootLogo ? (
-          <div className={`ui-r-lg ui-border ui-sep--dashed ${s.box}`}>
+          <div className={`ui-r-lg ui-border ui-sep--dashed ${css.box}`}>
             <img
               src={generalSettings.appBootLogo}
               alt="App Boot Logo"
- className={s.image}
+ className={css.image}
             />
           </div>
         ) : (
-          <div className={`ui-r-lg ui-border ui-sep--dashed ui-text-muted ui-fs-sm ${s.box2}`}>
-            <Icon icon="lucide:image-plus" className={s.Icon2} />
+          <div className={`ui-r-lg ui-border ui-sep--dashed ui-text-muted ui-fs-sm ${css.box2}`}>
+            <Icon icon="lucide:image-plus" className={css.Icon2} />
             <div>No logo uploaded</div>
           </div>
         )}
-        <small className={`ui-text-muted ${s.appLogoDesc}`}>{t('settings.appLogoDesc')}</small>
+        <small className={`ui-text-muted ${css.appLogoDesc}`}>{t('settings.appLogoDesc')}</small>
       </div>
     </div>
 
-    <div className={`ui-sep-t ${s.boxAppBranding}`}>
-      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.appBranding}`}>
-        <Icon icon="lucide:shield" className={s.Icon} />
+    <div className={`ui-sep-t ${css.boxAppBranding}`}>
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.appBranding}`}>
+        <Icon icon="lucide:shield" className={css.Icon} />
         {t('settings.security')}
       </h3>
       <div className="ui-stack ui-gap-3">
         <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('settings.autoLock')}</label>
-        <div className={s.box3}>
-          <Icon icon="lucide:clock" className={s.Icon3} />
-          <input type="number" min="0" value={generalSettings.autoLockMinutes} onChange={(e) => setGeneralSettings({ ...generalSettings, autoLockMinutes: parseInt(e.target.value) || 0 })} className={`ui-border ui-r-md ui-text-main ui-fs-md ${s.input5}`} />
+        <div className={css.box3}>
+          <Icon icon="lucide:clock" className={css.Icon3} />
+          <input type="number" min="0" value={generalSettings.autoLockMinutes} onChange={(e) => setGeneralSettings({ ...generalSettings, autoLockMinutes: parseInt(e.target.value) || 0 })} className={`ui-border ui-r-md ui-text-main ui-fs-md ${css.input5}`} />
         </div>
         <small className="ui-text-muted">{t('settings.autoLockDesc')}</small>
       </div>
@@ -196,12 +196,12 @@ export function AccessSection({ generalSettings, setGeneralSettings }) {
     <>
     {/* --- ACCESS RESTRICTIONS: opt-in RBAC. Off by default so existing
         shops that share PINs keep working unchanged. --- */}
-    <div className={`ui-sep-t ${s.boxAppBranding}`}>
-      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.appBranding}`}>
-        <Icon icon="lucide:lock-keyhole" className={s.Icon} />
+    <div className={`ui-sep-t ${css.boxAppBranding}`}>
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.appBranding}`}>
+        <Icon icon="lucide:lock-keyhole" className={css.Icon} />
         {t('settings.accessGroupTitle')}
       </h3>
-      <small className={`ui-text-muted ${s.accessGroupDesc}`}>
+      <small className={`ui-text-muted ${css.accessGroupDesc}`}>
         {t('settings.accessGroupDesc')}{' '}<InfoTip text={t('settings.accessGroupInfo')} section="settings" />
       </small>
 

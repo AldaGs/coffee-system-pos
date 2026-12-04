@@ -6,7 +6,7 @@ import { ScheduleEditor } from './ScheduleEditor';
 import { MenuShareBlock } from './MenuShareBlock';
 import { kindIcon, kindLabel } from './menuShared';
 import ms from './menuShared.module.css';
-import s from './MenuCard.module.css';
+import css from './MenuCard.module.css';
 
 export function MenuCard({ menu, expanded, onExpand, onRename, onToggleActive, onPriority, onDelete, onScheduleChange, showAlert, categoryNames, menuCategories, onOpenCanvas }) {
   const { t } = useTranslation();
@@ -16,27 +16,27 @@ export function MenuCard({ menu, expanded, onExpand, onRename, onToggleActive, o
   const isLive = menu.kind === 'live';
 
   return (
-    <div className={`ui-r-card ui-border ${s.boxPriorityDown} ${(menu.is_active) ? s.boxPriorityDownOn : s.boxPriorityDownOff}`}>
+    <div className={`ui-r-card ui-border ${css.boxPriorityDown} ${(menu.is_active) ? css.boxPriorityDownOn : css.boxPriorityDownOff}`}>
       {/* Header reflows on narrow screens: the name group keeps a full row and
           the control cluster wraps beneath it instead of overflowing. */}
-      <div className={`ui-row ui-wrap ui-gap-4 ${s.rowPriorityDown}`}>
-        <div className={`ui-row ui-gap-4 ${s.row}`}>
-          <Icon icon={kindIcon(menu.kind)} className={s.Icon} />
+      <div className={`ui-row ui-wrap ui-gap-4 ${css.rowPriorityDown}`}>
+        <div className={`ui-row ui-gap-4 ${css.row}`}>
+          <Icon icon={kindIcon(menu.kind)} className={css.Icon} />
           <input
             value={name}
             onChange={e => setName(e.target.value)}
             onBlur={() => { if (name !== menu.name && name.trim()) onRename(name.trim()); }}
-            className={`ui-r-sm ui-grow ui-text-main ui-fs-md ui-fw-heavy ${s.input}`}
+            className={`ui-r-sm ui-grow ui-text-main ui-fs-md ui-fw-heavy ${css.input}`}
           />
-          <span className={`${ms.kindBadge} ${s.text3}`}>{kindLabel(menu.kind, t)}</span>
+          <span className={`${ms.kindBadge} ${css.text3}`}>{kindLabel(menu.kind, t)}</span>
         </div>
 
-        <div className={`ui-row ui-wrap ui-gap-3 ${s.rowPriorityDown2}`}>
-          <div className={`ui-r-sm ui-row ui-gap-1 ${s.rowPriorityDown3}`}>
+        <div className={`ui-row ui-wrap ui-gap-3 ${css.rowPriorityDown2}`}>
+          <div className={`ui-r-sm ui-row ui-gap-1 ${css.rowPriorityDown3}`}>
             <button onClick={() => onPriority(-1)} disabled={isLive || menu.priority <= 0} className={ms.priBtn} title={t('menusTab.priorityDown')}>
               <Icon icon="lucide:chevron-down" />
             </button>
-            <span className={`ui-text-main ui-fw-heavy ${s.text}`}>{menu.priority}</span>
+            <span className={`ui-text-main ui-fw-heavy ${css.text}`}>{menu.priority}</span>
             <button onClick={() => onPriority(+1)} disabled={isLive} className={ms.priBtn} title={t('menusTab.priorityUp')}>
               <Icon icon="lucide:chevron-up" />
             </button>
@@ -88,21 +88,21 @@ export function ConflictBanner({ conflicts }) {
   const { t } = useTranslation();
   if (!conflicts || conflicts.length === 0) return null;
   return (
-    <div className={`ui-r-md ui-text-main ${s.boxConflictTitle}`}>
-      <div className={`ui-row ui-gap-4 ${s.rowConflictTitle}`}>
-        <Icon icon="lucide:triangle-alert" className={s.Icon2} />
+    <div className={`ui-r-md ui-text-main ${css.boxConflictTitle}`}>
+      <div className={`ui-row ui-gap-4 ${css.rowConflictTitle}`}>
+        <Icon icon="lucide:triangle-alert" className={css.Icon2} />
         <strong>{t('menusTab.conflictTitle')}</strong>
       </div>
-      <p className={`ui-text-muted ui-fs-sm ${s.conflictDesc}`}>
+      <p className={`ui-text-muted ui-fs-sm ${css.conflictDesc}`}>
         {t('menusTab.conflictDesc')}
       </p>
-      <ul className={`ui-stack ui-gap-1 ui-fs-sm ${s.stackWins}`}>
+      <ul className={`ui-stack ui-gap-1 ui-fs-sm ${css.stackWins}`}>
         {conflicts.map((c, i) => (
           <li key={i}>
             <strong>{c.a.name}</strong> (prio {c.a.priority}) ↔ <strong>{c.b.name}</strong> (prio {c.b.priority})
             {' — '}
             {c.sharedPriority
-              ? <span className={`ui-fw-bold ${s.text2}`}>{t('menusTab.samePriority').replace('{name}', c.winner?.name || '')}</span>
+              ? <span className={`ui-fw-bold ${css.text2}`}>{t('menusTab.samePriority').replace('{name}', c.winner?.name || '')}</span>
               : <span>{t('menusTab.wins')} <strong>{c.winner?.name}</strong></span>}
           </li>
         ))}

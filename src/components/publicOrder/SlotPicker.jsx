@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { slotRules, timesFor, toLocalInput, fromLocalInput, firstSlot, asapOk, autoSlotIsToday } from '../../utils/pickupSlots';
-import { inputStyle, qtyBtn } from './shared';
+import orderCss from './shared.module.css';
+import css from './SlotPicker.module.css';
 
 // Optional pickup/delivery time: native datetime-local (shop timezone) behind the same button.
 // Always blocks the past; with slots.enabled it also applies lead/range/step and re-checks the rules on pick.
@@ -42,31 +43,31 @@ export default function SlotPicker({ label, value, onChange, date, onDateChange,
   const days = rules && (rules.days ? [0, 1, 2, 3, 4, 5, 6].filter((i) => rules.days & (1 << i)).map((i) => new Date(Date.UTC(2024, 0, 1 + i)).toLocaleDateString(locale, { weekday: 'short', timeZone: 'UTC' })).join(', ') : s.everyDay);
 
   return (
-    <div style={{ position: 'relative' }}>
-      <div className="ui-fs-sm" style={{ color: '#555', marginBottom: 4 }}>{label}</div>
+    <div className={css.box}>
+      <div className={`ui-fs-sm ${css.box2}`}>{label}</div>
       <div className="ui-flex ui-gap-2">
-        <button type="button" onClick={open} style={{ ...inputStyle, flex: 1, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', textAlign: 'left', background: 'white' }}>
+        <button type="button" onClick={open} className={`${orderCss.inputStyle}`} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', textAlign: 'left', background: 'white' }}>
           <Icon icon="lucide:calendar" />{date ? `${fmtDate(date)}${time ? `, ${fmtTime(time)}` : ''}` : s.chooseSlot}
         </button>
-        {date && asap && <button type="button" aria-label={s.clearSlot} onClick={clear} style={{ ...qtyBtn, width: 44, height: 'auto' }}><Icon icon="lucide:x" /></button>}
+        {date && asap && <button type="button" aria-label={s.clearSlot} onClick={clear} className={`${orderCss.qtyBtn}`} style={{ width: 44, height: 'auto' }}><Icon icon="lucide:x" /></button>}
       </div>
       {/* visually hidden, not display:none (that blocks showPicker in some browsers) */}
       <input ref={ref} type="date" tabIndex={-1} aria-hidden="true" value={date} min={minDate} max={maxDate} onChange={pickDate}
-        style={{ position: 'absolute', left: 0, top: 24, width: 1, height: 1, opacity: 0, pointerEvents: 'none', border: 0, padding: 0 }} />
+ className={css.input} />
       {date && times.length > 0 && (
-        <select value={time} onChange={pickTime} style={{ ...inputStyle, marginTop: 8, cursor: 'pointer' }} aria-label={label}>
+        <select value={time} onChange={pickTime} className={`${orderCss.inputStyle}`} style={{ marginTop: 8, cursor: 'pointer' }} aria-label={label}>
           <option value="">{s.chooseTime}</option>
           {times.map((t) => <option key={t} value={t}>{fmtTime(t)}</option>)}
         </select>
       )}
       {date && times.length === 0 && (
-        <small style={{ color: '#c0392b', display: 'block', marginTop: 6 }}>
+        <small className={css.small}>
           {s.noTimes}{rules ? ` ${s.slotRule.replace('{days}', days).replace('{start}', rules.start).replace('{end}', rules.end).replace('{n}', rules.interval)}` : ''}
         </small>
       )}
-      {!date && asap && <small style={{ color: '#777' }}>{s.asap}</small>}
+      {!date && asap && <small className={css.small2}>{s.asap}</small>}
       {auto && value === auto.iso && (
-        <small style={{ color: '#a05a00', display: 'block', marginTop: 6 }}>
+        <small className={css.small3}>
           {(auto.today ? (delivery ? s.upcomingSlot : s.upcomingSlotPickup) : (delivery ? s.noMoreSlots : s.noMoreSlotsPickup)).replace('{when}', `${fmtDate(date)}, ${fmtTime(time)}`)}
         </small>
       )}

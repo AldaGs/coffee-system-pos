@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useConnectionStatus } from '../../hooks/useConnectionStatus';
 import { useTranslation } from '../../hooks/useTranslation';
+import css from './ConnectionStatusPill.module.css';
 
 // Compact, always-available connectivity indicator for the register. It answers
 // the cashier's real question on a bad in-store link — "did that sale save?" — so
@@ -46,41 +47,13 @@ export default function ConnectionStatusPill({ onClick, hideWhenHealthy = true, 
         aria-live="polite"
         aria-label={label}
         title={label}
-        className="ui-r-pill" style={{
-          position: 'relative',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '34px',
-          height: '34px',
-          padding: 0,
-          background: v.bg,
-          color: v.fg,
-          border: `1px solid ${v.border}`,
-          cursor: onClick ? 'pointer' : 'default',
-          ...style
-        }}
+        className={`ui-r-pill ${css.btn}`} style={{ background: v.bg, color: v.fg, border: `1px solid ${v.border}`, cursor: onClick ? 'pointer' : 'default', ...style }}
       >
-        <Icon icon={v.icon} className={v.spin ? 'spin' : ''} style={{ fontSize: '1.1rem' }} />
+        <Icon icon={v.icon} className={`${(v.spin ? 'spin' : '') || ''} ${css.Icon}`} />
         {pending > 0 && state !== 'online' && (
           <span
             aria-hidden="true"
-            className="ui-r-pill ui-fw-heavy" style={{
-              position: 'absolute',
-              top: '-4px',
-              right: '-4px',
-              minWidth: '16px',
-              height: '16px',
-              padding: '0 4px',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: v.fg,
-              color: '#fff',
-              fontSize: '0.62rem',
-              lineHeight: 1,
-              boxShadow: '0 0 0 2px var(--bg, #fff)'
-            }}
+            className={`ui-r-pill ui-fw-heavy ${css.text}`} style={{ background: v.fg }}
           >
             {pending > 99 ? '99+' : pending}
           </span>
@@ -96,25 +69,10 @@ export default function ConnectionStatusPill({ onClick, hideWhenHealthy = true, 
       aria-live="polite"
       aria-label={label}
       title={label}
-      className="ui-r-pill" style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '7px',
-        padding: '6px 10px',
-        background: v.bg,
-        color: v.fg,
-        border: `1px solid ${v.border}`,
-        font: 'inherit',
-        fontSize: '0.8rem',
-        fontWeight: 700,
-        lineHeight: 1,
-        cursor: onClick ? 'pointer' : 'default',
-        maxWidth: '100%',
-        ...style
-      }}
+      className={`ui-r-pill ${css.btn2}`} style={{ background: v.bg, color: v.fg, border: `1px solid ${v.border}`, cursor: onClick ? 'pointer' : 'default', ...style }}
     >
-      <Icon icon={v.icon} className={v.spin ? 'spin' : ''} style={{ fontSize: '1rem', flexShrink: 0 }} />
-      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
+      <Icon icon={v.icon} className={`${(v.spin ? 'spin' : '') || ''} ${css.Icon2}`} />
+      <span className={css.text2}>{label}</span>
     </button>
   );
 }

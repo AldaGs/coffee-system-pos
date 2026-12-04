@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { centerStyle } from './shared';
+import menuCss from './shared.module.css';
+import css from './UploadedMenu.module.css';
 
 export function UploadedMenu({ menu, brand }) {
   const pages = menu?.data?.pages || [];
@@ -17,7 +18,7 @@ export function UploadedMenu({ menu, brand }) {
   }, [pages.length]);
 
   if (pages.length === 0) {
-    return <div style={centerStyle}>Menú vacío.</div>;
+    return <div className={`${menuCss.centerStyle}`}>Menú vacío.</div>;
   }
 
   const onTouchStart = e => { touchX.current = e.touches[0].clientX; };
@@ -30,28 +31,23 @@ export function UploadedMenu({ menu, brand }) {
   };
 
   return (
-    <div style={{ padding: '12px 0 32px' }}>
+    <div className={css.box}>
       <div
-        className="ui-center" style={{
-          position: 'relative',
-          background: '#000',
-          minHeight: 'min(80vh, 720px)',
-          overflow: 'hidden'
-        }}
+        className={`ui-center ${css.center}`}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
         <img
           src={pages[idx]}
           alt={`Página ${idx + 1}`}
-          style={{ maxWidth: '100%', maxHeight: '80vh', objectFit: 'contain', display: 'block' }}
+ className={css.image}
         />
         {pages.length > 1 && (
           <>
-            <button onClick={() => setIdx(i => Math.max(0, i - 1))} disabled={idx === 0} style={{ ...carouselBtn, left: 12 }} aria-label="Anterior">
+            <button onClick={() => setIdx(i => Math.max(0, i - 1))} disabled={idx === 0} className={`${css.carouselBtn} ${css.btn}`} aria-label="Anterior">
               ‹
             </button>
-            <button onClick={() => setIdx(i => Math.min(pages.length - 1, i + 1))} disabled={idx === pages.length - 1} style={{ ...carouselBtn, right: 12 }} aria-label="Siguiente">
+            <button onClick={() => setIdx(i => Math.min(pages.length - 1, i + 1))} disabled={idx === pages.length - 1} className={`${css.carouselBtn} ${css.btn2}`} aria-label="Siguiente">
               ›
             </button>
           </>
@@ -59,31 +55,25 @@ export function UploadedMenu({ menu, brand }) {
       </div>
 
       {pages.length > 1 && (
-        <div className="ui-flex ui-gap-2" style={{ justifyContent: 'center', padding: '14px 16px 0' }}>
+        <div className={`ui-flex ui-gap-2 ${css.row}`}>
           {pages.map((_, i) => (
             <button
               key={i}
               onClick={() => setIdx(i)}
               aria-label={`Página ${i + 1}`}
-              className="ui-r-pill ui-clickable" style={{
-                width: 10,
-                height: 10,
-                border: 'none',
-                padding: 0,
-                background: i === idx ? brand : '#ccc'
-              }}
+              className={`ui-r-pill ui-clickable ${css.btn3}`} style={{ background: i === idx ? brand : '#ccc' }}
             />
           ))}
         </div>
       )}
 
       {originalUrl && (
-        <div style={{ textAlign: 'center', padding: '18px 16px 0' }}>
+        <div className={css.box2}>
           <a
             href={originalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ui-fs-sm ui-fw-bold" style={{ color: brand, textDecoration: 'none' }}
+            className={`ui-fs-sm ui-fw-bold ${css.a}`} style={{ color: brand }}
           >
             Descargar PDF original ↓
           </a>
@@ -93,23 +83,6 @@ export function UploadedMenu({ menu, brand }) {
   );
 }
 
-const carouselBtn = {
-  position: 'absolute',
-  top: '50%',
-  transform: 'translateY(-50%)',
-  width: 44, height: 44,
-  borderRadius: 'var(--r-pill)',
-  border: 'none',
-  background: 'rgba(255,255,255,0.85)',
-  color: '#222',
-  fontSize: '1.8rem',
-  fontWeight: 700,
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  lineHeight: 1
-};
 
 // Print mode wrapper. Fires window.print() once on mount so the user lands
 // in the print dialog without an extra click. Browsers handle the rest —

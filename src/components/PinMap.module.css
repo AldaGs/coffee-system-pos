@@ -1,0 +1,59 @@
+/* PinMap: one-off styles (moved from inline in the CSS migration). */
+
+.btn {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid #ddd;
+  background: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.row {
+  margin-bottom: var(--sp-3);
+}
+
+.btn2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.box {
+  border: 1px solid #ddd;
+  z-index: 0;
+}
+
+.box2 {
+  margin-top: var(--sp-3);
+  display: grid;
+}
+
+.small {
+  color: #555;
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) 7px;
+  border: 1px solid #ddd;
+}
+
+.text2 {
+  width: 10px;
+  height: 10px;
+}
+
+.box3 {
+  color: #777;
+  margin-top: var(--sp-1);
+}
+
+.boxOn {
+  height: min(65dvh, 600px);
+}
+
+.boxOff {
+  height: 220px;
+}

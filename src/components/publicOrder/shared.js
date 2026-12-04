@@ -114,16 +114,8 @@ export function useWide() {
   return wide;
 }
 
-export const pageStyle = {
-  height: '100dvh', overflowY: 'auto', background: '#fafafa', color: '#222', WebkitOverflowScrolling: 'touch',
-  fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-};
 // Shared motion: slide-up for the bottom bar and sheets, fade for wizard steps, spinner for waits.
 // Rendered once at the page root; reduced-motion users get none of it.
 export const MOTION_CSS = '@keyframes tp-spin{to{transform:rotate(360deg)}}@keyframes tp-up{from{transform:translateY(100%);opacity:0}}@keyframes tp-fade{from{opacity:0;transform:translateY(6px)}}@keyframes tp-dim{from{opacity:0}}'
   + '.tp-spin{animation:tp-spin .9s linear infinite}.tp-up{animation:tp-up .32s cubic-bezier(.2,.8,.2,1)}.tp-fade{animation:tp-fade .25s ease-out}.tp-dim{animation:tp-dim .2s ease-out}'
   + '@media (prefers-reduced-motion:reduce){.tp-spin,.tp-up,.tp-fade,.tp-dim{animation:none!important}}';
-export const centerStyle = { minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center', color: '#444', fontFamily: 'system-ui, sans-serif' };
-export const inputStyle = { width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 'var(--r-md)', border: '1px solid #ddd', fontSize: '1rem', background: 'white' };
-export const qtyBtn = { width: 32, height: 32, borderRadius: 'var(--r-sm)', border: '1px solid #ddd', background: 'white', fontSize: '1.1rem', cursor: 'pointer' };
-export const srOnly = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' };

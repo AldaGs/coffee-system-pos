@@ -4,7 +4,7 @@ import { supabase } from '../../supabaseClient';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatActivity } from '../../services/activityFormatter';
 import InfoTip from '../shared/InfoTip';
-import s from './ActivityTab.module.css';
+import css from './ActivityTab.module.css';
 
 function ActivityTab() {
   const { t } = useTranslation();
@@ -54,14 +54,14 @@ function ActivityTab() {
 
   return (
     <div className="admin-section fade-in">
-      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-6 ${s.rowTitle}`}>
+      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-6 ${css.rowTitle}`}>
         <div>
-          <h2 className={`ui-row ui-gap-4 ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>
-            <Icon icon="lucide:history" className={s.Icon} />
+          <h2 className={`ui-row ui-gap-4 ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>
+            <Icon icon="lucide:history" className={css.Icon} />
             {t('activity.title')}
           <InfoTip text={t('pageInfo.activity')} section="activity" />
           </h2>
-          <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>
+          <p className={`ui-text-muted ui-fs-lg ${css.subtitle}`}>
             {t('activity.subtitle')}
           </p>
         </div>
@@ -69,25 +69,25 @@ function ActivityTab() {
           <select
             value={timeFilter}
             onChange={(e) => setTimeFilter(e.target.value)}
-            className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectFilterToday}`}
+            className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.selectFilterToday}`}
           >
             <option value="today">{t('activity.filterToday')}</option>
             <option value="week">{t('activity.filterWeek')}</option>
             <option value="month">{t('activity.filterMonth')}</option>
             <option value="all">{t('activity.filterAll')}</option>
           </select>
-          <button onClick={fetchLogs} className={`ui-border ui-r-md ui-flex ui-text-main ui-clickable ${s.row}`}>
+          <button onClick={fetchLogs} className={`ui-border ui-r-md ui-flex ui-text-main ui-clickable ${css.row}`}>
             <Icon icon="lucide:refresh-cw" className={isLoading ? "spin" : ""} />
           </button>
         </div>
       </div>
 
-      <div className={`ui-r-card ui-border ${s.boxLoading}`}>
+      <div className={`ui-r-card ui-border ${css.boxLoading}`}>
         {isLoading ? (
-          <div className={`ui-text-muted ${s.loading}`}>{t('activity.loading')}</div>
+          <div className={`ui-text-muted ${css.loading}`}>{t('activity.loading')}</div>
         ) : logs.length === 0 ? (
-          <div className={`ui-text-muted ${s.boxNoActivity}`}>
-            <Icon icon="lucide:clipboard-list" className={s.Icon2} />
+          <div className={`ui-text-muted ${css.boxNoActivity}`}>
+            <Icon icon="lucide:clipboard-list" className={css.Icon2} />
             <p>{t('activity.noActivity')}</p>
           </div>
         ) : (
@@ -99,23 +99,23 @@ function ActivityTab() {
               const view = formatActivity(log, t);
 
               return (
-                <div key={log.id} className={`ui-flex ui-gap-5 ${s.row2} ${(index < logs.length - 1) ? s.rowOn : s.rowOff} ${(index % 2 === 0) ? s.rowOn2 : s.rowOff2}`}>
-                  <div className={`ui-r-md ui-border ui-center ${s.center}`}>
-                    <Icon icon={view.icon} className={s.Icon3} style={{ color: view.color }} />
+                <div key={log.id} className={`ui-flex ui-gap-5 ${css.row2} ${(index < logs.length - 1) ? css.rowOn : css.rowOff} ${(index % 2 === 0) ? css.rowOn2 : css.rowOff2}`}>
+                  <div className={`ui-r-md ui-border ui-center ${css.center}`}>
+                    <Icon icon={view.icon} className={css.Icon3} style={{ color: view.color }} />
                   </div>
 
                   <div className="ui-flex-1">
-                    <div className={`ui-flex ui-spread ui-wrap ui-gap-3 ${s.row3}`}>
+                    <div className={`ui-flex ui-spread ui-wrap ui-gap-3 ${css.row3}`}>
                       <span className="ui-text-main ui-fs-lg ui-fw-heavy">{view.label}</span>
                       <div className="ui-flex ui-gap-4 ui-text-muted ui-fs-sm ui-fw-bold">
                         <span className="ui-row ui-gap-1"><Icon icon="lucide:user" /> {log.cashier_name}</span>
                         <span className="ui-row ui-gap-1"><Icon icon="lucide:calendar" /> {dateStr} {timeStr}</span>
                       </div>
                     </div>
-                    <p className={`ui-text-muted ${s.text}`}>{view.description}</p>
+                    <p className={`ui-text-muted ${css.text}`}>{view.description}</p>
                     {log.metadata?.authorized_by?.name && (
-                      <p className={`ui-row ui-gap-2 ui-text-main ui-fs-sm ui-fw-bold ${s.row4}`}>
-                        <Icon icon="lucide:shield-check" className={s.Icon} />
+                      <p className={`ui-row ui-gap-2 ui-text-main ui-fs-sm ui-fw-bold ${css.row4}`}>
+                        <Icon icon="lucide:shield-check" className={css.Icon} />
                         {(log.metadata.authorized_by.role
                           ? t('activity.authorizedBy').replace('{role}', t(`team.role.${log.metadata.authorized_by.role}`))
                           : t('activity.authorizedByName')

@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useEffect, useRef, useState } from 'react';
 import { migrateLocalToCloud } from '../services/localToCloudMigration';
+import css from './MigrationScreen.module.css';
 
 // Shown once, after the user has connected a Supabase project during a local→cloud
 // upgrade and the page has reloaded with live keys. Runs the migration, then calls
@@ -46,37 +47,37 @@ export default function MigrationScreen({ onDone }) {
   }, []);
 
   return (
-    <div className="ui-center" style={{ height: '100dvh', background: 'var(--bg-app, #fdfdfd)', fontFamily: 'var(--font-main, system-ui)', padding: '20px' }}>
-      <div className="ui-r-xl" style={{ background: 'var(--bg-surface, #fff)', padding: '40px', width: '100%', maxWidth: '440px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', border: '1px solid var(--border, #eee)', textAlign: 'center' }}>
-        <div className="ui-r-xl ui-center ui-fs-2xl" style={{ width: '72px', height: '72px', background: 'rgba(52, 152, 219, 0.12)', color: '#3498db', margin: '0 auto 20px' }}>
+    <div className={`ui-center ${css.center}`}>
+      <div className={`ui-r-xl ${css.box}`}>
+        <div className={`ui-r-xl ui-center ui-fs-2xl ${css.center2}`}>
           <Icon icon="lucide:cloud-upload" />
         </div>
-        <h2 className="ui-fs-xl ui-fw-heavy" style={{ margin: '0 0 10px', color: 'var(--text-main, #0d3a66)' }}>
+        <h2 className={`ui-fs-xl ui-fw-heavy ${css.title}`}>
           Respaldando tus datos
         </h2>
 
         {running && (
           <>
-            <div className="spinner" style={{ margin: '20px auto' }}></div>
-            <p style={{ color: 'var(--text-muted, #546e7a)', margin: 0 }}>{PHASE_LABELS[phase] || 'Trabajando…'}</p>
-            <p className="ui-fs-sm" style={{ color: 'var(--text-muted, #94a3b8)', marginTop: '12px' }}>
+            <div className={`spinner ${css.box2}`}></div>
+            <p className={css.text}>{PHASE_LABELS[phase] || 'Trabajando…'}</p>
+            <p className={`ui-fs-sm ${css.text2}`}>
               No cierres la app. Esto puede tardar un momento.
             </p>
           </>
         )}
 
         {!running && result?.ok && (
-          <div style={{ marginTop: '12px' }}>
-            <p className="ui-center ui-gap-3 ui-fs-md ui-fw-heavy" style={{ color: '#099b46', margin: '0 0 16px' }}>
+          <div className={css.box3}>
+            <p className={`ui-center ui-gap-3 ui-fs-md ui-fw-heavy ${css.center3}`}>
               <Icon icon="lucide:check-circle-2" /> ¡Respaldo completado!
             </p>
 
             {/* Post-upgrade note: the admin PIN set locally was preserved (seeded
                 into the new project at connect time), and team management now
                 lives in the cloud Team tab. */}
-            <div className="ui-r-lg ui-flex ui-gap-4" style={{ background: 'rgba(52, 152, 219, 0.08)', border: '1px solid rgba(52, 152, 219, 0.25)', padding: '16px', textAlign: 'left' }}>
-              <Icon icon="lucide:info" style={{ color: '#3498db', fontSize: '1.4rem', flexShrink: 0, marginTop: '2px' }} />
-              <div className="ui-fs-sm" style={{ color: 'var(--text-main, #0d3a66)', lineHeight: 1.5 }}>
+            <div className={`ui-r-lg ui-flex ui-gap-4 ${css.row}`}>
+              <Icon icon="lucide:info" className={css.Icon} />
+              <div className={`ui-fs-sm ${css.box4}`}>
                 Tu <strong>PIN de administrador</strong> se conservó. Para agregar
                 cajeros y gestionar tu equipo, ahora usa <strong>Admin → Equipo</strong>.
               </div>
@@ -84,7 +85,7 @@ export default function MigrationScreen({ onDone }) {
 
             <button
               onClick={() => onDone(result)}
-              className="ui-r-lg ui-center ui-gap-4 ui-fs-md ui-fw-heavy ui-clickable" style={{ width: '100%', marginTop: '18px', padding: '16px', background: '#099b46', color: 'white', border: 'none' }}
+              className={`ui-r-lg ui-center ui-gap-4 ui-fs-md ui-fw-heavy ui-clickable ${css.center4}`}
             >
               <Icon icon="lucide:arrow-right" />
               Entendido, entrar a mi tienda
@@ -93,18 +94,18 @@ export default function MigrationScreen({ onDone }) {
         )}
 
         {!running && result && !result.ok && (
-          <div style={{ marginTop: '16px', textAlign: 'left' }}>
-            <div className="ui-r-md ui-fs-sm" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '12px 14px' }}>
+          <div className={css.box5}>
+            <div className={`ui-r-md ui-fs-sm ${css.box6}`}>
               <strong>Algunos datos no se subieron:</strong>
-              <ul style={{ margin: '8px 0 0', paddingLeft: '18px' }}>
+              <ul className={css.ul}>
                 {result.errors.map((e, i) => <li key={i}>{e}</li>)}
               </ul>
             </div>
-            <div className="ui-flex ui-gap-4" style={{ marginTop: '16px' }}>
-              <button onClick={run} className="ui-r-md ui-flex-1 ui-fw-heavy ui-clickable" style={{ padding: '14px', background: '#3498db', color: 'white', border: 'none' }}>
+            <div className={`ui-flex ui-gap-4 ${css.row2}`}>
+              <button onClick={run} className={`ui-r-md ui-flex-1 ui-fw-heavy ui-clickable ${css.row3}`}>
                 Reintentar
               </button>
-              <button onClick={() => onDone(result)} className="ui-r-md ui-flex-1 ui-fw-heavy ui-clickable" style={{ padding: '14px', background: 'var(--bg-main, #f1f5f9)', color: 'var(--text-main, #0d3a66)', border: '1px solid var(--border, #e2e8f0)' }}>
+              <button onClick={() => onDone(result)} className={`ui-r-md ui-flex-1 ui-fw-heavy ui-clickable ${css.row4}`}>
                 Continuar de todos modos
               </button>
             </div>
@@ -112,7 +113,7 @@ export default function MigrationScreen({ onDone }) {
         )}
 
         {!running && result?.notes?.length > 0 && (
-          <div className="ui-r-md ui-fs-sm" style={{ marginTop: '16px', background: 'rgba(241, 196, 15, 0.08)', border: '1px solid rgba(241, 196, 15, 0.25)', color: '#b8860b', padding: '12px 14px', textAlign: 'left' }}>
+          <div className={`ui-r-md ui-fs-sm ${css.box7}`}>
             {result.notes.map((n, i) => <div key={i}>{n}</div>)}
           </div>
         )}

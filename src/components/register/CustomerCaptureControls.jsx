@@ -4,7 +4,7 @@ import { useQrScanner } from '../../hooks/useQrScanner';
 import { useNfcReader } from '../../hooks/useNfcReader';
 import { parsePhoneFromScan } from '../../utils/customerCapture';
 import { useFlash } from '../../hooks/useFlash';
-import s from './CustomerCaptureControls.module.css';
+import css from './CustomerCaptureControls.module.css';
 
 /**
  * QR-scan and NFC-tap capture, shown beneath the manual phone entry. Both are
@@ -36,23 +36,23 @@ function CustomerCaptureControls({ onCapture }) {
 
   if (!qrSupported && !nfcSupported) return null;
 
-  const chip = { className: `ui-btn ${s.chip}` };
+  const chip = { className: `ui-btn ${css.chip}` };
 
   return (
-    <div className={s.box}>
-      <div className={`ui-row ui-gap-4 ${s.row}`}>
+    <div className={css.box}>
+      <div className={`ui-row ui-gap-4 ${css.row}`}>
         <div className="ui-sep-t ui-flex-1" />
         <span className="ui-text-muted ui-fs-sm">{t('cap.or') || 'or'}</span>
         <div className="ui-sep-t ui-flex-1" />
       </div>
 
       {scanning ? (
-        <div className={s.box2}>
-          <div className={`ui-r-md ${s.box3}`}>
-            <video ref={videoRef} className={s.video} muted playsInline />
-            <div className={`ui-r-md ${s.box4}`} />
+        <div className={css.box2}>
+          <div className={`ui-r-md ${css.box3}`}>
+            <video ref={videoRef} className={css.video} muted playsInline />
+            <div className={`ui-r-md ${css.box4}`} />
           </div>
-          <button onClick={qrStop} className={`ui-btn ui-btn--block ${s.chip} ${s.chipStop}`}>
+          <button onClick={qrStop} className={`ui-btn ui-btn--block ${css.chip} ${css.chipStop}`}>
             <Icon icon="lucide:x" /> {t('cap.cancelScan') || 'Cancel'}
           </button>
         </div>
@@ -60,13 +60,13 @@ function CustomerCaptureControls({ onCapture }) {
         <div className="ui-flex ui-gap-4">
           {qrSupported && (
             <button onClick={qrStart} {...chip}>
-              <Icon icon="lucide:scan-line" className={s.Icon} />
+              <Icon icon="lucide:scan-line" className={css.Icon} />
               {t('cap.scanQr') || 'Scan QR'}
             </button>
           )}
           {nfcSupported && (
             <button onClick={reading ? nfcStop : nfcStart} {...chip}>
-              <Icon icon={reading ? 'lucide:loader' : 'lucide:nfc'} className={s.Icon} />
+              <Icon icon={reading ? 'lucide:loader' : 'lucide:nfc'} className={css.Icon} />
               {reading ? (t('cap.tapNow') || 'Tap a card…') : (t('cap.tapNfc') || 'Tap NFC')}
             </button>
           )}
@@ -74,7 +74,7 @@ function CustomerCaptureControls({ onCapture }) {
       )}
 
       {(scanError || qrError === 'denied' || nfcError === 'denied') && (
-        <p className={`ui-fs-sm ${s.text}`}>
+        <p className={`ui-fs-sm ${css.text}`}>
           {qrError === 'denied' || nfcError === 'denied'
             ? (t('cap.permDenied') || 'Camera/NFC permission was denied.')
             : (t('cap.noPhone') || 'Couldn’t read a valid number from that code.')}

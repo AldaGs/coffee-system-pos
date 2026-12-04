@@ -1,0 +1,47 @@
+/* UpdateNotification: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.stack {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--brand-color);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  padding: var(--sp-7);
+  z-index: var(--z-update);
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.Icon {
+  color: var(--brand-color);
+  font-size: 1.8rem;
+}
+
+.title {
+  margin: 0;
+}
+
+.text {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.row {
+  margin-top: var(--sp-4);
+}
+
+.row2 {
+  padding: 14px;
+  background: transparent;
+}
+
+.row3 {
+  padding: 14px;
+  background: var(--brand-color);
+  border: none;
+  color: white;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}

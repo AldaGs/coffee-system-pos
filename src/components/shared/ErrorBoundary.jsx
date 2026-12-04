@@ -1,6 +1,7 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
 import { reportError } from '../../utils/reportError';
+import css from './ErrorBoundary.module.css';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -30,59 +31,30 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       // THE FALLBACK UI
       return (
-        <div className="ui-center" style={{
-          height: '100dvh',
-          width: '100vw',
-          backgroundColor: 'var(--bg-main, #f8f9fa)',
-          fontFamily: 'system-ui',
-          padding: '24px',
-          boxSizing: 'border-box'
-        }}>
-          <div className="fade-in ui-r-xl" style={{
-            background: 'var(--bg-surface, #ffffff)',
-            padding: '40px',
-            maxWidth: '500px',
-            width: '100%',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.1)',
-            border: '1px solid var(--border, #e2e8f0)',
-            textAlign: 'center'
-          }}>
-            <div className="ui-r-xl ui-center" style={{
-              width: '80px',
-              height: '80px',
-              background: 'rgba(231, 76, 60, 0.1)',
-              margin: '0 auto 24px auto',
-              color: '#e74c3c'
-            }}>
-              <Icon icon="lucide:monitor-x" style={{ fontSize: '3rem' }} />
+        <div className={`ui-center ${css.center}`}>
+          <div className={`fade-in ui-r-xl ${css.box}`}>
+            <div className={`ui-r-xl ui-center ${css.center2}`}>
+              <Icon icon="lucide:monitor-x" className={css.Icon} />
             </div>
             
-            <h2 className="ui-fs-2xl ui-fw-heavy" style={{ margin: '0 0 12px 0', color: 'var(--text-main, #2d3748)' }}>
+            <h2 className={`ui-fs-2xl ui-fw-heavy ${css.title}`}>
               ¡Uy! Algo salió mal.
             </h2>
             
-            <p className="ui-fs-md" style={{ color: 'var(--text-muted, #718096)', margin: '0 0 24px 0', lineHeight: '1.6' }}>
+            <p className={`ui-fs-md ${css.text}`}>
               The register encountered an unexpected error. <strong>Don't worry, your current order is safely saved on this device.</strong>
             </p>
             
             {/* We show the exact error in a little code block so you can debug it later! */}
-            <div className="ui-r-md" style={{ background: '#f1f5f9', padding: '16px', marginBottom: '32px', textAlign: 'left', overflowX: 'auto', border: '1px solid #e2e8f0' }}>
-              <code className="ui-fs-sm" style={{ color: '#e74c3c', fontFamily: 'monospace' }}>
+            <div className={`ui-r-md ${css.box2}`}>
+              <code className={`ui-fs-sm ${css.code}`}>
                 {this.state.error?.toString() || "Unknown Rendering Error"}
               </code>
             </div>
 
             <button 
               onClick={this.handleReload} 
-              className="ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable" style={{
-                width: '100%',
-                padding: '16px',
-                background: 'var(--brand-color, #e67e22)',
-                color: 'white',
-                border: 'none',
-                boxShadow: '0 10px 25px rgba(230, 126, 34, 0.3)',
-                transition: 'transform 0.1s'
-              }}
+              className={`ui-r-lg ui-center ui-gap-4 ui-fs-lg ui-fw-heavy ui-clickable ${css.center3}`}
               onMouseDown={e => e.currentTarget.style.transform = 'scale(0.98)'}
               onMouseUp={e => e.currentTarget.style.transform = 'scale(1)'}
             >

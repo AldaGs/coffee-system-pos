@@ -1,4 +1,5 @@
 import { isOpenNow, nextOpening, formatHours } from '../../utils/pickupSlots';
+import css from './GateBanner.module.css';
 
 // Read-only banner: why orders are off, when we open next, and the store hours by day.
 export default function GateBanner({ s, gate, shop }) {
@@ -10,12 +11,12 @@ export default function GateBanner({ s, gate, shop }) {
     if (n) text += ' · ' + s.opensAt.replace('{when}', `${n.dayOffset === 0 ? s.today : n.dayOffset === 1 ? s.tomorrow : s.dayNames[n.dow]} ${n.time}`);
   }
   return (
-    <div role="status" className="ui-r-md" style={{ margin: '12px 16px 0', padding: '14px 16px', background: '#fff4e5', border: '1px solid #f5d9a8', color: '#5a3b00' }}>
+    <div role="status" className={`ui-r-md ${css.box}`}>
       <div className="ui-fw-heavy">{text}</div>
       {lines.length > 0 && (
-        <details open style={{ marginTop: 6 }}>
+        <details open className={css.details}>
           <summary className="ui-fw-bold ui-clickable">{s.hoursTitle}</summary>
-          <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          <ul className={css.ul}>{lines.map((l) => <li key={l}>{l}</li>)}</ul>
         </details>
       )}
     </div>

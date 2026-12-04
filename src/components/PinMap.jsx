@@ -9,6 +9,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { visibleDeliveryCoverage } from '../utils/deliveryCoverage';
 import { formatForDisplay } from '../utils/moneyUtils';
+import css from './PinMap.module.css';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -47,7 +48,6 @@ const normalize = (q) => q
   .replace(/\bOte\.?(?=\s|$)/gi, 'Oriente').replace(/\bAv\.?(?=\s|$)/gi, 'Avenida')
   .replace(/\b(\d+)([A-Za-z])\b/g, '$1 $2').replace(/\s+/g, ' ').trim();
 const PUEBLA = [-98.2063, 19.0414]; // [lng, lat]
-const btn = { padding: '8px 12px', borderRadius: 'var(--r-md)', border: '1px solid #ddd', background: 'white', fontSize: '0.9rem', cursor: 'pointer' };
 
 export default function PinMap({ pin, address, onPin, s, areas = [], lang = 'es' }) {
   const el = useRef(null);
@@ -158,26 +158,26 @@ export default function PinMap({ pin, address, onPin, s, areas = [], lang = 'es'
 
   return (
     <div>
-      <div className="ui-flex ui-wrap ui-gap-3" style={{ marginBottom: 8 }}>
-        <button type="button" style={btn} onClick={search}>{s.pinSearch}</button>
-        <button type="button" style={{ ...btn, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={locate}>
+      <div className={`ui-flex ui-wrap ui-gap-3 ${css.row}`}>
+        <button type="button" className={css.btn} onClick={search}>{s.pinSearch}</button>
+        <button type="button" className={`${css.btn} ${css.btn2}`} onClick={locate}>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /><path d="M12 1v4M12 19v4M1 12h4M19 12h4" /></svg>
           {s.pinUseMine}
         </button>
-        {pin && <button type="button" style={btn} onClick={() => { marker.current?.remove(); marker.current = null; cb.current(null, null); }}>{s.pinClear}</button>}
-        <button type="button" style={btn} aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? s.pinReduce : s.pinExpand}</button>
+        {pin && <button type="button" className={css.btn} onClick={() => { marker.current?.remove(); marker.current = null; cb.current(null, null); }}>{s.pinClear}</button>}
+        <button type="button" className={css.btn} aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? s.pinReduce : s.pinExpand}</button>
       </div>
-      <div ref={el} className="ui-r-md" style={{ height: expanded ? 'min(65dvh, 600px)' : 220, border: '1px solid #ddd', zIndex: 0 }} />
-      {coverage.length > 0 && <div className="ui-gap-2" style={{ marginTop: 8, display: 'grid' }}>
-        <small style={{ color: '#555' }}>{s.zoneCostInfo}</small>
+      <div ref={el} className={`ui-r-md ${css.box} ${(expanded) ? css.boxOn : css.boxOff}`} />
+      {coverage.length > 0 && <div className={`ui-gap-2 ${css.box2}`}>
+        <small className={css.small}>{s.zoneCostInfo}</small>
         <div className="ui-flex ui-wrap ui-gap-3">
-          {coverage.map((area, index) => <span key={area.id || index} className="ui-r-xs ui-gap-2 ui-fs-sm" style={{ display: 'inline-flex', alignItems: 'center', padding: '4px 7px', border: '1px solid #ddd' }}>
-            <span aria-hidden="true" className="ui-r-xxs" style={{ width: 10, height: 10, background: area.color }} />
+          {coverage.map((area, index) => <span key={area.id || index} className={`ui-r-xs ui-gap-2 ui-fs-sm ${css.text}`}>
+            <span aria-hidden="true" className={`ui-r-xxs ${css.text2}`} style={{ background: area.color }} />
             {area.name}: {formatForDisplay(area.feeCents, lang)}
           </span>)}
         </div>
       </div>}
-      <div className="ui-fs-sm" style={{ color: '#777', marginTop: 4 }}>{msg || s.pinHint}</div>
+      <div className={`ui-fs-sm ${css.box3}`}>{msg || s.pinHint}</div>
     </div>
   );
 }

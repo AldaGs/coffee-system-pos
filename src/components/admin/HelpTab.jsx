@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { helpContent, helpGroupLabels } from '../../utils/helpContent';
-import s from './HelpTab.module.css';
+import css from './HelpTab.module.css';
 
 // In-app help / user guide. Renders the bilingual articles from helpContent.js
 // for whichever language the shop has selected (settings.language). Used both as
@@ -20,9 +20,9 @@ function Badge({ kind, label }) {
   const s = BADGE_STYLES[kind] || BADGE_STYLES.advanced;
   return (
     <span
-      className={`ui-r-pill ui-gap-1 ui-fs-xs ui-fw-bold ${s.text}`} style={{ background: s.bg, color: s.color }}
+      className={`ui-r-pill ui-gap-1 ui-fs-xs ui-fw-bold ${css.text}`} style={{ background: s.bg, color: s.color }}
     >
-      <Icon icon={s.icon} className={s.Icon} />
+      <Icon icon={s.icon} className={css.Icon} />
       {label}
     </span>
   );
@@ -32,38 +32,38 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
   return (
     <div
       id={`help-${section.id}`}
-      className={`ui-border ui-r-md ${s.box}`}
+      className={`ui-border ui-r-md ${css.box}`}
     >
       <button
         onClick={onToggle}
-        className={`ui-row ui-gap-4 ui-text-main ui-clickable ${s.row}`}
+        className={`ui-row ui-gap-4 ui-text-main ui-clickable ${css.row}`}
       >
-        <Icon icon={section.icon} className={s.Icon2} />
+        <Icon icon={section.icon} className={css.Icon2} />
         <span className="ui-flex-1 ui-fs-md ui-fw-bold">{section.title}</span>
         {(section.badges || []).map((b) => (
           <Badge key={b} kind={b} label={badgeLabels[b]} />
         ))}
         <Icon
           icon="lucide:chevron-down"
-          className={s.Icon3} style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }}
+          className={css.Icon3} style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }}
         />
       </button>
 
       {isOpen && (
-        <div className={`ui-stack ui-gap-5 ${s.stack}`}>
-          <p className={`ui-text-main ${s.text2}`}>{section.what}</p>
-          <p className={`ui-text-muted ui-fs-sm ${s.text2}`}>{section.how}</p>
+        <div className={`ui-stack ui-gap-5 ${css.stack}`}>
+          <p className={`ui-text-main ${css.text2}`}>{section.what}</p>
+          <p className={`ui-text-muted ui-fs-sm ${css.text2}`}>{section.how}</p>
 
           {section.fields && section.fields.length > 0 && (
             <div>
-              <div className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.box2}`}>
+              <div className={`ui-text-muted ui-fs-sm ui-fw-bold ${css.box2}`}>
                 {fieldsLabel}
               </div>
-              <dl className={`ui-stack ui-gap-4 ${s.stack2}`}>
+              <dl className={`ui-stack ui-gap-4 ${css.stack2}`}>
                 {section.fields.map((f, i) => (
-                  <div key={i} className={s.box3}>
+                  <div key={i} className={css.box3}>
                     <dt className="ui-text-main ui-fs-md ui-fw-bold">{f.name}</dt>
-                    <dd className={`ui-text-muted ui-fs-sm ${s.dd}`}>{f.desc}</dd>
+                    <dd className={`ui-text-muted ui-fs-sm ${css.dd}`}>{f.desc}</dd>
                   </div>
                 ))}
               </dl>
@@ -71,14 +71,14 @@ function HelpSection({ section, badgeLabels, doLabel, fieldsLabel, isOpen, onTog
           )}
 
           <div>
-            <div className={`ui-text-muted ui-fs-sm ui-fw-bold ${s.box2}`}>
+            <div className={`ui-text-muted ui-fs-sm ui-fw-bold ${css.box2}`}>
               {doLabel}
             </div>
             <div className="ui-stack ui-gap-3">
               {section.do.map((step, i) => (
-                <div key={i} className={`ui-flex ui-gap-4 ${s.row2}`}>
-                  <Icon icon="lucide:check-circle-2" className={s.Icon4} />
-                  <div className={s.box4}>
+                <div key={i} className={`ui-flex ui-gap-4 ${css.row2}`}>
+                  <Icon icon="lucide:check-circle-2" className={css.Icon4} />
+                  <div className={css.box4}>
                     <span className="ui-text-main ui-fw-bold">{step.action}. </span>
                     <span className="ui-text-muted">{step.steps}</span>
                   </div>
@@ -131,34 +131,34 @@ function HelpTab({ initialSection = null }) {
   const toggle = (id) => setOpenId((cur) => (cur === id ? null : id));
 
   return (
-    <div className={s.boxTitle}>
-      <div className={`ui-row ui-gap-4 ${s.rowTitle}`}>
-        <Icon icon="lucide:life-buoy" className={s.Icon5} />
-        <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.stack2}`}>{t('help.title')}</h2>
+    <div className={css.boxTitle}>
+      <div className={`ui-row ui-gap-4 ${css.rowTitle}`}>
+        <Icon icon="lucide:life-buoy" className={css.Icon5} />
+        <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${css.stack2}`}>{t('help.title')}</h2>
       </div>
-      <p className={`ui-text-muted ${s.intro}`}>{t('help.intro')}</p>
+      <p className={`ui-text-muted ${css.intro}`}>{t('help.intro')}</p>
 
-      <div className={s.boxSearchPlaceholder}>
+      <div className={css.boxSearchPlaceholder}>
         <Icon
           icon="lucide:search"
- className={s.Icon6}
+ className={css.Icon6}
         />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('help.searchPlaceholder')}
-          className={`ui-r-md ui-border ui-text-main ui-fs-md ${s.inputSearchPlaceholder}`}
+          className={`ui-r-md ui-border ui-text-main ui-fs-md ${css.inputSearchPlaceholder}`}
         />
       </div>
 
       {groups.length === 0 && (
-        <p className={`ui-text-muted ${s.noResults}`}>{t('help.noResults')}</p>
+        <p className={`ui-text-muted ${css.noResults}`}>{t('help.noResults')}</p>
       )}
 
       {groups.map(({ group, items }) => (
-        <div key={group} className={s.boxDoLabel}>
-          <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.title}`}>
+        <div key={group} className={css.boxDoLabel}>
+          <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.title}`}>
             {groupLabels[group]}
           </h3>
           <div className="ui-stack ui-gap-4">

@@ -1,0 +1,44 @@
+/* items: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  text-align: center;
+  color: #888;
+  padding: 40px var(--sp-5);
+}
+
+.text2 {
+  color: #888;
+}
+
+.box {
+  color: #8a6d3b;
+  margin-top: 3px;
+}
+
+.a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--sp-3);
+  padding: 7px var(--sp-4);
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+}
+
+.box2 {
+  margin-top: var(--sp-2);
+}
+
+.box3 {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.box4 {
+  color: #666;
+  margin-top: 2px;
+}
+
+.text3 {
+  color: #ccc;
+}

@@ -16,7 +16,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { supabase } from '../../supabaseClient';
 import { readCustomDomain, persistCustomDomain, menuBaseUrl, orderBaseUrl, backfillCustomDomain } from '../../utils/customDomainSync';
 import { useFlash } from '../../hooks/useFlash';
-import s from './MenuShareCard.module.css';
+import css from './MenuShareCard.module.css';
 
 const QR_SIZE = 180;       // rendered size in the card
 const QR_DOWNLOAD_SIZE = 1024; // larger version for the downloaded PNG
@@ -225,22 +225,22 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
   };
 
   return (
-    <div className={s.card}>
-      <h3 className={`${s.title} ${s.title2}`} style={{ marginBottom: open ? 8 : 16 }} onClick={toggleOpen} aria-expanded={open}>
+    <div className={css.card}>
+      <h3 className={`${css.title} ${css.title2}`} style={{ marginBottom: open ? 8 : 16 }} onClick={toggleOpen} aria-expanded={open}>
         <Icon icon="lucide:qr-code" style={{ color: brand }} />
         {isOrder ? t('oo.linkTitle') : t('share.title')}
-        <Icon icon={open ? 'lucide:chevron-up' : 'lucide:chevron-down'} className={s.Icon} />
+        <Icon icon={open ? 'lucide:chevron-up' : 'lucide:chevron-down'} className={css.Icon} />
       </h3>
-      {open && <p className={s.desc}>{isOrder ? t('oo.linkDesc') : t('share.desc')}</p>}
+      {open && <p className={css.desc}>{isOrder ? t('oo.linkDesc') : t('share.desc')}</p>}
 
       {uploading && (
-        <div className={s.uploadingBar}>
-          <Icon icon="lucide:loader" className={s.Icon2} />
+        <div className={css.uploadingBar}>
+          <Icon icon="lucide:loader" className={css.Icon2} />
           <span>Generando enlace corto…</span>
         </div>
       )}
 
-      <div className={s.row_}>
+      <div className={css.row_}>
         {open && <canvas
           ref={canvasRef}
           width={QR_SIZE}
@@ -249,20 +249,20 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           aria-label={t('share.qrAlt')}
         />}
 
-        <div className={s.controls}>
-          {open && <label className={s.label}>{t('share.urlLabel')}</label>}
-          <div className={s.urlRow}>
+        <div className={css.controls}>
+          {open && <label className={css.label}>{t('share.urlLabel')}</label>}
+          <div className={css.urlRow}>
             <input
               readOnly
               value={uploading ? 'Generando…' : (menuUrl || '')}
               onFocus={(e) => e.target.select()}
- className={s.urlInput}
+ className={css.urlInput}
             />
             <button
               type="button"
               onClick={handleCopy}
               disabled={uploading || !menuUrl}
-              className={s.button} style={{ background: brand, opacity: uploading ? 0.5 : 1 }}
+              className={css.button} style={{ background: brand, opacity: uploading ? 0.5 : 1 }}
               title={t('share.copy')}
             >
               <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} />
@@ -271,12 +271,12 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           </div>
 
           {open && <>
-          <div className={`ui-flex ui-gap-3 ${s.rowDownload}`}>
+          <div className={`ui-flex ui-gap-3 ${css.rowDownload}`}>
             <button
               type="button"
               onClick={handleDownload}
               disabled={uploading || !menuUrl}
-              className={`${s.button} ${s.download}`} style={{ color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
+              className={`${css.button} ${css.download}`} style={{ color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
             >
               <Icon icon="lucide:image" />
               {t('share.download')} (PNG)
@@ -285,7 +285,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               type="button"
               onClick={handleDownloadSvg}
               disabled={uploading || !menuUrl}
-              className={`${s.button} ${s.download}`} style={{ color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
+              className={`${css.button} ${css.download}`} style={{ color: brand, border: `1px solid ${brand}`, opacity: uploading ? 0.5 : 1 }}
             >
               <Icon icon="lucide:move-diagonal" />
               SVG
@@ -293,44 +293,44 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
           </div>
 
           {missingCreds && (
-            <p className={s.errorText}>
+            <p className={css.errorText}>
               Configura las credenciales de Supabase para generar el enlace público.
             </p>
           )}
           {clipboardFailed && (
-            <p className={s.errorText}>{t('share.copyFallback')}</p>
+            <p className={css.errorText}>{t('share.copyFallback')}</p>
           )}
           {error && (
-            <p className={s.errorText}>{error}</p>
+            <p className={css.errorText}>{error}</p>
           )}
 
           {/* Custom Domain Section */}
-          <div className={`ui-sep-t ${s.box}`}>
-            <label className={`${s.label} ${s.label2}`}>
+          <div className={`ui-sep-t ${css.box}`}>
+            <label className={`${css.label} ${css.label2}`}>
               <Icon icon="lucide:globe" style={{ color: brand }} />
               Dominio Personalizado
             </label>
-            <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
+            <p className={`ui-text-muted ui-fs-sm ${css.text}`}>
               Usa tu propio dominio (ej. {isOrder ? 'pedidos' : 'menu'}.micafe.com).
             </p>
-            <div className={s.urlRow}>
+            <div className={css.urlRow}>
               <input
                 type="text"
                 placeholder={`${isOrder ? 'pedidos' : 'menu'}.micafe.com`}
                 value={customDomain}
                 onChange={e => setCustomDomain(e.target.value)}
                 readOnly={!!linkedDomain}
-                className={s.urlInput} style={{ opacity: linkedDomain ? 0.7 : 1 }}
+                className={css.urlInput} style={{ opacity: linkedDomain ? 0.7 : 1 }}
               />
               {linkedDomain ? (
                 <button
                   type="button"
                   onClick={handleRemoveDomain}
                   disabled={isRemovingDomain}
-                  className={`${s.button} ${s.btn}`} style={{ opacity: isRemovingDomain ? 0.5 : 1 }}
+                  className={`${css.button} ${css.btn}`} style={{ opacity: isRemovingDomain ? 0.5 : 1 }}
                 >
                   {isRemovingDomain ? (
-                    <Icon icon="lucide:loader" className={s.Icon3} />
+                    <Icon icon="lucide:loader" className={css.Icon3} />
                   ) : (
                     <Icon icon="lucide:trash" />
                   )}
@@ -341,10 +341,10 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
                   type="button"
                   onClick={handleAddDomain}
                   disabled={isAddingDomain || !customDomain}
-                  className={s.button} style={{ background: brand, opacity: (isAddingDomain || !customDomain) ? 0.5 : 1 }}
+                  className={css.button} style={{ background: brand, opacity: (isAddingDomain || !customDomain) ? 0.5 : 1 }}
                 >
                   {isAddingDomain ? (
-                    <Icon icon="lucide:loader" className={s.Icon3} />
+                    <Icon icon="lucide:loader" className={css.Icon3} />
                   ) : (
                     <Icon icon="lucide:plus" />
                   )}
@@ -353,7 +353,7 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
               )}
             </div>
             {domainStatus && (
-              <p className={`ui-fs-sm ${s.text2} ${(domainStatus.success) ? s.textOn : s.textOff}`}>
+              <p className={`ui-fs-sm ${css.text2} ${(domainStatus.success) ? css.textOn : css.textOff}`}>
                 {domainStatus.message}
               </p>
             )}
@@ -361,50 +361,50 @@ function MenuShareCard({ menuData, kind = 'menu' }) {
             <button 
                type="button" 
                onClick={() => setIsHelpOpen(!isHelpOpen)}
-               className={`ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-clickable ${s.row}`}
+               className={`ui-row ui-gap-2 ui-text-muted ui-fs-sm ui-clickable ${css.row}`}
             >
               <Icon icon={isHelpOpen ? "lucide:chevron-up" : "lucide:chevron-down"} />
               {isHelpOpen ? "Ocultar instrucciones DNS" : "Mostrar instrucciones DNS"}
             </button>
 
             {isHelpOpen && (
-              <div className={`ui-r-md ui-border ${s.box2}`}>
-              <p className={`ui-text-main ui-fs-sm ui-fw-bold ${s.text3}`}>Ayuda: Registros DNS</p>
-              <p className={`ui-text-muted ui-fs-sm ${s.text}`}>
+              <div className={`ui-r-md ui-border ${css.box2}`}>
+              <p className={`ui-text-main ui-fs-sm ui-fw-bold ${css.text3}`}>Ayuda: Registros DNS</p>
+              <p className={`ui-text-muted ui-fs-sm ${css.text}`}>
                 Configura tu DNS en tu proveedor (Hostinger, GoDaddy, etc.) según lo que quieras usar:
               </p>
 
-              <div className={s.box3}>
-                <strong className={`ui-text-main ui-fs-sm ${s.strong}`}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
-                <div className={`ui-r-sm ui-border ui-fs-sm ${s.box4}`}>
+              <div className={css.box3}>
+                <strong className={`ui-text-main ui-fs-sm ${css.strong}`}>Opción A: Usar un Subdominio (ej. {isOrder ? 'pedidos' : 'menu'}.tu-cafe.com)</strong>
+                <div className={`ui-r-sm ui-border ui-fs-sm ${css.box4}`}>
                   <strong className="ui-text-muted">Tipo</strong>
                   <strong className="ui-text-muted">Nombre</strong>
                   <strong className="ui-text-muted">Valor / Objetivo</strong>
                   
-                  <code className={s.code}>CNAME</code>
-                  <code className={s.code}>{isOrder ? 'pedidos' : 'menu'}</code>
-                  <code className={s.code}>cname.vercel-dns.com.</code>
+                  <code className={css.code}>CNAME</code>
+                  <code className={css.code}>{isOrder ? 'pedidos' : 'menu'}</code>
+                  <code className={css.code}>cname.vercel-dns.com.</code>
 
-                  <code className={s.code}>TXT</code>
-                  <code className={s.code}>_tinypos.{isOrder ? 'pedidos' : 'menu'}</code>
-                  <code className={s.code}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
+                  <code className={css.code}>TXT</code>
+                  <code className={css.code}>_tinypos.{isOrder ? 'pedidos' : 'menu'}</code>
+                  <code className={css.code}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
                 </div>
               </div>
 
               <div>
-                <strong className={`ui-text-main ui-fs-sm ${s.strong}`}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
-                <div className={`ui-r-sm ui-border ui-fs-sm ${s.box4}`}>
+                <strong className={`ui-text-main ui-fs-sm ${css.strong}`}>Opción B: Usar el Dominio Principal (ej. tu-cafe.com)</strong>
+                <div className={`ui-r-sm ui-border ui-fs-sm ${css.box4}`}>
                   <strong className="ui-text-muted">Tipo</strong>
                   <strong className="ui-text-muted">Nombre</strong>
                   <strong className="ui-text-muted">Valor / Objetivo</strong>
                   
-                  <code className={s.code}>A</code>
-                  <code className={s.code}>@</code>
-                  <code className={s.code}>76.76.21.21</code>
+                  <code className={css.code}>A</code>
+                  <code className={css.code}>@</code>
+                  <code className={css.code}>76.76.21.21</code>
 
-                  <code className={s.code}>TXT</code>
-                  <code className={s.code}>_tinypos</code>
-                  <code className={s.code}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
+                  <code className={css.code}>TXT</code>
+                  <code className={css.code}>_tinypos</code>
+                  <code className={css.code}>tinypos-ref={projectRef}{isOrder ? ':order' : ''}</code>
                 </div>
               </div>
               </div>

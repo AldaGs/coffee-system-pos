@@ -1,0 +1,117 @@
+/* Order: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.title {
+  margin-top: 0;
+}
+
+.box {
+  margin-bottom: var(--sp-4);
+}
+
+.box2 {
+  text-transform: uppercase;
+}
+
+.row {
+  padding: var(--sp-3) 0;
+}
+
+.text {
+  color: #666;
+}
+
+.btn {
+  width: 100%;
+  color: white;
+  border: none;
+  padding: 14px;
+}
+
+.li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.image {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.btn2 {
+  color: white;
+  border: none;
+  padding: 10px var(--sp-5);
+}
+
+.box3 {
+  padding: var(--sp-8);
+  text-align: center;
+}
+
+.box4 {
+  min-width: 0;
+}
+
+.row2 {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.a {
+  align-self: center;
+}
+
+.row3 {
+  overflow-x: auto;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.btn3 {
+  background: none;
+  border: none;
+  padding: var(--sp-3) var(--sp-1);
+  white-space: nowrap;
+}
+
+.box5 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 var(--sp-7);
+  align-items: start;
+}
+
+.aside {
+  position: sticky;
+  top: 16px;
+  margin-top: var(--sp-5);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: white;
+  color: #222;
+  padding: var(--sp-6);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.btn4 {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  color: white;
+  border: none;
+  padding: var(--sp-5);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.rowOn {
+  padding: var(--sp-4) var(--sp-1);
+}

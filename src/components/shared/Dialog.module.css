@@ -1,0 +1,56 @@
+/* Dialog: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.title {
+  margin-bottom: var(--sp-5);
+  margin-top: 0;
+}
+
+.text {
+  white-space: pre-wrap;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  background: var(--bg-main);
+  margin-bottom: var(--sp-7);
+  outline: none;
+}
+
+.row {
+  justify-content: center;
+}
+
+.row2 {
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.row3 {
+  padding: 14px;
+  background: var(--brand-color);
+  color: white;
+  border: none;
+}
+
+.textOn {
+  margin-bottom: var(--sp-5);
+}
+
+.textOff {
+  margin-bottom: var(--sp-7);
+}
+
+.inputOn {
+  text-align: center;
+}
+
+.inputOff {
+  text-align: left;
+}

@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { translations } from '../utils/translations';
 import { cleanPhone, isValidPhone } from '../utils/customerCapture';
+import css from './PublicEnroll.module.css';
 
 const lang = typeof navigator !== 'undefined' && navigator.language?.startsWith('es') ? 'es' : 'en';
 const t = (key) => translations[lang]?.[key] || translations.en?.[key] || key;
@@ -56,22 +57,13 @@ export default function PublicEnroll() {
     a.click();
   };
 
-  const wrap = {
-    minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-    padding: '24px', background: '#0f1115', color: '#f5f5f5',
-    fontFamily: 'system-ui, -apple-system, sans-serif'
-  };
-  const card = {
-    width: '100%', maxWidth: '380px', background: '#191c22', borderRadius: 'var(--r-xl)',
-    padding: '28px 24px', textAlign: 'center', boxShadow: '0 12px 40px rgba(0,0,0,0.4)'
-  };
 
   return (
-    <div style={wrap}>
-      <div style={card}>
-        <div className="ui-fs-3xl" style={{ marginBottom: '6px' }}>☕️</div>
-        <h1 className="ui-fs-xl" style={{ margin: '0 0 6px' }}>{t('enroll.title')}</h1>
-        <p className="ui-fs-md" style={{ margin: '0 0 22px', color: '#9aa0aa', lineHeight: 1.4 }}>
+    <div className={css.wrap}>
+      <div className={css.card}>
+        <div className={`ui-fs-3xl ${css.box}`}>☕️</div>
+        <h1 className={`ui-fs-xl ${css.title}`}>{t('enroll.title')}</h1>
+        <p className={`ui-fs-md ${css.text}`}>
           {submitted ? t('enroll.savedSub') : t('enroll.sub')}
         </p>
 
@@ -85,32 +77,13 @@ export default function PublicEnroll() {
               value={phone}
               onChange={(e) => setPhone(cleanPhone(e.target.value))}
               onKeyDown={(e) => e.key === 'Enter' && generate()}
-              className="ui-r-md ui-fs-xl" style={{
-                width: '100%',
-                padding: '15px',
-                letterSpacing: '2px',
-                textAlign: 'center',
-                border: `1px solid ${error ? '#e74c3c' : '#3b82f6'}`,
-                background: '#0f1115',
-                color: '#fff',
-                boxSizing: 'border-box',
-                outline: 'none',
-                marginBottom: '8px'
-              }}
+              className={`ui-r-md ui-fs-xl ${css.inputPlaceholder} ${(error) ? css.inputPlaceholderOn : css.inputPlaceholderOff}`}
             />
-            {error && <p className="ui-fs-sm" style={{ color: '#e74c3c', margin: '0 0 8px' }}>{t('enroll.invalid')}</p>}
+            {error && <p className={`ui-fs-sm ${css.invalid}`}>{t('enroll.invalid')}</p>}
             <button
               onClick={generate}
               disabled={!valid}
-              className="ui-r-md ui-fs-md ui-fw-bold" style={{
-                width: '100%',
-                marginTop: '10px',
-                padding: '15px',
-                border: 'none',
-                background: valid ? '#3b82f6' : '#2a2f3a',
-                color: '#fff',
-                cursor: valid ? 'pointer' : 'not-allowed'
-              }}
+              className={`ui-r-md ui-fs-md ui-fw-bold ${css.btn} ${(valid) ? css.btnOn : css.btnOff}`}
             >
               {t('enroll.btn')}
             </button>
@@ -121,19 +94,13 @@ export default function PublicEnroll() {
               <img
                 src={dataUrl}
                 alt={t('card.alt')}
-                className="ui-r-lg" style={{ width: 240, height: 240, background: '#fff', padding: '10px' }}
+                className={`ui-r-lg ${css.imageAlt}`}
               />
             )}
-            <p className="ui-fs-sm" style={{ color: '#9aa0aa', margin: '14px 0 18px' }}>{t('enroll.showCashier')}</p>
+            <p className={`ui-fs-sm ${css.showCashier}`}>{t('enroll.showCashier')}</p>
             <button
               onClick={download}
-              className="ui-r-md ui-fs-md ui-fw-bold ui-clickable" style={{
-                width: '100%',
-                padding: '14px',
-                border: 'none',
-                background: '#3b82f6',
-                color: '#fff'
-              }}
+              className={`ui-r-md ui-fs-md ui-fw-bold ui-clickable ${css.save}`}
             >
               {t('card.save')}
             </button>

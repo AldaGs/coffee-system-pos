@@ -20,6 +20,7 @@ import { supabase } from './supabaseClient';
 import { getMode, setMode, MODE_LOCAL, isUpgradePending, clearUpgradePending } from './utils/appMode';
 import UpdateNotification from './components/shared/UpdateNotification';
 import { useToastStack } from './components/ui/arc';
+import css from './App.module.css';
 
 function MainApp() {
 
@@ -376,7 +377,7 @@ function MainApp() {
     return (
       <div className="loader-container">
         <div className="spinner"></div>
-        <h2 className="ui-text-main ui-fs-lg ui-fw-bold" style={{ marginTop: '20px' }}>
+        <h2 className={`ui-text-main ui-fs-lg ui-fw-bold ${css.title}`}>
           Checking device authorization...
         </h2>
       </div>
@@ -385,32 +386,32 @@ function MainApp() {
 
   if (!session) {
     return (
-      <div className="ui-center" style={{ height: '100dvh', backgroundColor: "var(--bg-app)", fontFamily: 'var(--font-main, system-ui)', padding: '20px' }}>
-        <div className="fade-in ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: '40px', width: '100%', maxWidth: '400px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }}>
-          <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-            <div className="ui-r-xl ui-center ui-text-brand ui-fs-3xl" style={{ width: '80px', height: '80px', background: 'rgba(52, 152, 219, 0.1)', margin: '0 auto 15px' }}>
+      <div className={`ui-center ${css.center}`}>
+        <div className={`fade-in ui-r-xl ui-border ${css.box}`}>
+          <div className={css.box2}>
+            <div className={`ui-r-xl ui-center ui-text-brand ui-fs-3xl ${css.center2}`}>
               <Icon icon="lucide:lock" />
             </div>
-            <h2 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: '0 0 8px 0' }}>Dispositivo Bloqueado</h2>
-            <p className="ui-text-muted ui-fs-md" style={{ margin: 0 }}>Autoriza este dispositivo para conectarlo a la red de la tienda.</p>
+            <h2 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title2}`}>Dispositivo Bloqueado</h2>
+            <p className={`ui-text-muted ui-fs-md ${css.text}`}>Autoriza este dispositivo para conectarlo a la red de la tienda.</p>
           </div>
 
           <form onSubmit={handleDeviceLogin} className="ui-stack ui-gap-6">
             <div className="ui-stack ui-gap-3">
               <label className="ui-text-main ui-fs-sm ui-fw-bold">Correo del Hardware</label>
-              <div style={{ position: 'relative' }}>
-                <Icon icon="lucide:mail" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input type="email" placeholder="register@tinycoffee.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="ui-r-md ui-border ui-text-main ui-fs-md" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', boxSizing: 'border-box' }} />
+              <div className={css.box3}>
+                <Icon icon="lucide:mail" className={css.Icon} />
+                <input type="email" placeholder="register@tinycoffee.com" value={email} onChange={(e) => setEmail(e.target.value)} required className={`ui-r-md ui-border ui-text-main ui-fs-md ${css.input}`} />
               </div>
             </div>
             <div className="ui-stack ui-gap-3">
               <label className="ui-text-main ui-fs-sm ui-fw-bold">Contraseña del Hardware</label>
-              <div style={{ position: 'relative' }}>
-                <Icon icon="lucide:key" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required className="ui-r-md ui-border ui-text-main ui-fs-md" style={{ width: '100%', padding: '12px 12px 12px 38px', background: 'var(--bg-main)', boxSizing: 'border-box' }} />
+              <div className={css.box3}>
+                <Icon icon="lucide:key" className={css.Icon} />
+                <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required className={`ui-r-md ui-border ui-text-main ui-fs-md ${css.input}`} />
               </div>
             </div>
-            <button type="submit" disabled={isLoggingIn} className="ui-r-md ui-center ui-gap-4 ui-fs-lg ui-fw-bold ui-clickable" style={{ padding: '18px', background: '#f28b05', color: 'white', border: 'none', marginTop: '10px', opacity: isLoggingIn ? 0.7 : 1, boxShadow: '0 4px 15px rgba(52, 152, 219, 0.3)' }}>
+            <button type="submit" disabled={isLoggingIn} className={`ui-r-md ui-center ui-gap-4 ui-fs-lg ui-fw-bold ui-clickable ${css.center3} ${(isLoggingIn) ? css.centerOn : css.centerOff}`}>
               {isLoggingIn ? (
                 <>
                   <span>Autenticando...</span>
@@ -424,8 +425,8 @@ function MainApp() {
             </button>
 
             {authError && (
-              <div className="ui-r-md ui-flex ui-gap-4 ui-fs-sm" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', alignItems: 'flex-start' }}>
-                <Icon icon="lucide:alert-circle" style={{ flexShrink: 0, marginTop: 2 }} />
+              <div className={`ui-r-md ui-flex ui-gap-4 ui-fs-sm ${css.row}`}>
+                <Icon icon="lucide:alert-circle" className={css.Icon2} />
                 <span>{authError}</span>
               </div>
             )}

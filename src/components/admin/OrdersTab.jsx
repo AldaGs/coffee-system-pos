@@ -14,7 +14,7 @@ import { useOrderActions, getOrderTicket } from './orders/useOrderActions';
 import { OrderBadges, OrderTotals, OrderActions } from './orders/OrderCells';
 import { RefundModal, CfdiFolioModal } from './orders/OrderModals';
 import OrdersFilters from './orders/OrdersFilters';
-import s from './OrdersTab.module.css';
+import css from './OrdersTab.module.css';
 
 function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeFilter, dateRange, setDateRange }) {
   const { t, lang } = useTranslation();
@@ -69,7 +69,7 @@ function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeF
     <div className="admin-section fade-in">
       {/* Hidden capture target for PNG generation */}
       {sharingOrder && (
-        <div className={s.box}>
+        <div className={css.box}>
           <TicketImage
             id={`order-capture-${sharingOrder.id}`}
             ticket={getOrderTicket(sharingOrder)}
@@ -81,17 +81,17 @@ function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeF
         </div>
       )}
 
-      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-6 ${s.rowTitle}`}>
+      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-6 ${css.rowTitle}`}>
         <div>
-          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('orders.title')}{' '}<InfoTip text={t('pageInfo.orders')} section="orders" /></h1>
-          <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('orders.subtitle')}</p>
+          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>{t('orders.title')}{' '}<InfoTip text={t('pageInfo.orders')} section="orders" /></h1>
+          <p className={`ui-text-muted ui-fs-lg ${css.subtitle}`}>{t('orders.subtitle')}</p>
         </div>
         <OrdersFilters search={search} setSearch={setSearch} timeFilter={timeFilter} setTimeFilter={setTimeFilter} dateRange={dateRange} setDateRange={setDateRange} t={t} lang={lang} />
       </div>
 
       <div className="ui-stack ui-gap-4">
         {dexieSales.length > 0 && visibleSales.length === 0 && (
-          <p className={`ui-text-muted ui-fw-bold ${s.text}`}>
+          <p className={`ui-text-muted ui-fw-bold ${css.text}`}>
             {lang === 'es' ? `Sin resultados para "${search}"` : `No results for "${search}"`}
           </p>
         )}
@@ -108,9 +108,9 @@ function OrdersTab({ dexieSales, generalSettings, menuData, timeFilter, setTimeF
           </div>
         )}
         {dexieSales.length === 0 && (
-          <div className={`ui-r-xl ${s.boxNoHistory}`}>
-            <Icon icon="lucide:receipt" className={s.Icon} />
-            <p className={`ui-text-muted ui-fs-lg ui-fw-bold ${s.title}`}>
+          <div className={`ui-r-xl ${css.boxNoHistory}`}>
+            <Icon icon="lucide:receipt" className={css.Icon} />
+            <p className={`ui-text-muted ui-fs-lg ui-fw-bold ${css.title}`}>
               {t('orders.noHistory')}
             </p>
           </div>

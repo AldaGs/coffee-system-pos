@@ -1,0 +1,10 @@
+/* states: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.text {
+  margin: 0;
+}
+
+.text2 {
+  margin-top: var(--sp-3);
+  color: #888;
+}

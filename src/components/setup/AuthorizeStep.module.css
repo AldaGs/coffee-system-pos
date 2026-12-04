@@ -1,0 +1,35 @@
+/* AuthorizeStep: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.row {
+  background: var(--bg-main);
+  padding: 14px var(--sp-5);
+  align-items: flex-start;
+}
+
+.Icon {
+  color: var(--color-success);
+  font-size: 1.3rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.center {
+  padding: 18px;
+  background: var(--brand-color);
+  color: #fff;
+  border: none;
+  box-shadow: 0 10px 28px rgba(242, 139, 5, 0.4);
+  transition: box-shadow 0.2s ease;
+}
+
+.btn {
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  padding: var(--sp-1);
+}

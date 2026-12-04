@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@iconify/react';
 import { CALLING_CODES } from '../utils/callingCodes';
+import css from './CountryPicker.module.css';
 
 const PINNED = ['MX', 'US'];
 
@@ -21,26 +22,26 @@ export default function CountryPicker({ value = 'MX', onChange, lang = 'es', lab
   const shown = needle
     ? list.filter((c) => c.name.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').includes(needle.normalize('NFD').replace(/\p{M}/gu, '')) || c.code.startsWith(needle))
     : list;
-  const flag = (iso) => <Icon icon={`circle-flags:${iso.toLowerCase()}`} width="22" height="22" style={{ flexShrink: 0 }} />;
+  const flag = (iso) => <Icon icon={`circle-flags:${iso.toLowerCase()}`} width="22" height="22" className={css.Icon} />;
   const pick = (iso) => { onChange(iso); setOpen(false); setQ(''); };
 
   return (
     <>
       <button type="button" aria-label={label} onClick={() => setOpen(true)}
-        className="ui-r-md ui-row ui-gap-2 ui-shrink-0 ui-fs-md ui-clickable" style={{ padding: '0 10px', border: '1px solid #ddd', background: 'white' }}>
+        className={`ui-r-md ui-row ui-gap-2 ui-shrink-0 ui-fs-md ui-clickable ${css.row}`}>
         {flag(value)}<span>+{CALLING_CODES[value]}</span><Icon icon="lucide:chevron-down" />
       </button>
       {open && createPortal(
-        <div onClick={() => setOpen(false)} className="ui-center" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 'var(--z-overlay)', padding: 16 }}>
+        <div onClick={() => setOpen(false)} className={`ui-center ${css.center}`}>
           <div role="dialog" aria-label={label} onClick={(e) => e.stopPropagation()}
-            className="ui-r-lg ui-stack" style={{ background: 'white', color: '#222', width: '100%', maxWidth: 420, maxHeight: '80dvh', overflow: 'hidden' }}>
+            className={`ui-r-lg ui-stack ${css.stack}`}>
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={lang === 'en' ? 'Search country or code' : 'Buscar país o código'}
-              className="ui-r-md ui-fs-md" style={{ margin: 12, padding: '12px 14px', border: '1px solid #ddd' }} />
-            <div style={{ overflowY: 'auto' }}>
+              className={`ui-r-md ui-fs-md ${css.input}`} />
+            <div className={css.box}>
               {shown.map((c) => (
                 <button key={c.iso} type="button" onClick={() => pick(c.iso)}
-                  className="ui-row ui-gap-4 ui-fs-md ui-clickable" style={{ width: '100%', padding: '10px 16px', border: 'none', borderTop: '1px solid #f0f0f0', textAlign: 'left', background: c.iso === value ? '#f5f5f5' : 'white', fontWeight: c.iso === value ? 800 : 400 }}>
-                  {flag(c.iso)}<span className="ui-flex-1">{c.name}</span><span style={{ color: '#777' }}>+{c.code}</span>
+                  className={`ui-row ui-gap-4 ui-fs-md ui-clickable ${css.row2} ${(c.iso === value) ? css.rowOn : css.rowOff}`}>
+                  {flag(c.iso)}<span className="ui-flex-1">{c.name}</span><span className={css.text}>+{c.code}</span>
                 </button>
               ))}
             </div>

@@ -4,7 +4,7 @@ import { formatForDisplay, formatMillicentsForDisplay, fromMillicents, millicent
 import { isLowStock } from './stockMath';
 import { todayStr } from './inventoryStore';
 import { useTranslation } from '../../../hooks/useTranslation';
-import s from './InventoryList.module.css';
+import css from './InventoryList.module.css';
 
 
 export function LowStockAlert({ returnToItemId, setActiveView, setAuditingItem, setEditingItem, setRestockingItem, sortedItems }) {
@@ -12,9 +12,9 @@ export function LowStockAlert({ returnToItemId, setActiveView, setAuditingItem, 
   const lowItems = sortedItems.filter(isLowStock);
   if (lowItems.length === 0) return null;
   return (
-    <div className={`ui-r-card ${s.boxReorderAlertTitle}`}>
-      <div className={`ui-row ui-gap-4 ui-fw-heavy ${s.reorderAlertTitle}`}>
-        <Icon icon="lucide:alert-triangle" className={s.Icon} />
+    <div className={`ui-r-card ${css.boxReorderAlertTitle}`}>
+      <div className={`ui-row ui-gap-4 ui-fw-heavy ${css.reorderAlertTitle}`}>
+        <Icon icon="lucide:alert-triangle" className={css.Icon} />
         {t('inv.reorderAlertTitle')} · {lowItems.length}
       </div>
       <div className="ui-flex ui-wrap ui-gap-3">
@@ -23,11 +23,11 @@ export function LowStockAlert({ returnToItemId, setActiveView, setAuditingItem, 
             key={item.id}
             onClick={() => { returnToItemId.current = item.id; setRestockingItem({ ...item, qtyBought: '', totalPaid: '', paymentSource: 'caja', madeDate: todayStr(), receivedDate: todayStr() }); setEditingItem(null); setAuditingItem(null); setActiveView('list'); }}
             title={t('inv.restock')}
-            className={`ui-r-xl ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold ui-clickable ${s.btnRestock}`}
+            className={`ui-r-xl ui-gap-3 ui-text-main ui-fs-sm ui-fw-bold ui-clickable ${css.btnRestock}`}
           >
-            <Icon icon="lucide:package-plus" className={s.Icon2} />
+            <Icon icon="lucide:package-plus" className={css.Icon2} />
             {item.name}
-            <span className={s.text}>{item.current_stock}{item.unit}</span>
+            <span className={css.text}>{item.current_stock}{item.unit}</span>
           </button>
         ))}
       </div>
@@ -39,7 +39,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
   const { t } = useTranslation();
   return (
     <>
-    <div className={`ui-r-card ui-border ${s.boxInventory}`}>
+    <div className={`ui-r-card ui-border ${css.boxInventory}`}>
       <div className="arc">
         <SortableDataTable
           rows={inventoryRows}
@@ -51,12 +51,12 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
             {
               key: 'name', label: t('inv.thName'),
               // The ref lets an edit/restock panel scroll its row back into view on close.
-              render: (_, row) => <span ref={(el) => { if (el) rowRefs.current.set(row.item.id, el); else rowRefs.current.delete(row.item.id); }} className={`ui-fw-bold ${s.text2}`}>{row.name}</span>,
+              render: (_, row) => <span ref={(el) => { if (el) rowRefs.current.set(row.item.id, el); else rowRefs.current.delete(row.item.id); }} className={`ui-fw-bold ${css.text2}`}>{row.name}</span>,
             },
             {
               key: 'current_stock', label: t('inv.thStock'), numeric: false,
               render: (_, { item }) => (
-                <div className={`ui-r-xl ui-gap-3 ui-fs-md ui-fw-bold ${s.box} ${(isLowStock(item)) ? s.boxOn : s.boxOff}`} title={Number(item.reorder_point) > 0 ? `${t('inv.reorderPoint')}: ${item.reorder_point} ${item.unit}` : undefined}>
+                <div className={`ui-r-xl ui-gap-3 ui-fs-md ui-fw-bold ${css.box} ${(isLowStock(item)) ? css.boxOn : css.boxOff}`} title={Number(item.reorder_point) > 0 ? `${t('inv.reorderPoint')}: ${item.reorder_point} ${item.unit}` : undefined}>
                   <Icon icon={isLowStock(item) ? 'lucide:alert-circle' : 'lucide:check-circle'} />
                   {item.current_stock} {item.unit}
                 </div>
@@ -65,7 +65,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
             {
               key: 'unit_cost', label: t('inv.thCost'), numeric: false,
               render: (_, { item }) => (
-                <span className={`ui-text-muted ${s.text3}`}>
+                <span className={`ui-text-muted ${css.text3}`}>
                   {formatMillicentsForDisplay(item.unit_cost || 0)} / {item.unit}
                 </span>
               ),
@@ -73,7 +73,7 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
             {
               key: 'actions', label: t('inv.thActions'), sortable: false,
               render: (_, { item }) => (
-                <div className={s.boxThActions}>
+                <div className={css.boxThActions}>
                   <button
                     onClick={(e) => {
                       if (menuOpenId === item.id) { setMenuOpenId(null); return; }
@@ -84,9 +84,9 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
                     title={t('inv.thActions')}
                     aria-haspopup="menu"
                     aria-expanded={menuOpenId === item.id}
-                    className={`ui-border ui-r-md ui-flex ui-text-main ui-clickable ${s.rowThActions}`}
+                    className={`ui-border ui-r-md ui-flex ui-text-main ui-clickable ${css.rowThActions}`}
                   >
-                    <Icon icon="lucide:more-vertical" className={s.Icon3} />
+                    <Icon icon="lucide:more-vertical" className={css.Icon3} />
                   </button>
 
                   {menuOpenId === item.id && menuAnchor && (() => {
@@ -96,22 +96,22 @@ export function InventoryList({ fetchHistoryLogs, handleDelete, inventoryRows, m
                     return (
                     <>
                       {/* click-away backdrop */}
-                      <div onClick={() => setMenuOpenId(null)} className={s.box2} />
-                      <div role="menu" className={`ui-border ui-r-md ${s.boxBtnHistory}`} style={{ ...(openUp ? { bottom: window.innerHeight - menuAnchor.top + 6 } : { top: menuAnchor.bottom + 6 }), right: menuAnchor.right }}>
-                        <button role="menuitem" className={`inv-menu-item ${s.menuItem}`} onClick={() => { setMenuOpenId(null); setHistoryModalItem(item.name); fetchHistoryLogs(); }}>
-                          <Icon icon="lucide:history" className={s.Icon4} />{t('inv.btnHistory')}
+                      <div onClick={() => setMenuOpenId(null)} className={css.box2} />
+                      <div role="menu" className={`ui-border ui-r-md ${css.boxBtnHistory}`} style={{ ...(openUp ? { bottom: window.innerHeight - menuAnchor.top + 6 } : { top: menuAnchor.bottom + 6 }), right: menuAnchor.right }}>
+                        <button role="menuitem" className={`inv-menu-item ${css.menuItem}`} onClick={() => { setMenuOpenId(null); setHistoryModalItem(item.name); fetchHistoryLogs(); }}>
+                          <Icon icon="lucide:history" className={css.Icon4} />{t('inv.btnHistory')}
                         </button>
-                        <button role="menuitem" className={`inv-menu-item ${s.menuItem}`} onClick={() => { setMenuOpenId(null); returnToItemId.current = item.id; setRestockingItem({ ...item, qtyBought: '', totalPaid: '', paymentSource: 'caja', madeDate: todayStr(), receivedDate: todayStr() }); setEditingItem(null); setAuditingItem(null); setActiveView('list'); }}>
-                          <Icon icon="lucide:package-plus" className={s.Icon5} />{t('inv.restock')}
+                        <button role="menuitem" className={`inv-menu-item ${css.menuItem}`} onClick={() => { setMenuOpenId(null); returnToItemId.current = item.id; setRestockingItem({ ...item, qtyBought: '', totalPaid: '', paymentSource: 'caja', madeDate: todayStr(), receivedDate: todayStr() }); setEditingItem(null); setAuditingItem(null); setActiveView('list'); }}>
+                          <Icon icon="lucide:package-plus" className={css.Icon5} />{t('inv.restock')}
                         </button>
-                        <button role="menuitem" className={`inv-menu-item ${s.menuItem}`} onClick={() => { setMenuOpenId(null); returnToItemId.current = item.id; setAuditingItem({ ...item, actualCount: item.current_stock, reason: 'waste' }); setEditingItem(null); setRestockingItem(null); setActiveView('list'); }}>
-                          <Icon icon="lucide:clipboard-check" className={s.Icon6} />{t('inv.btnAudit')}
+                        <button role="menuitem" className={`inv-menu-item ${css.menuItem}`} onClick={() => { setMenuOpenId(null); returnToItemId.current = item.id; setAuditingItem({ ...item, actualCount: item.current_stock, reason: 'waste' }); setEditingItem(null); setRestockingItem(null); setActiveView('list'); }}>
+                          <Icon icon="lucide:clipboard-check" className={css.Icon6} />{t('inv.btnAudit')}
                         </button>
-                        <button role="menuitem" className={`inv-menu-item ${s.menuItem}`} onClick={() => { setMenuOpenId(null); returnToItemId.current = item.id; setEditingItem({ ...item, unit_cost: fromMillicents(item.unit_cost || 0), total_cost: formatForDisplay(millicentsToCents(item.current_stock * (item.unit_cost || 0))) }); setAuditingItem(null); setRestockingItem(null); setActiveView('list'); }}>
-                          <Icon icon="lucide:edit-2" className={s.Icon7} />{t('inv.btnEdit')}
+                        <button role="menuitem" className={`inv-menu-item ${css.menuItem}`} onClick={() => { setMenuOpenId(null); returnToItemId.current = item.id; setEditingItem({ ...item, unit_cost: fromMillicents(item.unit_cost || 0), total_cost: formatForDisplay(millicentsToCents(item.current_stock * (item.unit_cost || 0))) }); setAuditingItem(null); setRestockingItem(null); setActiveView('list'); }}>
+                          <Icon icon="lucide:edit-2" className={css.Icon7} />{t('inv.btnEdit')}
                         </button>
-                        <button role="menuitem" className={`inv-menu-item ${s.menuItem}`} onClick={() => { setMenuOpenId(null); handleDelete(item.id, item.name); }}>
-                          <Icon icon="lucide:trash-2" className={s.Icon8} />{t('inv.btnDelete')}
+                        <button role="menuitem" className={`inv-menu-item ${css.menuItem}`} onClick={() => { setMenuOpenId(null); handleDelete(item.id, item.name); }}>
+                          <Icon icon="lucide:trash-2" className={css.Icon8} />{t('inv.btnDelete')}
                         </button>
                       </div>
                     </>

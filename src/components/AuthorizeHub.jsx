@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import { supabase } from '../supabaseClient';
+import css from './AuthorizeHub.module.css';
 
 // --- Suite SSO hub (tinypos is the login owner for the whole suite) ----------
 //
@@ -138,8 +139,8 @@ export default function AuthorizeHub() {
   };
 
   const shell = (children) => (
-    <div className="ui-center" style={{ height: '100dvh', backgroundColor: 'var(--bg-app)', fontFamily: 'var(--font-main, system-ui)', padding: 20 }}>
-      <div className="fade-in ui-r-xl ui-border" style={{ background: 'var(--bg-surface)', padding: 40, width: '100%', maxWidth: 400, boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }}>
+    <div className={`ui-center ${css.center}`}>
+      <div className={`fade-in ui-r-xl ui-border ${css.box}`}>
         {children}
       </div>
     </div>
@@ -147,10 +148,10 @@ export default function AuthorizeHub() {
 
   if (status === 'denied') {
     return shell(
-      <div style={{ textAlign: 'center' }}>
-        <div className="ui-fs-3xl" style={{ marginBottom: 12 }}>🚫</div>
-        <h2 className="ui-text-main ui-fs-xl ui-fw-heavy" style={{ margin: '0 0 8px' }}>Solicitud no válida</h2>
-        <p className="ui-text-muted ui-fs-md" style={{ margin: 0 }}>
+      <div className={css.box2}>
+        <div className={`ui-fs-3xl ${css.box3}`}>🚫</div>
+        <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${css.title}`}>Solicitud no válida</h2>
+        <p className={`ui-text-muted ui-fs-md ${css.text}`}>
           El destino de acceso no está autorizado.
         </p>
       </div>
@@ -159,9 +160,9 @@ export default function AuthorizeHub() {
 
   if (status === 'checking' || status === 'redirecting') {
     return shell(
-      <div style={{ textAlign: 'center' }}>
+      <div className={css.box2}>
         <div className="spinner" />
-        <p className="ui-text-muted ui-fs-md" style={{ marginTop: 16 }}>
+        <p className={`ui-text-muted ui-fs-md ${css.text2}`}>
           {status === 'redirecting' ? 'Redirigiendo…' : 'Comprobando sesión…'}
         </p>
       </div>
@@ -171,12 +172,12 @@ export default function AuthorizeHub() {
   // status === 'login'
   return shell(
     <>
-      <div style={{ textAlign: 'center', marginBottom: 30 }}>
-        <div className="ui-r-xl ui-center ui-text-brand ui-fs-3xl" style={{ width: 80, height: 80, background: 'rgba(52,152,219,0.1)', margin: '0 auto 15px' }}>
+      <div className={css.box4}>
+        <div className={`ui-r-xl ui-center ui-text-brand ui-fs-3xl ${css.center2}`}>
           <Icon icon="lucide:log-in" />
         </div>
-        <h2 className="ui-text-main ui-fs-2xl ui-fw-heavy" style={{ margin: '0 0 8px' }}>Iniciar sesión</h2>
-        <p className="ui-text-muted ui-fs-md" style={{ margin: 0 }}>
+        <h2 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>Iniciar sesión</h2>
+        <p className={`ui-text-muted ui-fs-md ${css.text}`}>
           Accede una vez para toda la suite.
         </p>
       </div>
@@ -184,19 +185,19 @@ export default function AuthorizeHub() {
       <form onSubmit={submit} className="ui-stack ui-gap-6">
         <div className="ui-stack ui-gap-3">
           <label className="ui-text-main ui-fs-sm ui-fw-bold">Correo</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus style={inputStyle} />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus className={css.input} />
         </div>
         <div className="ui-stack ui-gap-3">
           <label className="ui-text-main ui-fs-sm ui-fw-bold">Contraseña</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={inputStyle} />
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className={css.input} />
         </div>
-        <button type="submit" disabled={busy} className="ui-r-md ui-center ui-gap-4 ui-fs-lg ui-fw-bold" style={{ padding: 18, background: '#f28b05', color: 'white', border: 'none', cursor: busy ? 'wait' : 'pointer', marginTop: 10, opacity: busy ? 0.7 : 1 }}>
+        <button type="submit" disabled={busy} className={`ui-r-md ui-center ui-gap-4 ui-fs-lg ui-fw-bold ${css.center3} ${(busy) ? css.centerOn : css.centerOff}`}>
           <Icon icon="lucide:shield-check" />
           <span>{busy ? 'Autenticando…' : 'Entrar'}</span>
         </button>
         {error && (
-          <div className="ui-r-md ui-flex ui-gap-4 ui-fs-sm" style={{ background: 'rgba(231,76,60,0.08)', border: '1px solid rgba(231,76,60,0.25)', color: '#c0392b', padding: '10px 14px', alignItems: 'flex-start' }}>
-            <Icon icon="lucide:alert-circle" style={{ flexShrink: 0, marginTop: 2 }} />
+          <div className={`ui-r-md ui-flex ui-gap-4 ui-fs-sm ${css.row}`}>
+            <Icon icon="lucide:alert-circle" className={css.Icon} />
             <span>{error}</span>
           </div>
         )}
@@ -205,4 +206,3 @@ export default function AuthorizeHub() {
   );
 }
 
-const inputStyle = { width: '100%', padding: 12, borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--bg-main)', color: 'var(--text-main)', fontSize: '1rem', boxSizing: 'border-box' };

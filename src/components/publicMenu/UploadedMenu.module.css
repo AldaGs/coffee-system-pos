@@ -1,0 +1,67 @@
+/* UploadedMenu: one-off styles (moved from inline in the CSS migration). */
+
+.carouselBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: none;
+  background: rgba(255,255,255,0.85);
+  color: #222;
+  font-size: 1.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.box {
+  padding: var(--sp-4) 0 var(--sp-8);
+}
+
+.center {
+  position: relative;
+  background: #000;
+  min-height: min(80vh, 720px);
+  overflow: hidden;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+.btn {
+  left: 12px;
+}
+
+.btn2 {
+  right: 12px;
+}
+
+.row {
+  justify-content: center;
+  padding: 14px var(--sp-5) 0;
+}
+
+.btn3 {
+  width: 10px;
+  height: 10px;
+  border: none;
+  padding: 0;
+}
+
+.box2 {
+  text-align: center;
+  padding: 18px var(--sp-5) 0;
+}
+
+.a {
+  text-decoration: none;
+}

@@ -1,0 +1,9 @@
+/* DisconnectButton: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.btnDisconnect {
+  width: 100%;
+  padding: var(--sp-4) var(--sp-7);
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+}

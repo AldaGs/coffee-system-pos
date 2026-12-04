@@ -10,7 +10,7 @@ import { tablesOf } from '../../utils/floorDocument';
 import FloorEditor from '../floor/FloorEditor';
 import InfoTip from '../shared/InfoTip';
 import { useTranslation } from '../../hooks/useTranslation';
-import s from './TablesTab.module.css';
+import css from './TablesTab.module.css';
 
 function TablesTab({ showAlert, showConfirm }) {
   const { t } = useTranslation();
@@ -69,28 +69,28 @@ function TablesTab({ showAlert, showConfirm }) {
   }
 
   return (
-    <div className={s.boxTitle}>
-      <div className={s.boxTitle2}>
-        <h2 className={`ui-row ui-gap-3 ${s.title}`}>
-          <Icon icon="lucide:armchair" className={s.Icon} />
+    <div className={css.boxTitle}>
+      <div className={css.boxTitle2}>
+        <h2 className={`ui-row ui-gap-3 ${css.title}`}>
+          <Icon icon="lucide:armchair" className={css.Icon} />
           {t('floors.title')}
           <InfoTip text={t('pageInfo.tables')} section="tables" />
         </h2>
-        <p className={`ui-text-muted ui-fs-sm ${s.subtitle}`}>
+        <p className={`ui-text-muted ui-fs-sm ${css.subtitle}`}>
           {t('floors.subtitle')}
         </p>
       </div>
 
-      <div className={`ui-flex ui-gap-3 ${s.boxTitle2}`}>
+      <div className={`ui-flex ui-gap-3 ${css.boxTitle2}`}>
         <input
           value={newName}
           onChange={e => setNewName(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') handleCreate(); }}
           placeholder={t('floors.namePlaceholder')}
-          className={`ui-r-sm ui-border ui-flex-1 ui-text-main ${s.rowNamePlaceholder}`}
+          className={`ui-r-sm ui-border ui-flex-1 ui-text-main ${css.rowNamePlaceholder}`}
         />
         <button onClick={handleCreate} disabled={!newName.trim()}
-          className={`ui-r-sm ui-fw-bold ui-clickable ${s.btnCreate} ${(newName.trim()) ? s.btnCreateOn : s.btnCreateOff}`}>
+          className={`ui-r-sm ui-fw-bold ui-clickable ${css.btnCreate} ${(newName.trim()) ? css.btnCreateOn : css.btnCreateOff}`}>
           {t('floors.btnCreate')}
         </button>
       </div>
@@ -98,17 +98,17 @@ function TablesTab({ showAlert, showConfirm }) {
       {loading ? (
         <p className="ui-text-muted">{t('floors.loading')}</p>
       ) : floors.length === 0 ? (
-        <div className={`ui-border ui-sep--dashed ui-r-md ui-text-muted ${s.boxEmpty}`}>
-          <Icon icon="lucide:armchair" className={s.Icon2} />
-          <p className={s.empty}>{t('floors.empty')}</p>
+        <div className={`ui-border ui-sep--dashed ui-r-md ui-text-muted ${css.boxEmpty}`}>
+          <Icon icon="lucide:armchair" className={css.Icon2} />
+          <p className={css.empty}>{t('floors.empty')}</p>
         </div>
       ) : (
         <div className="ui-stack ui-gap-4">
           {floors.map(floor => {
             const count = tablesOf(floor.document).length;
             return (
-              <div key={floor.id} className={`ui-r-md ui-border ui-row ui-gap-4 ${s.rowTitleEdit}`}>
-                <Icon icon="lucide:map" className={s.Icon3} />
+              <div key={floor.id} className={`ui-r-md ui-border ui-row ui-gap-4 ${css.rowTitleEdit}`}>
+                <Icon icon="lucide:map" className={css.Icon3} />
                 <div className="ui-grow">
                   <div className="ui-fw-bold">{floor.name}</div>
                   <div className="ui-text-muted ui-fs-sm">

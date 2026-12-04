@@ -10,7 +10,7 @@ import { supabase } from '../../supabaseClient';
 import { HoldToConfirm, MoneyCounter, SwipeActions, SwipeActionsRow, useToastStack } from '../ui/arc';
 import { buildCfdiUrl, ensureCfdiConfig, getCfdiPeriodWarning } from '../../utils/cfdiUrl';
 import { isPaidOnline } from '../../services/onlineOrders';
-import s from './TicketArea.module.css';
+import css from './TicketArea.module.css';
 
 // Unpaid Clip order: amber while the customer can still pay, red once only the
 // grace period is left before the Register cancels it. Own 1s clock so only
@@ -22,7 +22,7 @@ function ClipWaitBanner({ cancelAt, t }) {
   const overdue = cancelAt - now <= 5 * 60000; // inside the grace window: the customer's deadline passed
   const mmss = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   return (
-    <div className={`ui-banner ${overdue ? 'tone-crimson' : 'tone-amber'} ${s.banner}`}>
+    <div className={`ui-banner ${overdue ? 'tone-crimson' : 'tone-amber'} ${css.banner}`}>
       <Icon icon={overdue ? 'lucide:alarm-clock-off' : 'lucide:hourglass'} />
       {(overdue ? t('oo.clipOverdue') : t('oo.clipWaiting')).replace('{{t}}', mmss)}
     </div>
@@ -117,8 +117,8 @@ function TicketArea({
       <aside className={`ticket-area ${isMobileCartOpen ? 'open' : ''} ${orderFlowMode ? 'order-flow-cart' : ''}`}>
 
         {/* 3. Mobile Close Button / Header */}
-        <div className={`mobile-ticket-header desktop-hidden ui-sep-b ui-flex ui-spread ${s.mobileHeader}`}>
-          <h2 className={`ui-fs-lg ${s.title}`}>{activeTicket?.name || t('ticket.currentOrder')}</h2>
+        <div className={`mobile-ticket-header desktop-hidden ui-sep-b ui-flex ui-spread ${css.mobileHeader}`}>
+          <h2 className={`ui-fs-lg ${css.title}`}>{activeTicket?.name || t('ticket.currentOrder')}</h2>
           <button
             onClick={() => setIsMobileCartOpen(false)}
             className="ui-icon-btn"
@@ -137,10 +137,10 @@ function TicketArea({
         </div>
 
         {!activeTicket ? (
-          <div className={`ui-stack ui-flex-1 ui-text-muted ${s.stackNoOrders}`}>
-            <h3 className={s.noOrders}>{t('ticket.noOrders')}</h3>
-            <p className={s.noOrdersDesc}>{t('ticket.noOrdersDesc')}</p>
-            <button onClick={handleNewTicket} className={`ui-btn ui-btn--solid ui-fs-md ${s.btnStart}`}>
+          <div className={`ui-stack ui-flex-1 ui-text-muted ${css.stackNoOrders}`}>
+            <h3 className={css.noOrders}>{t('ticket.noOrders')}</h3>
+            <p className={css.noOrdersDesc}>{t('ticket.noOrdersDesc')}</p>
+            <button onClick={handleNewTicket} className={`ui-btn ui-btn--solid ui-fs-md ${css.btnStart}`}>
               {t('ticket.btnStart')}
             </button>
           </div>
@@ -159,9 +159,9 @@ function TicketArea({
               <ul className="ticket-items">
                 {orderFlowMode ? (
                   <li className="order-flow-empty-ticket">
-                    <Icon icon="lucide:coffee" className={s.Icon} />
-                    <h3 className={s.emptyTicketTitle}>{t('register.emptyTicketTitle')}</h3>
-                    <p className={`ui-text-muted ${s.emptyTicketDesc}`}>{t('register.emptyTicketDesc')}</p>
+                    <Icon icon="lucide:coffee" className={css.Icon} />
+                    <h3 className={css.emptyTicketTitle}>{t('register.emptyTicketTitle')}</h3>
+                    <p className={`ui-text-muted ${css.emptyTicketDesc}`}>{t('register.emptyTicketDesc')}</p>
                     <button type="button" className="order-flow-add-product order-flow-add-product--cta" onClick={onAddProduct}>
                       <Icon icon="lucide:plus" />
                       {t('register.addProduct')}
@@ -188,38 +188,38 @@ function TicketArea({
                         leading={isPaidLine ? [] : [{ label: t('ticket.editQty'), icon: <Icon icon="lucide:hash" />, tone: 'accent', keepRow: true, onSelect: () => setQtyEditItem(item) }]}
                         trailing={isPaidLine ? [] : [{ label: t('ticket.removeLine'), icon: <Icon icon="lucide:trash-2" />, tone: 'danger', onSelect: () => handleRemoveItem(item.uniqueId) }]}
                       >
-                        <div className={`ui-stack ${s.stackProdPaid}`} data-paid={isPaidLine || undefined}>
+                        <div className={`ui-stack ${css.stackProdPaid}`} data-paid={isPaidLine || undefined}>
                     <div className="item-row">
                       <div className="ui-row ui-gap-3 ui-flex-1">
                         <button
                           onClick={() => { if (!isPaidLine) setQtyEditItem(item); }}
                           disabled={isPaidLine}
                           title="Editar cantidad"
-                          className={`ui-btn ui-btn--outline tone-brand ui-shrink-0 ui-text-main ui-fs-sm ${s.btn}`}
+                          className={`ui-btn ui-btn--outline tone-brand ui-shrink-0 ui-text-main ui-fs-sm ${css.btn}`}
                         >
                           {item.qty || 1} x
                         </button>
                         <div>
                           <span>{item.emoji || '•'} {item.name}</span>
                           {isPaidLine && (
-                            <span className={`ui-pill ui-pill--outline ui-pill--tag tone-success ${s.prodPaid}`}>✓ {t('check.prodPaid')}</span>
+                            <span className={`ui-pill ui-pill--outline ui-pill--tag tone-success ${css.prodPaid}`}>✓ {t('check.prodPaid')}</span>
                           )}
                           {item.loyaltyOriginalPrice ? (
-                            <span className={s.text}>
-                              <span className={`ui-text-muted ${s.text2}`}>
+                            <span className={css.text}>
+                              <span className={`ui-text-muted ${css.text2}`}>
                                 {formatForDisplay(normalizeMenuPrice(item.loyaltyOriginalPrice) * (item.qty || 1))}
                               </span>
-                              <span className={`ui-fw-bold ${s.freeLoyalty}`}>★ {t('ticket.freeLoyalty') || 'FREE — Loyalty'}</span>
+                              <span className={`ui-fw-bold ${css.freeLoyalty}`}>★ {t('ticket.freeLoyalty') || 'FREE — Loyalty'}</span>
                             </span>
                           ) : (
-                            <span className={s.text}>{formatForDisplay(normalizeMenuPrice(item.basePrice) * (item.qty || 1))}</span>
+                            <span className={css.text}>{formatForDisplay(normalizeMenuPrice(item.basePrice) * (item.qty || 1))}</span>
                           )}
                         </div>
                       </div>
                     </div>
                     {item.selectedModifiers.map(mod => (
-                      <div key={mod.id} className={`ui-flex ui-spread ui-text-muted ui-fs-sm ${s.row}`}>
-                        <span>+ {mod.name}{mod.textValue && (<strong className={`ui-text-main ${s.strong}`}>: "{mod.textValue}"</strong>)}</span>
+                      <div key={mod.id} className={`ui-flex ui-spread ui-text-muted ui-fs-sm ${css.row}`}>
+                        <span>+ {mod.name}{mod.textValue && (<strong className={`ui-text-main ${css.strong}`}>: "{mod.textValue}"</strong>)}</span>
                         <span>{mod.price > 0 ? formatForDisplay(normalizeMenuPrice(mod.price)) : ''}</span>
                       </div>
                     ))}
@@ -234,41 +234,41 @@ function TicketArea({
             <div className="ticket-footer">
               <div id="online-order-slot" ref={announceSlot} />
               <CustomerStrip />
-              <div className={`total-row ${s.subtotal}`} data-has-discount={activeTicket.discount ? true : undefined}>
+              <div className={`total-row ${css.subtotal}`} data-has-discount={activeTicket.discount ? true : undefined}>
                 <span>{t('ticket.subtotal')}</span>
                 <MoneyCounter cents={cartSubtotal} />
               </div>
               {autoDiscountAmount > 0 && (
-                <div className={`total-row ui-fs-lg ${s.autoDiscount}`}>
+                <div className={`total-row ui-fs-lg ${css.autoDiscount}`}>
                   <span>{t('ticket.auto')} {(activeTicket.autoDiscountRuleNames || [activeAutoRuleName]).filter(Boolean).join(', ')}</span>
                   <span>-{formatForDisplay(autoDiscountAmount)}</span>
                 </div>
               )}
               {activeTicket.discount && (
-                <div className={`total-row ui-fs-lg ${s.manualDiscount}`}>
+                <div className={`total-row ui-fs-lg ${css.manualDiscount}`}>
                   <span>{t('ticket.discount')} ({activeTicket.discount.type === 'percentage' ? `${activeTicket.discount.value}%` : formatForDisplay(activeTicket.discount.value)})</span>
                   <span>-{formatForDisplay(manualDiscountAmount)}</span>
                 </div>
               )}
               {(activeTicket.discount || autoDiscountAmount > 0) && (
-                <div className={`total-row ui-text-main ui-fs-xl ${s.total}`}>
+                <div className={`total-row ui-text-main ui-fs-xl ${css.total}`}>
                   <span>{t('ticket.total')}</span>
                   <MoneyCounter cents={cartTotal} />
                 </div>
               )}
               {clipDeadlines?.[activeTicket.id] && <ClipWaitBanner cancelAt={clipDeadlines[activeTicket.id]} t={t} />}
               {isPaidOnline(activeTicket) && (
-                <div className={`ui-banner tone-success ${s.banner}`}>
+                <div className={`ui-banner tone-success ${css.banner}`}>
                   <Icon icon="lucide:badge-check" /> {t('oo.paidBadge')}
                 </div>
               )}
               <div className="checkout-actions">
-                <button className={`options-btn ui-btn ui-fs-lg ${s.optionsBtn}`} onClick={() => setIsActionSheetOpen(true)} disabled={activeTicket.items.length === 0}>
+                <button className={`options-btn ui-btn ui-fs-lg ${css.optionsBtn}`} onClick={() => setIsActionSheetOpen(true)} disabled={activeTicket.items.length === 0}>
                   <Icon icon="lucide:more-vertical" />
                 </button>
                 {posSettings?.kdsEnabled && posSettings?.kdsMode === 'manual' && (
                   <button 
-                    className={`kds-btn ui-btn${activeTicket.kds_sent ? '' : ' ui-btn--solid tone-warning'} ui-fs-lg ${s.kdsBtn}`} 
+                    className={`kds-btn ui-btn${activeTicket.kds_sent ? '' : ' ui-btn--solid tone-warning'} ui-fs-lg ${css.kdsBtn}`} 
                     onClick={() => handleSendToKds(activeTicket)} 
                     disabled={activeTicket.items.length === 0 || activeTicket.kds_sent} 
                     title={activeTicket.kds_sent ? "Ya enviado a cocina" : "Enviar a Cocina"}
@@ -277,7 +277,7 @@ function TicketArea({
                   </button>
                 )}
                 {/* Already paid online: one tap records the sale as 'Clip' for the full total (no cash, no change). */}
-                <button className={`charge-btn ${s.chargeBtn}`} onClick={isPaidOnline(activeTicket) ? () => handlePartialPayment(cartTotal, 'Clip') : handleOpenCheckout} disabled={activeTicket.items.length === 0} data-paid-online={isPaidOnline(activeTicket) || undefined}>
+                <button className={`charge-btn ${css.chargeBtn}`} onClick={isPaidOnline(activeTicket) ? () => handlePartialPayment(cartTotal, 'Clip') : handleOpenCheckout} disabled={activeTicket.items.length === 0} data-paid-online={isPaidOnline(activeTicket) || undefined}>
                   {isPaidOnline(activeTicket) ? t('oo.closePaid') : t('ticket.btnPay')}
                 </button>
               </div>
@@ -295,8 +295,8 @@ function TicketArea({
         <>
           <div className={`bottom-sheet-overlay ${isActionSheetOpen ? 'open' : ''}`} onClick={() => setIsActionSheetOpen(false)}></div>
           <div className={`bottom-sheet ${isActionSheetOpen ? 'open' : ''}`}>
-              <div className={`ui-row ui-spread ${s.noOrdersDesc}`}>
-                <h3 className={`ui-text-main ${s.title}`}>{t('ticket.options')}</h3>
+              <div className={`ui-row ui-spread ${css.noOrdersDesc}`}>
+                <h3 className={`ui-text-main ${css.title}`}>{t('ticket.options')}</h3>
                 <button onClick={() => setIsActionSheetOpen(false)} className="ui-icon-btn">×</button>
               </div>
               <div className="ui-stack ui-gap-4">
@@ -334,7 +334,7 @@ function TicketArea({
                   aria-label={lockHint ? t('settings.lockBadgeAria') : undefined}
                   className="ui-btn ui-btn--lg ui-btn--outline tone-purple ui-gap-3 ui-flex-1"
                 >
-                  {lockHint && <Icon icon="lucide:lock" className={s.Icon2} />}
+                  {lockHint && <Icon icon="lucide:lock" className={css.Icon2} />}
                   {t('ticket.btnDiscount')}
                 </button>
                 <div className="ui-flex ui-gap-4">

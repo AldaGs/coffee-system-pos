@@ -4,7 +4,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import PendingSyncCard from './PendingSyncCard';
 import InfoTip from '../shared/InfoTip';
 import { useFlash } from '../../hooks/useFlash';
-import s from './DevicesTab.module.css';
+import css from './DevicesTab.module.css';
 
 const DEVICE_EMAIL_DOMAIN = 'device.tinypos.com';
 
@@ -238,25 +238,25 @@ function DevicesTab({ showAlert, showConfirm }) {
 
   return (
     <div className="admin-section fade-in">
-      <div className={`admin-section-header ${s.boxTitle}`}>
-        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('devices.title')}{' '}<InfoTip text={t('pageInfo.devices')} section="devices" /></h1>
-        <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>
+      <div className={`admin-section-header ${css.boxTitle}`}>
+        <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>{t('devices.title')}{' '}<InfoTip text={t('pageInfo.devices')} section="devices" /></h1>
+        <p className={`ui-text-muted ui-fs-lg ${css.subtitle}`}>
           {t('devices.subtitle')}
         </p>
       </div>
 
       {/* Burn-after-reading explainer — always shown above the form. */}
-      <div className={`ui-r-md ui-flex ui-gap-4 ui-text-main ui-fs-sm ${s.rowAuthBanner}`}>
-        <Icon icon="lucide:shield-check" className={s.Icon} />
+      <div className={`ui-r-md ui-flex ui-gap-4 ui-text-main ui-fs-sm ${css.rowAuthBanner}`}>
+        <Icon icon="lucide:shield-check" className={css.Icon} />
         <div>{t('devices.authBanner')}</div>
       </div>
 
-      <div className={s.boxFormTitle}>
+      <div className={css.boxFormTitle}>
 
         {/* CREATE DEVICE FORM */}
         <form onSubmit={handleSubmit} className="ui-card ui-stack ui-gap-7">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.title}`}>
-            <Icon icon="lucide:tablet-smartphone" className={s.Icon2} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.title}`}>
+            <Icon icon="lucide:tablet-smartphone" className={css.Icon2} />
             {t('devices.formTitle')}
           </h3>
 
@@ -264,8 +264,8 @@ function DevicesTab({ showAlert, showConfirm }) {
             {/* Email-mode toggle: default 'auto' generates slug@device.tinypos.com.
                 'custom' lets the admin type any email — useful when the hardware
                 already belongs to a known person/account. */}
-            <div className={`ui-border ui-r-md ui-row ui-gap-4 ${s.row}`}>
-              <Icon icon="lucide:at-sign" className={s.Icon2} />
+            <div className={`ui-border ui-r-md ui-row ui-gap-4 ${css.row}`}>
+              <Icon icon="lucide:at-sign" className={css.Icon2} />
               <div className="ui-grow">
                 <div className="ui-text-main ui-fs-sm ui-fw-bold">
                   {useCustomEmail ? t('devices.modeCustomLabel') : t('devices.modeAutoLabel')}
@@ -280,9 +280,9 @@ function DevicesTab({ showAlert, showConfirm }) {
                 aria-checked={useCustomEmail}
                 onClick={() => { setUseCustomEmail(v => !v); setDeviceName(''); }}
                 disabled={submitting}
-                className={`ui-r-pill ui-shrink-0 ui-clickable ${s.btn} ${(useCustomEmail) ? s.btnOn : s.btnOff}`}
+                className={`ui-r-pill ui-shrink-0 ui-clickable ${css.btn} ${(useCustomEmail) ? css.btnOn : css.btnOff}`}
               >
-                <span aria-hidden="true" className={`ui-r-round ${s.text} ${(useCustomEmail) ? s.textOn : s.textOff}`} />
+                <span aria-hidden="true" className={`ui-r-round ${css.text} ${(useCustomEmail) ? css.textOn : css.textOff}`} />
               </button>
             </div>
 
@@ -295,14 +295,14 @@ function DevicesTab({ showAlert, showConfirm }) {
                 placeholder={useCustomEmail ? t('devices.fieldEmailPlaceholder') : t('devices.fieldNamePlaceholder')}
                 value={deviceName}
                 onChange={(e) => setDeviceName(e.target.value)}
-                className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.input}`}
+                className={`ui-border ui-r-md ui-text-main ui-fw-bold ${css.input}`}
                 disabled={submitting}
                 required
               />
-              <small className={`ui-row ui-gap-2 ui-text-muted ${s.rowPreviewPrefix}`}>
+              <small className={`ui-row ui-gap-2 ui-text-muted ${css.rowPreviewPrefix}`}>
                 {previewEmail ? (
                   <>
-                    <Icon icon="lucide:at-sign" className={s.Icon3} />
+                    <Icon icon="lucide:at-sign" className={css.Icon3} />
                     <span>{t('devices.previewPrefix')} <strong className="ui-text-main">{previewEmail}</strong></span>
                   </>
                 ) : (
@@ -313,14 +313,14 @@ function DevicesTab({ showAlert, showConfirm }) {
 
             <div className="ui-stack ui-gap-3">
               <label className="ui-text-main ui-fs-sm ui-fw-bold">{t('devices.fieldPassword')}</label>
-              <div className={s.boxFieldPasswordPlaceholder}>
-                <Icon icon="lucide:key-round" className={s.Icon4} />
+              <div className={css.boxFieldPasswordPlaceholder}>
+                <Icon icon="lucide:key-round" className={css.Icon4} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder={t('devices.fieldPasswordPlaceholder')}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className={`ui-border ui-r-md ui-text-main ui-fw-bold ${s.inputFieldPasswordPlaceholder}`}
+                  className={`ui-border ui-r-md ui-text-main ui-fw-bold ${css.inputFieldPasswordPlaceholder}`}
                   disabled={submitting}
                   required
                   minLength={6}
@@ -328,7 +328,7 @@ function DevicesTab({ showAlert, showConfirm }) {
                 <button
                   type="button"
                   onClick={() => setShowPassword(v => !v)}
-                  className={`ui-flex ui-text-muted ui-clickable ${s.row2}`}
+                  className={`ui-flex ui-text-muted ui-clickable ${css.row2}`}
                   aria-label={showPassword ? t('devices.hidePassword') : t('devices.showPassword')}
                 >
                   <Icon icon={showPassword ? 'lucide:eye-off' : 'lucide:eye'} />
@@ -337,7 +337,7 @@ function DevicesTab({ showAlert, showConfirm }) {
             </div>
 
             {error && (
-              <div className={`ui-r-md ui-row ui-gap-4 ui-fs-sm ${s.row3}`}>
+              <div className={`ui-r-md ui-row ui-gap-4 ui-fs-sm ${css.row3}`}>
                 <Icon icon="lucide:alert-circle" />
                 <span>{error}</span>
               </div>
@@ -346,18 +346,18 @@ function DevicesTab({ showAlert, showConfirm }) {
             <button
               type="submit"
               disabled={submitting}
-              className={`ui-r-lg ui-center ui-gap-4 ui-fs-md ui-fw-heavy ${s.center} ${(submitting) ? s.centerOn : s.centerOff}`}
+              className={`ui-r-lg ui-center ui-gap-4 ui-fs-md ui-fw-heavy ${css.center} ${(submitting) ? css.centerOn : css.centerOff}`}
             >
               <Icon
                 icon={submitting ? 'lucide:loader-2' : 'lucide:shield-check'}
- className={`${(submitting) ? s.IconOn : s.IconOff}`}
+ className={`${(submitting) ? css.IconOn : css.IconOff}`}
               />
               {submitting
                 ? (submitStep === 'provisioning' ? t('devices.provisioning') : t('devices.authorizing'))
                 : t('devices.authorize')}
             </button>
             <small className="ui-center ui-gap-2 ui-text-muted">
-              <Icon icon="lucide:shield-check" className={s.Icon5} />
+              <Icon icon="lucide:shield-check" className={css.Icon5} />
               {t('devices.securityNote')}
             </small>
           </div>
@@ -368,28 +368,28 @@ function DevicesTab({ showAlert, showConfirm }) {
       {created && (
         <div
           onClick={() => setCreated(null)}
-          className={`ui-center ${s.centerSuccessTitle}`}
+          className={`ui-center ${css.centerSuccessTitle}`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`ui-border ui-stack ui-gap-6 ${s.stackSuccessTitle}`}
+            className={`ui-border ui-stack ui-gap-6 ${css.stackSuccessTitle}`}
           >
             <div className="ui-row ui-gap-5">
-              <div className={`ui-r-round ui-center ui-fs-xl ${s.center2}`}>
+              <div className={`ui-r-round ui-center ui-fs-xl ${css.center2}`}>
                 <Icon icon="lucide:check-circle-2" />
               </div>
               <div>
-                <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${s.title}`}>{t('devices.successTitle')}</h2>
-                <p className={`ui-text-muted ui-fs-sm ${s.successSubtitle}`}>
+                <h2 className={`ui-text-main ui-fs-xl ui-fw-heavy ${css.title}`}>{t('devices.successTitle')}</h2>
+                <p className={`ui-text-muted ui-fs-sm ${css.successSubtitle}`}>
                   {t('devices.successSubtitle')}
                 </p>
               </div>
             </div>
 
             {created.deviceName && (
-              <div className={`ui-r-md ui-border ${s.boxFieldDevice}`}>
-                <div className={`ui-text-muted ui-fs-xs ui-fw-bold ${s.fieldDevice}`}>{t('devices.fieldDevice')}</div>
-                <div className={`ui-text-main ui-fs-md ui-fw-heavy ${s.box}`}>{created.deviceName}</div>
+              <div className={`ui-r-md ui-border ${css.boxFieldDevice}`}>
+                <div className={`ui-text-muted ui-fs-xs ui-fw-bold ${css.fieldDevice}`}>{t('devices.fieldDevice')}</div>
+                <div className={`ui-text-main ui-fs-md ui-fw-heavy ${css.box}`}>{created.deviceName}</div>
               </div>
             )}
 
@@ -417,22 +417,22 @@ function DevicesTab({ showAlert, showConfirm }) {
               />
             </div>
 
-            <div className={`ui-r-md ui-flex ui-gap-4 ui-fs-sm ${s.rowWarnSavePassword}`}>
-              <Icon icon="lucide:alert-triangle" className={s.Icon6} />
+            <div className={`ui-r-md ui-flex ui-gap-4 ui-fs-sm ${css.rowWarnSavePassword}`}>
+              <Icon icon="lucide:alert-triangle" className={css.Icon6} />
               <span>{t('devices.warnSavePassword')}</span>
             </div>
 
-            <div className={`ui-flex ui-gap-4 ${s.rowDone}`}>
+            <div className={`ui-flex ui-gap-4 ${css.rowDone}`}>
               <button
                 onClick={() => copyToClipboard(`${created.email}\n${created.password}`, 'both')}
-                className={`ui-border ui-r-md ui-row ui-gap-3 ui-text-main ui-fw-bold ui-clickable ${s.row4}`}
+                className={`ui-border ui-r-md ui-row ui-gap-3 ui-text-main ui-fw-bold ui-clickable ${css.row4}`}
               >
                 <Icon icon={copied === 'both' ? 'lucide:check' : 'lucide:copy'} />
                 {copied === 'both' ? t('devices.copyAllDone') : t('devices.copyAll')}
               </button>
               <button
                 onClick={() => setCreated(null)}
-                className={`ui-r-md ui-row ui-gap-3 ui-fw-heavy ui-clickable ${s.done}`}
+                className={`ui-r-md ui-row ui-gap-3 ui-fw-heavy ui-clickable ${css.done}`}
               >
                 <Icon icon="lucide:check" />
                 {t('devices.done')}
@@ -449,20 +449,20 @@ function DevicesTab({ showAlert, showConfirm }) {
 
 function CredentialRow({ label, value, icon, mono, copied, onCopy, copyLabel, copiedLabel, ariaLabel }) {
   return (
-    <div className={`ui-r-md ui-border ui-row ui-gap-5 ${s.row5}`}>
-      <div className={`ui-r-md ui-center ui-shrink-0 ui-text-brand ${s.center3}`}>
+    <div className={`ui-r-md ui-border ui-row ui-gap-5 ${css.row5}`}>
+      <div className={`ui-r-md ui-center ui-shrink-0 ui-text-brand ${css.center3}`}>
         <Icon icon={icon} />
       </div>
       <div className="ui-grow">
-        <div className={`ui-text-muted ui-fs-xs ui-fw-bold ${s.fieldDevice}`}>{label}</div>
-        <div className={`ui-text-main ui-fs-md ui-fw-heavy ${s.box2} ${(mono) ? s.boxOn : s.boxOff}`}>
+        <div className={`ui-text-muted ui-fs-xs ui-fw-bold ${css.fieldDevice}`}>{label}</div>
+        <div className={`ui-text-main ui-fs-md ui-fw-heavy ${css.box2} ${(mono) ? css.boxOn : css.boxOff}`}>
           {value}
         </div>
       </div>
       <button
         type="button"
         onClick={onCopy}
-        className={`ui-border ui-r-md ui-row ui-gap-2 ui-text-main ui-fs-sm ui-fw-bold ui-clickable ${s.row6}`}
+        className={`ui-border ui-r-md ui-row ui-gap-2 ui-text-main ui-fs-sm ui-fw-bold ui-clickable ${css.row6}`}
         aria-label={ariaLabel}
       >
         <Icon icon={copied ? 'lucide:check' : 'lucide:copy'} />

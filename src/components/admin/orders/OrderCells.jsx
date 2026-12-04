@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 import { formatForDisplay } from '../../../utils/moneyUtils';
 import { canReopenSale } from '../../../services/reopenService';
-import s from './OrderCells.module.css';
+import css from './OrderCells.module.css';
 
 // Pieces of an order row, shared by the sortable table's cells.
 export function OrderBadges({ order, t }) {
@@ -13,7 +13,7 @@ export function OrderBadges({ order, t }) {
             {order.order_name}
           </span>
           {order.ticket_id && (
-            <span className={`ui-r-xs ui-border ui-text-muted ui-fs-sm ${s.text}`}>
+            <span className={`ui-r-xs ui-border ui-text-muted ui-fs-sm ${css.text}`}>
               {order.ticket_id.slice(-6)}
             </span>
           )}
@@ -29,31 +29,31 @@ export function OrderBadges({ order, t }) {
       )}
 
       {order.status === 'refunded' && (
-        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${s.voided}`}>
+        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${css.voided}`}>
           <Icon icon="lucide:x-circle" />
           {t('orders.voided')}
         </span>
       )}
       {order.status === 'partial_refund' && (
-        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${s.partial}`}>
+        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${css.partial}`}>
           <Icon icon="lucide:alert-triangle" />
           {t('orders.partial')}
         </span>
       )}
       {order.status === 'completed' && (
-        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${s.completed}`}>
+        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${css.completed}`}>
           <Icon icon="lucide:check-circle-2" />
           {t('orders.completed')}
         </span>
       )}
       {order.cfdi_status === 'requested' && (
-        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${s.row}`}>
+        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${css.row}`}>
           <Icon icon="lucide:file-text" />
           CFDI Solicitado
         </span>
       )}
       {order.cfdi_status === 'issued' && (
-        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${s.row2}`}>
+        <span className={`ui-r-md ui-row ui-gap-1 ui-fs-xs ui-fw-heavy ${css.row2}`}>
           <Icon icon="lucide:file-check" />
           CFDI Emitido
         </span>
@@ -64,7 +64,7 @@ export function OrderBadges({ order, t }) {
 
 export function OrderTotals({ order, t }) {
   return (
-    <div className={s.boxSubtotal}>
+    <div className={css.boxSubtotal}>
       {(() => {
         const autoAmt = order.discount?.autoDiscountAmount || 0;
         const manualAmt = order.discount?.manualDiscountAmount || 0;
@@ -75,21 +75,21 @@ export function OrderTotals({ order, t }) {
           : t('ticket.discount');
         return (
           <>
-            <div className={`ui-text-muted ui-fs-sm ${s.boxSubtotal}`}>
+            <div className={`ui-text-muted ui-fs-sm ${css.boxSubtotal}`}>
               {t('ticket.subtotal')}: {formatForDisplay((order.total_amount || 0) + totalDisc)}
             </div>
-            <div className={`ui-row ui-gap-1 ui-fs-sm ui-fw-bold ${s.row3}`}>
-              <Icon icon="lucide:tag" className={s.Icon} />
+            <div className={`ui-row ui-gap-1 ui-fs-sm ui-fw-bold ${css.row3}`}>
+              <Icon icon="lucide:tag" className={css.Icon} />
               {manualAmt > 0 ? manualLabel : t('ticket.discount')} -{formatForDisplay(totalDisc)}
             </div>
           </>
         );
       })()}
-      <div className={`ui-text-main ui-fs-lg ui-fw-heavy ${s.box} ${(order.status === 'refunded') ? s.boxOn : s.boxOff}`}>
+      <div className={`ui-text-main ui-fs-lg ui-fw-heavy ${css.box} ${(order.status === 'refunded') ? css.boxOn : css.boxOff}`}>
         {formatForDisplay(order.total_amount || 0)}
       </div>
       {order.refund_amount > 0 && (
-        <div className={`ui-row ui-gap-1 ui-fs-md ui-fw-heavy ${s.refundedLabel}`}>
+        <div className={`ui-row ui-gap-1 ui-fs-md ui-fw-heavy ${css.refundedLabel}`}>
           <Icon icon="lucide:undo-2" />
           -{formatForDisplay(order.refund_amount)} {t('orders.refundedLabel')}
         </div>
@@ -101,33 +101,33 @@ export function OrderTotals({ order, t }) {
 export function OrderActions({ order, actions, onRefund, refundLocked, t }) {
   const { handlePrint, handleSharePNG, handleShareWA, handleShareCFDI, setCfdiModal, handleReopen } = actions;
   return (
-    <div className={`ui-row ui-wrap ui-gap-3 ${s.rowBtnPrint}`}>
+    <div className={`ui-row ui-wrap ui-gap-3 ${css.rowBtnPrint}`}>
         <div className="ui-flex ui-gap-3">
           <button
             onClick={() => handlePrint(order)}
             title={t('ticket.btnPrint')}
-            className={`ui-r-md ui-clickable ${s.btnBtnPrint}`}
+            className={`ui-r-md ui-clickable ${css.btnBtnPrint}`}
           >
             <Icon icon="lucide:printer" />
           </button>
           <button
             onClick={() => handleSharePNG(order)}
             title={t('ticket.btnShare')}
-            className={`ui-r-md ui-clickable ${s.btnBtnShare}`}
+            className={`ui-r-md ui-clickable ${css.btnBtnShare}`}
           >
             <Icon icon="lucide:share-2" />
           </button>
           <button
             onClick={() => handleShareWA(order)}
             title={t('ticket.btnWA')}
-            className={`ui-r-md ui-clickable ${s.btnBtnWA}`}
+            className={`ui-r-md ui-clickable ${css.btnBtnWA}`}
           >
             <Icon icon="lucide:message-circle" />
           </button>
           <button
             onClick={() => handleShareCFDI(order)}
             title="Factura / CFDI"
-            className={`ui-border ui-r-md ui-clickable ${s.btn}`}
+            className={`ui-border ui-r-md ui-clickable ${css.btn}`}
           >
             <Icon icon="lucide:file-text" />
           </button>
@@ -136,7 +136,7 @@ export function OrderActions({ order, actions, onRefund, refundLocked, t }) {
         {order.cfdi_status === 'requested' && (
           <button
             onClick={() => setCfdiModal({ isOpen: true, order })}
-            className={`ui-r-lg ui-row ui-gap-3 ui-fw-heavy ui-clickable ${s.row4}`}
+            className={`ui-r-lg ui-row ui-gap-3 ui-fw-heavy ui-clickable ${css.row4}`}
           >
             <Icon icon="lucide:file-check" /> Emitir CFDI
           </button>
@@ -145,7 +145,7 @@ export function OrderActions({ order, actions, onRefund, refundLocked, t }) {
         {canReopenSale(order) && (
           <button
             onClick={() => handleReopen(order)}
-            className={`ui-r-lg ui-center ui-gap-3 ui-fs-sm ui-fw-heavy ui-clickable ${s.btnReopen}`}
+            className={`ui-r-lg ui-center ui-gap-3 ui-fs-sm ui-fw-heavy ui-clickable ${css.btnReopen}`}
           >
             {refundLocked ? <Icon icon="lucide:lock" /> : <Icon icon="lucide:undo-2" />}
             {t('orders.btnReopen')}
@@ -156,7 +156,7 @@ export function OrderActions({ order, actions, onRefund, refundLocked, t }) {
         onClick={() => onRefund(order)}
           aria-label={refundLocked ? t('settings.lockBadgeAria') : undefined}
           disabled={order.status === 'refunded'}
-          className={`ui-r-lg ui-center ui-gap-3 ui-fs-sm ui-fw-heavy ${s.btnRefund} ${(order.status === 'refunded') ? s.btnRefundOn : s.btnRefundOff} ${(order.status === 'refunded') ? s.btnRefundOn2 : s.btnRefundOff2}`}
+          className={`ui-r-lg ui-center ui-gap-3 ui-fs-sm ui-fw-heavy ${css.btnRefund} ${(order.status === 'refunded') ? css.btnRefundOn : css.btnRefundOff} ${(order.status === 'refunded') ? css.btnRefundOn2 : css.btnRefundOff2}`}
         >
           {refundLocked ? <Icon icon="lucide:lock" /> : <Icon icon="lucide:rotate-ccw" />}
           {t('orders.btnRefund')}

@@ -1,20 +1,20 @@
 import { Icon } from '@iconify/react';
 import { formatForDisplay, millicentsToCents } from '../../../utils/moneyUtils';
 import { useTranslation } from '../../../hooks/useTranslation';
-import s from './HistoryViews.module.css';
+import css from './HistoryViews.module.css';
 
 export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, setHistoryFilterItem }) {
   const { t } = useTranslation();
   const deletedItemNames = [...new Set(historyLogs.map(l => l.item_name))].filter(name => !inventoryItems.find(i => i.name === name));
   return (
-  <div className={`ui-r-card ui-border ${s.boxDeletedTitle}`}>
-    <div className={`ui-row ui-spread ui-wrap ui-gap-4 ${s.rowDeletedTitle}`}>
-      <h3 className={`ui-row ui-gap-3 ${s.deletedTitle}`}>
+  <div className={`ui-r-card ui-border ${css.boxDeletedTitle}`}>
+    <div className={`ui-row ui-spread ui-wrap ui-gap-4 ${css.rowDeletedTitle}`}>
+      <h3 className={`ui-row ui-gap-3 ${css.deletedTitle}`}>
         <Icon icon="lucide:trash-2" />
         {t('inv.deletedTitle')}
       </h3>
-      <div className={s.boxFilterAll}>
-        <select value={historyFilterItem} onChange={e => setHistoryFilterItem(e.target.value)} className={`ui-r-sm ui-border ui-text-main ui-clickable ${s.selectFilterAll}`}>
+      <div className={css.boxFilterAll}>
+        <select value={historyFilterItem} onChange={e => setHistoryFilterItem(e.target.value)} className={`ui-r-sm ui-border ui-text-main ui-clickable ${css.selectFilterAll}`}>
           <option value="">{t('inv.filterAll')}</option>
           {deletedItemNames.sort().map(name => (
             <option key={name} value={name}>{name}</option>
@@ -23,16 +23,16 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
       </div>
     </div>
 
-    <div className={s.boxThDate}>
-      <table className={`admin-table ${s.tableThDate}`}>
+    <div className={css.boxThDate}>
+      <table className={`admin-table ${css.tableThDate}`}>
         <thead>
           <tr>
-            <th className={s.thDate}>{t('inv.thDate')}</th>
-            <th className={s.thDate}>{t('inv.itemName')}</th>
-            <th className={s.thDate}>{t('inv.thType')}</th>
-            <th className={s.thQty}>{t('inv.thQty')}</th>
-            <th className={s.thQty}>{t('inv.thImpact')}</th>
-            <th className={s.thQty}>{t('inv.thTicket')}</th>
+            <th className={css.thDate}>{t('inv.thDate')}</th>
+            <th className={css.thDate}>{t('inv.itemName')}</th>
+            <th className={css.thDate}>{t('inv.thType')}</th>
+            <th className={css.thQty}>{t('inv.thQty')}</th>
+            <th className={css.thQty}>{t('inv.thImpact')}</th>
+            <th className={css.thQty}>{t('inv.thTicket')}</th>
           </tr>
         </thead>
         <tbody>
@@ -59,24 +59,24 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
 
             return (
               <tr key={log.id || log.local_id || idx} className="ui-sep-b">
-                <td className={`ui-text-muted ui-fs-sm ${s.td}`}>{dateStr}</td>
-                <td className={`ui-fw-bold ${s.td}`}>{log.item_name}</td>
-                <td className={s.td}>
-                  <span className={`ui-r-xxs ui-fs-sm ${s.text}`}>{actionLabel}</span>
+                <td className={`ui-text-muted ui-fs-sm ${css.td}`}>{dateStr}</td>
+                <td className={`ui-fw-bold ${css.td}`}>{log.item_name}</td>
+                <td className={css.td}>
+                  <span className={`ui-r-xxs ui-fs-sm ${css.text}`}>{actionLabel}</span>
                 </td>
-                <td className={`ui-fw-bold ${s.td2}`} style={{ color }}>
+                <td className={`ui-fw-bold ${css.td2}`} style={{ color }}>
                   {isPositive ? '+' : ''}{qty}
                 </td>
-                <td className={`ui-text-muted ${s.td2}`}>
+                <td className={`ui-text-muted ${css.td2}`}>
                   {impactInCents > 0 ? formatForDisplay(impactInCents) : '-'}
                 </td>
-                <td className={`ui-text-muted ui-fs-sm ${s.td2}`}>{log.ticket_id}</td>
+                <td className={`ui-text-muted ui-fs-sm ${css.td2}`}>{log.ticket_id}</td>
               </tr>
             );
           })}
           {historyLogs.length === 0 && (
             <tr>
-              <td colSpan="6" className={`ui-text-muted ${s.noHistory}`}>{t('inv.noHistory')}</td>
+              <td colSpan="6" className={`ui-text-muted ${css.noHistory}`}>{t('inv.noHistory')}</td>
             </tr>
           )}
         </tbody>
@@ -89,26 +89,26 @@ export function DeletedView({ historyFilterItem, historyLogs, inventoryItems, se
 export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalItem }) {
   const { t } = useTranslation();
   return (
-    <div className={`ui-center ${s.centerHistoryTitle}`}>
-      <div className={`ui-r-lg ui-stack ${s.stackHistoryTitle}`}>
-        <div className={`ui-row ui-spread ${s.rowDeletedTitle}`}>
-          <h3 className={`ui-row ui-gap-3 ${s.historyTitle}`}>
+    <div className={`ui-center ${css.centerHistoryTitle}`}>
+      <div className={`ui-r-lg ui-stack ${css.stackHistoryTitle}`}>
+        <div className={`ui-row ui-spread ${css.rowDeletedTitle}`}>
+          <h3 className={`ui-row ui-gap-3 ${css.historyTitle}`}>
             <Icon icon="lucide:history" />
             {t('inv.historyTitle')} - {historyModalItem}
           </h3>
-          <button onClick={() => setHistoryModalItem(null)} className={`ui-flex ui-text-muted ui-fs-lg ui-clickable ${s.row}`}>
+          <button onClick={() => setHistoryModalItem(null)} className={`ui-flex ui-text-muted ui-fs-lg ui-clickable ${css.row}`}>
             <Icon icon="lucide:x" />
           </button>
         </div>
         
-        <div className={`ui-flex-1 ${s.rowThDate}`}>
-          <table className={`admin-table ${s.tableThDate2}`}>
+        <div className={`ui-flex-1 ${css.rowThDate}`}>
+          <table className={`admin-table ${css.tableThDate2}`}>
             <thead>
               <tr>
-                <th className={s.thDate}>{t('inv.thDate')}</th>
-                <th className={s.thDate}>{t('inv.thType')}</th>
-                <th className={s.thQty}>{t('inv.thQty')}</th>
-                <th className={s.thQty}>{t('inv.thImpact')}</th>
+                <th className={css.thDate}>{t('inv.thDate')}</th>
+                <th className={css.thDate}>{t('inv.thType')}</th>
+                <th className={css.thQty}>{t('inv.thQty')}</th>
+                <th className={css.thQty}>{t('inv.thImpact')}</th>
               </tr>
             </thead>
             <tbody>
@@ -135,14 +135,14 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
 
                 return (
                   <tr key={log.id || log.local_id || idx} className="ui-sep-b">
-                    <td className={`ui-text-muted ui-fs-sm ${s.td}`}>{dateStr}</td>
-                    <td className={s.td}>
-                      <span className={`ui-r-xxs ui-fs-sm ${s.text}`}>{actionLabel}</span>
+                    <td className={`ui-text-muted ui-fs-sm ${css.td}`}>{dateStr}</td>
+                    <td className={css.td}>
+                      <span className={`ui-r-xxs ui-fs-sm ${css.text}`}>{actionLabel}</span>
                     </td>
-                    <td className={`ui-fw-bold ${s.td2}`} style={{ color }}>
+                    <td className={`ui-fw-bold ${css.td2}`} style={{ color }}>
                       {isPositive ? '+' : ''}{qty}
                     </td>
-                    <td className={`ui-text-muted ${s.td2}`}>
+                    <td className={`ui-text-muted ${css.td2}`}>
                       {impactInCents > 0 ? formatForDisplay(impactInCents) : '-'}
                     </td>
                   </tr>
@@ -150,7 +150,7 @@ export function HistoryModal({ historyLogs, historyModalItem, setHistoryModalIte
               })}
               {historyLogs.filter(l => l.item_name === historyModalItem).length === 0 && (
                 <tr>
-                  <td colSpan="4" className={`ui-text-muted ${s.noHistory}`}>{t('inv.noHistory')}</td>
+                  <td colSpan="4" className={`ui-text-muted ${css.noHistory}`}>{t('inv.noHistory')}</td>
                 </tr>
               )}
             </tbody>

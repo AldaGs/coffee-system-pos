@@ -8,7 +8,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { attemptBackgroundSync } from '../../services/syncService';
 import SharedPinPad from '../shared/SharedPinPad';
-import s from './PendingSyncCard.module.css';
+import css from './PendingSyncCard.module.css';
 
 const LS_EXPENSE_QUEUE = 'tinypos_expense_queue';
 const LS_WA_QUEUE = 'tinypos_wa_queue';
@@ -64,30 +64,30 @@ function summarizeWa(w) {
 function QueueSection({ icon, title, items, summarize, onDiscardOne, onDiscardAll, disabled, t }) {
   if (!items || items.length === 0) return null;
   return (
-    <div className={s.boxClearAll}>
-      <div className={`ui-row ui-spread ${s.rowClearAll}`}>
-        <h4 className={`ui-row ui-gap-3 ui-text-main ${s.row}`}>
-          <Icon icon={icon} className={s.Icon} />
+    <div className={css.boxClearAll}>
+      <div className={`ui-row ui-spread ${css.rowClearAll}`}>
+        <h4 className={`ui-row ui-gap-3 ui-text-main ${css.row}`}>
+          <Icon icon={icon} className={css.Icon} />
           {title} <span className="ui-text-muted ui-fw-bold">({items.length})</span>
         </h4>
         <button
           onClick={onDiscardAll}
           disabled={disabled}
-          className={`ui-r-sm ui-fs-sm ui-fw-bold ${s.clearAll} ${(disabled) ? s.clearAllOn : s.clearAllOff}`}
+          className={`ui-r-sm ui-fs-sm ui-fw-bold ${css.clearAll} ${(disabled) ? css.clearAllOn : css.clearAllOff}`}
         >
           {t('pendingSync.clearAll')}
         </button>
       </div>
       <div className="ui-stack ui-gap-3">
         {items.map((it, idx) => (
-          <div key={it.id ?? it.local_id ?? idx} className={`ui-border ui-r-md ui-row ui-spread ui-gap-4 ${s.rowDiscard}`}>
-            <span className={`ui-flex-1 ui-text-main ui-fs-sm ${s.row2}`} title={summarize(it)}>
+          <div key={it.id ?? it.local_id ?? idx} className={`ui-border ui-r-md ui-row ui-spread ui-gap-4 ${css.rowDiscard}`}>
+            <span className={`ui-flex-1 ui-text-main ui-fs-sm ${css.row2}`} title={summarize(it)}>
               {summarize(it)}
             </span>
             <button
               onClick={() => onDiscardOne(it, idx)}
               disabled={disabled}
-              className={`ui-r-sm ui-border ui-row ui-gap-2 ui-fs-sm ui-fw-bold ${s.discard} ${(disabled) ? s.clearAllOn : s.clearAllOff}`}
+              className={`ui-r-sm ui-border ui-row ui-gap-2 ui-fs-sm ui-fw-bold ${css.discard} ${(disabled) ? css.clearAllOn : css.clearAllOff}`}
               aria-label={t('pendingSync.discard')}
             >
               <Icon icon="lucide:trash-2" />
@@ -262,60 +262,60 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
 
   // --- Card chrome ---
   return (
-    <div className={`ui-border ${s.boxTitle}`}>
-      <div className={`ui-flex ui-spread ui-wrap ui-gap-5 ${s.rowTitle}`}>
+    <div className={`ui-border ${css.boxTitle}`}>
+      <div className={`ui-flex ui-spread ui-wrap ui-gap-5 ${css.rowTitle}`}>
         <div>
-          <h2 className={`ui-row ui-gap-4 ui-text-main ui-fs-xl ${s.row}`}>
-            <Icon icon="lucide:cloud-off" className={s.Icon2} />
+          <h2 className={`ui-row ui-gap-4 ui-text-main ui-fs-xl ${css.row}`}>
+            <Icon icon="lucide:cloud-off" className={css.Icon2} />
             {t('pendingSync.title')}
           </h2>
-          <p className={`ui-text-muted ui-fs-md ${s.subtitle}`}>
+          <p className={`ui-text-muted ui-fs-md ${css.subtitle}`}>
             {t('pendingSync.subtitle')}
           </p>
         </div>
-        <div className={`ui-r-md ui-fw-heavy ${s.queued} ${(totalCount === 0) ? s.queuedOn : s.queuedOff}`}>
+        <div className={`ui-r-md ui-fw-heavy ${css.queued} ${(totalCount === 0) ? css.queuedOn : css.queuedOff}`}>
           {totalCount} {t('pendingSync.queued')}
         </div>
       </div>
 
-      <div className={`ui-r-md ui-text-main ui-fs-sm ${s.box} ${(isOnline && hasSession) ? s.boxOn : s.boxOff} ${(isOnline && hasSession) ? s.boxOn2 : s.boxOff2}`}>
+      <div className={`ui-r-md ui-text-main ui-fs-sm ${css.box} ${(isOnline && hasSession) ? css.boxOn : css.boxOff} ${(isOnline && hasSession) ? css.boxOn2 : css.boxOff2}`}>
         {isOnline && hasSession
           ? t('pendingSync.statusReady')
           : !isOnline ? t('pendingSync.statusOffline') : t('pendingSync.statusNoSession')}
       </div>
 
       {!isUnlocked ? (
-        <div className={`ui-r-md ui-border ui-sep--dashed ${s.boxLockedDesc}`}>
-          <Icon icon="lucide:lock" className={s.Icon3} />
-          <p className={`ui-text-muted ${s.lockedDesc}`}>{t('pendingSync.lockedDesc')}</p>
+        <div className={`ui-r-md ui-border ui-sep--dashed ${css.boxLockedDesc}`}>
+          <Icon icon="lucide:lock" className={css.Icon3} />
+          <p className={`ui-text-muted ${css.lockedDesc}`}>{t('pendingSync.lockedDesc')}</p>
           <button
             onClick={() => { setPinInput(''); setPinError(false); setPinModalOpen(true); }}
-            className={`ui-r-md ui-fw-bold ui-clickable ${s.unlock}`}
+            className={`ui-r-md ui-fw-bold ui-clickable ${css.unlock}`}
           >
             <Icon icon="lucide:unlock" /> {t('pendingSync.unlock')}
           </button>
         </div>
       ) : (
         <>
-          <div className={`ui-flex ui-wrap ui-gap-4 ${s.boxClearAll}`}>
+          <div className={`ui-flex ui-wrap ui-gap-4 ${css.boxClearAll}`}>
             <button
               onClick={handleTrySync}
               disabled={busy || !isOnline || !hasSession || totalCount === 0}
-              className={`ui-r-md ui-row ui-gap-3 ui-fw-bold ${s.row3} ${(busy || !isOnline || !hasSession || totalCount === 0) ? s.rowOn : s.clearAllOff}`}
+              className={`ui-r-md ui-row ui-gap-3 ui-fw-bold ${css.row3} ${(busy || !isOnline || !hasSession || totalCount === 0) ? css.rowOn : css.clearAllOff}`}
             >
               <Icon icon={busy ? 'lucide:loader-2' : 'lucide:refresh-cw'} className={busy ? 'spin' : ''} />
               {busy ? t('pendingSync.working') : t('pendingSync.trySync')}
             </button>
             <button
               onClick={() => setIsUnlocked(false)}
-              className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.relock}`}
+              className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.relock}`}
             >
               <Icon icon="lucide:lock" /> {t('pendingSync.relock')}
             </button>
           </div>
 
           {totalCount === 0 ? (
-            <p className={`ui-text-muted ${s.empty}`}>
+            <p className={`ui-text-muted ${css.empty}`}>
               {t('pendingSync.empty')}
             </p>
           ) : (
@@ -336,7 +336,7 @@ export default function PendingSyncCard({ showAlert, showConfirm }) {
       )}
 
       {pinModalOpen && (
-        <div className={`modal-overlay ${s.boxPinTitle}`}>
+        <div className={`modal-overlay ${css.boxPinTitle}`}>
           <SharedPinPad
             variant="modal"
             icon="lucide:lock"

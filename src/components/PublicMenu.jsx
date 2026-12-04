@@ -18,12 +18,14 @@
 
 import CanvasRenderer from './menuCanvas/CanvasRenderer';
 import { useMenuData } from './publicMenu/useMenuData';
-import { trackMenu, pageStyle, headerStyle, headerTitleStyle, navStyle, navButtonStyle, mainStyle } from './publicMenu/shared';
+import { trackMenu } from './publicMenu/shared';
+import menuCss from './publicMenu/shared.module.css';
 import { ItemList } from './publicMenu/items';
 import { UploadedMenu, PrintWrapper } from './publicMenu/UploadedMenu';
 import { TemplatedMenu } from './publicMenu/templates';
 import { TvMode } from './publicMenu/TvMode';
 import { LoadingState, EmptyState, ErrorState, ConfigMissing } from './publicMenu/states';
+import css from './PublicMenu.module.css';
 
 function PublicMenu() {
   const isTvMode = typeof window !== 'undefined' && window.location.pathname === '/menu/tv';
@@ -72,7 +74,7 @@ function PublicMenu() {
       // would otherwise trap the page stack, so the canvas renderer needs its
       // own scroll container for multi-page / tall (9:16) documents.
       return (
-        <div className="tinymenu-scroll" style={{ height: '100dvh', overflowY: 'auto', overflowX: 'hidden', background: '#0a0a0a', WebkitOverflowScrolling: 'touch' }}>
+        <div className={`tinymenu-scroll ${css.box}`} style={{ height: '100dvh' }}>
           <CanvasRenderer document={data.menu.data.document} data={data} lang={lang} />
         </div>
       );
@@ -83,9 +85,9 @@ function PublicMenu() {
   // Uploaded PDF/image kinds render as a page carousel from menu.data.pages.
   if (menuKind === 'pdf' || menuKind === 'image') {
     return (
-      <div className="tinymenu-scroll" style={pageStyle}>
-        <header style={{ ...headerStyle, background: brand }}>
-          <h1 style={headerTitleStyle}>{shop.name || 'Menu'}</h1>
+      <div className={`tinymenu-scroll ${menuCss.pageStyle}`}>
+        <header className={`${menuCss.headerStyle}`} style={{ background: brand }}>
+          <h1 className={`${menuCss.headerTitleStyle}`}>{shop.name || 'Menu'}</h1>
         </header>
         <UploadedMenu menu={data.menu} brand={brand} />
       </div>
@@ -94,27 +96,23 @@ function PublicMenu() {
 
   // kind='live': the catalog view. menus.kind only allows these four kinds.
   return (
-    <div className="tinymenu-scroll" style={pageStyle}>
-      <header style={{ ...headerStyle, background: brand }}>
-        <h1 style={headerTitleStyle}>{shop.name || 'Menu'}</h1>
+    <div className={`tinymenu-scroll ${menuCss.pageStyle}`}>
+      <header className={`${menuCss.headerStyle}`} style={{ background: brand }}>
+        <h1 className={`${menuCss.headerTitleStyle}`}>{shop.name || 'Menu'}</h1>
       </header>
 
       {categories.length === 0 ? (
         <EmptyState />
       ) : (
         <>
-          <nav style={navStyle} aria-label="Categorías">
+          <nav className={`${menuCss.navStyle}`} aria-label="Categorías">
             {categories.map(c => {
               const isActive = c.id === activeCategory?.id;
               return (
                 <button
                   key={c.id}
                   onClick={() => { setActiveCategoryId(c.id); trackMenu('category_view', { categoryId: c.id }); }}
-                  style={{
-                    ...navButtonStyle,
-                    color: isActive ? brand : '#555',
-                    borderBottomColor: isActive ? brand : 'transparent'
-                  }}
+                  className={`${menuCss.navButtonStyle}`} style={{ color: isActive ? brand : '#555', borderBottomColor: isActive ? brand : 'transparent' }}
                 >
                   {c.name}
                 </button>
@@ -122,7 +120,7 @@ function PublicMenu() {
             })}
           </nav>
 
-          <main style={mainStyle}>
+          <main className={`${menuCss.mainStyle}`}>
             {activeCategory && (
               <ItemList
                 items={activeCategory.items}

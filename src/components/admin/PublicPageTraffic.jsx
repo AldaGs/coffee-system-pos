@@ -6,7 +6,7 @@ import { isLocalMode } from '../../utils/appMode';
 import { useTranslation } from '../../hooks/useTranslation';
 import { BarChart } from '../ui/arc';
 import InfoTip from '../shared/InfoTip';
-import s from './PublicPageTraffic.module.css';
+import css from './PublicPageTraffic.module.css';
 
 const DAY = 86400000;
 const muted = { color: 'var(--text-muted)', fontSize: '0.9rem' };
@@ -34,34 +34,34 @@ function PublicPageTraffic({ page }) {
   const [open, setOpen] = useState(false);
   if (isLocalMode() || !supabase) return null;
   return (
-    <div className={`${s.card} ${s.boxOpen}`}>
-      <div className={s.box}>
-        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.row}`}>
-          <Icon icon="lucide:mouse-pointer-click" className={s.Icon} />
+    <div className={`${css.card} ${css.boxOpen}`}>
+      <div className={css.box}>
+        <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.row}`}>
+          <Icon icon="lucide:mouse-pointer-click" className={css.Icon} />
           {t(`traffic.title_${page}`)}
         </h3>
         <p style={{ ...muted, margin: '4px 0 0' }}>{t(`traffic.sectionDesc_${page}`)}</p>
       </div>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger asChild>
-          <button type="button" className={`ui-r-md ui-row ui-gap-3 ui-fw-heavy ui-clickable ${s.open}`}>
+          <button type="button" className={`ui-r-md ui-row ui-gap-3 ui-fw-heavy ui-clickable ${css.open}`}>
             <Icon icon="lucide:bar-chart-3" />{t('traffic.open')}
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay style={{ position: 'fixed', inset: 0, zIndex: 'var(--z-fullscreen-dialog)', background: 'rgba(0,0,0,0.65)' }} />
           <Dialog.Content style={{ position: 'fixed', inset: '3vh 3vw', maxWidth: 1100, margin: 'auto', zIndex: 'calc(var(--z-fullscreen-dialog) + 1)', background: 'var(--bg-main)', color: 'var(--text-main)', borderRadius: 'var(--r-lg)', boxShadow: '0 18px 50px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0 }}>
-            <div className={`ui-sep-b ui-row ui-spread ui-gap-4 ${s.rowClose}`}>
+            <div className={`ui-sep-b ui-row ui-spread ui-gap-4 ${css.rowClose}`}>
               <Dialog.Title style={{ margin: 0, fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: 10 }}>
-                <Icon icon="lucide:mouse-pointer-click" className={s.Icon} />{t(`traffic.title_${page}`)}
+                <Icon icon="lucide:mouse-pointer-click" className={css.Icon} />{t(`traffic.title_${page}`)}
               </Dialog.Title>
               <Dialog.Close asChild>
-                <button type="button" aria-label={t('traffic.close')} className={`ui-border ui-r-md ui-flex ui-text-main ui-clickable ${s.rowClose2}`}>
+                <button type="button" aria-label={t('traffic.close')} className={`ui-border ui-r-md ui-flex ui-text-main ui-clickable ${css.rowClose2}`}>
                   <Icon icon="lucide:x" />
                 </button>
               </Dialog.Close>
             </div>
-            <div className={s.box2}>
+            <div className={css.box2}>
               <TrafficReport page={page} />
             </div>
           </Dialog.Content>
@@ -96,10 +96,10 @@ function TrafficReport({ page }) {
   }, [state.data]);
 
   const title = (
-    <div className={`ui-flex ui-wrap ui-gap-3 ${s.row2}`}>
+    <div className={`ui-flex ui-wrap ui-gap-3 ${css.row2}`}>
       {PERIODS.map((p) => (
         <button key={p} type="button" onClick={() => setPeriod(p)}
-          className={`ui-r-pill ui-fw-bold ui-clickable ${s.btn} ${(p === period) ? s.btnOn : s.btnOff} ${(p === period) ? s.btnOn2 : s.btnOff2}`}>
+          className={`ui-r-pill ui-fw-bold ui-clickable ${css.btn} ${(p === period) ? css.btnOn : css.btnOff} ${(p === period) ? css.btnOn2 : css.btnOff2}`}>
           {t(`traffic.period_${p}`)}
         </button>
       ))}
@@ -109,9 +109,9 @@ function TrafficReport({ page }) {
 
   if (state.error) {
     // Most likely the install predates schema 4.2 (the RPC doesn't exist yet).
-    return <div className={s.card}><p style={muted}>{t('traffic.needsUpdate')}</p></div>;
+    return <div className={css.card}><p style={muted}>{t('traffic.needsUpdate')}</p></div>;
   }
-  if (!state.data || state.key !== period) return <>{title}{note}<div className={s.card}><p style={muted}>…</p></div></>;
+  if (!state.data || state.key !== period) return <>{title}{note}<div className={css.card}><p style={muted}>…</p></div></>;
 
   const isOrder = page === 'order';
   const { totals = {}, funnel = {}, steps = {}, errors = {}, items = [], categories = [] } = state.data;
@@ -141,10 +141,10 @@ function TrafficReport({ page }) {
       {title}
       {note}
       {empty ? (
-        <div className={s.card}><p style={{ ...muted, fontStyle: 'italic' }}>{t('traffic.empty')}</p></div>
+        <div className={css.card}><p style={{ ...muted, fontStyle: 'italic' }}>{t('traffic.empty')}</p></div>
       ) : (
-        <div className={`arc admin-grid-responsive ui-gap-7 ${s.boxFunnel}`}>
-          <div className={`${s.card} ${s.box5}`}>
+        <div className={`arc admin-grid-responsive ui-gap-7 ${css.boxFunnel}`}>
+          <div className={`${css.card} ${css.box5}`}>
             {kpis.map(([icon, key, value]) => (
               <div key={key}>
                 <div style={{ ...muted, display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon={icon} />{t(key)}</div>
@@ -153,15 +153,15 @@ function TrafficReport({ page }) {
             ))}
           </div>
 
-          {isOrder && <div className={s.card}>
-            <h3 className={s.cardTitle}><Icon icon="lucide:filter" className={s.Icon} />{t('traffic.funnel')}</h3>
+          {isOrder && <div className={css.card}>
+            <h3 className={css.cardTitle}><Icon icon="lucide:filter" className={css.Icon} />{t('traffic.funnel')}</h3>
             {stages.map(([key, value]) => (
-              <div key={key} className={s.row2}>
+              <div key={key} className={css.row2}>
                 <div className="ui-flex ui-spread ui-text-main ui-fs-sm">
                   <span>{t(key)}</span><span><b>{value ?? 0}</b> <span style={muted}>· {pct(value, funnel.visits)}</span></span>
                 </div>
-                <div className={`ui-r-xxs ${s.box3}`}>
-                  <div className={`ui-r-xxs ${s.box4}`} style={{ width: `${Math.min(100, ((Number(value) || 0) / top) * 100)}%` }} />
+                <div className={`ui-r-xxs ${css.box3}`}>
+                  <div className={`ui-r-xxs ${css.box4}`} style={{ width: `${Math.min(100, ((Number(value) || 0) / top) * 100)}%` }} />
                 </div>
               </div>
             ))}
@@ -172,8 +172,8 @@ function TrafficReport({ page }) {
             )}
           </div>}
 
-          <div className={s.card}>
-            <h3 className={s.cardTitle}><Icon icon="lucide:clock" className={s.Icon} />{t('traffic.byHour')}</h3>
+          <div className={css.card}>
+            <h3 className={css.cardTitle}><Icon icon="lucide:clock" className={css.Icon} />{t('traffic.byHour')}</h3>
             {hours.length === 0 ? <p style={muted}>—</p> : (
               <BarChart
                 data={hours}
@@ -187,11 +187,11 @@ function TrafficReport({ page }) {
             )}
           </div>
 
-          <div className={`${s.card} ${s.boxItems}`}>
-            <h3 className={s.cardTitle}><Icon icon="lucide:list" className={s.Icon} />{t('traffic.items')}</h3>
+          <div className={`${css.card} ${css.boxItems}`}>
+            <h3 className={css.cardTitle}><Icon icon="lucide:list" className={css.Icon} />{t('traffic.items')}</h3>
             <p style={{ ...muted, marginTop: -12 }}>{t(isOrder ? 'traffic.itemsHint' : 'traffic.itemsHintMenu')}</p>
             {shownItems.length === 0 ? <p style={muted}>—</p> : (
-              <table className={s.tableItem}>
+              <table className={css.tableItem}>
                 <thead>
                   <tr>
                     <th style={{ ...th, textAlign: 'left' }}>{t('traffic.item')}</th>
@@ -204,11 +204,11 @@ function TrafficReport({ page }) {
                 <tbody>
                   {shownItems.slice(0, 25).map((it) => (
                     <tr key={it.id} className="ui-sep-t">
-                      <td className={`${s.td} ${s.td2}`}>{it.name}</td>
-                      {isOrder && <td className={s.td}>{it.opens}</td>}
-                      {isOrder && <td className={s.td}>{it.adds}</td>}
-                      {isOrder && <td className={s.td}>{it.removes}</td>}
-                      {!isOrder && <td className={s.td}>{it.whatsapp}</td>}
+                      <td className={`${css.td} ${css.td2}`}>{it.name}</td>
+                      {isOrder && <td className={css.td}>{it.opens}</td>}
+                      {isOrder && <td className={css.td}>{it.adds}</td>}
+                      {isOrder && <td className={css.td}>{it.removes}</td>}
+                      {!isOrder && <td className={css.td}>{it.whatsapp}</td>}
                     </tr>
                   ))}
                 </tbody>

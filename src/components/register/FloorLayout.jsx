@@ -3,7 +3,7 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { tablesOf, DEFAULT_FLOOR_SIZE } from '../../utils/floorDocument';
 import RegisterActionBar from './RegisterActionBar';
-import s from './FloorLayout.module.css';
+import css from './FloorLayout.module.css';
 
 // FloorLayout — the front screen of the "tables" register layout. Renders the
 // saved floor plan(s) read-only with live, color-coded per-table status derived
@@ -96,11 +96,11 @@ export default function FloorLayout({
 
   if (!floor) {
     return (
-      <main className={`floor-layout ui-stack ui-grow ${s.layout}`}>
-        <div className={`ui-flex ${s.row}`}>{actionBar}</div>
+      <main className={`floor-layout ui-stack ui-grow ${css.layout}`}>
+        <div className={`ui-flex ${css.row}`}>{actionBar}</div>
         <div className="ui-center ui-flex-1">
-          <div className={`ui-text-muted ${s.boxTableNoFloor}`}>
-            <Icon icon="lucide:armchair" className={s.Icon} />
+          <div className={`ui-text-muted ${css.boxTableNoFloor}`}>
+            <Icon icon="lucide:armchair" className={css.Icon} />
             <p>{t('reg.tableNoFloor')}</p>
           </div>
         </div>
@@ -109,14 +109,14 @@ export default function FloorLayout({
   }
 
   return (
-    <main className={`floor-layout ui-stack ui-grow ${s.layout}`}>
+    <main className={`floor-layout ui-stack ui-grow ${css.layout}`}>
       {/* Header: zone tabs + legend + system toolbar */}
-      <div className={`ui-sep-b ui-row ui-wrap ui-gap-4 ${s.rowTableAvailable}`}>
+      <div className={`ui-sep-b ui-row ui-wrap ui-gap-4 ${css.rowTableAvailable}`}>
         {floors.length > 1 && (
           <div className="ui-flex ui-gap-2">
             {floors.map((f, i) => (
               <button key={f.id} onClick={() => setZoneIdx(i)}
-                className={`ui-btn ui-btn--pill ${s.zoneTab}${i === zoneIdx ? ' ui-btn--solid' : ''}`}
+                className={`ui-btn ui-btn--pill ${css.zoneTab}${i === zoneIdx ? ' ui-btn--solid' : ''}`}
                 data-active={i === zoneIdx || undefined}>
                 {f.name}
               </button>
@@ -134,8 +134,8 @@ export default function FloorLayout({
 
       {/* Floor canvas — percentage-positioned tables against the authored size.
           The board is sized in JS (board.w/h) to preserve the floor's aspect. */}
-      <div ref={boardAreaRef} className={`ui-center ui-flex-1 ${s.center}`}>
-        <div style={{ width: board.w, height: board.h }} className={`ui-r-lg ${s.box}`}>
+      <div ref={boardAreaRef} className={`ui-center ui-flex-1 ${css.center}`}>
+        <div style={{ width: board.w, height: board.h }} className={`ui-r-lg ${css.box}`}>
           {tables.map(tb => {
             const list = ticketsByTable.get(tb.id) || [];
             const status = statusForTickets(list);
@@ -145,16 +145,16 @@ export default function FloorLayout({
             return (
               <button key={tb.id} type="button" onClick={() => onSelectTable(tb)}
                 title={tb.name || `#${tb.number}`}
-                className={`ui-stack ui-gap-1 ui-fw-heavy ui-clickable ${s.stack}`} style={{ left: `${(tb.x / size.w) * 100}%`, top: `${(tb.y / size.h) * 100}%`, width: `${(tb.w / size.w) * 100}%`, height: `${(tb.h / size.h) * 100}%`, transform: tb.rotation ? `rotate(${tb.rotation}deg)` : undefined, background: st.bg, color: st.text, border: `1.5px solid ${st.border}`, borderRadius: isRound ? '50%' : 'var(--r-md)', boxShadow: status === 'available' ? 'none' : '0 2px 8px rgba(0,0,0,0.18)' }}>
-                <span className={`ui-fw-heavy ${s.text}`}>{tb.number || '?'}</span>
-                {tb.name && <span className={`ui-fw-bold ${s.text2}`}>{tb.name}</span>}
+                className={`ui-stack ui-gap-1 ui-fw-heavy ui-clickable ${css.stack}`} style={{ left: `${(tb.x / size.w) * 100}%`, top: `${(tb.y / size.h) * 100}%`, width: `${(tb.w / size.w) * 100}%`, height: `${(tb.h / size.h) * 100}%`, transform: tb.rotation ? `rotate(${tb.rotation}deg)` : undefined, background: st.bg, color: st.text, border: `1.5px solid ${st.border}`, borderRadius: isRound ? '50%' : 'var(--r-md)', boxShadow: status === 'available' ? 'none' : '0 2px 8px rgba(0,0,0,0.18)' }}>
+                <span className={`ui-fw-heavy ${css.text}`}>{tb.number || '?'}</span>
+                {tb.name && <span className={`ui-fw-bold ${css.text2}`}>{tb.name}</span>}
                 {list.length > 0 ? (
-                  <span className={`ui-row ui-gap-2 ui-fw-bold ${s.row2}`}>
+                  <span className={`ui-row ui-gap-2 ui-fw-bold ${css.row2}`}>
                     <Icon icon="lucide:receipt-text" /> {list.length}
-                    <Icon icon="lucide:shopping-cart" className={s.Icon2} /> {itemCount}
+                    <Icon icon="lucide:shopping-cart" className={css.Icon2} /> {itemCount}
                   </span>
                 ) : (
-                  <span className={`ui-row ui-gap-2 ui-fw-bold ${s.row3}`}>
+                  <span className={`ui-row ui-gap-2 ui-fw-bold ${css.row3}`}>
                     <Icon icon="lucide:users" /> {tb.seats}
                   </span>
                 )}
@@ -170,7 +170,7 @@ export default function FloorLayout({
 function Legend({ label, color, hollow }) {
   return (
     <span className="ui-row ui-gap-2 ui-text-main ui-fs-xs ui-fw-bold">
-      <span className={`ui-r-xs ${s.text3}`} style={{ background: hollow ? 'transparent' : color, border: `var(--stroke-strong) solid ${color}` }} />
+      <span className={`ui-r-xs ${css.text3}`} style={{ background: hollow ? 'transparent' : color, border: `var(--stroke-strong) solid ${color}` }} />
       {label}
     </span>
   );

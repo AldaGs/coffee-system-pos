@@ -1,0 +1,38 @@
+/* SlotPicker: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  position: relative;
+}
+
+.box2 {
+  color: #555;
+  margin-bottom: var(--sp-1);
+}
+
+.input {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+}
+
+.small {
+  color: #c0392b;
+  display: block;
+  margin-top: var(--sp-2);
+}
+
+.small2 {
+  color: #777;
+}
+
+.small3 {
+  color: #a05a00;
+  display: block;
+  margin-top: var(--sp-2);
+}

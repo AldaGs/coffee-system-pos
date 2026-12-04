@@ -1,0 +1,8 @@
+/* PublicMenu: one-off styles (moved from inline in the CSS migration, phase 3). */
+
+.box {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0a0a0a;
+  -webkit-overflow-scrolling: touch;
+}

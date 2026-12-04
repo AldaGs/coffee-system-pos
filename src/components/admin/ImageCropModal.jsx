@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import { Icon } from '@iconify/react';
 import { cropToWebpBlob } from '../../api/menuImages';
-import s from './ImageCropModal.module.css';
+import css from './ImageCropModal.module.css';
 
 const ASPECT_PRESETS = [
   { id: 'original', label: 'Original', value: null },
@@ -55,16 +55,16 @@ function ImageCropModal({ imageSrc, onConfirm, onCancel }) {
   };
 
   return (
-    <div className={s.overlay} onClick={onCancel}>
-      <div className={s.modal} onClick={e => e.stopPropagation()}>
-        <header className={s.header}>
-          <h3 className={`ui-fs-lg ui-fw-heavy ${s.title}`}>Recortar imagen</h3>
-          <button onClick={onCancel} className={s.closeBtn} aria-label="Cerrar">
+    <div className={css.overlay} onClick={onCancel}>
+      <div className={css.modal} onClick={e => e.stopPropagation()}>
+        <header className={css.header}>
+          <h3 className={`ui-fs-lg ui-fw-heavy ${css.title}`}>Recortar imagen</h3>
+          <button onClick={onCancel} className={css.closeBtn} aria-label="Cerrar">
             <Icon icon="lucide:x" />
           </button>
         </header>
 
-        <div className={s.cropperContainer}>
+        <div className={css.cropperContainer}>
           <Cropper
             image={imageSrc}
             crop={crop}
@@ -77,20 +77,20 @@ function ImageCropModal({ imageSrc, onConfirm, onCancel }) {
           />
         </div>
 
-        <div className={s.controls}>
-          <div className={s.presetRow}>
+        <div className={css.controls}>
+          <div className={css.presetRow}>
             {ASPECT_PRESETS.map(p => (
               <button
                 key={p.id}
                 onClick={() => setAspectId(p.id)}
-                className={s.presetBtn} style={{ background: aspectId === p.id ? 'var(--brand-color)' : 'var(--bg-main)', color: aspectId === p.id ? 'white' : 'var(--text-main)', border: aspectId === p.id ? 'none' : '1px solid var(--border)' }}
+                className={css.presetBtn} style={{ background: aspectId === p.id ? 'var(--brand-color)' : 'var(--bg-main)', color: aspectId === p.id ? 'white' : 'var(--text-main)', border: aspectId === p.id ? 'none' : '1px solid var(--border)' }}
               >
                 {p.label}
               </button>
             ))}
           </div>
 
-          <label className={s.zoomLabel}>
+          <label className={css.zoomLabel}>
             <Icon icon="lucide:zoom-in" />
             <input
               type="range"
@@ -103,12 +103,12 @@ function ImageCropModal({ imageSrc, onConfirm, onCancel }) {
             />
           </label>
 
-          <div className={s.actionRow}>
-            <button onClick={onCancel} className={s.cancelBtn}>Cancelar</button>
+          <div className={css.actionRow}>
+            <button onClick={onCancel} className={css.cancelBtn}>Cancelar</button>
             <button
               onClick={handleConfirm}
               disabled={busy || !croppedPixels}
-              className={s.confirmBtn} style={{ opacity: busy || !croppedPixels ? 0.6 : 1, cursor: busy || !croppedPixels ? 'wait' : 'pointer' }}
+              className={css.confirmBtn} style={{ opacity: busy || !croppedPixels ? 0.6 : 1, cursor: busy || !croppedPixels ? 'wait' : 'pointer' }}
             >
               <Icon icon="lucide:check" />
               {busy ? 'Procesando…' : 'Usar imagen'}

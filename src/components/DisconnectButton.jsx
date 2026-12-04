@@ -3,7 +3,8 @@ import { supabase } from '../supabaseClient';
 import { useDialog } from '../hooks/useDialog';
 import { useTranslation } from '../hooks/useTranslation';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '../db'; 
+import { db } from '../db';
+import css from './DisconnectButton.module.css'; 
 
 export default function DisconnectButton() {
   const { showConfirm, showAlert } = useDialog();
@@ -69,13 +70,7 @@ export default function DisconnectButton() {
   return (
     <button
       onClick={handleDisconnect}
-      className="ui-r-sm ui-fw-bold ui-clickable" style={{
-        width: '100%',
-        padding: '12px 24px',
-        backgroundColor: '#e74c3c',
-        color: 'white',
-        border: 'none'
-      }}
+      className={`ui-r-sm ui-fw-bold ui-clickable ${css.btnDisconnect}`}
     >
       {t('settings.btnDisconnect')}
     </button>

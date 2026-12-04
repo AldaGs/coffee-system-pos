@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { HelpLinkContext } from '../../contexts/help-link-context';
+import css from './InfoTip.module.css';
 
 // Small ⓘ button that opens a short explanation on click/tap (never hover, so it
 // works on tablets). Closes on outside click, Esc, scroll or resize. Optional
@@ -64,51 +65,23 @@ function InfoTip({ text, section, label }) {
         aria-expanded={open}
         aria-controls={open ? popId : undefined}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen((o) => !o); }}
-        className="ui-shrink-0 ui-clickable" style={{
-          background: 'none',
-          border: 'none',
-          padding: '2px',
-          margin: 0,
-          color: open ? 'var(--brand-color)' : 'var(--text-muted)',
-          display: 'inline-flex',
-          alignItems: 'center',
-          verticalAlign: 'middle',
-          lineHeight: 1
-        }}
+        className={`ui-shrink-0 ui-clickable ${css.btn} ${(open) ? css.btnOn : css.btnOff}`}
       >
-        <Icon icon="lucide:info" style={{ fontSize: '1rem' }} />
+        <Icon icon="lucide:info" className={css.Icon} />
       </button>
       {open && pos && createPortal(
         <div
           ref={popRef}
           id={popId}
           role="dialog"
-          className="ui-border ui-r-md ui-text-main ui-fs-sm ui-fw-regular" style={{
-            position: 'fixed',
-            top: pos.top,
-            left: pos.left,
-            width: pos.width,
-            zIndex: 'var(--z-overlay)',
-            background: 'var(--bg-surface)',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
-            padding: '12px 14px',
-            lineHeight: 1.5,
-            textTransform: 'none',
-            letterSpacing: 'normal',
-            textAlign: 'left'
-          }}
+          className={`ui-border ui-r-md ui-text-main ui-fs-sm ui-fw-regular ${css.boxLearnMore}`} style={{ top: pos.top, left: pos.left, width: pos.width }}
         >
-          <p style={{ margin: 0 }}>{text}</p>
+          <p className={css.text}>{text}</p>
           {onLearnMore && (
             <button
               type="button"
               onClick={() => { setOpen(false); onLearnMore(); }}
-              className="ui-text-brand ui-fs-sm ui-fw-bold ui-clickable" style={{
-                background: 'none',
-                border: 'none',
-                padding: 0,
-                marginTop: '8px'
-              }}
+              className={`ui-text-brand ui-fs-sm ui-fw-bold ui-clickable ${css.learnMore}`}
             >
               {t('common.learnMore')} →
             </button>

@@ -5,7 +5,7 @@ import { formatForDisplay, millicentsToCents, normalizeUnitCostToMillicents } fr
 import { computeCogsAndWastage } from '../../utils/cogsMath';
 import SalesTrends from './SalesTrends';
 import InfoTip from '../shared/InfoTip';
-import s from './AnalyticsTab.module.css';
+import css from './AnalyticsTab.module.css';
 
 function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, handleDownloadCSV, totalRevenue, totalExpenses, topItemsArray, filteredSales, inventoryLogs = [], inventoryItems = [], filteredExpenses = [], allSales = [], tipPayouts = [], salesByMethod = {} }) {
   const { t } = useTranslation();
@@ -233,15 +233,15 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
   return (
     <div className="admin-section fade-in">
-      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-6 ${s.rowTitle}`}>
+      <div className={`admin-section-header ui-row ui-spread ui-wrap ui-gap-6 ${css.rowTitle}`}>
         <div>
-          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${s.title}`}>{t('analytics.title')}{' '}<InfoTip text={t('pageInfo.analytics')} section="analytics" /></h1>
-          <p className={`ui-text-muted ui-fs-lg ${s.subtitle}`}>{t('analytics.subtitle')}</p>
+          <h1 className={`ui-text-main ui-fs-2xl ui-fw-heavy ${css.title}`}>{t('analytics.title')}{' '}<InfoTip text={t('pageInfo.analytics')} section="analytics" /></h1>
+          <p className={`ui-text-muted ui-fs-lg ${css.subtitle}`}>{t('analytics.subtitle')}</p>
         </div>
         <div className="ui-row ui-wrap ui-gap-4">
-          <div className={s.boxFilterToday}>
-            <Icon icon="lucide:calendar" className={s.Icon} />
-            <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${s.selectFilterToday}`}>
+          <div className={css.boxFilterToday}>
+            <Icon icon="lucide:calendar" className={css.Icon} />
+            <select value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} className={`ui-r-md ui-border ui-text-main ui-fw-bold ui-clickable ${css.selectFilterToday}`}>
               <option value="today">{t('analytics.filterToday')}</option>
               <option value="week">{t('analytics.filterWeek')}</option>
               <option value="month">{t('analytics.filterMonth')}</option>
@@ -253,7 +253,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
           </div>
 
           {timeFilter === 'custom' && (
-            <div className={`fade-in ui-r-md ui-border ui-row ui-gap-4 ${s.rowDateStart}`}>
+            <div className={`fade-in ui-r-md ui-border ui-row ui-gap-4 ${css.rowDateStart}`}>
               <div className="ui-stack ui-gap-1">
                 <label className="ui-text-muted ui-fs-xs ui-fw-bold">{t('analytics.dateStart')}</label>
                 <input
@@ -269,10 +269,10 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                     }
                     setDateRange({ start: newStart, end: newEnd });
                   }}
-                  className={`ui-r-sm ui-border ui-text-main ${s.input}`}
+                  className={`ui-r-sm ui-border ui-text-main ${css.input}`}
                 />
               </div>
-              <span className={`ui-text-muted ui-fw-bold ${s.text}`}>—</span>
+              <span className={`ui-text-muted ui-fw-bold ${css.text}`}>—</span>
               <div className="ui-stack ui-gap-1">
                 <label className="ui-text-muted ui-fs-xs ui-fw-bold">{t('analytics.dateEnd')}</label>
                 <input
@@ -281,13 +281,13 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                   min={dateRange?.start || ''} // BULLETPROOF: Native browser lock
                   max={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setDateRange({ ...dateRange, end: e.target.value })}
-                  className={`ui-r-sm ui-border ui-text-main ${s.input}`}
+                  className={`ui-r-sm ui-border ui-text-main ${css.input}`}
                 />
               </div>
             </div>
           )}
 
-          <button onClick={handleDownloadCSV} className={`ui-r-md ui-row ui-gap-3 ui-fw-bold ui-clickable ${s.exportCSV}`}>
+          <button onClick={handleDownloadCSV} className={`ui-r-md ui-row ui-gap-3 ui-fw-bold ui-clickable ${css.exportCSV}`}>
             <Icon icon="lucide:download" />
             {t('analytics.exportCSV')}
           </button>
@@ -298,128 +298,128 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
       <SalesTrends filteredSales={filteredSales} allSales={allSales} />
 
       {/* --- ROW 1: MENU HEALTH --- */}
-      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.menuHealth}`}>
-        <Icon icon="lucide:bar-chart-3" className={s.Icon2} />
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.menuHealth}`}>
+        <Icon icon="lucide:bar-chart-3" className={css.Icon2} />
         {t('analytics.menuHealth')}
       </h3>
-      <div className={`admin-grid-responsive ui-gap-7 ${s.boxGrossRevenue2}`}>
-        <div className={`ui-card ui-card--accent ${s.boxGrossRevenue}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.grossRevenue')} {tip('grossRevenue')}</h3>
-            <Icon icon="lucide:trending-up" className={s.Icon3} />
+      <div className={`admin-grid-responsive ui-gap-7 ${css.boxGrossRevenue2}`}>
+        <div className={`ui-card ui-card--accent ${css.boxGrossRevenue}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.grossRevenue')} {tip('grossRevenue')}</h3>
+            <Icon icon="lucide:trending-up" className={css.Icon3} />
           </div>
-          <p className={`ui-text-main ui-fw-heavy ${s.text2}`}>{formatForDisplay(totalRevenue)}</p>
+          <p className={`ui-text-main ui-fw-heavy ${css.text2}`}>{formatForDisplay(totalRevenue)}</p>
         </div>
 
-        <div className={`ui-card ui-card--accent ${s.boxCogs}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.cogs')} {tip('cogs')}</h3>
-            <Icon icon="lucide:shopping-bag" className={s.Icon4} />
+        <div className={`ui-card ui-card--accent ${css.boxCogs}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.cogs')} {tip('cogs')}</h3>
+            <Icon icon="lucide:shopping-bag" className={css.Icon4} />
           </div>
-          <p className={`ui-fw-heavy ${s.text3}`}>-{formatForDisplay(totalCOGS)}</p>
+          <p className={`ui-fw-heavy ${css.text3}`}>-{formatForDisplay(totalCOGS)}</p>
           {untrackedItemCount > 0 && (
-            <div className={`ui-r-sm ui-row ui-gap-3 ui-fs-xs ${s.row}`}>
-              <Icon icon="lucide:alert-triangle" className={s.Icon5} />
+            <div className={`ui-r-sm ui-row ui-gap-3 ui-fs-xs ${css.row}`}>
+              <Icon icon="lucide:alert-triangle" className={css.Icon5} />
               <span>{t('analytics.untrackedWarning').replace('{count}', untrackedItemCount)}</span>
             </div>
           )}
         </div>
 
-        <div className={`ui-card ui-card--accent ${s.boxGrossProfit}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.grossProfit')} {tip('grossProfit')}</h3>
-            <Icon icon="lucide:badge-dollar-sign" className={s.Icon6} />
+        <div className={`ui-card ui-card--accent ${css.boxGrossProfit}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.grossProfit')} {tip('grossProfit')}</h3>
+            <Icon icon="lucide:badge-dollar-sign" className={css.Icon6} />
           </div>
-          <p className={`ui-fw-heavy ${s.text4}`}>{formatForDisplay(trueGrossProfit)}</p>
+          <p className={`ui-fw-heavy ${css.text4}`}>{formatForDisplay(trueGrossProfit)}</p>
         </div>
       </div>
 
       {/* --- ROW 2: BUSINESS HEALTHCARE --- */}
-      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${s.menuHealth}`}>
-        <Icon icon="lucide:activity" className={s.Icon2} />
+      <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ${css.menuHealth}`}>
+        <Icon icon="lucide:activity" className={css.Icon2} />
         {t('analytics.bizHealth')}
       </h3>
-      <div className={`admin-grid-responsive ui-gap-7 ${s.boxGrossRevenue2}`}>
-        <div className={`ui-card ui-card--accent ${s.boxWastage}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.wastage')} {tip('wastage')}</h3>
-            <Icon icon="lucide:trash-2" className={s.Icon7} />
+      <div className={`admin-grid-responsive ui-gap-7 ${css.boxGrossRevenue2}`}>
+        <div className={`ui-card ui-card--accent ${css.boxWastage}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.wastage')} {tip('wastage')}</h3>
+            <Icon icon="lucide:trash-2" className={css.Icon7} />
           </div>
-          <p className={`ui-fw-heavy ${s.text5}`}>-{formatForDisplay(totalWastage)}</p>
+          <p className={`ui-fw-heavy ${css.text5}`}>-{formatForDisplay(totalWastage)}</p>
         </div>
 
-        <div className={`ui-card ui-card--accent ${s.boxExpenses}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.expenses')} {tip('expenses')}</h3>
-            <Icon icon="lucide:receipt" className={s.Icon8} />
+        <div className={`ui-card ui-card--accent ${css.boxExpenses}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.expenses')} {tip('expenses')}</h3>
+            <Icon icon="lucide:receipt" className={css.Icon8} />
           </div>
-          <p className={`ui-fw-heavy ${s.text6}`}>-{formatForDisplay(totalExpenses)}</p>
+          <p className={`ui-fw-heavy ${css.text6}`}>-{formatForDisplay(totalExpenses)}</p>
         </div>
 
-        <div className={`ui-card ui-card--accent ${s.boxNetProfit}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.netProfit')} {tip('netProfit')}</h3>
-            <Icon icon="lucide:rocket" className={s.Icon9} />
+        <div className={`ui-card ui-card--accent ${css.boxNetProfit}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.netProfit')} {tip('netProfit')}</h3>
+            <Icon icon="lucide:rocket" className={css.Icon9} />
           </div>
-          <p className={`ui-fw-heavy ${s.text7}`}>{formatForDisplay(trueNetProfit)}</p>
+          <p className={`ui-fw-heavy ${css.text7}`}>{formatForDisplay(trueNetProfit)}</p>
         </div>
 
         {/* --- TIPS CARD --- */}
-        <div className={`ui-card ui-card--accent ${s.boxTips}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
-            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.grossRevenue}`}>{t('analytics.tips')} {tip('tips')}</h3>
-            <Icon icon="lucide:heart-handshake" className={s.Icon10} />
+        <div className={`ui-card ui-card--accent ${css.boxTips}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
+            <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.grossRevenue}`}>{t('analytics.tips')} {tip('tips')}</h3>
+            <Icon icon="lucide:heart-handshake" className={css.Icon10} />
           </div>
-          <p className={`ui-fw-heavy ${s.text8}`}>{formatForDisplay(totalTips)}</p>
+          <p className={`ui-fw-heavy ${css.text8}`}>{formatForDisplay(totalTips)}</p>
         </div>
 
         {/* --- TIPS PAYABLE (LIABILITY) CARD --- */}
-        <div className={`ui-card ui-card--accent ${s.boxTipsPayable}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
+        <div className={`ui-card ui-card--accent ${css.boxTipsPayable}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
             <div>
-              <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.tipsPayable}`}>{t('analytics.tipsPayable')} {tip('tipsPayable')}</h3>
+              <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.tipsPayable}`}>{t('analytics.tipsPayable')} {tip('tipsPayable')}</h3>
               <span className="ui-text-muted ui-fs-xs">{t('analytics.tipsPayableDesc')}</span>
             </div>
-            <Icon icon="lucide:wallet" className={s.Icon11} />
+            <Icon icon="lucide:wallet" className={css.Icon11} />
           </div>
-          <p className={`ui-fw-heavy ${s.text9} ${(tipsPayable.balance < 0) ? s.text12 : s.Icon13}`}>{formatForDisplay(tipsPayable.balance)}</p>
-          <div className={`ui-flex ui-gap-4 ui-text-muted ui-fs-xs ${s.rowTipsAccrued}`}>
+          <p className={`ui-fw-heavy ${css.text9} ${(tipsPayable.balance < 0) ? css.text12 : css.Icon13}`}>{formatForDisplay(tipsPayable.balance)}</p>
+          <div className={`ui-flex ui-gap-4 ui-text-muted ui-fs-xs ${css.rowTipsAccrued}`}>
             <span>{t('analytics.tipsAccrued')}: <b>{formatForDisplay(tipsPayable.accrued)}</b></span>
             <span>{t('analytics.tipsPaidOut')}: <b>{formatForDisplay(tipsPayable.paid)}</b></span>
           </div>
         </div>
 
         {/* --- INVENTORY ASSET VALUE CARD --- */}
-        <div className={`ui-card ui-card--accent ${s.boxInvValue}`}>
-          <div className={`ui-flex ui-spread ${s.rowGrossRevenue}`}>
+        <div className={`ui-card ui-card--accent ${css.boxInvValue}`}>
+          <div className={`ui-flex ui-spread ${css.rowGrossRevenue}`}>
             <div>
-              <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${s.tipsPayable}`}>{t('analytics.invValue')} {tip('invValue')}</h3>
+              <h3 className={`ui-text-muted ui-fs-sm ui-fw-heavy ${css.tipsPayable}`}>{t('analytics.invValue')} {tip('invValue')}</h3>
               <span className="ui-text-muted ui-fs-xs">{t('analytics.invValueDesc')}</span>
             </div>
-            <Icon icon="lucide:boxes" className={s.Icon12} />
+            <Icon icon="lucide:boxes" className={css.Icon12} />
           </div>
-          <p className={`ui-fw-heavy ${s.text10}`}>{formatForDisplay(totalInventoryValue)}</p>
+          <p className={`ui-fw-heavy ${css.text10}`}>{formatForDisplay(totalInventoryValue)}</p>
         </div>
       </div>
 
-      <div className={`admin-grid-responsive ui-gap-8 ${s.boxTopItems}`}>
+      <div className={`admin-grid-responsive ui-gap-8 ${css.boxTopItems}`}>
         {/* TOP ITEMS */}
         <div className="ui-card">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.topItems}`}>
-            <Icon icon="lucide:award" className={s.Icon2} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.topItems}`}>
+            <Icon icon="lucide:award" className={css.Icon2} />
             {t('analytics.topItems')}
           </h3>
-          {topItemsArray.length === 0 ? (<p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noSales')}</p>) : (
-            <ul className={`ui-stack ui-gap-4 ${s.stackSold}`}>
+          {topItemsArray.length === 0 ? (<p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noSales')}</p>) : (
+            <ul className={`ui-stack ui-gap-4 ${css.stackSold}`}>
               {topItemsArray.map(([itemName, count], index) => (
-                <li key={itemName} className={`ui-r-lg ui-border ui-row ui-spread ${s.rowSold}`}>
+                <li key={itemName} className={`ui-r-lg ui-border ui-row ui-spread ${css.rowSold}`}>
                   <div className="ui-row ui-gap-4">
-                    <span className={`ui-r-md ui-center ui-fs-sm ui-fw-bold ${s.center} ${(index === 0) ? s.centerOn : s.centerOff}`}>
+                    <span className={`ui-r-md ui-center ui-fs-sm ui-fw-bold ${css.center} ${(index === 0) ? css.centerOn : css.centerOff}`}>
                       {index + 1}
                     </span>
                     <span className="ui-text-main ui-fs-lg ui-fw-bold">{itemName}</span>
                   </div>
-                  <span className={`ui-r-md ui-fs-sm ui-fw-heavy ${s.sold}`}>
+                  <span className={`ui-r-md ui-fs-sm ui-fw-heavy ${css.sold}`}>
                     {count} {t('analytics.sold')}
                   </span>
                 </li>
@@ -430,16 +430,16 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* TEAM PERFORMANCE */}
         <div className="ui-card">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.topItems}`}>
-            <Icon icon="lucide:users-2" className={s.Icon2} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.topItems}`}>
+            <Icon icon="lucide:users-2" className={css.Icon2} />
             {t('analytics.teamPerf')}
           </h3>
-          {filteredSales.length === 0 ? (<p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noCashier')}</p>) : (
+          {filteredSales.length === 0 ? (<p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noCashier')}</p>) : (
             <div className="ui-stack ui-gap-5">
               {teamPerformance.map(([name, data]) => (
-                <div key={name} className={`ui-r-lg ui-border ui-row ui-spread ${s.rowSold}`}>
+                <div key={name} className={`ui-r-lg ui-border ui-row ui-spread ${css.rowSold}`}>
                   <div className="ui-row ui-gap-5">
-                    <div className={`ui-r-lg ui-center ui-fs-lg ui-fw-heavy ${s.center2}`}>
+                    <div className={`ui-r-lg ui-center ui-fs-lg ui-fw-heavy ${css.center2}`}>
                       {name.charAt(0).toUpperCase()}
                     </div>
                     <div>
@@ -447,8 +447,8 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                       <div className="ui-text-muted ui-fs-sm">{data.tickets} {t('analytics.tickets')}</div>
                     </div>
                   </div>
-                  <div className={s.box}>
-                    <div className={`ui-fs-lg ui-fw-heavy ${s.box2}`}>{formatForDisplay(data.sales)}</div>
+                  <div className={css.box}>
+                    <div className={`ui-fs-lg ui-fw-heavy ${css.box2}`}>{formatForDisplay(data.sales)}</div>
                   </div>
                 </div>
               ))}
@@ -458,8 +458,8 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* SALES BY PAYMENT METHOD — reconciliation aid */}
         <div className="ui-card">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.topItems}`}>
-            <Icon icon="lucide:wallet-cards" className={s.Icon13} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.topItems}`}>
+            <Icon icon="lucide:wallet-cards" className={css.Icon13} />
             {t('analytics.salesByMethod')}
             {tip('salesByMethod')}
           </h3>
@@ -472,7 +472,7 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
             ];
             const total = rows.reduce((s, r) => s + (salesByMethod[r.key]?.amount || 0), 0);
             if (total === 0) {
-              return <p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noMethodData')}</p>;
+              return <p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noMethodData')}</p>;
             }
             return (
               <div className="ui-stack ui-gap-4">
@@ -481,24 +481,24 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
                   const count = salesByMethod[r.key]?.count || 0;
                   const pct = total > 0 ? (amount / total) * 100 : 0;
                   return (
-                    <div key={r.key} className={`ui-r-lg ui-border ${s.rowSold}`}>
-                      <div className={`ui-row ui-spread ${s.rowTickets}`}>
+                    <div key={r.key} className={`ui-r-lg ui-border ${css.rowSold}`}>
+                      <div className={`ui-row ui-spread ${css.rowTickets}`}>
                         <div className="ui-row ui-gap-4">
-                          <div className={`ui-r-md ui-center ${s.center3}`} style={{ background: r.color }}>
-                            <Icon icon={r.icon} className={s.Icon14} />
+                          <div className={`ui-r-md ui-center ${css.center3}`} style={{ background: r.color }}>
+                            <Icon icon={r.icon} className={css.Icon14} />
                           </div>
                           <div>
                             <div className="ui-text-main ui-fw-heavy">{r.label}</div>
                             <div className="ui-text-muted ui-fs-sm">{count} {t('analytics.tickets')}</div>
                           </div>
                         </div>
-                        <div className={s.box}>
+                        <div className={css.box}>
                           <div className="ui-fs-lg ui-fw-heavy" style={{ color: r.color }}>{formatForDisplay(amount)}</div>
                           <div className="ui-text-muted ui-fs-sm">{pct.toFixed(1)}%</div>
                         </div>
                       </div>
-                      <div className={`ui-r-pill ${s.box3}`}>
-                        <div className={s.box4} style={{ width: `${pct}%`, background: r.color }} />
+                      <div className={`ui-r-pill ${css.box3}`}>
+                        <div className={css.box4} style={{ width: `${pct}%`, background: r.color }} />
                       </div>
                     </div>
                   );
@@ -510,22 +510,22 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* COGS BY PRODUCT */}
         <div className="ui-card">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.topItems}`}>
-            <Icon icon="lucide:shopping-bag" className={s.Icon15} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.topItems}`}>
+            <Icon icon="lucide:shopping-bag" className={css.Icon15} />
             {t('analytics.cogsByProduct')}
             {tip('cogsByProduct')}
           </h3>
           {cogsByProduct.length === 0 ? (
-            <p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noCogsData')}</p>
+            <p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noCogsData')}</p>
           ) : (
             <div className="ui-stack ui-gap-4">
               {cogsByProduct.map(([productName, data]) => (
-                <div key={productName} className={`ui-r-lg ui-border ui-row ui-spread ${s.rowSold}`}>
+                <div key={productName} className={`ui-r-lg ui-border ui-row ui-spread ${css.rowSold}`}>
                   <div className="ui-stack ui-gap-1">
                     <span className="ui-text-main ui-fw-bold">{productName}</span>
                     <span className="ui-text-muted ui-fs-sm">{data.qty} {t('analytics.sold')}</span>
                   </div>
-                  <span className={`ui-fw-heavy ${s.Icon15}`}>-{formatForDisplay(data.cogs)}</span>
+                  <span className={`ui-fw-heavy ${css.Icon15}`}>-{formatForDisplay(data.cogs)}</span>
                 </div>
               ))}
             </div>
@@ -534,18 +534,18 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* EXPENSES BY CATEGORY */}
         <div className="ui-card">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.topItems}`}>
-            <Icon icon="lucide:layers" className={s.Icon16} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.topItems}`}>
+            <Icon icon="lucide:layers" className={css.Icon16} />
             {t('analytics.expensesByCategory')}
           </h3>
           {Object.keys(expensesByCategory).length === 0 ? (
-            <p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noExpenses')}</p>
+            <p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noExpenses')}</p>
           ) : (
             <div className="ui-stack ui-gap-4">
               {Object.entries(expensesByCategory).sort((a, b) => b[1] - a[1]).map(([category, amount]) => (
-                <div key={category} className={`ui-r-lg ui-border ui-row ui-spread ${s.rowSold}`}>
+                <div key={category} className={`ui-r-lg ui-border ui-row ui-spread ${css.rowSold}`}>
                   <span className="ui-text-main ui-fw-bold">{category}</span>
-                  <span className={`ui-fw-heavy ${s.text11}`}>{formatForDisplay(amount)}</span>
+                  <span className={`ui-fw-heavy ${css.text11}`}>{formatForDisplay(amount)}</span>
                 </div>
               ))}
             </div>
@@ -554,36 +554,36 @@ function AnalyticsTab({ timeFilter, setTimeFilter, dateRange, setDateRange, hand
 
         {/* PROMO PERFORMANCE */}
         <div className="ui-card">
-          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${s.topItems}`}>
-            <Icon icon="lucide:badge-percent" className={s.Icon17} />
+          <h3 className={`ui-row ui-gap-4 ui-text-main ui-fs-lg ui-fw-heavy ${css.topItems}`}>
+            <Icon icon="lucide:badge-percent" className={css.Icon17} />
             {t('analytics.promoTitle')}
             {tip('promo')}
           </h3>
           {(promoPerformance.rules.length === 0 && promoPerformance.manualTotal === 0) ? (
-            <p className={`ui-text-muted ${s.noSales}`}>{t('analytics.noPromoData')}</p>
+            <p className={`ui-text-muted ${css.noSales}`}>{t('analytics.noPromoData')}</p>
           ) : (
             <>
-              <div className={`ui-r-lg ui-row ui-spread ${s.rowPromoTotalGiven}`}>
+              <div className={`ui-r-lg ui-row ui-spread ${css.rowPromoTotalGiven}`}>
                 <span className="ui-text-main ui-fw-heavy">{t('analytics.promoTotalGiven')}</span>
-                <span className={`ui-fs-lg ui-fw-heavy ${s.Icon17}`}>-{formatForDisplay(promoPerformance.totalGiven)}</span>
+                <span className={`ui-fs-lg ui-fw-heavy ${css.Icon17}`}>-{formatForDisplay(promoPerformance.totalGiven)}</span>
               </div>
               <div className="ui-stack ui-gap-4">
                 {promoPerformance.rules.map((r) => (
-                  <div key={r.name} className={`ui-r-lg ui-border ui-row ui-spread ${s.rowSold}`}>
+                  <div key={r.name} className={`ui-r-lg ui-border ui-row ui-spread ${css.rowSold}`}>
                     <div className="ui-stack ui-gap-1">
                       <span className="ui-text-main ui-fw-bold">{r.name}</span>
                       <span className="ui-text-muted ui-fs-sm">{r.count} {t('analytics.promoRedemptions')}</span>
                     </div>
-                    <span className={`ui-fw-heavy ${s.Icon17}`}>-{formatForDisplay(r.amount)}</span>
+                    <span className={`ui-fw-heavy ${css.Icon17}`}>-{formatForDisplay(r.amount)}</span>
                   </div>
                 ))}
                 {promoPerformance.manualTotal > 0 && (
-                  <div className={`ui-r-lg ui-border ui-sep--dashed ui-row ui-spread ${s.rowSold}`}>
+                  <div className={`ui-r-lg ui-border ui-sep--dashed ui-row ui-spread ${css.rowSold}`}>
                     <div className="ui-stack ui-gap-1">
                       <span className="ui-text-main ui-fw-bold">{t('analytics.promoManual')}</span>
                       <span className="ui-text-muted ui-fs-sm">{promoPerformance.manualCount} {t('analytics.promoRedemptions')}</span>
                     </div>
-                    <span className={`ui-fw-heavy ${s.text12}`}>-{formatForDisplay(promoPerformance.manualTotal)}</span>
+                    <span className={`ui-fw-heavy ${css.text12}`}>-{formatForDisplay(promoPerformance.manualTotal)}</span>
                   </div>
                 )}
               </div>

@@ -2,7 +2,7 @@ import { usePos } from '../../utils/PosContext';
 import { formatForDisplay } from '../../utils/moneyUtils';
 import { getOrderedVisibleCategories } from '../../utils/categoryUtils';
 import RegisterActionBar from './RegisterActionBar';
-import s from './MenuArea.module.css';
+import css from './MenuArea.module.css';
 
 function MenuArea({
   activeCategory, setActiveCategory,
@@ -13,8 +13,8 @@ function MenuArea({
 
   return (
     <main className="menu-area">
-      <div className={`ui-row ui-spread ${s.row}`}>
-        <h2 className={s.title}>{activeCategory}</h2>
+      <div className={`ui-row ui-spread ${css.row}`}>
+        <h2 className={css.title}>{activeCategory}</h2>
         <RegisterActionBar
           isMobileMenuOpen={isMobileMenuOpen}
           setIsMobileMenuOpen={setIsMobileMenuOpen}
@@ -49,7 +49,7 @@ function MenuArea({
           // 2. Check if there are actually any categories at all
           if (Object.keys(safeCategories).length === 0) {
             return (
-              <div className={s.box}>
+              <div className={css.box}>
                 <h3>No menu items found.</h3>
                 <p>Head over to the Admin dashboard to create your first category!</p>
               </div>
