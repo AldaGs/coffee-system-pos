@@ -31,6 +31,17 @@ export default defineConfig([
       // rules-of-hooks and exhaustive-deps remain active.
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/refs': 'off',
+      // Static look belongs in CSS (docs/ui-system.md). Inline style is for runtime
+      // values and CSS variables ('--tone': color), which this doesn't flag.
+      'no-restricted-syntax': ['warn', {
+        selector: "JSXAttribute[name.name='style'] > JSXExpressionContainer > ObjectExpression > Property[value.type='Literal']:not([key.value=/^--/])",
+        message: 'Static inline style: use a ui- class, a token or a CSS Module (docs/ui-system.md).',
+      }],
     },
+  },
+  {
+    // Out of scope for the CSS migration: Konva editors and html-to-image snapshots.
+    files: ['src/components/{menuCanvas,floor}/**', 'src/components/**/{TicketImage,FlyingReceipt}.jsx'],
+    rules: { 'no-restricted-syntax': 'off' },
   },
 ])

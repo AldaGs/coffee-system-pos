@@ -1,6 +1,7 @@
-# UI shape system
+# UI styling
 
-How TinyPOS draws corners and borders. `main.jsx` loads
+How TinyPOS is styled: tokens, shared `ui-` classes, and a CSS Module per
+component for one-offs. `main.jsx` loads
 [`src/styles/ui.css`](../src/styles/ui.css) before `index.css`, so app-specific
 rules can still override it. `ui.css` only imports three files, in cascade
 order:
@@ -110,13 +111,27 @@ parent: `:global(.checkout-actions) .chargeBtn`.
    `border: '1px solid var(--border)'`.
 2. Keep borders at 1px. For emphasis, use `--stroke-accent` or colour, not
    width.
-3. Inline styles are for layout (flex, gaps, margins) and truly dynamic values.
+3. Inline `style` is only for values known at runtime (positions, user
+   colours, computed sizes), passed as CSS variables where possible
+   (`style={{ '--tone': color }}`). Layout goes through `ui-flex`/`ui-gap-*`
+   etc., everything else through a CSS Module.
 4. Out of scope: the Konva editors (`menuCanvas`, `floor`), icon stroke widths,
    and the receipt image components (`TicketImage`, `FlyingReceipt`).
 
+## Guardrails
+
+- **Lint:** `npm run lint` warns on a static literal in `style={{}}`
+  (`no-restricted-syntax` in `eslint.config.js`). Runtime values and CSS
+  variables aren't flagged; the out-of-scope files above are excluded.
+- **Ratchet:** `src/tests/inlineStyles.test.js` fails if any area has more
+  `style={{` blocks than `src/tests/inlineStyles.baseline.json`. After removing
+  some, lower the baseline with `node tools/style-report.mjs --write-baseline`.
+- **Module refs:** `src/tests/cssModuleRefs.test.js` fails if a local variable
+  shadows a CSS Module import.
+
 ## Not done yet
 
-- About 25 shared JS style objects (`inputStyle`, `card`, `btn`… in admin
-  tabs) are still objects. Their radii use `--r-*` tokens.
+- About 190 static inline styles remain (the lint warnings), mostly mixed with
+  runtime values in the same object.
 - At 6 to 12px, squircles read almost square. The softness can be tuned by
   raising those tokens.

@@ -1,6 +1,6 @@
 # Plan: from inline styles to CSS
 
-Status: **approved** (2026-12-04). Phases 0–5 done; Phase 6 (guardrail and docs) next. Decisions are recorded at the end. Follows the UI shape work in
+Status: **approved** (2026-12-04). All phases (0–6) done. Decisions are recorded at the end. Follows the UI shape work in
 [`ui-system.md`](ui-system.md), which moved corners and borders into
 [`src/styles/ui.css`](../src/styles/ui.css). This plan does the same for
 everything else.
@@ -357,6 +357,10 @@ files, plus:
 - Keep the ratchet at its final baseline.
 - Update `ui-system.md` (it becomes "UI styling") and the README contributing
   rule.
+
+Done: the lint rule flags 193 remaining static styles as warnings; canvas and
+receipt files are excluded. Baseline unchanged (admin 100, canvas 232, public
+49, register 39, shared 36).
 
 ## Out of scope
 

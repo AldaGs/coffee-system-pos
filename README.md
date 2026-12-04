@@ -334,7 +334,7 @@ These shipped to production but haven't seen enough real-world hours yet:
 
 - **Frontend:** React 19, Vite, Zustand (immer), Iconify, react-konva (canvas editor)
 
-- **UI styling:** shared tokens and `ui-` classes in [`src/styles/ui.css`](src/styles/ui.css): squircle corners, concentric radii, 1px strokes. See [`docs/ui-system.md`](docs/ui-system.md)
+- **UI styling:** shared tokens and `ui-` classes in [`src/styles/ui.css`](src/styles/ui.css) (squircle corners, concentric radii, 1px strokes), plus a CSS Module per component. See [`docs/ui-system.md`](docs/ui-system.md)
 
 - **Local DB:** Dexie.js (IndexedDB) — see [`src/db.js`](src/db.js)
 
@@ -587,7 +587,7 @@ PRs welcome. Please:
 
 4. New tables must ship with RLS enabled in the same migration.
 
-5. Style new UI with the `ui-` classes and `--r-*` tokens from [`docs/ui-system.md`](docs/ui-system.md): no inline `borderRadius` or hand-drawn borders.
+5. Style new UI with tokens, `ui-` classes and a CSS Module per component, per [`docs/ui-system.md`](docs/ui-system.md). Inline `style` only for runtime values; `npm run lint` warns on static ones and a test keeps the count from growing.
 
 
 
