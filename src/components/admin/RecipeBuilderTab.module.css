@@ -553,3 +553,10 @@
 .rowNetProfitCupOff {
   border-bottom: 1px dashed #e74c3c;
 }
+
+/* Stacked on mobile: keep the list short so the editor below stays reachable. */
+@media (max-width: 768px) {
+  .stackSavedTitle {
+    max-height: 40vh;
+  }
+}

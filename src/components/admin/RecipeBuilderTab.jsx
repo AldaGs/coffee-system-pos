@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { isLocalMode } from '../../utils/appMode';
@@ -7,6 +7,13 @@ import InfoTip from '../shared/InfoTip';
 import css from './RecipeBuilderTab.module.css';
 
 function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreateDraftRecipe, menuData, handleAddIngredient, handleUpdateIngredient, handleDeleteIngredient, handleDeleteRecipe, handleSaveRecipeToCloud, inventoryItems, handleAddItemDirect, showAlert }) {
+  // Stacked layout (mobile): the list sits above the editor, so bring the editor into view on pick.
+  const editorRef = useRef(null);
+  useEffect(() => {
+    if (activeRecipe?.id && window.matchMedia('(max-width: 768px)').matches) {
+      editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [activeRecipe?.id]);
 
   const [publishModal, setPublishModal] = useState(null);
 
@@ -150,7 +157,7 @@ function RecipeBuilderTab({ recipes, activeRecipe, setActiveRecipe, handleCreate
 
         {/* RIGHT: DYNAMIC BUILDER */}
         {activeRecipe ? (
-          <div className={`ui-stack ui-gap-8 ${css.stackLabelName}`}>
+          <div ref={editorRef} className={`ui-stack ui-gap-8 ${css.stackLabelName}`}>
 
             {/* TOP HEADER SETTINGS */}
             <div className="ui-card ui-stack ui-gap-7">
