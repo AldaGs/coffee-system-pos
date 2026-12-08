@@ -171,18 +171,18 @@
 }
 
 .boxTips {
-  --accent: #8e44ad;
+  --accent: var(--color-purple);
 }
 
 .Icon10 {
-  color: #8e44ad;
+  color: var(--color-purple);
   font-size: 1.5rem;
 }
 
 .text8 {
   margin: 0;
   font-size: clamp(1.5rem, 5vw, 2.5rem);
-  color: #8e44ad;
+  color: var(--color-purple);
   letter-spacing: -1px;
 }
 
@@ -316,7 +316,7 @@
 }
 
 .Icon17 {
-  color: #8e44ad;
+  color: var(--color-purple);
 }
 
 .rowPromoTotalGiven {

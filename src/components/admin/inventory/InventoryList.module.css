@@ -75,7 +75,7 @@
 
 .Icon4 {
   font-size: 1.15rem;
-  color: #8e44ad;
+  color: var(--color-purple);
 }
 
 .Icon5 {

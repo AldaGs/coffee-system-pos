@@ -73,7 +73,7 @@
 .tone-brand    { --tone: var(--brand-color); }
 .tone-success  { --tone: #27ae60; }   /* cash, confirm */
 .tone-info     { --tone: #2980b9; }   /* card */
-.tone-purple   { --tone: #8e44ad; }   /* transfer, discounts */
+.tone-purple   { --tone: var(--color-purple); }   /* transfer, discounts */
 .tone-danger   { --tone: #e74c3c; }
 .tone-warning  { --tone: #e67e22; }
 .tone-whatsapp { --tone: #25D366; }

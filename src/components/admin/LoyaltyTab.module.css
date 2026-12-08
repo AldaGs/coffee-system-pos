@@ -249,7 +249,7 @@
 
 .resetButton {
   padding: 14px var(--sp-7);
-  background: white;
+  background: var(--bg-surface);
   color: #e74c3c;
   border: 1px solid #e74c3c;
   transition: all 0.2s;

@@ -799,7 +799,7 @@ function HideBadge({ kind, t }) {
   const label = isPublic
     ? (t('menu.publicHiddenBadge') || 'public menu')
     : (t('menu.registerHiddenBadge') || 'register');
-  const color = isPublic ? '#8e44ad' : 'var(--text-muted)';
+  const color = isPublic ? 'var(--color-purple)' : 'var(--text-muted)';
   return (
     <span className={`ui-r-pill ui-gap-1 ui-shrink-0 ui-fw-bold ${css.text5} ${(isPublic) ? css.textOn2 : css.textOff2}`} style={{ color }}>
       <Icon icon={isPublic ? 'lucide:lock' : 'lucide:eye-off'} className={css.Icon4} />

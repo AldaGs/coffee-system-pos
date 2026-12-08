@@ -43,12 +43,12 @@
 }
 
 .box2 {
-  background: #f1f5f9;
+  background: var(--bg-main);
   padding: var(--sp-5);
   margin-bottom: var(--sp-8);
   text-align: left;
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
 }
 
 .code {

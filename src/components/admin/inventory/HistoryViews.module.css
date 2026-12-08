@@ -84,7 +84,7 @@
 
 .historyTitle {
   margin: 0;
-  color: #8e44ad;
+  color: var(--color-purple);
 }
 
 .row {

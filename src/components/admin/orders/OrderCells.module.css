@@ -39,7 +39,7 @@
 
 .row2 {
   background: rgba(155, 89, 182, 0.1);
-  color: #8e44ad;
+  color: var(--color-purple);
   padding: var(--sp-2) var(--sp-4);
   text-transform: uppercase;
   border: 1px solid rgba(155, 89, 182, 0.2);
@@ -95,7 +95,7 @@
 .btn {
   padding: 10px;
   background: var(--bg-main);
-  color: #34495e;
+  color: var(--text-main);
 }
 
 .row4 {
