@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ThemeContext } from './theme-context';
+import { ThemeContext, applyDeviceTheme, setDeviceTheme } from './theme-context';
 
 export const ThemeProvider = ({ children }) => {
 
@@ -26,16 +26,13 @@ export const ThemeProvider = ({ children }) => {
        document.documentElement.style.setProperty('--brand-color', bc);
     }
 
-    // 4. Toggle Dark Mode
-    if (posSettings.isDarkMode) {
-      document.body.classList.add('dark-mode');
-    } else {
-      document.body.classList.remove('dark-mode');
-    }
+    // 4. One-time migration: devices that never picked a theme inherit the old synced isDarkMode.
+    if (posSettings.isDarkMode && !localStorage.getItem('tinypos_theme')) setDeviceTheme('dark');
   };
 
-  // On initial app boot, grab the logo from local storage instantly
+  // On initial app boot, apply this device's theme and grab the logo from local storage instantly
   useEffect(() => {
+    applyDeviceTheme();
     const bootLogo = localStorage.getItem('tinypos_boot_logo');
     if (bootLogo) {
       let link = document.querySelector("link[rel~='icon']");

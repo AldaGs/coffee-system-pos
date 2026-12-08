@@ -527,6 +527,8 @@ body.dark-mode {
   --color-danger: #e74c3c;
   --color-info: #3498db;
   --color-warning: #f1c40f;
+  /* Active/highlight fill: a dark brand tint, not the light-mode #dde8ee that washed out brand text. */
+  --brand-light: color-mix(in srgb, var(--brand-color) 18%, var(--bg-surface));
 }
 
 /* --- UI ANIMATIONS --- */

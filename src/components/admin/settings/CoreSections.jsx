@@ -4,6 +4,7 @@ import { SettingToggle, TimezonePicker } from './fields';
 import { parseColorToHex } from './parseColor';
 import { useTranslation } from '../../../hooks/useTranslation';
 import css from './CoreSections.module.css';
+import { getDeviceTheme, setDeviceTheme } from '../../../contexts/theme-context';
 
 export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commitBrandColor, generalSettings, setBrandColorInput, setBrandColorInvalid, setGeneralSettings }) {
   const { t } = useTranslation();
@@ -116,10 +117,12 @@ export function StoreIdentitySection({ brandColorInput, brandColorInvalid, commi
         <Icon icon="lucide:monitor" className={css.Icon} />
         {t('settings.colorTheme')}
       </label>
-      <select value={generalSettings.isDarkMode} onChange={(e) => setGeneralSettings({ ...generalSettings, isDarkMode: e.target.value === 'true' })} className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${css.input}`}>
-        <option value={false}>☀️ {t('settings.lightMode')}</option>
-        <option value={true}>🌙 {t('settings.darkMode')}</option>
+      <select defaultValue={getDeviceTheme()} onChange={(e) => setDeviceTheme(e.target.value)} className={`ui-border ui-r-md ui-text-main ui-fs-md ui-clickable ${css.input}`}>
+        <option value="system">🖥️ {t('settings.systemMode')}</option>
+        <option value="light">☀️ {t('settings.lightMode')}</option>
+        <option value="dark">🌙 {t('settings.darkMode')}</option>
       </select>
+      <span className="ui-text-muted ui-fs-sm">{t('settings.themeDeviceHint')}</span>
     </div>
     </>
   );
