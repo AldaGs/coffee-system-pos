@@ -102,6 +102,7 @@ export default async function handler(req, res) {
       message: 'Database installed successfully!',
       ran,
       signupsDisabled,
+      clipFailed,
     });
 
   } catch (error) {
