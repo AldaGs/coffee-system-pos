@@ -70,6 +70,10 @@ ${hasZip ? '<p>Adjuntamos el XML y PDF en un archivo ZIP.</p>' : ''}
 ${link ? `<p><a href="${esc(link)}" style="display:inline-block;padding:12px 20px;background:#2980b9;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold">Ver mi factura</a></p>` : ''}
 <p style="color:#7f8c8d;font-size:13px">${fill(cfg.email_footer || DEFAULT_FOOTER, vars)}</p></div>`;
 
+  // Comma-separated in settings (e.g. the accountant). Tests get it too, so the
+  // owner can check the copy arrives without emailing a real customer.
+  const bccOf = (cfg) => String(cfg.bcc || '').split(',').map((s) => s.trim()).filter(Boolean);
+
   const buildMsg = async (cfg, sale) => {
     const attachments = [];
     if (sale.cfdi_zip_path) {
@@ -85,8 +89,7 @@ ${link ? `<p><a href="${esc(link)}" style="display:inline-block;padding:12px 20p
       to: sale.fiscal_profiles.email,
       from: cfg.from_address,
       replyTo: cfg.reply_to,
-      // Comma-separated in settings (e.g. the accountant); invoice emails only, not tests.
-      bcc: String(cfg.bcc || '').split(',').map((s) => s.trim()).filter(Boolean),
+      bcc: bccOf(cfg),
       subject: `${biz}: tu factura ${sale.cfdi_folio || ''}`.trim(),
       attachments,
       html: renderHtml(cfg, vars, linkFor(cfg, sale), attachments.length > 0),
@@ -145,7 +148,7 @@ ${link ? `<p><a href="${esc(link)}" style="display:inline-block;padding:12px 20p
       if (body.action === 'test') {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(body.to || ''))) return out({ error: 'bad_email' }, 400);
         const r = await send(cfg, {
-          to: body.to, from: cfg.from_address, replyTo: cfg.reply_to, attachments: [],
+          to: body.to, from: cfg.from_address, replyTo: cfg.reply_to, bcc: bccOf(cfg), attachments: [],
           subject: 'Prueba de correo de facturas · TinyPOS',
           html: '<p>Así llegarán los correos con la factura de tus clientes.</p>',
         });

@@ -80,6 +80,17 @@ describe('cfdi-email', () => {
     expect(JSON.parse(calls.find(c => c.url.includes('resend')).init.body).bcc).toEqual(['conta@x.mx', 'jefe@x.mx']);
   });
 
+  it('BCCs the configured addresses on test emails too', async () => {
+    const { f, calls } = fakeFetch([
+      ['cfdi_email_settings', () => json([{ ...CFG, bcc: 'conta@x.mx' }])],
+      ['auth/v1/user', () => json({ id: 'u1' })],
+      ['app_users', () => json([{ auth_user_id: 'u1' }])],
+      ['api.resend.com', () => json({ id: 'e1' })],
+    ]);
+    await makeCfdiEmail(env, f)(post({ action: 'test', to: 'me@x.mx' }, 'Bearer t'));
+    expect(JSON.parse(calls.find(c => c.url.includes('resend')).init.body).bcc).toEqual(['conta@x.mx']);
+  });
+
   it('is deployed with the other functions', () => {
     expect(CLIP_FUNCTIONS['cfdi-email'].startsWith('Deno.serve((')).toBe(true);
   });
