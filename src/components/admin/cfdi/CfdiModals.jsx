@@ -56,18 +56,6 @@ export function FolioModal({ requests, showAlert, t }) {
           {t('cfdiTab.issueDesc').replace('{rfc}', folioModal.item?.fiscal_profiles?.rfc || t('cfdiTab.thisTicket'))}
         </p>
 
-        <div className={css.text}>
-          <label className={`ui-text-main ui-fw-bold ${css.label}`}>Folio Fiscal / UUID CFDI</label>
-          <input
-            type="text"
-            autoFocus
-            value={folioModal.folio}
-            onChange={(e) => setFolioModal(prev => ({ ...prev, folio: e.target.value }))}
-            placeholder={t('cfdiTab.folioPlaceholder')}
-            className={`ui-r-md ui-text-main ui-fs-lg ${css.inputFolioPlaceholder}`}
-          />
-        </div>
-
         {folioModal.item?.sourceTable === 'sales' && (
           <div className={css.text}>
             <label className={`ui-text-main ui-fw-bold ${css.label}`}>{t('cfdiTab.zipLabel')}</label>
@@ -82,7 +70,7 @@ export function FolioModal({ requests, showAlert, t }) {
                 onChange={(e) => {
                   const f = e.target.files?.[0] || null;
                   if (f && f.size > 5 * 1024 * 1024) { e.target.value = ''; showAlert(t('common.error'), t('cfdiTab.zipTooBig')); return; }
-                  setFolioModal(prev => ({ ...prev, zip: f }));
+                  setFolioModal(prev => ({ ...prev, zip: f, folio: f ? f.name.replace(/\.zip$/i, '').trim().toUpperCase() : prev.folio }));
                 }}
  className={css.input}
               />
@@ -92,6 +80,18 @@ export function FolioModal({ requests, showAlert, t }) {
             </p>
           </div>
         )}
+
+        <div className={css.text}>
+          <label className={`ui-text-main ui-fw-bold ${css.label}`}>Folio Fiscal / UUID CFDI</label>
+          <input
+            type="text"
+            autoFocus
+            value={folioModal.folio}
+            onChange={(e) => setFolioModal(prev => ({ ...prev, folio: e.target.value.toUpperCase() }))}
+            placeholder={t('cfdiTab.folioPlaceholder')}
+            className={`ui-r-md ui-text-main ui-fs-lg ${css.inputFolioPlaceholder}`}
+          />
+        </div>
 
         <div className="modal-actions">
           <button onClick={() => closeFolio()} className="btn-cancel ui-flex-1">{t('common.cancel')}</button>
