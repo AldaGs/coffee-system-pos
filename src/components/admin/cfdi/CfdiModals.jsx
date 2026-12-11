@@ -48,6 +48,13 @@ export function ReopenModal({ requests, t }) {
 
 export function FolioModal({ requests, showAlert, t }) {
   const { folioModal, setFolioModal, closeFolio, handleMarkIssued, isSubmitting } = requests;
+  const pickZip = (f) => {
+    if (!f) return false;
+    if (!/\.zip$/i.test(f.name)) { showAlert(t('common.error'), t('cfdiTab.selectZip')); return false; }
+    if (f.size > 5 * 1024 * 1024) { showAlert(t('common.error'), t('cfdiTab.zipTooBig')); return false; }
+    setFolioModal(prev => ({ ...prev, zip: f, folio: f.name.replace(/\.zip$/i, '').trim().toUpperCase() }));
+    return true;
+  };
   return (
     <div className="modal-overlay">
       <div className={`modal ui-r-lg ${css.boxReopenRequest}`}>
@@ -59,7 +66,11 @@ export function FolioModal({ requests, showAlert, t }) {
         {folioModal.item?.sourceTable === 'sales' && (
           <div className={css.text}>
             <label className={`ui-text-main ui-fw-bold ${css.label}`}>{t('cfdiTab.zipLabel')}</label>
-            <label className={`ui-r-md ui-row ui-gap-4 ui-clickable ${css.row}`}>
+            <label
+              className={`ui-r-md ui-row ui-gap-4 ui-clickable ${css.row}`}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => { e.preventDefault(); pickZip(e.dataTransfer.files?.[0]); }}
+            >
               <Icon icon="lucide:upload" className={css.Icon} />
               <span className={css.text2} style={{ color: folioModal.zip ? 'var(--text-main)' : 'var(--text-muted)' }}>
                 {folioModal.zip ? folioModal.zip.name : t('cfdiTab.selectZip')}
@@ -67,11 +78,7 @@ export function FolioModal({ requests, showAlert, t }) {
               <input
                 type="file"
                 accept=".zip,application/zip"
-                onChange={(e) => {
-                  const f = e.target.files?.[0] || null;
-                  if (f && f.size > 5 * 1024 * 1024) { e.target.value = ''; showAlert(t('common.error'), t('cfdiTab.zipTooBig')); return; }
-                  setFolioModal(prev => ({ ...prev, zip: f, folio: f ? f.name.replace(/\.zip$/i, '').trim().toUpperCase() : prev.folio }));
-                }}
+                onChange={(e) => { if (!pickZip(e.target.files?.[0])) e.target.value = ''; }}
  className={css.input}
               />
             </label>
